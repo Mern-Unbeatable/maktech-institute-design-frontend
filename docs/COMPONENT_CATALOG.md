@@ -1,0 +1,548 @@
+# Component Catalog
+
+This is the central matching index used by AI agents and developers during the Figma-to-code workflow.
+Before creating any component, agents must consult this catalog to match existing components by their **LAYOUT SIGNATURE**.
+
+---
+
+## Catalog Entry Template
+
+```markdown
+### <ComponentName>
+
+- Path: `src/components/...`
+- Type: ui | common | layout | feature
+- Purpose: one line
+- LAYOUT SIGNATURE: plain-language anatomy, e.g. "2-column: text block (eyebrow + h1 + paragraph + 2 buttons) left, image right; stacks on mobile; image order reversible via `reverse` prop"
+- Props / variants: table
+- Slots / composition: what it accepts as children
+- Example usage: short snippet
+- Used in: list of pages (kept updated)
+```
+
+---
+
+## Active Catalog Entries
+
+### Footer
+
+- Path: `src/components/layout/Footer.tsx`
+- Type: layout
+- Purpose: Primary application site footer with brand info, multi-column navigation links, social icons, and student artwork showcase strip.
+- LAYOUT SIGNATURE: Full-width container (`bg-brand-footer`, `py-10`), top row with Brand column (Logo, tagline, LinkedIn/Instagram/Facebook icons) + 5-column navigation layout (Courses in 2 columns, Company, Support, Legal) side-by-side on tablet (`md`) and desktop (`lg`), balanced 2-column grid on mobile (`< md`); bottom row with single-line infinite continuous sliding marquee ticker of 16 real project and course imagery thumbnails (`size-20 sm:size-24 rounded-[8px]` with clean edges and pause on hover). All navigation and social links highlight with `hover:text-brand-action` (#FD640F).
+- Props / variants:
+  | Prop        | Type     | Default     | Description                    |
+  | :---------- | :------- | :---------- | :----------------------------- |
+  | `className` | `string` | `undefined` | Custom outer styling overrides |
+- Slots / composition: BrandLogo, social links, categorized navigation links, and showcase cards.
+- Example usage:
+  ```tsx
+  <Footer />
+  ```
+- Used in: `src/app/[locale]/layout.tsx`
+
+### Header
+
+- Path: `src/components/layout/Header.tsx`
+- Type: layout
+- Purpose: Primary application top navigation and utility bar.
+- LAYOUT SIGNATURE: 3-column horizontal bar across all screen sizes: Left (Logo + Navbar links hidden on <1024px), Center (pill SearchBar between logo and action controls on mobile, tablet, and desktop), Right (LanguageSwitcher pill + ShoppingCart + "Log In" text + "Sign Up Free" CTA on desktop; ShoppingCart + MobileMenu hamburger toggle on mobile/tablet).
+- Props / variants:
+  | Prop        | Type     | Default     | Description                      |
+  | :---------- | :------- | :---------- | :------------------------------- |
+  | `className` | `string` | `undefined` | Custom outer styling overrides   |
+  | `logoSrc`   | `string` | `undefined` | Optional brand logo asset source |
+- Slots / composition: Self-contained composite containing `Navbar`, `SearchBar`, `LanguageSwitcher`, `Button`, and `MobileMenu`.
+- Example usage:
+  ```tsx
+  <Header logoSrc="/logo.png" />
+  ```
+- Used in: `src/app/[locale]/layout.tsx`
+
+### Navbar
+
+- Path: `src/components/layout/Navbar.tsx`
+- Type: layout
+- Purpose: Desktop navigational links with interactive mega menu dropdown.
+- LAYOUT SIGNATURE: Horizontal flex row (`gap-6`): "All Courses" (interactive hover trigger with rotating ChevronDown indicator that flips 180 degrees upwards and opens the `CoursesMegaMenu` dropdown on >= 1024px screens) and "Store" link (`font-manrope`, `text-base`, `font-medium`).
+- Props / variants:
+  | Prop           | Type                  | Default     | Description                  |
+  | :------------- | :-------------------- | :---------- | :--------------------------- |
+  | `className`    | `string`              | `undefined` | Layout styling overrides     |
+  | `megaMenuData` | `CoursesMegaMenuData` | `undefined` | Optional custom courses data |
+- Slots / composition: Navigation items and `CoursesMegaMenu`.
+- Example usage:
+  ```tsx
+  <Navbar />
+  ```
+- Used in: `src/components/layout/Header.tsx`
+
+### CoursesMegaMenu
+
+- Path: `src/features/courses/components/CoursesMegaMenu.tsx`
+- Type: feature
+- Purpose: Full-featured interactive desktop courses mega-menu dropdown.
+- LAYOUT SIGNATURE: Full-width edge-to-edge panel (`w-full bg-[#FAF8F5] border-b border-neutral-200/80 shadow-[0px_20px_50px_rgba(0,0,0,0.12)]`) with inner Container (`py-6 lg:py-8`): Left column (Courses Categories heading + 2-column grid of 10 category buttons with click-driven course list switching, bold typography, count badge + full-width "All Courses ->" button turning orange on hover); Right column (Courses heading + "See All ->" button + smooth scrollable vertical stack of course cards with wide thumbnail, live/online badges, clear title, schedule and seat availability metadata + bottom-right "Free Courses ->" button turning orange on hover).
+- Props / variants:
+  | Prop          | Type                  | Default     | Description                       |
+  | :------------ | :-------------------- | :---------- | :-------------------------------- |
+  | `data`        | `CoursesMegaMenuData` | required    | Categories and courses data map   |
+  | `className`   | `string`              | `undefined` | Outer styling overrides           |
+  | `onItemClick` | `() => void`          | `undefined` | Callback when any link is clicked |
+- Slots / composition: Category buttons, Course cards with thumbnails, action buttons.
+- Example usage:
+  ```tsx
+  <CoursesMegaMenu data={megaMenuData} />
+  ```
+- Used in: `src/components/layout/Navbar.tsx`
+
+### SearchBar
+
+- Path: `src/components/layout/SearchBar.tsx`
+- Type: layout
+- Purpose: Global course/resource search input.
+- LAYOUT SIGNATURE: Full pill container (`max-w-[726px]`, `rounded-full`, `px-4 py-2.5`, `bg-brand-surface`, `border border-brand-border`), with Search icon left and Plus Jakarta Sans text input.
+- Props / variants:
+  | Prop        | Type                  | Default     | Description                        |
+  | :---------- | :-------------------- | :---------- | :--------------------------------- |
+  | `className` | `string`              | `undefined` | Container width/alignment override |
+  | `onSearch`  | `(q: string) => void` | `undefined` | Search submit callback             |
+- Slots / composition: Search icon and text input.
+- Example usage:
+  ```tsx
+  <SearchBar onSearch={(q) => console.log(q)} />
+  ```
+- Used in: `src/components/layout/Header.tsx`, `src/components/layout/MobileMenu.tsx`
+
+### MobileMenu
+
+- Path: `src/components/layout/MobileMenu.tsx`
+- Type: layout
+- Purpose: Accessible responsive navigation drawer for mobile and tablet viewports (<1024px).
+- LAYOUT SIGNATURE: Toggle button opening a sleek slide-over drawer panel from the right with dimmed backdrop blur, top logo/close bar, touch-friendly navigation tiles with chevron indicators, language preferences, and full-width auth buttons.
+- Props / variants:
+  | Prop        | Type     | Default     | Description              |
+  | :---------- | :------- | :---------- | :----------------------- |
+  | `className` | `string` | `undefined` | Custom styling overrides |
+- Slots / composition: Self-contained interactive client component.
+- Example usage:
+  ```tsx
+  <MobileMenu />
+  ```
+- Used in: `src/components/layout/Header.tsx`
+
+### Button
+
+- Path: `src/components/ui/Button.tsx`
+- Type: ui
+- Purpose: Atomic interactive action primitive.
+- LAYOUT SIGNATURE: Inline flex center button with rounded corners, transition effects, and keyboard focus states.
+- Props / variants:
+  | Variant / Prop | Type                                                          | Default     | Description                                                                                                                                                 |
+  | :------------- | :------------------------------------------------------------ | :---------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+  | `variant`      | `"primary" \| "ghost" \| "outline" \| "dark" \| "actionPill"` | `"primary"` | `"primary"` (orange CTA), `"ghost"` (text only), `"outline"` (peach border), `"dark"` (hero black pill with warm shadow), `"actionPill"` (hero orange pill) |
+  | `size`         | `"default" \| "sm" \| "lg" \| "icon" \| "hero" \| "heroSm"`   | `"default"` | Sizing scales (`default: px-5 py-2.5 text-base`, `hero: px-7 py-3.5 text-base`, `heroSm: px-7 py-3.5 text-sm`)                                              |
+- Slots / composition: Accepts `children: ReactNode`.
+- Example usage:
+  ```tsx
+  <Button variant="dark" size="hero">Find Your Course</Button>
+  <Button variant="actionPill" size="heroSm">Explore Free Courses</Button>
+  ```
+- Used in: `src/components/layout/Header.tsx`, `src/components/layout/MobileMenu.tsx`, `src/features/home/components/HeroSection.tsx`
+
+### Input
+
+- Path: `src/components/ui/Input.tsx`
+- Type: ui
+- Purpose: Atomic form text input primitive.
+- LAYOUT SIGNATURE: Full-width text input with focus ring and placeholder formatting.
+- Props / variants:
+  | Variant / Prop | Type                  | Default     | Description                                                                                  |
+  | :------------- | :-------------------- | :---------- | :------------------------------------------------------------------------------------------- |
+  | `variant`      | `"default" \| "pill"` | `"default"` | `"pill"` (`rounded-full bg-brand-surface border border-brand-border font-plus-jakarta-sans`) |
+- Slots / composition: HTML input wrapper.
+- Example usage:
+  ```tsx
+  <Input variant="pill" placeholder="Search..." />
+  ```
+- Used in: `src/components/layout/SearchBar.tsx`
+
+### Badge
+
+- Path: `src/components/ui/Badge.tsx`
+- Type: ui
+- Purpose: Atomic pill badge primitive for tags and statuses.
+- LAYOUT SIGNATURE: Inline flex pill badge with rounded-full border.
+- Props / variants:
+  | Variant / Prop | Type                                         | Default     | Description                                                             |
+  | :------------- | :------------------------------------------- | :---------- | :---------------------------------------------------------------------- |
+  | `variant`      | `"default" \| "brand" \| "action" \| "hero"` | `"default"` | Color theme styling (`"hero"`: peach tint with orange text and borders) |
+- Slots / composition: Accepts `children: ReactNode`.
+- Example usage:
+  ```tsx
+  <Badge variant="hero">YOUR NEXT SKILL STARTS HERE</Badge>
+  ```
+- Used in: `src/features/home/components/HeroSection.tsx`
+
+### HeroSection
+
+- Path: `src/features/home/components/HeroSection.tsx`
+- Type: feature
+- Purpose: Homepage primary above-the-fold Hero banner section.
+- LAYOUT SIGNATURE: Responsive hero section over `linear-gradient(180deg, #F2C7B4 0%, #FAF8F5 100%)` with Figma `/hero_bg_shapes.png` flourish overlay:
+  - **Desktop & Laptop (`lg:` 1024px+, `xl:` 1280px+)**: 2-column side-by-side layout with left text (`col-span-5`: Hero badge eyebrow, strictly 3-line Manrope dual-accent headline, description paragraph, 2 rounded pill CTAs) and right illustration column (`col-span-7`: cutout student illustration with flush grounded desk and 3 floating micro-card badges).
+  - **Tablet (`md:` 768px - 1023px)**: 2-column side-by-side layout (`md:grid-cols-12`, text left `md:col-span-5`, image right `md:col-span-7`), perfectly matching `lg` and `xl` side-by-side composition.
+  - **Mobile (`< md`: < 768px)**: Hero illustration is hidden (`hidden md:flex`), presenting a focused, compact headline & CTA above-the-fold layout with bottom breathing room.
+- Props / variants:
+  | Prop        | Type     | Default     | Description              |
+  | :---------- | :------- | :---------- | :----------------------- |
+  | `className` | `string` | `undefined` | Custom styling overrides |
+- Slots / composition: Composed of `HeroBackground`, `HeroBadge`, `Badge`, `Button`, `Section`, and `Container`.
+- Example usage:
+  ```tsx
+  <HeroSection />
+  ```
+- Used in: `src/app/[locale]/(marketing)/page.tsx`
+
+### HeroBadge
+
+- Path: `src/features/home/components/HeroBadge.tsx`
+- Type: feature
+- Purpose: Micro-card metric and value proposition badge primitive.
+- LAYOUT SIGNATURE: Rounded-20px card (`bg-white`), custom orange SVG icon (Users, 3-bar chart, or Graduation cap), bold value counter, and 2-line title. On hover: transitions smoothly to solid brand orange background (`#FD640F` / `bg-brand-action`), with icon and all text turning pure white without any scale transformation (`kono scale hobe na`).
+- Props / variants:
+  | Prop        | Type                                   | Default     | Description                    |
+  | :---------- | :------------------------------------- | :---------- | :----------------------------- |
+  | `variant`   | `"students" \| "projects" \| "future"` | required    | Visual preset and icon styling |
+  | `count`     | `string`                               | `undefined` | Metric number (e.g. "100+")    |
+  | `line1`     | `string`                               | required    | First line label text          |
+  | `line2`     | `string`                               | required    | Second line label text         |
+  | `className` | `string`                               | `undefined` | Positioning/styling overrides  |
+- Example usage:
+  ```tsx
+  <HeroBadge variant="students" count="100+" line1="Students" line2="Learning" />
+  ```
+- Used in: `src/features/home/components/HeroSection.tsx`
+
+### HeroBackground
+
+- Path: `src/features/home/components/HeroBackground.tsx`
+- Type: feature
+- Purpose: Vector watermark flourish background decoration replicating Figma's `#F2C9B7` floral clusters.
+- LAYOUT SIGNATURE: Absolute inset-0 pointer-events-none SVG canvas with 8-petal radial petal clusters positioned across left and right backgrounds.
+- Props / variants:
+  | Prop        | Type     | Default     | Description              |
+  | :---------- | :------- | :---------- | :----------------------- |
+  | `className` | `string` | `undefined` | Custom styling overrides |
+- Example usage:
+  ```tsx
+  <HeroBackground />
+  ```
+- Used in: `src/features/home/components/HeroSection.tsx`
+- Example usage:
+  ```tsx
+  <Badge variant="brand">New</Badge>
+  ```
+- Used in: Component library
+
+### LanguageSwitcher
+
+- Path: `src/components/common/LanguageSwitcher.tsx`
+- Type: common
+- Purpose: Path-preserving locale switcher for English and Bangla (`en`, `bn`).
+- LAYOUT SIGNATURE: `"default"` (minimal inline text links) or `"pill"` (`h-11 px-3.5 rounded-sm border border-brand-border bg-brand-surface` trigger with Globe icon, active locale text, and ChevronDown opening an accessible dropdown listbox with checkmark indicator).
+- Props / variants:
+  | Prop        | Type                  | Default     | Description              |
+  | :---------- | :-------------------- | :---------- | :----------------------- |
+  | `variant`   | `"default" \| "pill"` | `"default"` | Visual style mode        |
+  | `className` | `string`              | `undefined` | Custom styling overrides |
+- Slots / composition: Globe icon and active locale indicator.
+- Example usage:
+  ```tsx
+  <LanguageSwitcher variant="pill" />
+  ```
+- Used in: `src/components/layout/Header.tsx`, `src/components/layout/MobileMenu.tsx`
+
+### BrandLogo
+
+- Path: `src/components/common/BrandLogo.tsx`
+- Type: common
+- Purpose: Official brand mark for MAKTECH Institute (Graduation cap, 3D folded book, and dual-tier wordmark).
+- LAYOUT SIGNATURE: High-resolution official brand logo asset (`/logo.png`, 90x94) with top graduation cap & 3D orange book icon, "MAKTECH" bold wordmark, and "INSTITUTE" accented by horizontal rules.
+- Props / variants:
+  | Prop        | Type      | Default     | Description                   |
+  | :---------- | :-------- | :---------- | :---------------------------- |
+  | `className` | `string`  | `undefined` | Custom styling overrides      |
+  | `width`     | `number`  | `90`        | Explicit width attribute      |
+  | `height`    | `number`  | `94`        | Explicit height attribute     |
+  | `priority`  | `boolean` | `false`     | High-priority preloading flag |
+- Slots / composition: Next.js Image component.
+- Example usage:
+  ```tsx
+  <BrandLogo className="h-16 w-auto" priority />
+  ```
+- Used in: `src/components/layout/Header.tsx`, `src/components/layout/Footer.tsx`, `src/components/layout/MobileMenu.tsx`
+
+### Section
+
+- Path: `src/components/common/Section.tsx`
+- Type: common
+- Purpose: Non-visual layout block enforcing the global fluid vertical section spacing tokens.
+- LAYOUT SIGNATURE: Full-width semantic section wrapper with responsive vertical padding (`--spacing-section-y`).
+- Props / variants:
+  | Prop        | Type          | Default     | Description                                   |
+  | :---------- | :------------ | :---------- | :-------------------------------------------- |
+  | `as`        | `ElementType` | `"section"` | Polymorphic tag (`section`, `article`, `div`) |
+  | `className` | `string`      | `undefined` | Additional utility classes                    |
+- Slots / composition: Accepts `children: ReactNode`.
+- Example usage:
+  ```tsx
+  <Section as="section">
+    <Container>{/* content */}</Container>
+  </Section>
+  ```
+- Used in: `src/app/[locale]/(marketing)/page.tsx`
+
+### Container
+
+- Path: `src/components/common/Container.tsx`
+- Type: common
+- Purpose: Standard Tailwind container layout primitive enforcing responsive breakpoints.
+- LAYOUT SIGNATURE: Standard Tailwind container (`container mx-auto px-4 sm:px-6 lg:px-8`, width 100%, max-widths: sm:640, md:768, lg:1024, xl:1280, 2xl:1536).
+- Props / variants:
+  | Prop        | Type          | Default     | Description                                 |
+  | :---------- | :------------ | :---------- | :------------------------------------------ |
+  | `as`        | `ElementType` | `"div"`     | Polymorphic tag (`div`, `header`, `footer`) |
+  | `className` | `string`      | `undefined` | Additional utility classes                  |
+- Slots / composition: Accepts `children: ReactNode`.
+- Example usage:
+  ```tsx
+  <Container>
+    <h1>Title</h1>
+  </Container>
+  ```
+- Used in: `src/components/layout/Header.tsx`, `src/app/[locale]/(marketing)/page.tsx`
+
+### ProductCard
+
+- Path: `src/components/common/ProductCard.tsx`
+- Type: common
+- Purpose: Universal common product / course card matching Figma specification across Live, Recorded, Free, and In-Progress variants.
+- LAYOUT SIGNATURE: Container with background `#F8F1E8`, border-radius 12px (`rounded-[12px]`), top 16:9 thumbnail image banner, content body with peach pill badge tags (`#FD640F/15`), class start date with calendar icon, Manrope bold title, Plus Jakarta Sans subtitle, variant-specific middle slot (progress bar with seat count / 3-feature bullet chips / lesson progress bar), bottom price row with Bengali currency `৳`, coupon discount cutout ticket, and full-width black action CTA button with arrow icon.
+- Props / variants:
+  | Prop             | Type                                           | Default     | Description                                   |
+  | :--------------- | :--------------------------------------------- | :---------- | :-------------------------------------------- |
+  | `variant`        | `"live" \| "recorded" \| "free" \| "enrolled"` | `"live"`    | Course presentation mode                      |
+  | `title`          | `string`                                       | required    | Course title in Manrope bold                  |
+  | `description`    | `string`                                       | required    | Course summary in Plus Jakarta Sans           |
+  | `thumbnail`      | `string`                                       | required    | Top banner image source                       |
+  | `href`           | `string`                                       | required    | Action link destination                       |
+  | `badges`         | `string[]`                                     | auto        | Tags array (e.g. `["Live Course", "Online"]`) |
+  | `startDate`      | `string`                                       | `undefined` | Date string (e.g. `"31 Oct"`)                 |
+  | `availableSeats` | `number`                                       | `undefined` | Seats count for live courses                  |
+  | `price`          | `number \| string`                             | `undefined` | Current course price in ৳                     |
+  | `originalPrice`  | `number \| string`                             | `undefined` | Regular price strikethrough                   |
+  | `discountText`   | `string`                                       | `undefined` | Cutout ticket badge text                      |
+  | `ctaText`        | `string`                                       | auto        | Button text override                          |
+- Example usage:
+  ```tsx
+  <ProductCard
+    title="SEO & Google Ads: From Beginner to Pro"
+    description="Boost search rankings and drive targeted traffic with SEO and Google Ads."
+    thumbnail="/courses/seo.jpg"
+    href="/courses/seo"
+    variant="live"
+    availableSeats={3}
+    startDate="31 Oct"
+    price={4680}
+  />
+  ```
+- Used in: Common course catalogs, product grids, mega menus, dashboards.
+
+### CourseGridSection
+
+- Path: `src/components/common/CourseGridSection.tsx`
+- Type: common
+- Purpose: Universal common category-filtered courses grid section matching Figma specification.
+- LAYOUT SIGNATURE: Full-width surface (`bg-[#FAF8F5]`), centered 2-tier header (Manrope bold title, Plus Jakarta Sans subtitle max-w-640), horizontally scrollable category pill button row with active/inactive state styling (active: `#FD640F`, inactive: `bg-white border-neutral-200/90`), and 3-column responsive grid (`grid-cols-1 sm:grid-cols-2 lg:grid-cols-3`) of `ProductCard` components.
+- Props / variants:
+  | Prop                   | Type                                           | Default                    | Description                              |
+  | :--------------------- | :--------------------------------------------- | :------------------------- | :--------------------------------------- |
+  | `id`                   | `string`                                       | `undefined`                | HTML element anchor ID                   |
+  | `title`                | `string`                                       | auto i18n                  | Section heading in Manrope font-bold     |
+  | `subtitle`             | `string`                                       | auto i18n                  | Section description in Plus Jakarta Sans |
+  | `categories`           | `CourseCategoryDto[]`                          | `MOCK_COURSE_CATEGORIES`   | Array of category filter objects         |
+  | `coursesByCategory`    | `Record<string, CourseDto[]>`                  | `MOCK_COURSES_BY_CATEGORY` | Courses mapped by category ID            |
+  | `initialCategoryId`    | `string`                                       | `"digital-marketing"`      | Initial active category tab              |
+  | `courses`              | `CourseDto[]`                                  | `undefined`                | Static list of courses override          |
+  | `showCategories`       | `boolean`                                      | `true`                     | Toggle category tab bar visibility       |
+  | `defaultCourseVariant` | `"live" \| "recorded" \| "free" \| "enrolled"` | `undefined`                | Default presentation mode for cards      |
+  | `paddingTop`           | `"none" \| "sm" \| "md" \| "lg" \| string`     | `"none"`                   | Section top padding (default: pt-0)      |
+  | `paddingBottom`        | `"none" \| "sm" \| "md" \| "lg" \| string`     | `"lg"`                     | Section bottom padding                   |
+  | `className`            | `string`                                       | `undefined`                | Custom outer styling overrides           |
+- Example usage:
+  ```tsx
+  <CourseGridSection />
+  ```
+- Used in: `src/app/[locale]/(marketing)/page.tsx`
+
+### StatsSection
+
+- Path: `src/features/home/components/StatsSection.tsx`
+- Type: feature
+- Purpose: Impact statistics showcase placed immediately below the hero section on the homepage.
+- LAYOUT SIGNATURE: Full-width background (`bg-[#FAF8F5]`), top row with 2-column header (left-aligned Manrope H2 title, right-aligned Plus Jakarta Sans description), bottom row with 4-column responsive grid (`grid-cols-1 sm:grid-cols-2 lg:grid-cols-4`) displaying `StatCard` items with alternating downward stagger on even items (`lg:translate-y-8`).
+- Props / variants:
+  | Prop        | Type            | Default            | Description                  |
+  | :---------- | :-------------- | :----------------- | :--------------------------- |
+  | `className` | `string`        | `undefined`        | Custom outer styling classes |
+  | `items`     | `StatItemDto[]` | `MOCK_STATS_ITEMS` | Optional custom stats items  |
+- Slots / composition: Section, Container, StatCard.
+- Example usage:
+  ```tsx
+  <StatsSection />
+  ```
+- Used in: `src/app/[locale]/(marketing)/page.tsx`
+
+### StatCard
+
+- Path: `src/features/home/components/StatCard.tsx`
+- Type: feature
+- Purpose: Atomic impact stat card primitive matching exact Figma vector geometry.
+- LAYOUT SIGNATURE: Peach/orange-tinted background (`#FD640F1A`, 10% opacity orange) with dual-chamfer vector shape (top-right and bottom-left 45-degree diagonal cuts, subtle top-left and bottom-right rounded corners r=10), top-left GraduationCap icon badge in solid peach square (`#FBD8BE`, `bg-[#FBD8BE]`) with `#FD640F` icon, bold stat number in brand orange (`#FD640F`, 36-42px), bold stat label (`#FD640F`), and right-aligned description paragraph (`#E85402`). No hover animations.
+- Props / variants:
+  | Prop        | Type          | Default     | Description                            |
+  | :---------- | :------------ | :---------- | :------------------------------------- |
+  | `item`      | `StatItemDto` | required    | Stat item data (id, values, i18n keys) |
+  | `stagger`   | `boolean`     | `false`     | Alternating vertical offset on desktop |
+  | `className` | `string`      | `undefined` | Custom outer styling overrides         |
+- Slots / composition: SVG dual-chamfer background, GraduationCap icon, stat text elements.
+- Example usage:
+  ```tsx
+  <StatCard item={stat} stagger={true} />
+  ```
+- Used in: `src/features/home/components/StatsSection.tsx`
+
+### LiveCoursesFeaturesSection
+
+- Path: `src/features/home/components/LiveCoursesFeaturesSection.tsx`
+- Type: feature
+- Purpose: Value proposition section showcasing 6 core benefits of live courses on `#F3F0EC` surface.
+- LAYOUT SIGNATURE: Full-width surface (`bg-[#F3F0EC]`), vertical padding 80px (`py-20`), left-aligned header (Plus Jakarta Sans uppercase `#FF5722` eyebrow, Manrope 40px dual-tone title with `#121212` and `#FF5722` accent), followed by a 3-column responsive grid (`grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-16 gap-y-12`) containing 6 feature items (40x40 `#FF5722` icon, Plus Jakarta Sans 18px bold title `#121212`, and 14px description `#2F2F2F`).
+- Props / variants:
+  | Prop        | Type     | Default                   | Description                    |
+  | :---------- | :------- | :------------------------ | :----------------------------- |
+  | `id`        | `string` | `"live-features-section"` | Section HTML id attribute      |
+  | `className` | `string` | `undefined`               | Custom outer styling overrides |
+- Slots / composition: Section, Container, Lucide Icons (`Users`, `Zap`, `Layers`, `Video`, `Briefcase`, `BarChart3`).
+- Example usage:
+  ```tsx
+  <LiveCoursesFeaturesSection />
+  ```
+- Used in: `src/app/[locale]/(marketing)/page.tsx`
+
+### SingleVideoSection
+
+- Path: `src/components/common/SingleVideoSection.tsx`
+- Type: common
+- Purpose: Universal full-width containerized single video showcase section matching Figma specification.
+- LAYOUT SIGNATURE: Container on light background (`bg-[#FAF8F5]`), responsive vertical spacing, containing `SingleVideoPlayer` with rounded corners (`rounded-[16px] sm:rounded-[20px] lg:rounded-[24px]`).
+- Props / variants:
+  | Prop               | Type                                       | Default                     | Description                         |
+  | :----------------- | :----------------------------------------- | :-------------------------- | :---------------------------------- |
+  | `id`               | `string`                                   | `"video-showcase-section"`  | HTML element ID                     |
+  | `videoSrc`         | `string`                                   | `"/institute-showcase.mp4"` | Video source path or URL            |
+  | `posterSrc`        | `string`                                   | `"/video-poster.jpg"`       | Static preview poster image         |
+  | `aspectRatio`      | `"16/9" \| "2/1" \| "21/9" \| "auto"`      | `"2/1"`                     | Player aspect ratio                 |
+  | `paddingTop`       | `"none" \| "sm" \| "md" \| "lg" \| string` | `"none"`                    | Top vertical padding                |
+  | `paddingBottom`    | `"none" \| "sm" \| "md" \| "lg" \| string` | `"lg"`                      | Bottom vertical padding             |
+  | `sectionClassName` | `string`                                   | `undefined`                 | Custom section wrapper styles       |
+  | `className`        | `string`                                   | `undefined`                 | Custom video player container class |
+- Slots / composition: Section, Container, SingleVideoPlayer.
+- Example usage:
+  ```tsx
+  <SingleVideoSection
+    id="video-showcase"
+    videoSrc="/institute-showcase.mp4"
+    posterSrc="/video-poster.jpg"
+  />
+  ```
+- Used in: `src/app/[locale]/(marketing)/page.tsx`
+
+### SingleVideoPlayer
+
+- Path: `src/components/common/SingleVideoPlayer.tsx`
+- Type: common
+- Purpose: Interactive client component for responsive HTML5 video playback with poster and custom play button.
+- LAYOUT SIGNATURE: Full-bleed poster image, rounded corners (`rounded-[16px] sm:rounded-[20px] lg:rounded-[24px]`), prominent centered Play button with circular glass/white background (`size-16 sm:size-20 lg:size-24`) and brand orange play icon (`#FD640F`), activating HTML5 controls upon playback.
+- Props / variants:
+  | Prop          | Type                                  | Default                     | Description                   |
+  | :------------ | :------------------------------------ | :-------------------------- | :---------------------------- |
+  | `videoSrc`    | `string`                              | `"/institute-showcase.mp4"` | Video source path or URL      |
+  | `posterSrc`   | `string`                              | `"/video-poster.jpg"`       | Static preview poster image   |
+  | `autoPlay`    | `boolean`                             | `false`                     | Autoplay on mount             |
+  | `loop`        | `boolean`                             | `false`                     | Loop playback                 |
+  | `muted`       | `boolean`                             | `false`                     | Mute audio                    |
+  | `aspectRatio` | `"16/9" \| "2/1" \| "21/9" \| "auto"` | `"2/1"`                     | Responsive aspect ratio class |
+  | `className`   | `string`                              | `undefined`                 | Custom styling overrides      |
+- Slots / composition: HTML5 `<video>`, Lucide `Play` icon, accessible translations.
+- Example usage:
+  ```tsx
+  <SingleVideoPlayer videoSrc="/institute-showcase.mp4" posterSrc="/video-poster.jpg" />
+  ```
+- Used in: `src/components/common/SingleVideoSection.tsx`
+
+### StudentPortalSection
+
+- Path: `src/features/home/components/StudentPortalSection.tsx`
+- Type: feature
+- Purpose: LMS Student Portal showcase section highlighting all-in-one learning dashboard capabilities.
+- LAYOUT SIGNATURE: Full-width dark surface (`#020617`), ambient radial glow orbs (top-left orange `#f97316/40`, bottom-right amber `#f59e0b/10`), 2-column responsive grid (`grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8`) with left column content (Plus Jakarta Sans 12px `#FF5722` uppercase eyebrow, Manrope 40px bold white heading, Plus Jakarta Sans 16px `#DBDFE4` description, 3-bullet list with `#f97316/20` circular checkmark icons and `#E2E8F0` text) and right column tablet mockup image displaying the LMS dashboard.
+- Props / variants:
+  | Prop        | Type     | Default                    | Description                    |
+  | :---------- | :------- | :------------------------- | :----------------------------- |
+  | `id`        | `string` | `"student-portal-section"` | Section HTML element ID        |
+  | `className` | `string` | `undefined`                | Custom outer styling overrides |
+- Slots / composition: Section, Container, Lucide `Check`, Next.js Image.
+- Example usage:
+  ```tsx
+  <StudentPortalSection />
+  ```
+- Used in: `src/app/[locale]/(marketing)/page.tsx`
+
+### TestimonialsSection
+
+- Path: `src/features/home/components/TestimonialsSection.tsx`
+- Type: feature
+- Purpose: Social proof testimonials showcase with 3-column continuous infinite vertical marquee on dark luxury `#0F0E13` background.
+- LAYOUT SIGNATURE: Full-width dark surface (`#0F0E13`), 80px vertical padding, ambient orange radial glow orbs (`#f97316/40`, 151.75px blur), centered 2-tier header (Plus Jakarta Sans 20px `#D8D8D8` tracking 2.4px uppercase eyebrow, Manrope 40px semibold white title), followed by a 682px fixed height stage with top and bottom fade gradient masks and 3-column continuous vertical marquee of `TestimonialCard` components.
+- Props / variants:
+  | Prop           | Type               | Default                  | Description                    |
+  | :------------- | :----------------- | :----------------------- | :----------------------------- |
+  | `id`           | `string`           | `"testimonials-section"` | Section HTML element ID        |
+  | `testimonials` | `TestimonialDto[]` | `MOCK_TESTIMONIALS`      | Custom testimonials data list  |
+  | `className`    | `string`           | `undefined`              | Custom outer styling overrides |
+- Slots / composition: Section, Container, TestimonialCard, Top/Bottom Gradient Overlays.
+- Example usage:
+  ```tsx
+  <TestimonialsSection />
+  ```
+- Used in: `src/app/[locale]/(marketing)/page.tsx`
+
+### TestimonialCard
+
+- Path: `src/features/home/components/TestimonialCard.tsx`
+- Type: feature
+- Purpose: Atomic testimonial review card matching exact Figma vector styling.
+- LAYOUT SIGNATURE: Dark gray background (`#2A2A2A`), 20px rounded corners (`rounded-[20px]`), 20px padding (`p-5`), `#D8D8D8` 16px quote text, bottom row with 50x50 circular user avatar, `#D8D8D8` author name, white font-medium role, and `#D8D8D8` company name.
+- Props / variants:
+  | Prop          | Type             | Default     | Description                 |
+  | :------------ | :--------------- | :---------- | :-------------------------- |
+  | `testimonial` | `TestimonialDto` | required    | Testimonial review data dto |
+  | `className`   | `string`         | `undefined` | Custom outer styling class  |
+- Slots / composition: Next.js Image avatar, typography spans.
+- Example usage:
+  ```tsx
+  <TestimonialCard testimonial={item} />
+  ```
+- Used in: `src/features/home/components/TestimonialsSection.tsx`

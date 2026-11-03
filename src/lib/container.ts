@@ -1,0 +1,65 @@
+import { env } from "@/config/env";
+import { CourseApiRepository } from "@/features/courses/repositories/CourseApiRepository";
+import { CourseMockRepository } from "@/features/courses/repositories/CourseMockRepository";
+import { CourseService } from "@/features/courses/services/CourseService";
+import { ProductApiRepository } from "@/features/products/repositories/ProductApiRepository";
+import { ProductMockRepository } from "@/features/products/repositories/ProductMockRepository";
+import { ProductService } from "@/features/products/services/ProductService";
+import { ApiClient } from "@/lib/http/ApiClient";
+
+export class Container {
+  private static instance: Container;
+  private readonly apiClient: ApiClient;
+  private readonly singletons = new Map<string, unknown>();
+
+  private constructor() {
+    this.apiClient = new ApiClient(env.NEXT_PUBLIC_API_BASE_URL);
+  }
+
+  public static getInstance(): Container {
+    if (!Container.instance) {
+      Container.instance = new Container();
+    }
+    return Container.instance;
+  }
+
+  public getApiClient(): ApiClient {
+    return this.apiClient;
+  }
+
+  public resolve<T>(token: string, factory: () => T): T {
+    if (!this.singletons.has(token)) {
+      this.singletons.set(token, factory());
+    }
+    return this.singletons.get(token) as T;
+  }
+
+  public shouldMockFeature(featureFlag?: boolean): boolean {
+    if (featureFlag !== undefined) {
+      return featureFlag;
+    }
+    return env.USE_MOCK_DATA;
+  }
+
+  public getProductService(): ProductService {
+    return this.resolve("ProductService", () => {
+      const isMock = this.shouldMockFeature(env.NEXT_PUBLIC_USE_MOCK_PRODUCT);
+      const repository = isMock
+        ? new ProductMockRepository()
+        : new ProductApiRepository(this.apiClient);
+      return new ProductService(repository);
+    });
+  }
+
+  public getCourseService(): CourseService {
+    return this.resolve("CourseService", () => {
+      const isMock = this.shouldMockFeature(env.USE_MOCK_DATA);
+      const repository = isMock
+        ? new CourseMockRepository()
+        : new CourseApiRepository(this.apiClient);
+      return new CourseService(repository);
+    });
+  }
+}
+
+export const container = Container.getInstance();

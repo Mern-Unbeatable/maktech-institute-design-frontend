@@ -1,0 +1,236 @@
+{
+  "common": {
+    "siteName": "MAKTECH Institute",
+    "siteTagline": "Premier Technology & Vocational Training Institute",
+    "loading": "Loading content...",
+    "errorTitle": "Something went wrong",
+    "errorMessage": "An unexpected error occurred.",
+    "retry": "Try again",
+    "notFoundTitle": "404 - Page Not Found",
+    "notFoundMessage": "The page you requested could not be found.",
+    "backToHome": "Return to Home",
+    "viewDetails": "View Details"
+  },
+  "navigation": {
+    "home": "Home",
+    "products": "Products & Courses",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "header": {
+    "allCourses": "All Courses",
+    "store": "Store",
+    "searchPlaceholder": "Search courses, skills, eBooks...",
+    "login": "Log In",
+    "signUp": "Sign Up Free",
+    "cart": "Cart",
+    "menu": "Toggle navigation menu",
+    "close": "Close menu"
+  },
+  "language": {
+    "label": "Language",
+    "en": "English",
+    "bn": "বাংলা"
+  },
+  "home": {
+    "title": "MAKTECH Institute - Stop Scrolling. Start Building Your Future.",
+    "subtitle": "From your first skill to your next career milestone, learn with expert mentors, practical projects, and flexible online courses.",
+    "currentLocale": "Current Locale: {locale}"
+  },
+  "stats": {
+    "heading": "Empowering the Next Generation of Tech Leaders",
+    "description": "We provide industry-ready IT courses, practical projects, and mentorship to turn your career goals into real success.",
+    "items": {
+      "students": {
+        "value": "38,000+",
+        "label": "Students Trained",
+        "description": "Enrolled in top IT & skill-focused courses"
+      },
+      "mentors": {
+        "value": "120+",
+        "label": "Industry Mentors",
+        "description": "Learn directly from expert tech professionals"
+      },
+      "placement": {
+        "value": "92%",
+        "label": "Placement Support Rate",
+        "description": "Students placed in top companies & freelancing"
+      },
+      "programs": {
+        "value": "18",
+        "label": "Career-Ready Programs",
+        "description": "Specialized courses designed for modern job market"
+      }
+    }
+  },
+  "featuredCourses": {
+    "heading": "Live Classes. Real Skills. Real Growth.",
+    "description": "Explore live courses designed to help you learn smarter, practice confidently, and grow professionally."
+  },
+  "liveFeatures": {
+    "eyebrow": "WHAT YOU GET WITH LIVE COURSES",
+    "titlePart1": "More than videos. ",
+    "titleAccent": "Real guidance.",
+    "items": {
+      "liveClasses": {
+        "title": "Interactive live classes",
+        "description": "Ask questions and get answers in real time."
+      },
+      "mentoring": {
+        "title": "Expert mentoring",
+        "description": "Guidance from industry leaders throughout your journey."
+      },
+      "projects": {
+        "title": "Practical projects",
+        "description": "Build portfolio work as you learn, not just after."
+      },
+      "recordings": {
+        "title": "Class recordings",
+        "description": "Rewatch every session whenever you need, with lifetime access."
+      },
+      "career": {
+        "title": "Career guidance",
+        "description": "Advice on portfolios, CVs and freelance client acquisition."
+      },
+      "resources": {
+        "title": "Learning resources",
+        "description": "Notes, assignments and recommended curated eBooks."
+      }
+    }
+  },
+  "recordedCourses": {
+    "heading": "Learn Anytime, Anywhere",
+    "description": "Master in-demand skills with pre-recorded courses at your own pace."
+  },
+  "freeCourses": {
+    "heading": "Start Learning for Free",
+    "description": "Explore free recorded courses, learn at your own pace, and build valuable skills without spending a penny."
+  },
+  "megaMenu": {
+    "categoriesHeading": "Courses Categories",
+    "coursesHeading": "Courses",
+    "seeAll": "See All",
+    "allCoursesBtn": "All Courses",
+    "freeCoursesBtn": "Free Courses",
+    "courseCount": "{count} Courses",
+    "liveCourse": "Live Course",
+    "online": "Online",
+    "classStart": "Class Start {date}",
+    "seatsAvailable": "{count} Seats Available",
+    "categories": {
+      "digitalMarketing": "Digital Marketing",
+      "webDevelopment": "Web Development",
+      "mobileApp": "Mobile App Development",
+      "mobileAppDevelopment": "Mobile App Development",
+      "networking": "Networking & IT Support",
+      "networkingItSupport": "Networking & IT Support",
+      "aiDataScience": "AI & Data Science",
+      "aiAutomation": "AI & Automation",
+      "graphicDesign": "Graphic Design",
+      "cyberSecurity": "Cyber Security",
+      "recordedCourses": "Recorded Courses",
+      "freeCourses": "Free Courses"
+    }
+  },
+  "hero": {
+    "eyebrow": "YOUR NEXT SKILL STARTS HERE",
+    "titlePart1": "Stop",
+    "titleAccent1": "Scrolling.",
+    "titlePart2": "Start Building",
+    "titleAccent2": "Your Future.",
+    "description": "From your first skill to your next career milestone, learn with expert mentors, practical projects, and flexible online courses.",
+    "findCourse": "Find Your Course",
+    "exploreFreeCourses": "Explore Free Courses",
+    "studentsCount": "100+",
+    "studentsLabelLine1": "Students",
+    "studentsLabelLine2": "Learning",
+    "projectsLine1": "Build",
+    "projectsLine2": "Real Projects",
+    "futureLine1": "Your Future",
+    "futureLine2": "Starts Here",
+    "imageAlt": "MAKTECH Institute student learning on laptop with course curriculum"
+  },
+  "products": {
+    "title": "Products & Courses Catalog",
+    "subtitle": "Demo data ⇄ Real API architecture verification page (deliberately unstyled).",
+    "totalCount": "Total items: {total} | Page {page} of {totalPages}",
+    "noProducts": "No products available in this category.",
+    "backToList": "← Back to all products",
+    "category": "Category",
+    "price": "Price",
+    "published": "Published",
+    "description": "Description"
+  },
+  "footer": {
+    "tagline": "Practical, expert-led learning for every learner in Bangladesh.",
+    "coursesHeading": "Courses",
+    "companyHeading": "Company",
+    "supportHeading": "Support",
+    "legalHeading": "Legal",
+    "courses": {
+      "webDev": "Web Development",
+      "mobileApp": "Mobile App Development",
+      "digitalMarketing": "Digital Marketing",
+      "aiDataScience": "AI & Data Science",
+      "graphicDesign": "Graphic Design",
+      "videoEditing": "Video Editing",
+      "cyberSecurity": "Cyber Security",
+      "networking": "Networking & IT Support",
+      "industrialAutomation": "Industrial Automation"
+    },
+    "company": {
+      "aboutUs": "About Us",
+      "becomeInstructor": "Become an instructor",
+      "contacts": "Contacts",
+      "affiliate": "Affiliate"
+    },
+    "support": {
+      "verifyCertificate": "Verify Certificate",
+      "helpCenter": "Help Center"
+    },
+    "legal": {
+      "terms": "Terms & Conditions",
+      "privacy": "Privacy policy",
+      "subProcessors": "Sub processors"
+    },
+    "social": {
+      "linkedin": "LinkedIn",
+      "instagram": "Instagram",
+      "facebook": "Facebook"
+    }
+  },
+  "productCard": {
+    "viewDetails": "View Details",
+    "enrollNow": "Enroll Now",
+    "continueLearning": "Continue learning",
+    "classStart": "Class Start {date}",
+    "availableSeat": "Available Seat {count}",
+    "lessonsProgress": "{completed} of {total} lessons",
+    "free": "Free",
+    "freeCourseBadge": "Free Course",
+    "recordCourseBadge": "Record Course",
+    "lifetimeAccess": "Lifetime Access",
+    "certificateIncluded": "Certificate Included"
+  },
+  "videoShowcase": {
+    "playVideo": "Play Video",
+    "pauseVideo": "Pause Video",
+    "videoAriaLabel": "Maktech Institute showcase video"
+  },
+  "studentPortal": {
+    "eyebrow": "STUDENT PORTAL",
+    "titlePart1": "Your entire learning journey,",
+    "titlePart2": "in one place.",
+    "description": "Join live classes, pick up where you left off, track progress and access every resource from a single dashboard.",
+    "features": {
+      "liveClasses": "One-click access to live classes",
+      "progressTracking": "Progress tracking for every course",
+      "resources": "Certificates and resources library"
+    },
+    "imageAlt": "Student Portal LMS Dashboard on Tablet"
+  },
+  "testimonials": {
+    "eyebrow": "TESTIMONIALS",
+    "title": "What Our Student Says About Us"
+  }
+}
