@@ -3,9 +3,11 @@
 import {
   ArrowRight,
   Award,
+  FileText,
   FolderGit2,
   Layers,
   Play,
+  SlidersHorizontal,
   Star,
   Video,
 } from "lucide-react";
@@ -39,15 +41,15 @@ export function CourseDetailsHero({ course, className }: CourseDetailsHeroProps)
 
   return (
     <section className={cn("relative py-6 sm:py-8 lg:py-10", className)}>
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
         {/* Left Column: Info & Action Controls */}
-        <div className="lg:col-span-7 flex flex-col">
+        <div className="flex flex-col min-w-0">
           {/* Top Row: Pill Badges & Star Rating */}
           <div className="flex flex-wrap items-center gap-3">
-            <span className="font-plus-jakarta-sans inline-flex items-center rounded-full bg-[#FD640F]/15 px-3 py-1 text-xs font-semibold text-[#FD640F]">
+            <span className="font-plus-jakarta-sans inline-flex items-center rounded-full bg-[#FCEEE6] px-3 py-1 text-xs font-semibold text-[#FD640F] border border-[#FCD8C7]/60">
               {course.badgeLive ?? "Live Course"}
             </span>
-            <span className="font-plus-jakarta-sans inline-flex items-center rounded-full bg-[#FD640F]/15 px-3 py-1 text-xs font-semibold text-[#FD640F]">
+            <span className="font-plus-jakarta-sans inline-flex items-center rounded-full bg-[#FCEEE6] px-3 py-1 text-xs font-semibold text-[#FD640F] border border-[#FCD8C7]/60">
               {course.badgeType ?? "Online"}
             </span>
             <div className="flex items-center gap-1.5 ml-1">
@@ -67,7 +69,7 @@ export function CourseDetailsHero({ course, className }: CourseDetailsHeroProps)
           </div>
 
           {/* Course Main Title */}
-          <h1 className="mt-4 font-manrope text-2xl sm:text-3xl lg:text-[40px] font-bold text-neutral-900 leading-[1.2]">
+          <h1 className="mt-4 font-manrope text-2xl sm:text-3xl lg:text-[36px] font-bold text-neutral-900 leading-[1.2]">
             {course.title}
           </h1>
 
@@ -89,8 +91,8 @@ export function CourseDetailsHero({ course, className }: CourseDetailsHeroProps)
               )}
             </div>
 
-            <div className="font-plus-jakarta-sans inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 border border-emerald-200/80">
-              <span className="text-emerald-600">✓</span>
+            <div className="font-plus-jakarta-sans inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700">
+              <span className="font-bold text-emerald-600">✓</span>
               <span>
                 {t("promoBadge", { discount: promoDiscount, code: promoCode })}
               </span>
@@ -98,7 +100,7 @@ export function CourseDetailsHero({ course, className }: CourseDetailsHeroProps)
           </div>
 
           {/* Course Highlights Icons Row */}
-          <div className="mt-6 flex flex-wrap items-center gap-4 sm:gap-6 border-y border-neutral-200/80 py-3.5 font-plus-jakarta-sans text-xs sm:text-sm font-medium text-neutral-700">
+          <div className="mt-6 flex flex-wrap items-center gap-4 sm:gap-6 border-y border-neutral-300/60 py-3.5 font-plus-jakarta-sans text-xs sm:text-sm font-medium text-neutral-700">
             <div className="flex items-center gap-2">
               <Video className="size-4 text-neutral-500" aria-hidden="true" />
               <span>{t("liveClasses", { count: course.liveClassesCount ?? "88" })}</span>
@@ -118,7 +120,7 @@ export function CourseDetailsHero({ course, className }: CourseDetailsHeroProps)
           </div>
 
           {/* Schedule / Batch Meta Details */}
-          <div className="mt-5 grid grid-cols-3 gap-3 rounded-[12px] bg-[#F2F0ED] p-3.5 sm:p-4 font-plus-jakarta-sans text-xs sm:text-sm">
+          <div className="mt-5 grid grid-cols-3 gap-3 rounded-[12px] bg-[#ECE5DC] p-3.5 sm:p-4 font-plus-jakarta-sans text-xs sm:text-sm">
             <div>
               <span className="block text-neutral-500 text-[11px] sm:text-xs">
                 {t("batchStart")}
@@ -146,7 +148,7 @@ export function CourseDetailsHero({ course, className }: CourseDetailsHeroProps)
           </div>
 
           {/* CTAs Row */}
-          <div className="mt-6 flex flex-wrap items-center gap-3.5">
+          <div className="mt-6 flex flex-row items-center gap-3.5">
             <Button
               variant="primary"
               className="group flex-1 sm:flex-none justify-center px-6 py-3 rounded-[8px] font-semibold text-sm sm:text-base shadow-xs"
@@ -164,53 +166,70 @@ export function CourseDetailsHero({ course, className }: CourseDetailsHeroProps)
           </div>
         </div>
 
-        {/* Right Column: Video Preview Player Card */}
-        <div className="lg:col-span-5">
-          <div className="relative aspect-[16/10] sm:aspect-[16/10] lg:aspect-[4/3] w-full overflow-hidden rounded-[16px] bg-[#1a0a04] shadow-xl border border-neutral-800">
-            {isPlaying && course.videoPreviewUrl ? (
-              <video
-                src={course.videoPreviewUrl}
-                controls
-                autoPlay
-                className="h-full w-full object-cover"
-              />
-            ) : (
-              <div className="relative h-full w-full">
-                {/* Course Banner Poster */}
-                <Image
-                  src={course.thumbnail}
-                  alt={course.title}
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="object-cover"
+        {/* Right Column: Framed Showcase Video Player Card */}
+        <div className="w-full min-w-0">
+          <div className="rounded-[16px] bg-[#220C04] p-3.5 sm:p-4 text-white shadow-xl flex flex-col">
+            {/* Top Pill Badge */}
+            <div className="flex justify-center">
+              <span className="rounded-full bg-white/10 px-3 py-0.5 text-[9px] sm:text-[10px] font-semibold tracking-wider text-white/80 uppercase">
+                Images Not Included
+              </span>
+            </div>
+
+            {/* Video / Banner Container */}
+            <div className="relative mt-2.5 aspect-[16/10] w-full overflow-hidden rounded-[10px] bg-black shadow-md">
+              {isPlaying && course.videoPreviewUrl ? (
+                <video
+                  src={course.videoPreviewUrl}
+                  controls
+                  autoPlay
+                  className="h-full w-full object-cover"
                 />
+              ) : (
+                <div className="relative h-full w-full">
+                  {/* Course Banner Poster */}
+                  <Image
+                    src={course.thumbnail}
+                    alt={course.title}
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 580px"
+                    className="object-cover"
+                  />
 
-                {/* Dark Vignette Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/30" />
+                  {/* Dark Overlay */}
+                  <div className="absolute inset-0 bg-black/20" />
 
-                {/* Center Circular Play Button */}
-                <button
-                  type="button"
-                  onClick={() => setIsPlaying(true)}
-                  aria-label="Play Course Video Preview"
-                  className="group absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex size-16 sm:size-20 items-center justify-center rounded-full bg-white shadow-2xl transition-transform duration-200 hover:scale-110 active:scale-95 cursor-pointer"
-                >
-                  <div className="flex size-14 sm:size-16 items-center justify-center rounded-full bg-brand-action text-white transition-colors">
-                    <Play className="size-6 sm:size-7 fill-white translate-x-0.5" />
-                  </div>
-                </button>
-
-                {/* Bottom Overlay Badges */}
-                <div className="absolute right-0 bottom-0 left-0 p-3 sm:p-4 flex items-center justify-center gap-2 text-[10px] sm:text-xs text-white/80 font-medium">
-                  <span>{t("videoOverlayBadge1")}</span>
-                  <span>•</span>
-                  <span>{t("videoOverlayBadge2")}</span>
-                  <span>•</span>
-                  <span>{t("videoOverlayBadge3")}</span>
+                  {/* Center Circular Play Button */}
+                  <button
+                    type="button"
+                    onClick={() => setIsPlaying(true)}
+                    aria-label="Play Course Video Preview"
+                    className="group absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex size-14 sm:size-16 items-center justify-center rounded-full bg-white shadow-2xl transition-transform duration-200 hover:scale-110 active:scale-95 cursor-pointer"
+                  >
+                    <div className="flex size-11 sm:size-13 items-center justify-center rounded-full bg-[#FD640F] text-white">
+                      <Play className="size-5 sm:size-6 fill-white translate-x-0.5" />
+                    </div>
+                  </button>
                 </div>
+              )}
+            </div>
+
+            {/* Bottom Showcase Features Bar */}
+            <div className="mt-3 flex items-center justify-between px-1 text-[10px] sm:text-[11px] text-white/75 font-medium">
+              <div className="flex items-center gap-1.5">
+                <Layers className="size-3.5 text-white/70" />
+                <span>{t("videoOverlayBadge1")}</span>
               </div>
-            )}
+              <div className="flex items-center gap-1.5">
+                <SlidersHorizontal className="size-3.5 text-white/70" />
+                <span>{t("videoOverlayBadge2")}</span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <FileText className="size-3.5 text-white/70" />
+                <span>{t("videoOverlayBadge3")}</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>

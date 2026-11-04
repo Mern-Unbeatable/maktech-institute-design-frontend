@@ -61,3 +61,4 @@ export function CourseToolsSection({ className }: CourseToolsSectionProps) {
     </div>
   );
 }
+

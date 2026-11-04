@@ -94,16 +94,16 @@ export default async function CourseDetailsPage({ params }: CourseDetailsPagePro
   ];
 
   return (
-    <Section as="main" className="bg-[#FAF8F5] py-6 sm:py-10 lg:py-12 min-h-screen">
+    <Section as="main" className="bg-[#FAF5EE] py-6 sm:py-10 lg:py-12 min-h-screen">
       <BreadcrumbJsonLd items={breadcrumbs} />
       <Container>
         {/* 1. Course Details Hero Section */}
         <CourseDetailsHero course={course} />
 
         {/* 2. Main Body: Left Content + Right Sticky Enrollment Card */}
-        <div className="mt-12 sm:mt-16 lg:mt-20 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <div className="mt-8 sm:mt-10 lg:mt-12 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
           {/* Left Column: Comprehensive Course Details */}
-          <div className="lg:col-span-7 xl:col-span-8 flex flex-col font-plus-jakarta-sans">
+          <div className="flex flex-col font-plus-jakarta-sans min-w-0">
             {/* About This Course Section */}
             <article className="prose prose-neutral max-w-none">
               <h2 className="font-manrope text-2xl sm:text-3xl font-bold text-neutral-900 not-prose">
@@ -181,7 +181,7 @@ export default async function CourseDetailsPage({ params }: CourseDetailsPagePro
             </article>
 
             {/* Curriculum Modules Accordion */}
-            <div className="mt-12 sm:mt-16 pt-8 border-t border-neutral-200/80">
+            <div className="mt-10 sm:mt-12 pt-8 border-t border-neutral-300/60">
               <CourseModulesAccordion
                 modules={course.modules}
                 totalModules={course.modulesCount ?? 6}
@@ -192,28 +192,28 @@ export default async function CourseDetailsPage({ params }: CourseDetailsPagePro
             </div>
 
             {/* What Tools You Will Learn */}
-            <div className="mt-12 sm:mt-16 pt-8 border-t border-neutral-200/80">
+            <div className="mt-10 sm:mt-12 pt-8 border-t border-neutral-300/60">
               <CourseToolsSection />
             </div>
 
             {/* Instructor Showcase */}
-            <div className="mt-12 sm:mt-16 pt-8 border-t border-neutral-200/80">
+            <div className="mt-10 sm:mt-12 pt-8 border-t border-neutral-300/60">
               <CourseInstructorCard instructor={course.instructor} />
             </div>
 
             {/* Certificate Section */}
-            <div className="mt-12 sm:mt-16 pt-8 border-t border-neutral-200/80">
+            <div className="mt-10 sm:mt-12 pt-8 border-t border-neutral-300/60">
               <CourseCertificateSection certificateImage={course.certificateImage} />
             </div>
 
             {/* What Our Learner Say (Reviews) */}
-            <div className="mt-12 sm:mt-16 pt-8 border-t border-neutral-200/80">
+            <div className="mt-10 sm:mt-12 pt-8 border-t border-neutral-300/60">
               <CourseReviewsSection reviews={course.reviews} />
             </div>
           </div>
 
           {/* Right Column: Sticky Enrollment Card */}
-          <div className="lg:col-span-5 xl:col-span-4">
+          <div className="w-full min-w-0">
             <CourseStickyCard course={course} />
           </div>
         </div>
@@ -221,3 +221,4 @@ export default async function CourseDetailsPage({ params }: CourseDetailsPagePro
     </Section>
   );
 }
+

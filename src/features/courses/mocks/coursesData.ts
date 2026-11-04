@@ -629,6 +629,7 @@ export const FLAGSHIP_COURSE_DETAILS: CourseDetailsDto = {
   description:
     "Ready to build a career in digital marketing? With the right mindset, practical skills, and a passion for learning, you can turn your ambition into a profession. Join this course and take your first step toward becoming a confident, job-ready digital marketer.",
   thumbnail: "/courses/course-digital-marketing.jpg",
+  cardBanner: "/courses/dm-masterclass-hq.jpg",
   badgeLive: "Live Course",
   badgeType: "Online",
   startDate: "October 31, 2026",
