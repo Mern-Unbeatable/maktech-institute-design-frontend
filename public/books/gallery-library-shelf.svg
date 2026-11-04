@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 290" width="100%" height="100%">
+  <defs>
+    <linearGradient id="hallGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2D1A10"/>
+      <stop offset="50%" stop-color="#1A0E08"/>
+      <stop offset="100%" stop-color="#0F0804"/>
+    </linearGradient>
+    <linearGradient id="warmLamp" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFE7C7" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ambient library corridor dark interior -->
+  <rect width="500" height="290" fill="url(#hallGlow)"/>
+
+  <!-- Curved Library Aisles with Perspective Curves -->
+  <!-- Upper Shelf Curve -->
+  <path d="M 0 45 Q 260 90 500 35 L 500 65 Q 260 120 0 75 Z" fill="#452718"/>
+  <!-- Middle Shelf Curve -->
+  <path d="M 0 125 Q 260 170 500 115 L 500 145 Q 260 200 0 155 Z" fill="#452718"/>
+  <!-- Lower Shelf Curve -->
+  <path d="M 0 205 Q 260 250 500 195 L 500 225 Q 260 280 0 235 Z" fill="#452718"/>
+
+  <!-- Books Array on Top Shelf -->
+  <g transform="translate(10, 2)" opacity="0.9">
+    <rect x="10" y="8" width="12" height="38" rx="2" fill="#C2410C"/>
+    <rect x="24" y="6" width="16" height="40" rx="2" fill="#D97706"/>
+    <rect x="42" y="10" width="10" height="36" rx="2" fill="#1D4ED8"/>
+    <rect x="54" y="5" width="14" height="41" rx="2" fill="#047857"/>
+    <rect x="70" y="8" width="18" height="38" rx="2" fill="#BE123C"/>
+    <rect x="90" y="12" width="12" height="34" rx="2" fill="#EAB308"/>
+    <rect x="104" y="6" width="15" height="40" rx="2" fill="#4338CA"/>
+    <rect x="121" y="9" width="10" height="37" rx="2" fill="#0E7490"/>
+    <rect x="133" y="4" width="20" height="42" rx="2" fill="#854D0E"/>
+    <rect x="155" y="8" width="14" height="38" rx="2" fill="#B91C1C"/>
+    <rect x="171" y="10" width="12" height="36" rx="2" fill="#15803D"/>
+    <rect x="185" y="5" width="18" height="41" rx="2" fill="#6B21A8"/>
+    <rect x="205" y="7" width="14" height="39" rx="2" fill="#C2410C"/>
+    <rect x="221" y="9" width="12" height="37" rx="2" fill="#0369A1"/>
+    <rect x="235" y="6" width="16" height="40" rx="2" fill="#D97706"/>
+    <rect x="253" y="11" width="10" height="35" rx="2" fill="#4D7C0F"/>
+    <rect x="265" y="5" width="15" height="41" rx="2" fill="#991B1B"/>
+    <rect x="282" y="8" width="18" height="38" rx="2" fill="#1E40AF"/>
+    <rect x="302" y="10" width="14" height="36" rx="2" fill="#B45309"/>
+    <rect x="318" y="6" width="12" height="40" rx="2" fill="#0F766E"/>
+    <rect x="332" y="4" width="20" height="42" rx="2" fill="#6D28D9"/>
+    <rect x="354" y="9" width="14" height="37" rx="2" fill="#C2410C"/>
+    <rect x="370" y="7" width="16" height="39" rx="2" fill="#166534"/>
+    <rect x="388" y="11" width="12" height="35" rx="2" fill="#1E3A8A"/>
+    <rect x="402" y="5" width="18" height="41" rx="2" fill="#A16207"/>
+    <rect x="422" y="8" width="14" height="38" rx="2" fill="#9D174D"/>
+    <rect x="438" y="10" width="12" height="36" rx="2" fill="#0284C7"/>
+    <rect x="452" y="6" width="16" height="40" rx="2" fill="#E11D48"/>
+    <rect x="470" y="4" width="14" height="42" rx="2" fill="#CA8A04"/>
+  </g>
+
+  <!-- Books Array on Middle Shelf -->
+  <g transform="translate(10, 78)" opacity="0.95">
+    <rect x="10" y="10" width="14" height="45" rx="2" fill="#1E3A8A"/>
+    <rect x="26" y="6" width="18" height="49" rx="2" fill="#B91C1C"/>
+    <rect x="46" y="12" width="12" height="43" rx="2" fill="#CA8A04"/>
+    <rect x="60" y="8" width="16" height="47" rx="2" fill="#047857"/>
+    <rect x="78" y="5" width="22" height="50" rx="2" fill="#C2410C"/>
+    <rect x="102" y="11" width="14" height="44" rx="2" fill="#4338CA"/>
+    <rect x="118" y="7" width="16" height="48" rx="2" fill="#A16207"/>
+    <rect x="136" y="9" width="12" height="46" rx="2" fill="#BE123C"/>
+    <rect x="150" y="6" width="20" height="49" rx="2" fill="#0F766E"/>
+    <rect x="172" y="10" width="14" height="45" rx="2" fill="#7C2D12"/>
+    <rect x="188" y="8" width="16" height="47" rx="2" fill="#1D4ED8"/>
+    <rect x="206" y="5" width="18" height="50" rx="2" fill="#15803D"/>
+    <rect x="226" y="12" width="12" height="43" rx="2" fill="#B45309"/>
+    <rect x="240" y="7" width="20" height="48" rx="2" fill="#6B21A8"/>
+    <rect x="262" y="9" width="14" height="46" rx="2" fill="#C2410C"/>
+    <rect x="278" y="6" width="18" height="49" rx="2" fill="#0284C7"/>
+    <rect x="298" y="11" width="12" height="44" rx="2" fill="#854D0E"/>
+    <rect x="312" y="8" width="16" height="47" rx="2" fill="#BE123C"/>
+    <rect x="330" y="5" width="22" height="50" rx="2" fill="#047857"/>
+    <rect x="354" y="10" width="14" height="45" rx="2" fill="#4338CA"/>
+    <rect x="370" y="7" width="16" height="48" rx="2" fill="#D97706"/>
+    <rect x="388" y="9" width="14" height="46" rx="2" fill="#166534"/>
+    <rect x="404" y="6" width="18" height="49" rx="2" fill="#B91C1C"/>
+    <rect x="424" y="11" width="12" height="44" rx="2" fill="#0369A1"/>
+    <rect x="438" y="8" width="16" height="47" rx="2" fill="#A16207"/>
+    <rect x="456" y="5" width="20" height="50" rx="2" fill="#701A75"/>
+  </g>
+
+  <!-- Warm ambient library ceiling light glow -->
+  <ellipse cx="250" cy="10" rx="140" ry="60" fill="url(#warmLamp)"/>
+</svg>

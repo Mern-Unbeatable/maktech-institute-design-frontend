@@ -351,5 +351,36 @@
       "networking-it-support": "Networking & IT Support",
       "other-categories": "Other categories"
     }
+  },
+  "bookDetails": {
+    "back": "Back",
+    "savePercent": "Save {percent}%",
+    "writtenBy": "Written by {author}",
+    "lifetimeAccess": "Lifetime access",
+    "instantDownload": "Instant download",
+    "freeUpdates": "Free updates",
+    "buyNow": "Buy now",
+    "addToCart": "Add to cart",
+    "guarantee": "Secure checkout • 7-day satisfaction guarantee",
+    "whyEyebrow": "INSIDE THE BOOK",
+    "whyTitle": "Why this book?",
+    "whySubtitle": "A practical learning experience built to turn knowledge into confident action.",
+    "infoHeading": "Book information",
+    "whatYoullLearnHeading": "What You'll Learn",
+    "atAGlanceEyebrow": "AT A GLANCE",
+    "atAGlanceHeading": "Book information",
+    "specs": {
+      "title": "Title",
+      "author": "Author",
+      "category": "Category",
+      "language": "Language",
+      "fileFormat": "File format",
+      "length": "Length",
+      "published": "Published",
+      "publisher": "Publisher"
+    },
+    "notFoundTitle": "Book Not Found",
+    "notFoundMessage": "The requested book could not be found.",
+    "backToStore": "Back to Store"
   }
 }

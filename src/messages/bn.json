@@ -351,5 +351,36 @@
       "networking-it-support": "নেটওয়ার্কিং ও আইটি সাপোর্ট",
       "other-categories": "অন্যান্য ক্যাটাগরি"
     }
+  },
+  "bookDetails": {
+    "back": "পূর্ববর্তী পৃষ্ঠায় ফিরে যান",
+    "savePercent": "{percent}% ছাড়",
+    "writtenBy": "লেখক: {author}",
+    "lifetimeAccess": "আজীবন অ্যাক্সেস",
+    "instantDownload": "তাত্ক্ষণিক ডাউনলোড",
+    "freeUpdates": "বিনামূল্যে আপডেট",
+    "buyNow": "এখনই কিনুন",
+    "addToCart": "কার্টে যোগ করুন",
+    "guarantee": "নিরাপদ চেকআউট • ৭ দিনের মানি-ব্যাক গ্যারান্টি",
+    "whyEyebrow": "বইটির ভেতরে কী আছে",
+    "whyTitle": "কেন এই বইটি পড়বেন?",
+    "whySubtitle": "জ্ঞানকে আত্মবিশ্বাসী কর্মে রূপান্তর করার জন্য একটি ব্যবহারিক নির্দেশিকা।",
+    "infoHeading": "বই সম্পর্কিত তথ্য",
+    "whatYoullLearnHeading": "আপনি যা শিখবেন",
+    "atAGlanceEyebrow": "এক নজরে",
+    "atAGlanceHeading": "বই সম্পর্কিত তথ্য",
+    "specs": {
+      "title": "শিরোনাম",
+      "author": "লেখক",
+      "category": "ক্যাটাগরি",
+      "language": "ভাষা",
+      "fileFormat": "ফাইল ফরম্যাট",
+      "length": "পৃষ্ঠা সংখ্যা",
+      "published": "প্রকাশকাল",
+      "publisher": "প্রকাশক"
+    },
+    "notFoundTitle": "বইটি পাওয়া যায়নি",
+    "notFoundMessage": "আপনি যে বইটি খুঁজছেন তা বিদ্যমান নেই বা সরানো হয়েছে।",
+    "backToStore": "স্টোরে ফিরে যান"
   }
 }

@@ -968,3 +968,60 @@ Before creating any component, agents must consult this catalog to match existin
   <Pagination page={1} totalPages={10} scrollToId="store-catalog-top" />
   ```
 - Used in: `src/app/[locale]/(marketing)/courses/page.tsx`, `src/app/[locale]/(marketing)/store/page.tsx`
+
+### BookDetailsHero
+
+- Path: `src/features/products/components/BookDetailsHero.tsx`
+- Type: feature
+- Purpose: Primary hero banner and purchase section for the Book Details page matching Figma specification.
+- LAYOUT SIGNATURE: 2-column split layout (`grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start`): Left (Cols 1-6) features a 3-image asymmetric gallery (1 large portrait on left, 2 stacked landscapes on right in `rounded-[16px]`); Right (Cols 7-12) features uppercase orange `#FD640F` category tag, bold Manrope title (up to 40px), author metadata ("Written by Ethan Cole"), pricing row with active price, struck-through original price, and "Save X%" pill, summary text, 3 checklist highlights (Lifetime access, Instant download, Free updates), dual CTAs (orange "Buy now →" and white "Add to cart" with ShoppingBag icon), and micro-guarantee with shield icon.
+- Props / variants:
+  | Prop        | Type         | Default     | Description                    |
+  | :---------- | :----------- | :---------- | :----------------------------- |
+  | `book`      | `ProductDto` | required    | Detailed book product data     |
+  | `locale`    | `string`     | required    | Current active locale          |
+  | `className` | `string`     | `undefined` | Custom outer styling overrides |
+- Slots / composition: 3-Image gallery, Typography, Price row, Action buttons, Security badge.
+- Example usage:
+  ```tsx
+  <BookDetailsHero book={book} locale="en" />
+  ```
+- Used in: `src/app/[locale]/(marketing)/store/[slug]/page.tsx`
+
+### BookWhySection
+
+- Path: `src/features/products/components/BookWhySection.tsx`
+- Type: feature
+- Purpose: "Why this book?" value propositions section matching Figma specification.
+- LAYOUT SIGNATURE: Centered header (uppercase `#FD640F` eyebrow "INSIDE THE BOOK", bold Manrope title "Why this book?", and subtitle) followed by a 4-card horizontal responsive grid (`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6`). Each card is housed in `rounded-[16px] border border-neutral-200/80 bg-white p-6 sm:p-7 shadow-xs` with a numbered peach badge (`01`, `02`, `03`, `04`), bold title, and descriptive subtitle.
+- Props / variants:
+  | Prop        | Type         | Default     | Description                    |
+  | :---------- | :----------- | :---------- | :----------------------------- |
+  | `book`      | `ProductDto` | required    | Detailed book product data     |
+  | `locale`    | `string`     | required    | Current active locale          |
+  | `className` | `string`     | `undefined` | Custom outer styling overrides |
+- Slots / composition: Numbered pills, Feature cards.
+- Example usage:
+  ```tsx
+  <BookWhySection book={book} locale="en" />
+  ```
+- Used in: `src/app/[locale]/(marketing)/store/[slug]/page.tsx`
+
+### BookInfoSection
+
+- Path: `src/features/products/components/BookInfoSection.tsx`
+- Type: feature
+- Purpose: Book description, learning objectives, and At A Glance specifications section matching Figma specification.
+- LAYOUT SIGNATURE: 2-column split layout (`grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start`): Left (Cols 1-7) has "Book information" heading with rich multi-paragraph description, followed by "What You'll Learn" heading with 8 bullet list items; Right (Cols 8-12) has uppercase `#FD640F` eyebrow "AT A GLANCE", "Book information" heading, and structured key-value specification table (Title, Author, Category, Language, File format, Length, Published, Publisher) with subtle divider borders.
+- Props / variants:
+  | Prop        | Type         | Default     | Description                    |
+  | :---------- | :----------- | :---------- | :----------------------------- |
+  | `book`      | `ProductDto` | required    | Detailed book product data     |
+  | `locale`    | `string`     | required    | Current active locale          |
+  | `className` | `string`     | `undefined` | Custom outer styling overrides |
+- Slots / composition: Rich text paragraphs, bullet list, key-value specification table.
+- Example usage:
+  ```tsx
+  <BookInfoSection book={book} locale="en" />
+  ```
+- Used in: `src/app/[locale]/(marketing)/store/[slug]/page.tsx`

@@ -2,6 +2,124 @@ import type { ProductDto } from "../types";
 
 export const mockProducts: ProductDto[] = [
   {
+    id: "book-react",
+    slug: "modern-react-clearly-explained",
+    title: {
+      en: "Modern React, Clearly Explained",
+      bn: "মডার্ন রিঅ্যাক্ট, ক্লিয়ারলি এক্সপ্লেইনড",
+    },
+    description: {
+      en: "Learn component architecture, modern state patterns, performance, and the thinking behind maintainable React products.",
+      bn: "কম্পোনেন্ট আর্কিটেকচার, আধুনিক স্টেট প্যাটার্ন, পারফরম্যান্স এবং স্কেলেবল রিঅ্যাক্ট প্রোডাক্ট তৈরির সহজ গাইড।",
+    },
+    category: "Web Development",
+    author: "Ethan Cole",
+    thumbnail: "/books/gallery-open-book.svg",
+    galleryImages: [
+      "/books/gallery-open-book.svg",
+      "/books/gallery-library-shelf.svg",
+      "/books/gallery-pages-detail.svg",
+    ],
+    price: 24,
+    originalPrice: 32,
+    discountBadge: "Save 25%",
+    currency: "USD",
+    pages: 412,
+    isBestSeller: true,
+    publishedAt: "2026-01-05T00:00:00.000Z",
+    highlights: ["Lifetime access", "Instant download", "Free updates"],
+    whyThisBook: [
+      {
+        number: "01",
+        title: {
+          en: "Learn what matters",
+          bn: "গুরুত্বপূর্ণ বিষয়গুলো শিখুন",
+        },
+        description: {
+          en: "Think in reusable components",
+          bn: "রিইউজেবল কম্পোনেন্ট চিন্তাভাবনা গড়ে তুলুন",
+        },
+      },
+      {
+        number: "02",
+        title: {
+          en: "Build practical skills",
+          bn: "বাস্তবসম্মত দক্ষতা অর্জন করুন",
+        },
+        description: {
+          en: "Manage complex application state",
+          bn: "জটিল অ্যাপ্লিকেশনের স্টেট ম্যানেজ করুন",
+        },
+      },
+      {
+        number: "03",
+        title: {
+          en: "Apply it immediately",
+          bn: "তাত্ক্ষণিক প্রয়োগ করুন",
+        },
+        description: {
+          en: "Ship fast, accessible interfaces",
+          bn: "দ্রুত ও এক্সেসিবল ইউজার ইন্টারফেস তৈরি করুন",
+        },
+      },
+      {
+        number: "04",
+        title: {
+          en: "Made for ambitious learners",
+          bn: "উচ্চাকাঙ্ক্ষী শিক্ষার্থীদের জন্য তৈরি",
+        },
+        description: {
+          en: "Ideal for students, professionals, founders, and curious self-learners.",
+          bn: "শিক্ষার্থী, প্রফেশনাল ও আগ্রহীদের জন্য সেরা গাইড।",
+        },
+      },
+    ],
+    fullDescription: {
+      en: [
+        "Discover the power of modern React development with this practical and easy-to-understand guide. Modern React, Clearly Explained helps developers understand the core concepts of React and learn how to build dynamic, interactive, and reusable user interfaces.",
+        "From understanding components, JSX, and props to working with state, hooks, and modern React patterns, this book breaks down complex concepts into simple explanations and practical examples.",
+        "Whether you're starting your React journey or looking to strengthen your existing development skills, this book provides a structured learning experience to help you write cleaner, more maintainable, and efficient React applications.",
+      ],
+      bn: [
+        "এই ব্যবহারিক ও সহজবোধ্য গাইডের মাধ্যমে আধুনিক রিঅ্যাক্ট ডেভেলপমেন্টের শক্তি আবিষ্কার করুন। মডার্ন রিঅ্যাক্ট, ক্লিয়ারলি এক্সপ্লেইনড ডেভেলপারদের রিঅ্যাক্টের মূল ধারণাগুলো বুঝতে এবং ডায়নামিক, ইন্টারেক্টিভ ও রিইউজেবল ইউজার ইন্টারফেস তৈরি করতে সাহায্য করে।",
+        "কম্পোনেন্ট, জেএসএক্স ও প্রপ্স বোঝা থেকে শুরু করে স্টেট, হুকস এবং আধুনিক রিঅ্যাক্ট প্যাটার্ন নিয়ে কাজ করা পর্যন্ত — এই বইটি জটিল বিষয়গুলোকে সহজ ব্যাখ্যা এবং বাস্তব উদাহরণের মাধ্যমে তুলে ধরেছে।",
+        "আপনি রিঅ্যাক্টের যাত্রা শুরু করছেন কিংবা বিদ্যমান ডেভেলপমেন্ট দক্ষতাকে আরও মজবুত করতে চান, এই বইটি আপনাকে পরিচ্ছন্ন, মেইনটেইনেবল এবং দক্ষ রিঅ্যাক্ট অ্যাপ্লিকেশন লিখতে সহায়তা করবে।",
+      ],
+    },
+    whatYoullLearn: {
+      en: [
+        "Understand React fundamentals and component architecture.",
+        "Work with JSX, props, and state.",
+        "Master essential React Hooks.",
+        "Manage events and user interactions.",
+        "Build reusable UI components.",
+        "Handle forms and dynamic data.",
+        "Understand modern React development patterns.",
+        "Improve code organization and application structure.",
+      ],
+      bn: [
+        "রিঅ্যাক্ট ফান্ডামেন্টালস এবং কম্পোনেন্ট আর্কিটেকচার বোঝা।",
+        "জেএসএক্স, প্রপ্স এবং স্টেট নিয়ে কাজ করা।",
+        "প্রয়োজনীয় রিঅ্যাক্ট হুকস-এ দক্ষতা অর্জন।",
+        "ইভেন্টস এবং ইউজার ইন্টার‍্যাকশন পরিচালনা করা।",
+        "রিইউজেবল ইউআই কম্পোনেন্ট তৈরি করা।",
+        "ফর্ম ও ডাইনামিক ডেটা হ্যান্ডেল করা।",
+        "আধুনিক রিঅ্যাক্ট ডেভেলপমেন্ট প্যাটার্ন আয়ত্ত করা।",
+        "কোড অর্গানাইজেশন ও অ্যাপ্লিকেশন স্ট্রাকচার উন্নত করা।",
+      ],
+    },
+    specifications: {
+      title: "Modern React, Clearly Explained",
+      author: "Ethan Cole",
+      category: "Web Development",
+      language: "English",
+      fileFormat: "PDF / EPUB",
+      length: "412 pages",
+      published: "January 2025",
+      publisher: "Devcraft Books",
+    },
+  },
+  {
     id: "book-1",
     slug: "growth-marketing-playbook",
     title: {
