@@ -354,6 +354,7 @@
   },
   "bookDetails": {
     "back": "Back",
+    "bestSeller": "BEST SELLER",
     "savePercent": "Save {percent}%",
     "writtenBy": "Written by {author}",
     "lifetimeAccess": "Lifetime access",

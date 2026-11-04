@@ -1,9 +1,11 @@
 "use client";
 
+import { useState } from "react";
 import {
   ArrowRight,
   Check,
   ChevronLeft,
+  ChevronRight,
   ShieldCheck,
   ShoppingBag,
 } from "lucide-react";
@@ -23,11 +25,13 @@ export interface BookDetailsHeroProps {
 }
 
 /**
- * Book Details Hero Component translated directly from Figma specification:
+ * Book Details Hero Component translated directly from Figma & mobile UX specifications:
  * - Top: "< Back" navigation button
  * - 2-Column Split Layout:
- *   - Left (Cols 1-6): 3-image asymmetric gallery
- *     (1 portrait on left, 2 stacked landscape on right)
+ *   - Left (Cols 1-6):
+ *     - Mobile (< lg): Carousel viewer matching reference (main image with prev/next circular arrows,
+ *       "BEST SELLER" badge, counter badge "1/4", touch-swipe support, and horizontal thumbnail row below).
+ *     - Desktop (>= lg): 3-image asymmetric gallery (1 portrait on left, 2 stacked on right) matching Figma.
  *   - Right (Cols 7-12):
  *     - Category label in brand orange (#FD640F)
  *     - Manrope bold book title
@@ -44,23 +48,51 @@ export function BookDetailsHero({
   className,
 }: BookDetailsHeroProps) {
   const t = useTranslations("bookDetails");
+  const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const [touchStartX, setTouchStartX] = useState<number | null>(null);
 
   const title = book.title[locale] ?? book.title["en"] ?? "";
   const description = book.description[locale] ?? book.description["en"] ?? "";
   const currencySymbol = book.currency === "USD" ? "$" : "৳";
 
-  const gallery = book.galleryImages && book.galleryImages.length >= 3
-    ? book.galleryImages
-    : [
-        book.thumbnail || "/books/gallery-open-book.svg",
-        "/books/gallery-library-shelf.svg",
-        "/books/gallery-pages-detail.svg",
-      ];
+  const gallery =
+    book.galleryImages && book.galleryImages.length > 0
+      ? book.galleryImages
+      : [
+          book.thumbnail || "/books/gallery-open-book.svg",
+          "/books/gallery-library-shelf.svg",
+          "/books/gallery-pages-detail.svg",
+          "/books/gallery-study-workspace.svg",
+        ];
 
   const discountPercent =
     book.originalPrice && book.originalPrice > book.price
       ? Math.round(((book.originalPrice - book.price) / book.originalPrice) * 100)
       : null;
+
+  const handlePrev = () => {
+    setActiveImageIndex((prev) => (prev - 1 + gallery.length) % gallery.length);
+  };
+
+  const handleNext = () => {
+    setActiveImageIndex((prev) => (prev + 1) % gallery.length);
+  };
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    setTouchStartX(e.touches[0]?.clientX ?? null);
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX === null) return;
+    const touchEndX = e.changedTouches[0]?.clientX ?? touchStartX;
+    const diff = touchStartX - touchEndX;
+    if (diff > 45) {
+      handleNext();
+    } else if (diff < -45) {
+      handlePrev();
+    }
+    setTouchStartX(null);
+  };
 
   return (
     <Section as="section" className={cn("bg-[#FAF8F5] pt-6 sm:pt-8 pb-10 sm:pb-14", className)}>
@@ -78,42 +110,149 @@ export function BookDetailsHero({
 
         {/* 2-Column Hero Split */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          {/* Left Column: 3-Image Gallery */}
-          <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {/* Primary Portrait Image (Left) */}
-            <div className="relative aspect-[4/5] sm:aspect-[3/4] w-full overflow-hidden rounded-[16px] bg-neutral-100 shadow-xs">
-              <Image
-                src={gallery[0] ?? book.thumbnail}
-                alt={`${title} cover preview`}
-                fill
-                priority
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 30vw"
-                className="object-cover"
-              />
-            </div>
-
-            {/* 2 Stacked Images (Right) */}
-            <div className="grid grid-rows-2 gap-4 h-full">
-              {/* Stacked Image 1 (Top) */}
-              <div className="relative aspect-[16/10] sm:aspect-auto sm:h-full w-full overflow-hidden rounded-[16px] bg-neutral-100 shadow-xs">
+          {/* Left Column: Image Gallery (Mobile Carousel vs Desktop Asymmetric Grid) */}
+          <div className="lg:col-span-6 w-full">
+            {/* 1. Mobile Gallery Layout (< lg) */}
+            <div className="block lg:hidden w-full">
+              {/* Main Image Viewport with Controls */}
+              <div
+                className="relative aspect-[4/5] sm:aspect-[3/4] w-full overflow-hidden rounded-[20px] bg-neutral-100 shadow-xs border border-neutral-200/70 select-none touch-pan-y"
+                onTouchStart={handleTouchStart}
+                onTouchEnd={handleTouchEnd}
+              >
                 <Image
-                  src={gallery[1] ?? "/books/gallery-library-shelf.svg"}
-                  alt={`${title} library atmosphere`}
+                  src={gallery[activeImageIndex] ?? book.thumbnail}
+                  alt={`${title} preview ${activeImageIndex + 1}`}
                   fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 20vw"
-                  className="object-cover"
+                  priority={activeImageIndex === 0}
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover transition-opacity duration-200"
                 />
+
+                {/* Best Seller Pill Badge (Top Left) */}
+                {book.isBestSeller && (
+                  <span className="absolute top-4 left-4 z-10 rounded-full bg-[#1e2338] px-3 py-1 text-[11px] font-bold tracking-wider text-white uppercase shadow-sm">
+                    {t("bestSeller")}
+                  </span>
+                )}
+
+                {/* Prev Arrow Button */}
+                {gallery.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={handlePrev}
+                    aria-label="Previous image"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 z-10 flex size-9 sm:size-10 items-center justify-center rounded-full bg-white/95 text-neutral-800 shadow-md backdrop-blur-xs transition-transform hover:bg-white active:scale-90 cursor-pointer"
+                  >
+                    <ChevronLeft className="size-5" aria-hidden="true" />
+                  </button>
+                )}
+
+                {/* Next Arrow Button */}
+                {gallery.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={handleNext}
+                    aria-label="Next image"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 z-10 flex size-9 sm:size-10 items-center justify-center rounded-full bg-white/95 text-neutral-800 shadow-md backdrop-blur-xs transition-transform hover:bg-white active:scale-90 cursor-pointer"
+                  >
+                    <ChevronRight className="size-5" aria-hidden="true" />
+                  </button>
+                )}
+
+                {/* Counter Badge (Bottom Right, e.g. 1/4) */}
+                {gallery.length > 1 && (
+                  <div className="absolute bottom-3.5 right-3.5 z-10 rounded-full bg-neutral-900/80 px-2.5 py-0.5 text-xs font-semibold text-white backdrop-blur-xs tracking-wider shadow-sm">
+                    {activeImageIndex + 1}/{gallery.length}
+                  </div>
+                )}
               </div>
 
-              {/* Stacked Image 2 (Bottom) */}
-              <div className="relative aspect-[16/10] sm:aspect-auto sm:h-full w-full overflow-hidden rounded-[16px] bg-neutral-100 shadow-xs">
+              {/* Thumbnails Row Below Main Image */}
+              {gallery.length > 1 && (
+                <div className="mt-3.5 flex items-center gap-2.5 sm:gap-3 overflow-x-auto no-scrollbar pb-1">
+                  {gallery.map((img, idx) => {
+                    const isActive = idx === activeImageIndex;
+                    return (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => setActiveImageIndex(idx)}
+                        aria-label={`View image ${idx + 1}`}
+                        className={cn(
+                          "relative size-16 sm:size-20 shrink-0 rounded-[14px] overflow-hidden bg-neutral-100 transition-all cursor-pointer p-0.5",
+                          isActive
+                            ? "border-2 border-neutral-900 ring-1 ring-neutral-900 shadow-xs scale-[1.02]"
+                            : "border border-neutral-300/80 opacity-60 hover:opacity-100 hover:border-neutral-400"
+                        )}
+                      >
+                        <div className="relative w-full h-full rounded-[10px] overflow-hidden">
+                          <Image
+                            src={img}
+                            alt={`${title} thumbnail ${idx + 1}`}
+                            fill
+                            sizes="80px"
+                            className="object-cover"
+                          />
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
+            {/* 2. Desktop Gallery Layout (>= lg) - Exact Figma Asymmetric Split */}
+            <div className="hidden lg:grid grid-cols-2 gap-4">
+              {/* Primary Portrait Image (Left) */}
+              <div
+                onClick={() => setActiveImageIndex(0)}
+                className="relative aspect-[3/4] w-full overflow-hidden rounded-[16px] bg-neutral-100 shadow-xs cursor-pointer group"
+              >
                 <Image
-                  src={gallery[2] ?? "/books/gallery-pages-detail.svg"}
-                  alt={`${title} reading detail`}
+                  src={gallery[activeImageIndex] ?? gallery[0] ?? book.thumbnail}
+                  alt={`${title} cover preview`}
                   fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 20vw"
-                  className="object-cover"
+                  priority
+                  sizes="(max-width: 1024px) 50vw, 30vw"
+                  className="object-cover transition-transform duration-300 group-hover:scale-102"
                 />
+                {book.isBestSeller && (
+                  <span className="absolute top-4 left-4 z-10 rounded-full bg-[#1e2338] px-3 py-1 text-[11px] font-bold tracking-wider text-white uppercase shadow-sm">
+                    {t("bestSeller")}
+                  </span>
+                )}
+              </div>
+
+              {/* 2 Stacked Images (Right) */}
+              <div className="grid grid-rows-2 gap-4 h-full">
+                {/* Stacked Image 1 (Top) */}
+                <div
+                  onClick={() => setActiveImageIndex(1 % gallery.length)}
+                  className="relative h-full min-h-[160px] w-full overflow-hidden rounded-[16px] bg-neutral-100 shadow-xs cursor-pointer group"
+                >
+                  <Image
+                    src={gallery[1] ?? "/books/gallery-library-shelf.svg"}
+                    alt={`${title} library atmosphere`}
+                    fill
+                    sizes="(max-width: 1024px) 50vw, 20vw"
+                    className="object-cover transition-transform duration-300 group-hover:scale-102"
+                  />
+                </div>
+
+                {/* Stacked Image 2 (Bottom) */}
+                <div
+                  onClick={() => setActiveImageIndex(2 % gallery.length)}
+                  className="relative h-full min-h-[160px] w-full overflow-hidden rounded-[16px] bg-neutral-100 shadow-xs cursor-pointer group"
+                >
+                  <Image
+                    src={gallery[2] ?? "/books/gallery-pages-detail.svg"}
+                    alt={`${title} reading detail`}
+                    fill
+                    sizes="(max-width: 1024px) 50vw, 20vw"
+                    className="object-cover transition-transform duration-300 group-hover:scale-102"
+                  />
+                </div>
               </div>
             </div>
           </div>
@@ -209,4 +348,3 @@ export function BookDetailsHero({
     </Section>
   );
 }
-

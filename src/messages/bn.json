@@ -354,6 +354,7 @@
   },
   "bookDetails": {
     "back": "পূর্ববর্তী পৃষ্ঠায় ফিরে যান",
+    "bestSeller": "বেস্ট সেলার",
     "savePercent": "{percent}% ছাড়",
     "writtenBy": "লেখক: {author}",
     "lifetimeAccess": "আজীবন অ্যাক্সেস",

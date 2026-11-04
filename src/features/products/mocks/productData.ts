@@ -19,6 +19,7 @@ export const mockProducts: ProductDto[] = [
       "/books/gallery-open-book.svg",
       "/books/gallery-library-shelf.svg",
       "/books/gallery-pages-detail.svg",
+      "/books/gallery-study-workspace.svg",
     ],
     price: 24,
     originalPrice: 32,
