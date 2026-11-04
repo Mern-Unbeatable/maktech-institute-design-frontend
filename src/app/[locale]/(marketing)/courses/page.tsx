@@ -95,7 +95,7 @@ export default async function CoursesPage({ params, searchParams }: CoursesPageP
               <h1 className="font-manrope text-2xl sm:text-3xl lg:text-[32px] font-bold text-neutral-900 leading-tight">
                 {t("title")}
               </h1>
-              <p className="mt-1 text-sm font-normal text-neutral-500 font-sans">
+              <p className="mt-1 font-plus-jakarta-sans text-sm font-normal text-neutral-500">
                 {t("availableCount", { count: result.total })}
               </p>
             </header>

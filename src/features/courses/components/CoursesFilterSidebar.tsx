@@ -98,10 +98,10 @@ export function CoursesFilterSidebar({
   };
 
   const renderFilterContent = () => (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-4 font-plus-jakarta-sans">
       {/* Card 1: Course Type Box */}
       <div className="rounded-[16px] bg-[#F2F0ED] p-5 sm:p-6 transition-colors">
-        <h3 className="font-manrope text-[15px] font-bold text-neutral-900">
+        <h3 className="font-plus-jakarta-sans text-[15px] font-bold text-neutral-900">
           {t("filterTypeHeading")}
         </h3>
         <div
@@ -129,7 +129,7 @@ export function CoursesFilterSidebar({
                   <div className="flex size-5 shrink-0 items-center justify-center rounded-full border-[2px] border-neutral-900 bg-transparent transition-colors group-hover:border-brand-action" />
                 )}
 
-                <span className="text-[14px] font-medium leading-none text-neutral-900 transition-colors group-hover:text-brand-action">
+                <span className="font-plus-jakarta-sans text-[14px] font-medium leading-none text-neutral-900 transition-colors group-hover:text-brand-action">
                   {tTypes(opt.key)}
                 </span>
               </button>
@@ -140,7 +140,7 @@ export function CoursesFilterSidebar({
 
       {/* Card 2: Course Category Box */}
       <div className="rounded-[16px] bg-[#F2F0ED] p-5 sm:p-6 transition-colors">
-        <h3 className="font-manrope text-[15px] font-bold text-neutral-900">
+        <h3 className="font-plus-jakarta-sans text-[15px] font-bold text-neutral-900">
           {t("filterCategoryHeading")}
         </h3>
         <div
@@ -168,7 +168,7 @@ export function CoursesFilterSidebar({
                   <div className="flex size-5 shrink-0 items-center justify-center rounded-full border-[2px] border-neutral-900 bg-transparent transition-colors group-hover:border-brand-action" />
                 )}
 
-                <span className="text-[14px] font-medium leading-none text-neutral-900 transition-colors group-hover:text-brand-action">
+                <span className="font-plus-jakarta-sans text-[14px] font-medium leading-none text-neutral-900 transition-colors group-hover:text-brand-action">
                   {tCategories(opt.key)}
                 </span>
               </button>
@@ -183,7 +183,7 @@ export function CoursesFilterSidebar({
           <button
             type="button"
             onClick={handleResetFilters}
-            className="text-xs font-semibold text-brand-action hover:underline cursor-pointer"
+            className="font-plus-jakarta-sans text-xs font-semibold text-brand-action hover:underline cursor-pointer"
           >
             {t("resetFilters")} ({activeFilterCount})
           </button>
@@ -197,7 +197,7 @@ export function CoursesFilterSidebar({
       {/* Desktop Sticky Sidebar (Hidden on <lg) */}
       <aside
         className={cn(
-          "hidden lg:block w-64 xl:w-72 shrink-0 sticky top-32 self-start max-h-[calc(100vh-100px)] overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden transition-opacity",
+          "hidden lg:block w-64 xl:w-72 shrink-0 sticky top-24 self-start max-h-[calc(100vh-100px)] overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden transition-opacity font-plus-jakarta-sans",
           isPending && "opacity-70",
           className,
         )}
@@ -207,11 +207,11 @@ export function CoursesFilterSidebar({
       </aside>
 
       {/* Mobile / Tablet Filter Toggle Trigger Bar (Visible on <lg) */}
-      <div className="flex items-center justify-between lg:hidden mb-6 py-2 px-3 rounded-lg border border-neutral-200 bg-white shadow-xs">
+      <div className="flex items-center justify-between lg:hidden mb-6 py-2 px-3 rounded-lg border border-neutral-200 bg-white shadow-xs font-plus-jakarta-sans">
         <button
           type="button"
           onClick={() => setIsMobileOpen(true)}
-          className="flex items-center gap-2 text-sm font-semibold text-neutral-900 focus-visible:outline-none cursor-pointer"
+          className="flex items-center gap-2 text-sm font-semibold text-neutral-900 focus-visible:outline-none cursor-pointer font-plus-jakarta-sans"
         >
           <SlidersHorizontal className="size-4 text-brand-action" aria-hidden="true" />
           <span>{t("filterButton")}</span>
@@ -226,7 +226,7 @@ export function CoursesFilterSidebar({
           <button
             type="button"
             onClick={handleResetFilters}
-            className="text-xs font-semibold text-brand-action hover:underline cursor-pointer"
+            className="font-plus-jakarta-sans text-xs font-semibold text-brand-action hover:underline cursor-pointer"
           >
             {t("resetFilters")}
           </button>
@@ -235,7 +235,7 @@ export function CoursesFilterSidebar({
 
       {/* Mobile Drawer Backdrop and Off-Canvas Modal */}
       {isMobileOpen && (
-        <div className="fixed inset-0 z-50 flex lg:hidden">
+        <div className="fixed inset-0 z-50 flex lg:hidden font-plus-jakarta-sans">
           <div
             onClick={() => setIsMobileOpen(false)}
             aria-hidden="true"
@@ -246,13 +246,13 @@ export function CoursesFilterSidebar({
             role="dialog"
             aria-modal="true"
             aria-label={t("filterButton")}
-            className="relative ml-auto flex h-full w-[85%] max-w-[320px] flex-col justify-between bg-white p-6 shadow-2xl overflow-y-auto"
+            className="relative ml-auto flex h-full w-[85%] max-w-[320px] flex-col justify-between bg-white p-6 shadow-2xl overflow-y-auto font-plus-jakarta-sans"
           >
             <div>
               <div className="flex items-center justify-between border-b border-neutral-200 pb-4 mb-6">
                 <div className="flex items-center gap-2">
                   <Filter className="size-5 text-brand-action" aria-hidden="true" />
-                  <h2 className="font-manrope text-base font-bold text-neutral-900">
+                  <h2 className="font-plus-jakarta-sans text-base font-bold text-neutral-900">
                     {t("filterButton")}
                   </h2>
                 </div>
@@ -273,7 +273,7 @@ export function CoursesFilterSidebar({
               <button
                 type="button"
                 onClick={() => setIsMobileOpen(false)}
-                className="w-full rounded-[10px] bg-neutral-900 py-3 text-sm font-semibold text-white hover:bg-brand-action transition-colors cursor-pointer"
+                className="w-full rounded-[10px] bg-neutral-900 py-3 text-sm font-semibold text-white hover:bg-brand-action transition-colors cursor-pointer font-plus-jakarta-sans"
               >
                 {t("closeFilters")}
               </button>
