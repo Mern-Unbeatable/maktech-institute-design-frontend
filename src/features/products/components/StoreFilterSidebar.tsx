@@ -150,32 +150,16 @@ export function StoreFilterSidebar({
   };
 
   const renderFilterPanel = () => (
-    <div className="flex flex-col gap-6 font-plus-jakarta-sans">
-      {/* Header */}
-      <div className="flex items-center justify-between border-b border-neutral-200/80 pb-3">
-        <h2 className="font-plus-jakarta-sans text-base font-bold text-neutral-900">
-          {t("filterHeading")}
-        </h2>
-        {activeFilterCount > 0 && (
-          <button
-            type="button"
-            onClick={handleClearAll}
-            className="text-xs font-semibold text-[#FD640F] hover:underline cursor-pointer"
-          >
-            {t("clearAllFilters")}
-          </button>
-        )}
-      </div>
-
-      {/* 1. Price Range Block */}
-      <div>
-        <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-700">
+    <div className="flex flex-col gap-4 font-plus-jakarta-sans">
+      {/* Card 1: Price Range Box */}
+      <div className="rounded-[16px] bg-[#F2F0ED] p-5 sm:p-6 transition-colors">
+        <h3 className="font-plus-jakarta-sans text-[15px] font-bold text-neutral-900">
           {t("priceRange")}
         </h3>
 
-        <div className="mt-3 flex items-center gap-3">
+        <div className="mt-4 flex items-center gap-3">
           <div className="flex-1">
-            <label htmlFor="min-price-input" className="block text-[11px] text-neutral-500 mb-1">
+            <label htmlFor="min-price-input" className="block text-[12px] font-medium text-neutral-600 mb-1.5">
               {t("minPrice")}
             </label>
             <input
@@ -187,14 +171,14 @@ export function StoreFilterSidebar({
               onChange={(e) => setMinPrice(e.target.value)}
               onBlur={handlePriceBlurOrSubmit}
               onKeyDown={(e) => e.key === "Enter" && handlePriceBlurOrSubmit()}
-              className="w-full rounded-lg border border-neutral-300 bg-white px-3 py-1.5 text-xs text-neutral-900 focus:border-[#FD640F] focus:outline-none"
+              className="w-full rounded-[10px] border border-neutral-300 bg-white px-3 py-2 text-[14px] font-medium text-neutral-900 focus:border-brand-action focus:outline-none transition-colors"
             />
           </div>
 
-          <span className="text-neutral-400 text-xs mt-4">-</span>
+          <span className="text-neutral-400 text-sm mt-6">-</span>
 
           <div className="flex-1">
-            <label htmlFor="max-price-input" className="block text-[11px] text-neutral-500 mb-1">
+            <label htmlFor="max-price-input" className="block text-[12px] font-medium text-neutral-600 mb-1.5">
               {t("maxPrice")}
             </label>
             <input
@@ -206,19 +190,23 @@ export function StoreFilterSidebar({
               onChange={(e) => setMaxPrice(e.target.value)}
               onBlur={handlePriceBlurOrSubmit}
               onKeyDown={(e) => e.key === "Enter" && handlePriceBlurOrSubmit()}
-              className="w-full rounded-lg border border-neutral-300 bg-white px-3 py-1.5 text-xs text-neutral-900 focus:border-[#FD640F] focus:outline-none"
+              className="w-full rounded-[10px] border border-neutral-300 bg-white px-3 py-2 text-[14px] font-medium text-neutral-900 focus:border-brand-action focus:outline-none transition-colors"
             />
           </div>
         </div>
       </div>
 
-      {/* 2. Categories Checklist */}
-      <div>
-        <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-700">
+      {/* Card 2: Categories Box */}
+      <div className="rounded-[16px] bg-[#F2F0ED] p-5 sm:p-6 transition-colors">
+        <h3 className="font-plus-jakarta-sans text-[15px] font-bold text-neutral-900">
           {t("categoriesHeading")}
         </h3>
 
-        <div className="mt-3 flex flex-col gap-2.5">
+        <div
+          className="mt-4 flex flex-col gap-3.5"
+          role="group"
+          aria-label={t("categoriesHeading")}
+        >
           {STORE_CATEGORIES.map((cat) => {
             const isSelected =
               cat.id === "all"
@@ -230,27 +218,22 @@ export function StoreFilterSidebar({
                 key={cat.id}
                 type="button"
                 onClick={() => handleCategorySelect(cat.id)}
-                className="group flex cursor-pointer items-center gap-2.5 text-left focus-visible:outline-none"
+                className="group flex cursor-pointer items-center gap-3 text-left focus-visible:outline-none"
               >
-                {/* Custom Checkbox */}
+                {/* Custom Checkbox matching 20px size of radio */}
                 <div
                   className={cn(
-                    "flex size-4.5 shrink-0 items-center justify-center rounded-[5px] border transition-colors",
+                    "flex size-5 shrink-0 items-center justify-center rounded-[5px] border-[2px] transition-colors",
                     isSelected
-                      ? "border-[#FD640F] bg-[#FD640F] text-white"
-                      : "border-neutral-300 bg-white group-hover:border-neutral-400",
+                      ? "border-brand-action bg-brand-action text-white shadow-xs"
+                      : "border-neutral-900 bg-transparent group-hover:border-brand-action",
                   )}
                 >
-                  {isSelected && <Check className="size-3 stroke-[3]" />}
+                  {isSelected && <Check className="size-3.5 stroke-[3]" />}
                 </div>
 
                 <span
-                  className={cn(
-                    "text-xs transition-colors",
-                    isSelected
-                      ? "font-semibold text-neutral-900"
-                      : "text-neutral-600 group-hover:text-neutral-900",
-                  )}
+                  className="font-plus-jakarta-sans text-[14px] font-medium leading-none text-neutral-900 transition-colors group-hover:text-brand-action"
                 >
                   {tCat(cat.key)}
                 </span>
@@ -262,14 +245,14 @@ export function StoreFilterSidebar({
 
       {/* Bottom Clear all button if any active filter */}
       {activeFilterCount > 0 && (
-        <div className="pt-2">
+        <div className="pt-2 px-1">
           <button
             type="button"
             onClick={handleClearAll}
-            className="flex items-center gap-1.5 text-xs font-semibold text-[#FD640F] hover:underline cursor-pointer"
+            className="flex items-center gap-1.5 font-plus-jakarta-sans text-xs font-semibold text-brand-action hover:underline cursor-pointer"
           >
             <RotateCcw className="size-3.5" />
-            <span>{t("clearAllFilters")}</span>
+            <span>{t("clearAllFilters")} ({activeFilterCount})</span>
           </button>
         </div>
       )}
@@ -362,7 +345,7 @@ export function StoreFilterSidebar({
       {/* Desktop Sticky Filters Sidebar */}
       <aside
         className={cn(
-          "hidden lg:block w-60 xl:w-64 shrink-0 sticky top-36 self-start max-h-[calc(100vh-100px)] overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden transition-opacity font-plus-jakarta-sans",
+          "hidden lg:block w-64 xl:w-72 shrink-0 sticky top-32 self-start max-h-[calc(100vh-100px)] overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden transition-opacity font-plus-jakarta-sans",
           isPending && "opacity-70",
         )}
         aria-label="Book Filters"
