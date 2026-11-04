@@ -29,7 +29,7 @@ function getReducedMotionServerSnapshot() {
 }
 
 /**
- * Animated Typing Effect Headline (H1) for HeroSection.
+ * Animated Typing Effect Headline (H1) for HeroSection without cursor line.
  *
  * FEATURES:
  * - Sequential typewriter animation through all 3 lines
@@ -115,7 +115,6 @@ export function HeroTypewriterHeading({
   // Compute displayed text per segment
   // If not mounted yet (SSR) or prefers-reduced-motion is true, render full text
   const effectiveProgress = isMounted && !prefersReducedMotion ? progress : totalLength;
-  const showCursor = isMounted && !prefersReducedMotion;
 
   // 1. Line 1
   let displayPart1 = "";
@@ -144,11 +143,6 @@ export function HeroTypewriterHeading({
     displayLine3 = line3Text.slice(0, Math.min(line3Progress, len3Total));
   }
 
-  // Cursor position
-  const cursorOnLine1 = effectiveProgress <= len1Total;
-  const cursorOnLine2 = effectiveProgress > len1Total && effectiveProgress <= len1Total + len2Total;
-  const cursorOnLine3 = effectiveProgress > len1Total + len2Total;
-
   const fullHeadline = `${line1Part1} ${line1Accent1} ${line2Text} ${line3Text}`;
 
   return (
@@ -168,34 +162,18 @@ export function HeroTypewriterHeading({
           <span>{displayPart1}</span>
           {effectiveProgress > len1Part1 && <span> </span>}
           <span className="text-brand-action">{displayAccent1}</span>
-          {cursorOnLine1 && showCursor && <Cursor />}
         </span>
 
         {/* Line 2: Start Building */}
         <span className="block min-h-[1.14em] sm:whitespace-nowrap">
           <span>{displayLine2}</span>
-          {cursorOnLine2 && showCursor && <Cursor />}
         </span>
 
         {/* Line 3: Your Future. */}
         <span className="text-brand-action block min-h-[1.14em] sm:whitespace-nowrap">
           <span>{displayLine3}</span>
-          {cursorOnLine3 && showCursor && <Cursor />}
         </span>
       </span>
     </h1>
-  );
-}
-
-/**
- * Animated Orange Typing Cursor
- */
-function Cursor() {
-  return (
-    <span
-      className="bg-brand-action ml-1.5 inline-block w-[3px] rounded-xs align-middle animate-pulse"
-      style={{ height: "0.82em" }}
-      aria-hidden="true"
-    />
   );
 }

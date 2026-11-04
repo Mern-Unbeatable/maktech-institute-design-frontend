@@ -244,8 +244,8 @@ Before creating any component, agents must consult this catalog to match existin
 
 - Path: `src/features/home/components/HeroTypewriterHeading.tsx`
 - Type: feature
-- Purpose: Interactive client typewriter animation for the 3-line Hero headline with dual-accent colors and orange cursor.
-- LAYOUT SIGNATURE: Isolated client leaf component (`"use client"`) rendering an `h1` element (`font-manrope`, exact responsive font sizes, leading `1.14`/`1.15`). Sequentially types Line 1 (part 1 plain + part 2 `text-brand-action`), Line 2 (plain), and Line 3 (`text-brand-action`) with an animated pulsing brand-action orange cursor (`size-[0.82em] w-[3px] bg-brand-action`). Features a 3.2s reading pause, smooth backspacing deletion, and seamless loop. Includes `sr-only` full headline text for SEO/accessibility, `min-h-[1.14em]` on each line to prevent CLS, and respects `prefers-reduced-motion`.
+- Purpose: Interactive client typewriter animation for the 3-line Hero headline with dual-accent colors without cursor line.
+- LAYOUT SIGNATURE: Isolated client leaf component (`"use client"`) rendering an `h1` element (`font-manrope`, exact responsive font sizes, leading `1.14`/`1.15`). Sequentially types Line 1 (part 1 plain + part 2 `text-brand-action`), Line 2 (plain), and Line 3 (`text-brand-action`) cleanly without any cursor line bar. Features a 3.2s reading pause, smooth backspacing deletion, and seamless loop. Includes `sr-only` full headline text for SEO/accessibility, `min-h-[1.14em]` on each line to prevent CLS, and respects `prefers-reduced-motion`.
 - Props / variants:
   | Prop           | Type     | Default     | Description                                           |
   | :------------- | :------- | :---------- | :---------------------------------------------------- |
