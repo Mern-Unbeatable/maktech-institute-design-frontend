@@ -3,7 +3,7 @@
 import { Search } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useState, useTransition } from "react";
+import { useRef, useState, useTransition } from "react";
 
 import { Container, Section } from "@/components/common";
 import { usePathname, useRouter } from "@/i18n/navigation";
@@ -33,6 +33,7 @@ export function StoreHero({ initialQuery = "", className }: StoreHeroProps) {
   const [, startTransition] = useTransition();
 
   const [query, setQuery] = useState(initialQuery);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -52,6 +53,14 @@ export function StoreHero({ initialQuery = "", className }: StoreHeroProps) {
       const targetUrl = queryString ? `${pathname}?${queryString}` : pathname;
       router.push(targetUrl, { scroll: false });
     });
+  };
+
+  const handleFormClick = (e: React.MouseEvent<HTMLFormElement>) => {
+    // If the click is not directly on the submit button, focus the input field
+    const target = e.target as HTMLElement;
+    if (target.tagName !== "BUTTON" && !target.closest("button")) {
+      inputRef.current?.focus();
+    }
   };
 
   return (
@@ -97,31 +106,39 @@ export function StoreHero({ initialQuery = "", className }: StoreHeroProps) {
           </p>
         </div>
 
-        {/* Search Bar matching Figma dimensions */}
+        {/* Search Bar: Single-row horizontal pill matching Figma on ALL screen sizes */}
         <div className="mt-7 sm:mt-8 w-full max-w-[730px]">
           <form
             onSubmit={handleSearchSubmit}
+            onClick={handleFormClick}
             role="search"
-            className="flex flex-col sm:flex-row items-stretch sm:items-center min-h-[64px] sm:min-h-[68px] rounded-[14px] bg-white p-2 sm:py-2 sm:pl-5 sm:pr-2 shadow-[0px_18px_50px_rgba(0,0,0,0.25)] gap-3"
+            className="flex items-center w-full min-h-[50px] sm:min-h-[68px] rounded-[14px] bg-white p-1.5 sm:py-2 sm:pl-5 sm:pr-2 shadow-[0px_18px_50px_rgba(0,0,0,0.25)] gap-2 sm:gap-3 cursor-text"
           >
-            <div className="flex flex-1 items-center gap-3 px-2 sm:px-0">
+            {/* Search Icon */}
+            <div className="flex items-center justify-center pl-2 sm:pl-0 shrink-0">
               <Search
-                className="size-5 text-[#777777] shrink-0"
+                className="size-4 sm:size-5 text-[#777777]"
                 aria-hidden="true"
               />
+            </div>
+
+            {/* Input Field: fills all available horizontal space, clicks focus effortlessly */}
+            <div className="flex flex-1 min-w-0 items-center">
               <input
+                ref={inputRef}
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={t("searchPlaceholder")}
-                className="w-full bg-transparent font-plus-jakarta-sans text-sm text-neutral-900 placeholder:text-neutral-500/60 focus:outline-none"
+                className="w-full bg-transparent py-2 px-1 font-plus-jakarta-sans text-xs sm:text-[14px] text-neutral-900 placeholder:text-neutral-500/60 focus:outline-none truncate"
                 aria-label={t("searchPlaceholder")}
               />
             </div>
 
+            {/* Submit Button on the right */}
             <button
               type="submit"
-              className="flex min-h-[48px] sm:min-h-[51px] items-center justify-center rounded-[11px] bg-[#FD640F] px-5 sm:px-6 font-plus-jakarta-sans text-sm sm:text-base font-semibold text-white shadow-[0px_8px_22px_rgba(253,100,15,0.20)] hover:bg-[#e05609] active:scale-95 transition-all cursor-pointer shrink-0"
+              className="flex min-h-[40px] sm:min-h-[51px] items-center justify-center rounded-[10px] sm:rounded-[11px] bg-[#FD640F] px-3.5 sm:px-6 font-plus-jakarta-sans text-xs sm:text-base font-semibold text-white shadow-[0px_8px_22px_rgba(253,100,15,0.20)] hover:bg-[#e05609] active:scale-95 transition-all cursor-pointer shrink-0 whitespace-nowrap"
             >
               {t("searchButton")}
             </button>
