@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, FileDown, FolderGit2, PlayCircle } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
@@ -125,6 +125,17 @@ export function CourseModulesAccordion({
         {modules.map((mod, idx) => {
           const isOpen = openIndex === idx;
 
+          // Resolve topics with fallback to default modules if not provided
+          const fallbackTopics =
+            DEFAULT_MODULES.find((m) => m.number === mod.number)?.topics ?? [
+              `Core principles & advanced frameworks in ${mod.title}`,
+              `Hands-on practical walkthrough & live implementation`,
+              `AI prompt engineering & workflow automation tools`,
+              `Real-world client project execution & checklist audit`,
+            ];
+          const displayTopics =
+            mod.topics && mod.topics.length > 0 ? mod.topics : fallbackTopics;
+
           return (
             <div
               key={mod.number}
@@ -169,16 +180,47 @@ export function CourseModulesAccordion({
               </button>
 
               {/* Accordion Expandable Topics */}
-              {isOpen && mod.topics && mod.topics.length > 0 && (
-                <div className="border-t border-neutral-300/60 bg-white/40 px-5 sm:px-6 py-4 animate-fade-in">
-                  <ul className="flex flex-col gap-2 text-xs sm:text-sm text-neutral-700">
-                    {mod.topics.map((topic, topicIdx) => (
-                      <li key={topicIdx} className="flex items-start gap-2">
-                        <span className="text-brand-action font-bold">•</span>
-                        <span>{topic}</span>
-                      </li>
-                    ))}
-                  </ul>
+              {isOpen && (
+                <div className="border-t border-neutral-300/60 bg-white/50 px-4 sm:px-6 py-4 animate-fade-in">
+                  <div className="flex flex-col gap-2">
+                    {displayTopics.map((topic, topicIdx) => {
+                      const isProject = topic.toLowerCase().includes("project");
+                      return (
+                        <div
+                          key={topicIdx}
+                          className="flex items-center justify-between gap-3 rounded-[8px] bg-white/80 px-3.5 py-2.5 text-xs sm:text-sm text-neutral-800 border border-neutral-200/60 shadow-xs"
+                        >
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            {isProject ? (
+                              <FolderGit2 className="size-4 text-[#FD640F] shrink-0" />
+                            ) : (
+                              <PlayCircle className="size-4 text-neutral-500 shrink-0" />
+                            )}
+                            <span className="font-medium text-neutral-800 truncate">
+                              {topic}
+                            </span>
+                          </div>
+                          {isProject && (
+                            <span className="rounded-full bg-[#FD640F]/10 px-2 py-0.5 text-[10px] font-bold text-[#FD640F] shrink-0">
+                              Project
+                            </span>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  {/* Summary Bar */}
+                  <div className="mt-3.5 flex flex-wrap items-center justify-between border-t border-neutral-200/80 pt-3 text-[11px] font-semibold text-neutral-500">
+                    <div className="flex items-center gap-1.5">
+                      <FolderGit2 className="size-3.5 text-[#FD640F]" />
+                      <span>{mod.projectsCount} Hands-on Projects</span>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <FileDown className="size-3.5 text-neutral-600" />
+                      <span>{mod.resourcesCount} Downloadable Resources</span>
+                    </div>
+                  </div>
                 </div>
               )}
             </div>

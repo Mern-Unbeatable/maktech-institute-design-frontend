@@ -1,3 +1,9 @@
+export interface CourseLessonDto {
+  title: string;
+  duration?: string;
+  type?: "live" | "video" | "project";
+}
+
 export interface CourseModuleDto {
   number: string;
   title: string;
@@ -5,6 +11,7 @@ export interface CourseModuleDto {
   projectsCount: number;
   resourcesCount: number;
   topics?: string[];
+  lessons?: CourseLessonDto[];
 }
 
 export interface CourseInstructorDto {
