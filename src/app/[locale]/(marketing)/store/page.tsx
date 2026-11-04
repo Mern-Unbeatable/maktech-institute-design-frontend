@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
-import { Container, Section } from "@/components/common";
+import { Container, Pagination, Section } from "@/components/common";
 import { BreadcrumbJsonLd } from "@/components/seo";
 import { env } from "@/config/env";
 import {
   EBookCard,
   StoreFilterSidebar,
   StoreHero,
-  StorePagination,
 } from "@/features/products";
 import { container } from "@/lib/container";
 import { buildMetadata } from "@/lib/seo";
@@ -156,13 +155,10 @@ export default async function StorePage({ params, searchParams }: StorePageProps
             {/* Bottom Pagination */}
             {response.meta.totalPages > 1 && (
               <div className="mt-10 sm:mt-12 lg:mt-14">
-                <StorePagination
+                <Pagination
                   page={response.meta.page}
                   totalPages={response.meta.totalPages}
-                  currentCategory={resolvedCategory}
-                  currentMinPrice={resolvedMinPrice}
-                  currentMaxPrice={resolvedMaxPrice}
-                  currentQuery={resolvedQ}
+                  scrollToId="store-catalog-top"
                 />
               </div>
             )}
@@ -172,3 +168,4 @@ export default async function StorePage({ params, searchParams }: StorePageProps
     </>
   );
 }
+

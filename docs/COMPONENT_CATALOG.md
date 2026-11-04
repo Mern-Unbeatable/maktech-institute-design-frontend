@@ -947,25 +947,24 @@ Before creating any component, agents must consult this catalog to match existin
   ```
 - Used in: `src/app/[locale]/(marketing)/store/page.tsx`
 
-### StorePagination
+### Pagination
 
-- Path: `src/features/products/components/StorePagination.tsx`
-- Type: feature
-- Purpose: Accessible bottom pagination bar for the E-Book Store page matching Figma specification.
-- LAYOUT SIGNATURE: Centered pagination bar (`flex items-center justify-center gap-1.5 sm:gap-2`) with `« < 1 2 3 ... 10 > »` navigation items in rounded-[8px] boxes (`bg-white border-neutral-200/90 text-neutral-800` for inactive, solid `#FD640F` for active page). Automatically preserves search, category, and price range parameters across page changes.
+- Path: `src/components/common/Pagination.tsx`
+- Type: common
+- Purpose: Universal high-fidelity pagination component matching Figma specification across Courses, Store, and other catalog pages.
+- LAYOUT SIGNATURE: Centered pagination bar (`flex items-center justify-center gap-1.5 sm:gap-2`) with navigation items in rounded-[8px] boxes (`bg-white border-neutral-200/90 text-neutral-800` for inactive, solid `#FD640F` for active page). Automatically preserves all active URL query parameters (filters, search, etc.) across page changes, and supports smooth scrolling to target element.
 - Props / variants:
-  | Prop              | Type     | Default     | Description                    |
-  | :---------------- | :------- | :---------- | :----------------------------- |
-  | `page`            | `number` | required    | Active page number             |
-  | `totalPages`      | `number` | required    | Total page count               |
-  | `currentCategory` | `string` | `undefined` | Active category parameter      |
-  | `currentMinPrice` | `string` | `undefined` | Active minPrice parameter      |
-  | `currentMaxPrice` | `string` | `undefined` | Active maxPrice parameter      |
-  | `currentQuery`    | `string` | `undefined` | Active query parameter         |
-  | `className`       | `string` | `undefined` | Custom outer styling overrides |
+  | Prop           | Type     | Default     | Description                                           |
+  | :------------- | :------- | :---------- | :---------------------------------------------------- |
+  | `page`         | `number` | required    | Active page number                                    |
+  | `totalPages`   | `number` | required    | Total page count                                      |
+  | `baseUrl`      | `string` | `undefined` | Custom pathname to navigate to (defaults to pathname) |
+  | `scrollToId`   | `string` | `undefined` | DOM ID to smoothly scroll into view on page change   |
+  | `onPageChange` | `fn`     | `undefined` | Optional page change callback                         |
+  | `className`    | `string` | `undefined` | Custom outer styling overrides                        |
 - Slots / composition: First/Last/Prev/Next chevrons, page number pills, ellipsis markers.
 - Example usage:
   ```tsx
-  <StorePagination page={1} totalPages={4} currentCategory="Digital Marketing" />
+  <Pagination page={1} totalPages={10} scrollToId="store-catalog-top" />
   ```
-- Used in: `src/app/[locale]/(marketing)/store/page.tsx`
+- Used in: `src/app/[locale]/(marketing)/courses/page.tsx`, `src/app/[locale]/(marketing)/store/page.tsx`

@@ -9,7 +9,15 @@
     "notFoundTitle": "404 - Page Not Found",
     "notFoundMessage": "The page you requested could not be found.",
     "backToHome": "Return to Home",
-    "viewDetails": "View Details"
+    "viewDetails": "View Details",
+    "pagination": {
+      "firstPage": "First page",
+      "previousPage": "Previous page",
+      "nextPage": "Next page",
+      "lastPage": "Last page",
+      "pageNumber": "Page {page}",
+      "ariaLabel": "Pagination navigation"
+    }
   },
   "navigation": {
     "home": "Home",

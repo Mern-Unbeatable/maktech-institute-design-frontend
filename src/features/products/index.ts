@@ -3,7 +3,6 @@ export * from "./components/ProductCard";
 export * from "./components/ProductList";
 export * from "./components/StoreFilterSidebar";
 export * from "./components/StoreHero";
-export * from "./components/StorePagination";
 export * from "./repositories/IProductRepository";
 export * from "./repositories/ProductApiRepository";
 export * from "./repositories/ProductMockRepository";

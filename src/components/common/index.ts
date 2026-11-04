@@ -4,6 +4,7 @@ export * from "./CourseGridSection";
 export * from "./Image";
 export * from "./LanguageSwitcher";
 export * from "./Link";
+export * from "./Pagination";
 export * from "./ProductCard";
 export * from "./Section";
 export * from "./SingleVideoPlayer";

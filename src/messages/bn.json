@@ -9,7 +9,15 @@
     "notFoundTitle": "৪০৪ - পৃষ্ঠাটি পাওয়া যায়নি",
     "notFoundMessage": "আপনার অনুরোধ করা পৃষ্ঠাটি খুঁজে পাওয়া যায়নি।",
     "backToHome": "হোমে ফিরে যান",
-    "viewDetails": "বিস্তারিত দেখুন"
+    "viewDetails": "বিস্তারিত দেখুন",
+    "pagination": {
+      "firstPage": "প্রথম পৃষ্ঠা",
+      "previousPage": "পূর্ববর্তী পৃষ্ঠা",
+      "nextPage": "পরবর্তী পৃষ্ঠা",
+      "lastPage": "শেষ পৃষ্ঠা",
+      "pageNumber": "পৃষ্ঠা {page}",
+      "ariaLabel": "পেজিনেশন নেভিগেশন"
+    }
   },
   "navigation": {
     "home": "হোম",

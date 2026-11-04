@@ -362,7 +362,7 @@ export function StoreFilterSidebar({
       {/* Desktop Sticky Filters Sidebar */}
       <aside
         className={cn(
-          "hidden lg:block w-60 xl:w-64 shrink-0 sticky top-28 self-start max-h-[calc(100vh-100px)] overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden transition-opacity font-plus-jakarta-sans",
+          "hidden lg:block w-60 xl:w-64 shrink-0 sticky top-36 self-start max-h-[calc(100vh-100px)] overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden transition-opacity font-plus-jakarta-sans",
           isPending && "opacity-70",
         )}
         aria-label="Book Filters"
