@@ -572,18 +572,28 @@ Before creating any component, agents must consult this catalog to match existin
 
 - Path: `src/features/courses/components/CoursesFilterSidebar.tsx`
 - Type: feature
-- Purpose: Left sidebar filter panel for the Courses catalog page supporting Course Type and Course Category selection.
-- LAYOUT SIGNATURE: Fixed-width sticky vertical sidebar (`w-64 xl:w-72 sticky top-24 self-start`) on desktop composed of 2 separate rounded cards (`bg-[#F2F0ED] rounded-[16px] p-5 sm:p-6 gap-4`): Card 1 (Course Type: All Type, Online Course, Offline Course, Recorded Course, Free Course) and Card 2 (Course Category: All Category, Digital Marketing, Web Development, Mobile App Development, Networking & IT Support, AI & Data Science, AI & Automation, Graphics Design, Cyber Security) with Figma custom branded radio buttons (active: 20px circle with 2px orange `#FD640F` border and solid orange dot; inactive: 20px circle with crisp 2px dark `#151515` border). On mobile and tablet (<1024px), collapses into a responsive trigger bar with filter count badge and full slide-over drawer modal.
+- Purpose: Left sidebar filter panel and catalog shell for the Courses catalog page supporting Course Type and Course Category selection.
+- LAYOUT SIGNATURE: 2-column catalog wrapper (`flex flex-col lg:flex-row lg:items-start lg:gap-10 xl:gap-12`): Left side is a fixed-width sticky vertical sidebar (`w-64 xl:w-72 sticky top-32 self-start`) on desktop composed of 2 separate rounded cards (`bg-[#F2F0ED] rounded-[16px] p-5 sm:p-6 gap-4`): Card 1 (Course Type: All Type, Online Course, Offline Course, Recorded Course, Free Course) and Card 2 (Course Category: All Category, Digital Marketing, Web Development, Mobile App Development, Networking & IT Support, AI & Data Science, AI & Automation, Graphics Design, Cyber Security) with Figma custom branded radio buttons (active: 20px circle with 2px orange `#FD640F` border and solid orange dot; inactive: 20px circle with crisp 2px dark `#151515` border). On mobile and tablet (<1024px), features a header-aligned filter trigger button on the right side of the page title and count, sliding out a smooth 300ms animated off-canvas drawer with backdrop fade, body scroll locking, and Escape key listener.
 - Props / variants:
-  | Prop              | Type     | Default   | Description                           |
-  | :---------------- | :------- | :-------- | :------------------------------------ |
-  | `currentType`     | `string` | `"all"`   | Currently selected course type filter |
-  | `currentCategory` | `string` | `"all"`   | Currently selected category filter    |
-  | `className`       | `string` | `undefined` | Custom outer styling overrides      |
-- Slots / composition: Radio buttons, drawer modal, reset filter action.
+  | Prop                 | Type              | Default     | Description                                           |
+  | :------------------- | :---------------- | :---------- | :---------------------------------------------------- |
+  | `currentType`        | `string`          | `"all"`     | Currently selected course type filter                 |
+  | `currentCategory`    | `string`          | `"all"`     | Currently selected category filter                    |
+  | `title`              | `string`          | `undefined` | Catalog heading title (e.g. "All courses")            |
+  | `availableCountText` | `string`          | `undefined` | Dynamic courses count subtitle (e.g. "33 Courses...") |
+  | `children`           | `React.ReactNode` | `undefined` | Catalog body: product grid and pagination             |
+  | `className`          | `string`          | `undefined` | Custom outer styling overrides                        |
+- Slots / composition: Radio buttons, responsive header trigger, smooth slide-in drawer modal, reset filter action.
 - Example usage:
   ```tsx
-  <CoursesFilterSidebar currentType="online" currentCategory="web-development" />
+  <CoursesFilterSidebar
+    currentType="online"
+    currentCategory="web-development"
+    title="All courses"
+    availableCountText="33 Courses Available"
+  >
+    <ProductGrid />
+  </CoursesFilterSidebar>
   ```
 - Used in: `src/app/[locale]/(marketing)/courses/page.tsx`
 

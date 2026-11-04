@@ -94,7 +94,7 @@ export default async function CourseDetailsPage({ params }: CourseDetailsPagePro
   ];
 
   return (
-    <Section as="main" className="bg-[#FAF5EE] py-6 sm:py-10 lg:py-12 min-h-screen">
+    <Section as="main" className="bg-[#FAF8F5] py-6 sm:py-10 lg:py-12 min-h-screen">
       <BreadcrumbJsonLd items={breadcrumbs} />
       <Container>
         {/* 1. Course Details Hero Section */}

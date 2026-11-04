@@ -85,75 +85,61 @@ export default async function CoursesPage({ params, searchParams }: CoursesPageP
     >
       <BreadcrumbJsonLd items={breadcrumbs} />
       <Container>
-        <div className="flex flex-col lg:flex-row lg:items-start lg:gap-10 xl:gap-12">
-          {/* Left Column: Filter Sidebar */}
-          <CoursesFilterSidebar
-            currentType={resolvedType}
-            currentCategory={resolvedCategory}
-          />
-
-          {/* Right Column: Catalog Heading, Cards Grid & Pagination */}
-          <div className="flex-1 min-w-0">
-            {/* Header: Title & Available Count */}
-            <header className="mb-6 sm:mb-8">
-              <h1 className="font-manrope text-2xl sm:text-3xl lg:text-[32px] font-bold text-neutral-900 leading-tight">
-                {t("title")}
-              </h1>
-              <p className="mt-1 font-plus-jakarta-sans text-sm font-normal text-neutral-500">
-                {t("availableCount", { count: result.total })}
-              </p>
-            </header>
-
-            {/* Courses Grid */}
-            {result.courses.length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
-                {result.courses.map((course) => (
-                  <ProductCard
-                    key={course.id}
-                    id={course.id}
-                    title={course.title}
-                    description={course.description ?? ""}
-                    thumbnail={course.thumbnail}
-                    href={course.href}
-                    variant={course.variant ?? "live"}
-                    badges={
-                      course.badges ??
-                      (course.badgeLive && course.badgeType
-                        ? [course.badgeLive, course.badgeType]
-                        : undefined)
-                    }
-                    startDate={course.startDate}
-                    availableSeats={course.seatsAvailable}
-                    totalSeats={course.totalSeats ?? 20}
-                    price={course.price}
-                    originalPrice={course.originalPrice}
-                    discountText={course.discountText}
-                    offerDeadlineText={course.offerDeadlineText}
-                  />
-                ))}
-              </div>
-            ) : (
-              /* Empty State */
-              <div className="flex flex-col items-center justify-center rounded-[16px] border border-dashed border-neutral-300 bg-white/60 p-12 text-center">
-                <p className="text-base font-medium text-neutral-600">
-                  {t("noCoursesFound")}
-                </p>
-              </div>
-            )}
-
-            {/* Bottom Pagination */}
-            {result.totalPages > 1 && (
-              <div className="mt-10 sm:mt-12 lg:mt-14">
-                <CoursesPagination
-                  page={result.page}
-                  totalPages={result.totalPages}
-                  currentType={resolvedType}
-                  currentCategory={resolvedCategory}
+        <CoursesFilterSidebar
+          currentType={resolvedType}
+          currentCategory={resolvedCategory}
+          title={t("title")}
+          availableCountText={t("availableCount", { count: result.total })}
+        >
+          {/* Courses Grid */}
+          {result.courses.length > 0 ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+              {result.courses.map((course) => (
+                <ProductCard
+                  key={course.id}
+                  id={course.id}
+                  title={course.title}
+                  description={course.description ?? ""}
+                  thumbnail={course.thumbnail}
+                  href={course.href}
+                  variant={course.variant ?? "live"}
+                  badges={
+                    course.badges ??
+                    (course.badgeLive && course.badgeType
+                      ? [course.badgeLive, course.badgeType]
+                      : undefined)
+                  }
+                  startDate={course.startDate}
+                  availableSeats={course.seatsAvailable}
+                  totalSeats={course.totalSeats ?? 20}
+                  price={course.price}
+                  originalPrice={course.originalPrice}
+                  discountText={course.discountText}
+                  offerDeadlineText={course.offerDeadlineText}
                 />
-              </div>
-            )}
-          </div>
-        </div>
+              ))}
+            </div>
+          ) : (
+            /* Empty State */
+            <div className="flex flex-col items-center justify-center rounded-[16px] border border-dashed border-neutral-300 bg-white/60 p-12 text-center">
+              <p className="text-base font-medium text-neutral-600">
+                {t("noCoursesFound")}
+              </p>
+            </div>
+          )}
+
+          {/* Bottom Pagination */}
+          {result.totalPages > 1 && (
+            <div className="mt-10 sm:mt-12 lg:mt-14">
+              <CoursesPagination
+                page={result.page}
+                totalPages={result.totalPages}
+                currentType={resolvedType}
+                currentCategory={resolvedCategory}
+              />
+            </div>
+          )}
+        </CoursesFilterSidebar>
       </Container>
     </Section>
   );

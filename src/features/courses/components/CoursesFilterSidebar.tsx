@@ -1,9 +1,9 @@
 "use client";
 
-import { Filter, SlidersHorizontal, X } from "lucide-react";
+import { SlidersHorizontal, X } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils/cn";
@@ -11,6 +11,9 @@ import { cn } from "@/lib/utils/cn";
 export interface CoursesFilterSidebarProps {
   currentType?: string;
   currentCategory?: string;
+  title?: string;
+  availableCountText?: string;
+  children?: React.ReactNode;
   className?: string;
 }
 
@@ -40,12 +43,15 @@ const CATEGORY_OPTIONS = [
  * - Card 1: Course Type (All Type, Online Course, Offline Course, Recorded Course, Free Course)
  * - Card 2: Course Category (All Category, Digital Marketing, Web Development, etc.)
  * - Exact Figma radio buttons: active orange dot with orange ring, inactive solid dark #151515 ring
- * - Sticky on desktop (sticky top-24 self-start)
- * - Mobile responsive drawer toggle
+ * - Sticky on desktop (sticky top-32 self-start)
+ * - Mobile/Tablet responsive header trigger & smooth slide-in drawer
  */
 export function CoursesFilterSidebar({
   currentType = "all",
   currentCategory = "all",
+  title,
+  availableCountText,
+  children,
   className,
 }: CoursesFilterSidebarProps) {
   const t = useTranslations("coursesPage");
@@ -64,6 +70,26 @@ export function CoursesFilterSidebar({
   // Count active non-default filters
   const activeFilterCount =
     (activeType !== "all" ? 1 : 0) + (activeCategory !== "all" ? 1 : 0);
+
+  // Lock body scroll and close on Escape key when drawer is open
+  useEffect(() => {
+    if (isMobileOpen) {
+      const originalOverflow = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+
+      const handleKeyDown = (e: KeyboardEvent) => {
+        if (e.key === "Escape") {
+          setIsMobileOpen(false);
+        }
+      };
+
+      document.addEventListener("keydown", handleKeyDown);
+      return () => {
+        document.body.style.overflow = originalOverflow;
+        document.removeEventListener("keydown", handleKeyDown);
+      };
+    }
+  }, [isMobileOpen]);
 
   const handleFilterChange = (filterName: "type" | "category", value: string) => {
     const params = new URLSearchParams(searchParams.toString());
@@ -192,6 +218,155 @@ export function CoursesFilterSidebar({
     </div>
   );
 
+  const mobileDrawer = (
+    <div
+      className={cn(
+        "fixed inset-0 z-50 flex lg:hidden font-plus-jakarta-sans",
+        isMobileOpen ? "pointer-events-auto visible" : "pointer-events-none invisible",
+      )}
+      style={{
+        transition: isMobileOpen
+          ? "visibility 0s linear 0s"
+          : "visibility 0s linear 300ms",
+      }}
+      aria-hidden={!isMobileOpen}
+    >
+      {/* Backdrop with fade transition */}
+      <div
+        onClick={() => setIsMobileOpen(false)}
+        aria-hidden="true"
+        className={cn(
+          "fixed inset-0 bg-black/50 backdrop-blur-xs transition-opacity duration-300 ease-in-out",
+          isMobileOpen ? "opacity-100" : "opacity-0",
+        )}
+      />
+
+      {/* Sliding Drawer Panel with smooth translateX transition */}
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={t("filterButton")}
+        className={cn(
+          "relative ml-auto flex h-full w-[85%] max-w-[340px] flex-col justify-between bg-white p-5 sm:p-6 shadow-2xl overflow-y-auto transition-transform duration-300 ease-out font-plus-jakarta-sans",
+          isMobileOpen ? "translate-x-0" : "translate-x-full",
+        )}
+      >
+        <div>
+          {/* Drawer Header */}
+          <div className="flex items-center justify-between border-b border-neutral-200/80 pb-4 mb-5">
+            <div className="flex items-center gap-2.5">
+              <div className="flex size-8 items-center justify-center rounded-lg bg-brand-action/10 text-brand-action">
+                <SlidersHorizontal className="size-4" aria-hidden="true" />
+              </div>
+              <div>
+                <h2 className="font-plus-jakarta-sans text-base font-bold text-neutral-900 leading-tight">
+                  {t("filterButton")}
+                </h2>
+                {activeFilterCount > 0 && (
+                  <p className="text-xs text-neutral-500 font-medium">
+                    {activeFilterCount} {t("activeFilters").toLowerCase()}
+                  </p>
+                )}
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setIsMobileOpen(false)}
+              aria-label={t("closeFilters")}
+              className="flex size-8 items-center justify-center rounded-full bg-neutral-100 text-neutral-600 hover:bg-neutral-200 hover:text-neutral-900 transition-colors cursor-pointer"
+            >
+              <X className="size-4" aria-hidden="true" />
+            </button>
+          </div>
+
+          {/* Filter Cards */}
+          {renderFilterContent()}
+        </div>
+
+        {/* Drawer Footer Actions */}
+        <div className="mt-8 border-t border-neutral-200/80 pt-4 flex items-center gap-3">
+          {activeFilterCount > 0 && (
+            <button
+              type="button"
+              onClick={handleResetFilters}
+              className="flex-1 rounded-[10px] border border-neutral-200 py-2.5 text-xs font-semibold text-neutral-700 hover:bg-neutral-100 transition-colors cursor-pointer font-plus-jakarta-sans text-center"
+            >
+              {t("resetFilters")}
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => setIsMobileOpen(false)}
+            className="flex-1 rounded-[10px] bg-neutral-900 py-2.5 text-xs font-semibold text-white hover:bg-brand-action transition-colors cursor-pointer font-plus-jakarta-sans text-center"
+          >
+            {t("closeFilters")}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+
+  // If children are passed, compose both columns and responsive header trigger inside
+  if (children) {
+    return (
+      <div className={cn("flex flex-col lg:flex-row lg:items-start lg:gap-10 xl:gap-12", className)}>
+        {/* Desktop Sticky Sidebar (Hidden on <lg) */}
+        <aside
+          className={cn(
+            "hidden lg:block w-64 xl:w-72 shrink-0 sticky top-32 self-start max-h-[calc(100vh-100px)] overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden transition-opacity font-plus-jakarta-sans",
+            isPending && "opacity-70",
+          )}
+          aria-label="Course Filters"
+        >
+          {renderFilterContent()}
+        </aside>
+
+        {/* Right Main Content Area */}
+        <div className="flex-1 min-w-0">
+          {/* Header Row: Title & Count on left, Filter Button on right for <lg */}
+          {(title || availableCountText) && (
+            <header className="mb-6 sm:mb-8 flex items-center justify-between gap-4">
+              <div>
+                {title && (
+                  <h1 className="font-manrope text-2xl sm:text-3xl lg:text-[32px] font-bold text-neutral-900 leading-tight">
+                    {title}
+                  </h1>
+                )}
+                {availableCountText && (
+                  <p className="mt-1 font-plus-jakarta-sans text-sm font-normal text-neutral-500">
+                    {availableCountText}
+                  </p>
+                )}
+              </div>
+
+              {/* Mobile / Tablet Filter Button (Visible on <lg) */}
+              <button
+                type="button"
+                onClick={() => setIsMobileOpen(true)}
+                aria-label={t("filterButton")}
+                className="flex lg:hidden items-center gap-2 rounded-xl border border-neutral-200 bg-white px-3 sm:px-3.5 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold text-neutral-800 shadow-xs hover:bg-neutral-50 hover:border-neutral-300 active:scale-95 transition-all cursor-pointer font-plus-jakarta-sans shrink-0"
+              >
+                <SlidersHorizontal className="size-4 text-brand-action" aria-hidden="true" />
+                <span>{t("filterButton")}</span>
+                {activeFilterCount > 0 && (
+                  <span className="flex size-5 items-center justify-center rounded-full bg-brand-action text-[11px] font-bold text-white leading-none">
+                    {activeFilterCount}
+                  </span>
+                )}
+              </button>
+            </header>
+          )}
+
+          {children}
+        </div>
+
+        {/* Mobile / Tablet Smooth Drawer */}
+        {mobileDrawer}
+      </div>
+    );
+  }
+
+  // Standalone fallback when children are not provided
   return (
     <>
       {/* Desktop Sticky Sidebar (Hidden on <lg) */}
@@ -206,7 +381,7 @@ export function CoursesFilterSidebar({
         {renderFilterContent()}
       </aside>
 
-      {/* Mobile / Tablet Filter Toggle Trigger Bar (Visible on <lg) */}
+      {/* Standalone Mobile / Tablet Trigger */}
       <div className="flex items-center justify-between lg:hidden mb-6 py-2 px-3 rounded-lg border border-neutral-200 bg-white shadow-xs font-plus-jakarta-sans">
         <button
           type="button"
@@ -233,54 +408,8 @@ export function CoursesFilterSidebar({
         )}
       </div>
 
-      {/* Mobile Drawer Backdrop and Off-Canvas Modal */}
-      {isMobileOpen && (
-        <div className="fixed inset-0 z-50 flex lg:hidden font-plus-jakarta-sans">
-          <div
-            onClick={() => setIsMobileOpen(false)}
-            aria-hidden="true"
-            className="fixed inset-0 bg-black/50 backdrop-blur-xs transition-opacity animate-fade-in"
-          />
-
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label={t("filterButton")}
-            className="relative ml-auto flex h-full w-[85%] max-w-[320px] flex-col justify-between bg-white p-6 shadow-2xl overflow-y-auto font-plus-jakarta-sans"
-          >
-            <div>
-              <div className="flex items-center justify-between border-b border-neutral-200 pb-4 mb-6">
-                <div className="flex items-center gap-2">
-                  <Filter className="size-5 text-brand-action" aria-hidden="true" />
-                  <h2 className="font-plus-jakarta-sans text-base font-bold text-neutral-900">
-                    {t("filterButton")}
-                  </h2>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setIsMobileOpen(false)}
-                  aria-label={t("closeFilters")}
-                  className="flex size-8 items-center justify-center rounded-full bg-neutral-100 text-neutral-600 hover:bg-neutral-200 cursor-pointer"
-                >
-                  <X className="size-4" aria-hidden="true" />
-                </button>
-              </div>
-
-              {renderFilterContent()}
-            </div>
-
-            <div className="mt-8 border-t border-neutral-200 pt-4">
-              <button
-                type="button"
-                onClick={() => setIsMobileOpen(false)}
-                className="w-full rounded-[10px] bg-neutral-900 py-3 text-sm font-semibold text-white hover:bg-brand-action transition-colors cursor-pointer font-plus-jakarta-sans"
-              >
-                {t("closeFilters")}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      {/* Mobile Drawer */}
+      {mobileDrawer}
     </>
   );
 }
