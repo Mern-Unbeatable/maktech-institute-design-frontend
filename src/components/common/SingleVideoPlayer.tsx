@@ -1,6 +1,7 @@
 "use client";
 
 import { Play } from "lucide-react";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useRef, useState } from "react";
 
@@ -21,7 +22,7 @@ export interface SingleVideoPlayerProps {
  *
  * FIDELITY & BEHAVIOR:
  * - Rounded corners: rounded-[16px] sm:rounded-[20px] lg:rounded-[24px]
- * - Full-bleed poster image from Figma
+ * - Full-bleed poster image from Figma covering 100% edge-to-edge
  * - Prominent, accessible centered Play button overlay
  * - HTML5 video playback with native controls activated on play
  */
@@ -83,7 +84,6 @@ export function SingleVideoPlayer({
       <video
         ref={videoRef}
         src={videoSrc}
-        poster={posterSrc}
         autoPlay={autoPlay}
         loop={loop}
         muted={muted}
@@ -93,15 +93,29 @@ export function SingleVideoPlayer({
         onPlay={handlePlay}
         onPause={handlePause}
         onEnded={handleEnded}
-        className="h-full w-full object-cover"
+        className="size-full object-cover"
         aria-label={t("videoAriaLabel")}
       />
+
+      {/* Full-bleed Edge-to-Edge Poster Image Covering 100% of the player container */}
+      {!isPlaying && posterSrc && (
+        <div className="pointer-events-none absolute inset-0 z-10 size-full">
+          <Image
+            src={posterSrc}
+            alt={t("videoAriaLabel")}
+            fill
+            sizes="(max-width: 1280px) 100vw, 1200px"
+            className="size-full object-cover"
+            priority
+          />
+        </div>
+      )}
 
       {/* Prominent Play Button Overlay (visible when paused / idle) */}
       {!isPlaying && (
         <div
           onClick={handleTogglePlay}
-          className="absolute inset-0 flex cursor-pointer items-center justify-center bg-black/10 transition-colors hover:bg-black/20"
+          className="absolute inset-0 z-20 flex cursor-pointer items-center justify-center bg-black/15 transition-colors hover:bg-black/25"
         >
           <button
             type="button"
