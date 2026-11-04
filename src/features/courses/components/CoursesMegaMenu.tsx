@@ -245,7 +245,7 @@ export function CoursesMegaMenu({ data, className, onItemClick }: CoursesMegaMen
         {/* Bottom Right: Free Courses button (Turns Orange on hover) */}
         <div className="flex justify-end pt-3">
           <Link
-            href="/courses?free=true"
+            href="/courses?type=free"
             onClick={onItemClick}
             className="group hover:bg-brand-action focus-visible:ring-brand-action inline-flex items-center gap-2 rounded-[8px] bg-neutral-900 px-5 py-2.5 text-xs font-semibold text-white transition-colors duration-200 focus-visible:ring-2 focus-visible:outline-none sm:text-sm"
           >

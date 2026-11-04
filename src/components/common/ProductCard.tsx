@@ -1,7 +1,10 @@
+"use client";
+
 import { ArrowRight, Award, Calendar, PlayCircle, Zap } from "lucide-react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 
+import { useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils/cn";
 
 export type ProductCardVariant = "live" | "recorded" | "free" | "enrolled";
@@ -61,6 +64,7 @@ export function ProductCard({
   description,
   thumbnail,
   thumbnailAlt,
+  href,
   onClick,
   variant = "live",
   badges,
@@ -82,6 +86,8 @@ export function ProductCard({
   className,
 }: ProductCardProps) {
   const t = useTranslations("productCard");
+
+  const router = useRouter();
 
   // Determine badges list if not explicitly provided
   const resolvedBadges =
@@ -122,13 +128,25 @@ export function ProductCard({
   // SPA client-safe click handler
   const handleCtaClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
+    e.stopPropagation();
     if (onClick) {
       onClick();
+    } else if (href) {
+      router.push(href);
+    }
+  };
+
+  const handleCardClick = () => {
+    if (onClick) {
+      onClick();
+    } else if (href) {
+      router.push(href);
     }
   };
 
   return (
     <article
+      onClick={handleCardClick}
       className={cn(
         "group relative flex w-full cursor-pointer flex-col justify-between overflow-hidden rounded-[12px] bg-[#F8F1E8]",
         "border border-neutral-300/40 shadow-xs",

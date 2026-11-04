@@ -97,19 +97,26 @@ export function Navbar({ className, megaMenuData }: NavbarProps) {
       {/* "All Courses" Trigger with hover & click full-width mega menu */}
       <div
         ref={triggerRef}
-        className="flex items-center"
+        className="flex items-center gap-1"
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
       >
+        <Link
+          href="/courses"
+          onClick={() => setIsOpen(false)}
+          className="font-manrope hover:text-brand-primary focus-visible:ring-brand-action flex cursor-pointer items-center py-1 text-base font-medium text-neutral-900 transition-colors focus-visible:ring-2 focus-visible:outline-none"
+        >
+          {t("allCourses")}
+        </Link>
         <button
           type="button"
           onClick={handleClick}
           aria-expanded={isOpen}
           aria-haspopup="true"
+          aria-label={t("allCourses")}
           aria-controls="courses-mega-menu"
-          className="font-manrope hover:text-brand-primary focus-visible:ring-brand-action flex cursor-pointer items-center gap-1.5 rounded-sm py-1 text-base font-medium text-neutral-900 transition-colors focus-visible:ring-2 focus-visible:outline-none"
+          className="cursor-pointer p-0.5 text-neutral-900 transition-colors hover:text-brand-primary focus-visible:outline-none"
         >
-          <span>{t("allCourses")}</span>
           <ChevronDown
             className={cn(
               "size-4.5 text-neutral-900 transition-transform duration-300 ease-out",

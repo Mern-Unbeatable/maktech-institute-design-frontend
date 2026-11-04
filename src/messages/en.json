@@ -106,6 +106,40 @@
     "heading": "Start Learning for Free",
     "description": "Explore free recorded courses, learn at your own pace, and build valuable skills without spending a penny."
   },
+  "coursesPage": {
+    "title": "All courses",
+    "metaTitle": "All Courses | MAKTECH Institute",
+    "metaDescription": "Explore industry-leading tech courses in Web Development, Digital Marketing, AI, and more at MAKTECH Institute.",
+    "availableCount": "{count} Courses Available",
+    "filterTypeHeading": "Course Type",
+    "filterCategoryHeading": "Course Category",
+    "types": {
+      "all": "All Type",
+      "online": "Online Course",
+      "offline": "Offline Course",
+      "recorded": "Recorded Course",
+      "free": "Free Course"
+    },
+    "categories": {
+      "all": "All Category",
+      "digital-marketing": "Digital Marketing",
+      "web-development": "Web Development",
+      "mobile-app-development": "Mobile App Development",
+      "networking-it-support": "Networking & IT Support",
+      "ai-data-science": "AI & Data Science",
+      "ai-automation": "AI & Automation",
+      "graphic-design": "Graphics Design",
+      "cyber-security": "Cyber Security"
+    },
+    "noCoursesFound": "No courses found matching your filter criteria.",
+    "resetFilters": "Reset Filters",
+    "filterButton": "Filter Courses",
+    "closeFilters": "Close Filters",
+    "activeFilters": "Active filters",
+    "previousPage": "Previous page",
+    "nextPage": "Next page",
+    "pageNumber": "Page {page}"
+  },
   "megaMenu": {
     "categoriesHeading": "Courses Categories",
     "coursesHeading": "Courses",

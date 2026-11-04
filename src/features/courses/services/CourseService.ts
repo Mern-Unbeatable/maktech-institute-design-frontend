@@ -1,5 +1,11 @@
 import type { ICourseRepository } from "../repositories/ICourseRepository";
-import type { CourseCategoryDto, CourseDto, CoursesMegaMenuData } from "../types";
+import type {
+  CourseCategoryDto,
+  CourseDto,
+  CourseFilterOptions,
+  CoursesMegaMenuData,
+  PaginatedCoursesResult,
+} from "../types";
 
 export class CourseService {
   public constructor(private readonly repository: ICourseRepository) {}
@@ -14,5 +20,16 @@ export class CourseService {
 
   public async getCoursesByCategory(categoryId: string, locale: string): Promise<CourseDto[]> {
     return this.repository.getCoursesByCategory(categoryId, locale);
+  }
+
+  public async getAllCourses(locale: string): Promise<CourseDto[]> {
+    return this.repository.getAllCourses(locale);
+  }
+
+  public async getCatalogCourses(
+    filters: CourseFilterOptions,
+    locale: string,
+  ): Promise<PaginatedCoursesResult> {
+    return this.repository.getCatalogCourses(filters, locale);
   }
 }

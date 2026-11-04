@@ -1,3 +1,6 @@
+export * from "./components/CoursesFilterSidebar";
+export * from "./components/CoursesMegaMenu";
+export * from "./components/CoursesPagination";
 export * from "./mocks/coursesData";
 export * from "./repositories/CourseApiRepository";
 export * from "./repositories/CourseMockRepository";

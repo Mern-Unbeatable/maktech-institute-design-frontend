@@ -1,10 +1,19 @@
 import type { ApiClient } from "@/lib/http/ApiClient";
 
 import { MOCK_COURSE_CATEGORIES, MOCK_COURSES_BY_CATEGORY } from "../mocks/coursesData";
-import type { CourseCategoryDto, CourseDto, CoursesMegaMenuData } from "../types";
+import type {
+  CourseCategoryDto,
+  CourseDto,
+  CourseFilterOptions,
+  CoursesMegaMenuData,
+  PaginatedCoursesResult,
+} from "../types";
+import { CourseMockRepository } from "./CourseMockRepository";
 import type { ICourseRepository } from "./ICourseRepository";
 
 export class CourseApiRepository implements ICourseRepository {
+  private readonly fallbackRepo = new CourseMockRepository();
+
   public constructor(private readonly apiClient: ApiClient) {}
 
   public async getMegaMenuData(locale: string): Promise<CoursesMegaMenuData> {
@@ -29,5 +38,33 @@ export class CourseApiRepository implements ICourseRepository {
   public async getCoursesByCategory(categoryId: string, locale: string): Promise<CourseDto[]> {
     const data = await this.getMegaMenuData(locale);
     return data.coursesByCategory[categoryId] ?? [];
+  }
+
+  public async getAllCourses(locale: string): Promise<CourseDto[]> {
+    try {
+      return await this.apiClient.get<CourseDto[]>(`/api/courses?locale=${locale}`);
+    } catch {
+      return this.fallbackRepo.getAllCourses(locale);
+    }
+  }
+
+  public async getCatalogCourses(
+    filters: CourseFilterOptions,
+    locale: string,
+  ): Promise<PaginatedCoursesResult> {
+    try {
+      const searchParams = new URLSearchParams();
+      if (filters.category) searchParams.set("category", filters.category);
+      if (filters.type) searchParams.set("type", filters.type);
+      if (filters.page) searchParams.set("page", String(filters.page));
+      if (filters.limit) searchParams.set("limit", String(filters.limit));
+      searchParams.set("locale", locale);
+
+      return await this.apiClient.get<PaginatedCoursesResult>(
+        `/api/courses/catalog?${searchParams.toString()}`,
+      );
+    } catch {
+      return this.fallbackRepo.getCatalogCourses(filters, locale);
+    }
   }
 }

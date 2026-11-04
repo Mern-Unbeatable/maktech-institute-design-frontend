@@ -567,3 +567,44 @@ Before creating any component, agents must consult this catalog to match existin
   <TestimonialCard testimonial={item} />
   ```
 - Used in: `src/features/home/components/TestimonialsSection.tsx`
+
+### CoursesFilterSidebar
+
+- Path: `src/features/courses/components/CoursesFilterSidebar.tsx`
+- Type: feature
+- Purpose: Left sidebar filter panel for the Courses catalog page supporting Course Type and Course Category selection.
+- LAYOUT SIGNATURE: Fixed-width vertical sidebar (`w-56 xl:w-64`) on desktop with 2 radio groups: Group 1 (Course Type: All Type, Online Course, Offline Course, Recorded Course, Free Course) and Group 2 (Course Category: All Category, Digital Marketing, Web Development, Mobile App Development, Networking & IT Support, AI & Data Science, AI & Automation, Graphics Design, Cyber Security) with Figma custom branded radio buttons (outer circle with solid orange `#FD640F` center dot when active). On mobile and tablet (<1024px), collapses into a responsive trigger bar with filter count badge and full slide-over drawer modal.
+- Props / variants:
+  | Prop              | Type     | Default   | Description                           |
+  | :---------------- | :------- | :-------- | :------------------------------------ |
+  | `currentType`     | `string` | `"all"`   | Currently selected course type filter |
+  | `currentCategory` | `string` | `"all"`   | Currently selected category filter    |
+  | `className`       | `string` | `undefined` | Custom outer styling overrides      |
+- Slots / composition: Radio buttons, drawer modal, reset filter action.
+- Example usage:
+  ```tsx
+  <CoursesFilterSidebar currentType="online" currentCategory="web-development" />
+  ```
+- Used in: `src/app/[locale]/(marketing)/courses/page.tsx`
+
+### CoursesPagination
+
+- Path: `src/features/courses/components/CoursesPagination.tsx`
+- Type: feature
+- Purpose: Accessible course catalog pagination bar matching Figma specification (`< 1 [2] 3 ... 15 >`).
+- LAYOUT SIGNATURE: Centered horizontal flex row (`flex items-center justify-center gap-1.5 sm:gap-2`) with left/right Chevron icons, active page rendered as solid brand orange box/pill (`bg-brand-action text-white size-8 rounded-[6px] font-bold text-sm shadow-xs`), inactive page buttons (`size-8 rounded-[6px] font-medium text-neutral-600 hover:text-neutral-900 hover:bg-neutral-200/60`), and truncated ellipsis (`...`) for gaps. Preserves URL search params (`type`, `category`).
+- Props / variants:
+  | Prop              | Type     | Default   | Description                          |
+  | :---------------- | :------- | :-------- | :----------------------------------- |
+  | `page`            | `number` | required  | Current active page number           |
+  | `totalPages`      | `number` | required  | Total number of available pages      |
+  | `currentType`     | `string` | `undefined` | Active course type filter to preserve |
+  | `currentCategory` | `string` | `undefined` | Active category filter to preserve   |
+  | `className`       | `string` | `undefined` | Custom outer styling overrides       |
+- Slots / composition: Link buttons with Chevron icons and page numbers.
+- Example usage:
+  ```tsx
+  <CoursesPagination page={2} totalPages={15} />
+  ```
+- Used in: `src/app/[locale]/(marketing)/courses/page.tsx`
+

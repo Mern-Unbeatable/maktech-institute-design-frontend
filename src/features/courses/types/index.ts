@@ -45,3 +45,18 @@ export interface CoursesMegaMenuData {
   categories: CourseCategoryDto[];
   coursesByCategory: Record<string, CourseDto[]>;
 }
+
+export interface CourseFilterOptions {
+  type?: string;
+  category?: string;
+  page?: number;
+  limit?: number;
+}
+
+export interface PaginatedCoursesResult {
+  courses: CourseDto[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+}

@@ -106,6 +106,40 @@
     "heading": "বিনামূল্যে শেখা শুরু করুন",
     "description": "ফ্রি কোর্সের মাধ্যমে আপনার সুবিধাজনক সময়ে শিখুন এবং কোনো খরচ ছাড়াই গুরুত্বপূর্ণ স্কিল অর্জন করুন।"
   },
+  "coursesPage": {
+    "title": "সকল কোর্স",
+    "metaTitle": "সকল কোর্স | মাকটেক ইনস্টিটিউট",
+    "metaDescription": "মাকটেক ইনস্টিটিউটের ওয়েব ডেভেলপমেন্ট, ডিজিটাল মার্কেটিং, এআই এবং অন্যান্য ক্যারিয়ারমুখী কোর্সগুলো অন্বেষণ করুন।",
+    "availableCount": "{count}টি কোর্স উপলব্ধ",
+    "filterTypeHeading": "কোর্সের ধরন",
+    "filterCategoryHeading": "কোর্সের ক্যাটাগরি",
+    "types": {
+      "all": "সকল ধরন",
+      "online": "অনলাইন কোর্স",
+      "offline": "অফলাইন কোর্স",
+      "recorded": "রেকর্ড করা কোর্স",
+      "free": "ফ্রি কোর্স"
+    },
+    "categories": {
+      "all": "সকল ক্যাটাগরি",
+      "digital-marketing": "ডিজিটাল মার্কেটিং",
+      "web-development": "ওয়েব ডেভেলপমেন্ট",
+      "mobile-app-development": "মোবাইল অ্যাপ ডেভেলপমেন্ট",
+      "networking-it-support": "নেটওয়ার্কিং এবং আইটি সাপোর্ট",
+      "ai-data-science": "এআই ও ডেটা সায়েন্স",
+      "ai-automation": "এআই ও অটোমেশন",
+      "graphic-design": "গ্রাফিক্স ডিজাইন",
+      "cyber-security": "সাইবার সিকিউরিটি"
+    },
+    "noCoursesFound": "আপনার ফিল্টারের সাথে মিলে এমন কোনো কোর্স পাওয়া যায়নি।",
+    "resetFilters": "ফিল্টার রিসেট করুন",
+    "filterButton": "কোর্স ফিল্টার করুন",
+    "closeFilters": "ফিল্টার বন্ধ করুন",
+    "activeFilters": "সক্রিয় ফিল্টারসমূহ",
+    "previousPage": "পূর্ববর্তী পৃষ্ঠা",
+    "nextPage": "পরবর্তী পৃষ্ঠা",
+    "pageNumber": "পৃষ্ঠা {page}"
+  },
   "megaMenu": {
     "categoriesHeading": "কোর্স ক্যাটাগরি",
     "coursesHeading": "কোর্সসমূহ",
