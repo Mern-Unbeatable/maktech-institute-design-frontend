@@ -20,6 +20,9 @@ export class ProductApiRepository implements IProductRepository {
         page: params.page,
         limit: params.limit,
         category: params.category,
+        query: params.query,
+        minPrice: params.minPrice,
+        maxPrice: params.maxPrice,
       },
       next: {
         revalidate: 3600,

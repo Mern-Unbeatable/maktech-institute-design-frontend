@@ -303,5 +303,45 @@
   "testimonials": {
     "eyebrow": "প্রশংসাপত্র",
     "title": "আমাদের সম্পর্কে শিক্ষার্থীদের মতামত"
+  },
+  "storePage": {
+    "metaTitle": "ই-বুক স্টোর | মাকটেক ইনস্টিটিউট",
+    "metaDescription": "আমাদের সংগৃহীত বাস্তবমুখী ও বিশেষজ্ঞদের রচিত প্রযুক্তি ও ক্যারিয়ার বিষয়ক ই-বুকগুলো অন্বেষণ করুন।",
+    "heroEyebrow": "নিজের গতিতে শিখুন",
+    "heroTitlePart1": "আমাদের ",
+    "heroTitlePart2": "ই-বুক সংগ্রহ দেখুন।",
+    "heroSubtitle": "আমাদের সংগৃহীত বাস্তবমুখী ও বিশেষজ্ঞদের রচিত ই-বুকের মাধ্যমে মূল্যবান জ্ঞান অর্জন করুন এবং দক্ষতা বৃদ্ধি করুন।",
+    "searchPlaceholder": "শিরোনাম, লেখক বা ক্যাটাগরি দিয়ে বই খুঁজুন",
+    "searchButton": "বই খুঁজুন",
+    "statsGuides": "বিশেষজ্ঞ গাইড",
+    "statsAccess": "ডিজিটাল অ্যাক্সেস",
+    "curatedLibrary": "সংগৃহীত লাইব্রেরি",
+    "catalogTitle": "আপনার এগিয়ে যাওয়ার বইগুলো",
+    "showingCount": "{total}টি ই-বুকের মধ্যে {start}-{end}টি প্রদর্শিত হচ্ছে",
+    "filterHeading": "ফিল্টার",
+    "priceRange": "মূল্য পরিসীমা",
+    "minPrice": "সর্বনিম্ন মূল্য",
+    "maxPrice": "সর্বোচ্চ মূল্য",
+    "categoriesHeading": "ক্যাটাগরি",
+    "allCategories": "সকল ক্যাটাগরি",
+    "clearAllFilters": "সকল ফিল্টার মুছুন",
+    "noBooksFound": "আপনার ফিল্টারের সাথে মিলে এমন কোনো ই-বুক পাওয়া যায়নি।",
+    "filterButton": "বই ফিল্টার",
+    "closeFilters": "ফিল্টার বন্ধ করুন",
+    "byAuthor": "লেখক: {author}",
+    "categories": {
+      "all": "সকল ক্যাটাগরি",
+      "digital-marketing": "ডিজিটাল মার্কেটিং",
+      "web-development": "ওয়েব ডেভেলপমেন্ট",
+      "ai-automation": "এআই ও অটোমেশন",
+      "ai-data-science": "এআই ও ডেটা সায়েন্স",
+      "graphic-design": "গ্রাফিক্স ডিজাইন",
+      "cyber-security": "সাইবার সিকিউরিটি",
+      "ielts": "আইইএলটিএস",
+      "mobile-app-development": "মোবাইল অ্যাপ ডেভেলপমেন্ট",
+      "business-entrepreneurship": "ব্যবসা ও উদ্যোক্তা",
+      "networking-it-support": "নেটওয়ার্কিং ও আইটি সাপোর্ট",
+      "other-categories": "অন্যান্য ক্যাটাগরি"
+    }
   }
 }

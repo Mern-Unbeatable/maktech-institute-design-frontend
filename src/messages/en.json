@@ -303,5 +303,45 @@
   "testimonials": {
     "eyebrow": "TESTIMONIALS",
     "title": "What Our Student Says About Us"
+  },
+  "storePage": {
+    "metaTitle": "E-Book Store | MAKTECH Institute",
+    "metaDescription": "Explore our curated collection of practical, expert-written tech and business e-books.",
+    "heroEyebrow": "LEARN AT YOUR OWN PACE",
+    "heroTitlePart1": "Explore our ",
+    "heroTitlePart2": "e-book collection.",
+    "heroSubtitle": "Discover valuable knowledge and expand your skills with our curated collection of practical, expert-written e-books.",
+    "searchPlaceholder": "Search books by title, author, or category",
+    "searchButton": "Search books",
+    "statsGuides": "Expert guides",
+    "statsAccess": "Digital access",
+    "curatedLibrary": "CURATED LIBRARY",
+    "catalogTitle": "Books to move you forward",
+    "showingCount": "Showing {start}-{end} of {total} e-books",
+    "filterHeading": "Filters",
+    "priceRange": "Price range",
+    "minPrice": "Min price",
+    "maxPrice": "Max price",
+    "categoriesHeading": "Categories",
+    "allCategories": "All Categories",
+    "clearAllFilters": "Clear all filters",
+    "noBooksFound": "No e-books found matching your criteria.",
+    "filterButton": "Filter Books",
+    "closeFilters": "Close Filters",
+    "byAuthor": "by {author}",
+    "categories": {
+      "all": "All Categories",
+      "digital-marketing": "Digital Marketing",
+      "web-development": "Web Development",
+      "ai-automation": "AI & Automation",
+      "ai-data-science": "AI & Data Science",
+      "graphic-design": "Graphics Design",
+      "cyber-security": "Cyber Security",
+      "ielts": "IELTS",
+      "mobile-app-development": "Mobile App Development",
+      "business-entrepreneurship": "Business & Entrepreneurship",
+      "networking-it-support": "Networking & IT Support",
+      "other-categories": "Other categories"
+    }
   }
 }

@@ -878,3 +878,94 @@ Before creating any component, agents must consult this catalog to match existin
 - Used in: `src/app/[locale]/(marketing)/courses/[...slug]/page.tsx`
 
 
+
+### StoreHero
+
+- Path: `src/features/products/components/StoreHero.tsx`
+- Type: feature
+- Purpose: Primary dark hero banner for the E-Book Store page matching Figma specification.
+- LAYOUT SIGNATURE: Full-width dark surface (`bg-[#121212] py-14 sm:py-20 lg:py-24 relative overflow-hidden`) with 2 ambient warm orange radial glows (`bg-orange-500/35 blur-[150px]`): Centered content stack containing uppercase eyebrow ("LEARN AT YOUR OWN PACE", 11px tracking-[2.2px]), 64px Manrope heading ("Explore our" in white + "e-book collection." in orange `#FD640F`), 15px Plus Jakarta Sans subtitle, centered 730px white rounded-[14px] search input card with `#FD640F` search CTA button, and bottom highlights row ("12+ Expert guides" & "Instant Digital access").
+- Props / variants:
+  | Prop           | Type     | Default     | Description                       |
+  | :------------- | :------- | :---------- | :-------------------------------- |
+  | `initialQuery` | `string` | `""`        | Pre-populated search input string |
+  | `className`    | `string` | `undefined` | Custom outer styling overrides    |
+- Slots / composition: Search form input, CTA button, stats metrics.
+- Example usage:
+  ```tsx
+  <StoreHero initialQuery="marketing" />
+  ```
+- Used in: `src/app/[locale]/(marketing)/store/page.tsx`
+
+### StoreFilterSidebar
+
+- Path: `src/features/products/components/StoreFilterSidebar.tsx`
+- Type: feature
+- Purpose: Left sidebar filter panel and catalog shell for the E-Book Store page supporting search, price range, and category checklist filters.
+- LAYOUT SIGNATURE: 2-column catalog wrapper (`flex flex-col lg:flex-row lg:items-start lg:gap-10 xl:gap-12`): Left side is a fixed-width sticky vertical sidebar (`w-60 xl:w-64 sticky top-28 self-start`) on desktop composed of "Filters" heading, "Price range" min & max numeric input boxes, "Categories" checklist with custom checkboxes, and "Clear all filters" action. On mobile and tablet (<1024px), features a header-aligned filter trigger button on the right side of the section title and count, sliding out a smooth 300ms animated off-canvas drawer with backdrop fade, body scroll locking, and Escape key listener.
+- Props / variants:
+  | Prop              | Type              | Default     | Description                                           |
+  | :---------------- | :---------------- | :---------- | :---------------------------------------------------- |
+  | `currentCategory` | `string`          | `"all"`     | Currently selected category                           |
+  | `currentMinPrice` | `string`          | `""`        | Minimum price filter                                  |
+  | `currentMaxPrice` | `string`          | `""`        | Maximum price filter                                  |
+  | `currentQuery`    | `string`          | `""`        | Search query filter                                   |
+  | `eyebrow`         | `string`          | `undefined` | Section eyebrow (e.g. "CURATED LIBRARY")              |
+  | `title`           | `string`          | `undefined` | Catalog heading title (e.g. "Books to move you...")   |
+  | `subtitleCount`   | `string`          | `undefined` | Dynamic books count subtitle                          |
+  | `children`        | `React.ReactNode` | `undefined` | Catalog body: product grid and pagination             |
+  | `className`       | `string`          | `undefined` | Custom outer styling overrides                        |
+- Slots / composition: Custom checkboxes, min/max price inputs, responsive header trigger, smooth slide-in drawer.
+- Example usage:
+  ```tsx
+  <StoreFilterSidebar
+    currentCategory="Digital Marketing"
+    title="Books to move you forward"
+    subtitleCount="Showing 1-12 of 12 e-books"
+  >
+    <div className="grid grid-cols-4 gap-6">...</div>
+  </StoreFilterSidebar>
+  ```
+- Used in: `src/app/[locale]/(marketing)/store/page.tsx`
+
+### EBookCard
+
+- Path: `src/features/products/components/EBookCard.tsx`
+- Type: feature
+- Purpose: E-Book product card matching Figma Store catalog specification.
+- LAYOUT SIGNATURE: Vertical card (`rounded-[14px] bg-[#F2F0ED] p-3 sm:p-3.5 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:shadow-md`): Top aspect-[4/3] book cover image with rounded-[10px]; content section with orange `#FD640F` uppercase category label, bold 15px Plus Jakarta Sans title, author metadata ("by Nadia Rahman"), and bottom price row with bold active price in ৳ and struck-through original price.
+- Props / variants:
+  | Prop        | Type         | Default     | Description                    |
+  | :---------- | :----------- | :---------- | :----------------------------- |
+  | `product`   | `ProductDto` | required    | E-book data object             |
+  | `locale`    | `string`     | required    | Current active locale          |
+  | `className` | `string`     | `undefined` | Custom outer styling overrides |
+- Slots / composition: Book cover Next.js Image, category label, title, author, pricing.
+- Example usage:
+  ```tsx
+  <EBookCard product={book} locale="en" />
+  ```
+- Used in: `src/app/[locale]/(marketing)/store/page.tsx`
+
+### StorePagination
+
+- Path: `src/features/products/components/StorePagination.tsx`
+- Type: feature
+- Purpose: Accessible bottom pagination bar for the E-Book Store page matching Figma specification.
+- LAYOUT SIGNATURE: Centered pagination bar (`flex items-center justify-center gap-1.5 sm:gap-2`) with `« < 1 2 3 ... 10 > »` navigation items in rounded-[8px] boxes (`bg-white border-neutral-200/90 text-neutral-800` for inactive, solid `#FD640F` for active page). Automatically preserves search, category, and price range parameters across page changes.
+- Props / variants:
+  | Prop              | Type     | Default     | Description                    |
+  | :---------------- | :------- | :---------- | :----------------------------- |
+  | `page`            | `number` | required    | Active page number             |
+  | `totalPages`      | `number` | required    | Total page count               |
+  | `currentCategory` | `string` | `undefined` | Active category parameter      |
+  | `currentMinPrice` | `string` | `undefined` | Active minPrice parameter      |
+  | `currentMaxPrice` | `string` | `undefined` | Active maxPrice parameter      |
+  | `currentQuery`    | `string` | `undefined` | Active query parameter         |
+  | `className`       | `string` | `undefined` | Custom outer styling overrides |
+- Slots / composition: First/Last/Prev/Next chevrons, page number pills, ellipsis markers.
+- Example usage:
+  ```tsx
+  <StorePagination page={1} totalPages={4} currentCategory="Digital Marketing" />
+  ```
+- Used in: `src/app/[locale]/(marketing)/store/page.tsx`
