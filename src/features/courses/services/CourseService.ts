@@ -1,6 +1,7 @@
 import type { ICourseRepository } from "../repositories/ICourseRepository";
 import type {
   CourseCategoryDto,
+  CourseDetailsDto,
   CourseDto,
   CourseFilterOptions,
   CoursesMegaMenuData,
@@ -31,5 +32,9 @@ export class CourseService {
     locale: string,
   ): Promise<PaginatedCoursesResult> {
     return this.repository.getCatalogCourses(filters, locale);
+  }
+
+  public async getCourseBySlug(slug: string, locale: string): Promise<CourseDetailsDto | null> {
+    return this.repository.getCourseBySlug(slug, locale);
   }
 }

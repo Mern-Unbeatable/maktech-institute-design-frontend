@@ -587,6 +587,136 @@ Before creating any component, agents must consult this catalog to match existin
   ```
 - Used in: `src/app/[locale]/(marketing)/courses/page.tsx`
 
+### CourseDetailsHero
+
+- Path: `src/features/courses/components/CourseDetailsHero.tsx`
+- Type: feature
+- Purpose: Primary hero banner for the Course Details page matching Figma specification.
+- LAYOUT SIGNATURE: 2-column layout (`grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12`): Left Column (Col 7: pill badges for Live/Online, 5-star rating `4.9 (312)`, Manrope 40px bold title, Plus Jakarta Sans description, pricing row with ৳ currency and green promo pill `Ismail`, 4-item icon highlights row for classes/modules/certificate/projects, 3-column batch schedule card, and dual CTAs: orange "Get Admitted To The Batch ->" and black "Add to cart ->"); Right Column (Col 5: dark frame video preview card with course poster, central circular orange play button, and bottom feature pills).
+- Props / variants:
+  | Prop        | Type               | Default     | Description                   |
+  | :---------- | :----------------- | :---------- | :---------------------------- |
+  | `course`    | `CourseDetailsDto` | required    | Detailed course data object   |
+  | `className` | `string`           | `undefined` | Custom outer styling overrides |
+- Slots / composition: Badges, Typography, Video player preview, Buttons.
+- Example usage:
+  ```tsx
+  <CourseDetailsHero course={course} />
+  ```
+- Used in: `src/app/[locale]/(marketing)/courses/[...slug]/page.tsx`
+
+### CourseStickyCard
+
+- Path: `src/features/courses/components/CourseStickyCard.tsx`
+- Type: feature
+- Purpose: Sticky sidebar card for course pricing, feature checklist, and enrollment actions.
+- LAYOUT SIGNATURE: Card with `rounded-[16px] bg-[#FAF8F5] border border-neutral-200/90 p-5 sm:p-6 sticky top-24 self-start`: Top 16:9 banner image, bold price with strikethrough regular price, green promo discount badge, 2-column feature checklist with checkmarks `✓`, and dual full-width action buttons (Orange "Get Admitted To The Batch ->" and Black "Add to cart ->").
+- Props / variants:
+  | Prop        | Type               | Default     | Description                   |
+  | :---------- | :----------------- | :---------- | :---------------------------- |
+  | `course`    | `CourseDetailsDto` | required    | Detailed course data object   |
+  | `className` | `string`           | `undefined` | Custom outer styling overrides |
+- Slots / composition: Course image, Price display, Checklist items, Dual CTA buttons.
+- Example usage:
+  ```tsx
+  <CourseStickyCard course={course} />
+  ```
+- Used in: `src/app/[locale]/(marketing)/courses/[...slug]/page.tsx`
+
+### CourseModulesAccordion
+
+- Path: `src/features/courses/components/CourseModulesAccordion.tsx`
+- Type: feature
+- Purpose: Interactive curriculum modules accordion matching Figma specification.
+- LAYOUT SIGNATURE: Header with 2-tier title ("6 Modules, 32 Classes", "11 Projects, 23 resources") followed by a vertical stack of module cards (`rounded-[14px] bg-[#F2F0ED] p-4 sm:p-5`) featuring black rounded number badge (`size-10 rounded-[8px] bg-neutral-900 text-white font-bold`), module title, class/project/resource stats, and chevron indicator opening an expandable topic checklist.
+- Props / variants:
+  | Prop            | Type                 | Default     | Description                     |
+  | :-------------- | :------------------- | :---------- | :------------------------------ |
+  | `modules`       | `CourseModuleDto[]`  | mock list   | Array of curriculum module data |
+  | `totalModules`  | `string \| number`   | `6`         | Total modules count label       |
+  | `totalClasses`  | `string \| number`   | `32`        | Total classes count label       |
+  | `totalProjects` | `string \| number`   | `11`        | Total projects count label      |
+  | `totalResources`| `string \| number`   | `23`        | Total resources count label     |
+  | `className`     | `string`             | `undefined` | Custom outer styling overrides  |
+- Slots / composition: Accordion items, topic list.
+- Example usage:
+  ```tsx
+  <CourseModulesAccordion modules={course.modules} />
+  ```
+- Used in: `src/app/[locale]/(marketing)/courses/[...slug]/page.tsx`
+
+### CourseToolsSection
+
+- Path: `src/features/courses/components/CourseToolsSection.tsx`
+- Type: feature
+- Purpose: Tools and software learned showcase matching Figma specification.
+- LAYOUT SIGNATURE: Heading ("What Tools You Will Learn") followed by a flex row of tool cards (`h-14 sm:h-16 rounded-[12px] bg-[#F2F0ED] px-5 py-3`) displaying brand icon badges and bold typography (Meta, Google Ads, ChatGPT, Google Analytics, OpenAI).
+- Props / variants:
+  | Prop        | Type     | Default     | Description                   |
+  | :---------- | :------- | :---------- | :---------------------------- |
+  | `className` | `string` | `undefined` | Custom outer styling overrides |
+- Slots / composition: Tool cards.
+- Example usage:
+  ```tsx
+  <CourseToolsSection />
+  ```
+- Used in: `src/app/[locale]/(marketing)/courses/[...slug]/page.tsx`
+
+### CourseInstructorCard
+
+- Path: `src/features/courses/components/CourseInstructorCard.tsx`
+- Type: feature
+- Purpose: Instructor profile showcase card matching Figma specification.
+- LAYOUT SIGNATURE: Heading ("Instructor") followed by a responsive card (`rounded-[16px] bg-[#F2F0ED] p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-8`): Left text area with instructor name ("Mohammad Alamgir Kabir") and rich multi-line career bio; Right square image frame (`size-36 sm:size-44 rounded-[12px] overflow-hidden`) with high-resolution photo.
+- Props / variants:
+  | Prop         | Type                   | Default     | Description                   |
+  | :----------- | :--------------------- | :---------- | :---------------------------- |
+  | `instructor` | `CourseInstructorDto`  | mock        | Instructor profile data       |
+  | `className`  | `string`               | `undefined` | Custom outer styling overrides |
+- Slots / composition: Instructor details, Image asset.
+- Example usage:
+  ```tsx
+  <CourseInstructorCard instructor={course.instructor} />
+  ```
+- Used in: `src/app/[locale]/(marketing)/courses/[...slug]/page.tsx`
+
+### CourseCertificateSection
+
+- Path: `src/features/courses/components/CourseCertificateSection.tsx`
+- Type: feature
+- Purpose: Course certificate preview section matching Figma specification.
+- LAYOUT SIGNATURE: Header ("Certificate", "After Completing This Course You Will Get A Certificate") followed by a framed container (`rounded-[16px] bg-[#EAE7E1] p-3 sm:p-5 max-w-[620px] aspect-[16/10]`) displaying an official verification certificate graphic with gold foil seal.
+- Props / variants:
+  | Prop               | Type     | Default                         | Description                   |
+  | :----------------- | :------- | :------------------------------ | :---------------------------- |
+  | `certificateImage` | `string` | `"/courses/course-certificate.jpg"` | Certificate image asset path  |
+  | `className`        | `string` | `undefined`                     | Custom outer styling overrides |
+- Slots / composition: Next.js Image certificate asset.
+- Example usage:
+  ```tsx
+  <CourseCertificateSection />
+  ```
+- Used in: `src/app/[locale]/(marketing)/courses/[...slug]/page.tsx`
+
+### CourseReviewsSection
+
+- Path: `src/features/courses/components/CourseReviewsSection.tsx`
+- Type: feature
+- Purpose: Student testimonials and review carousel matching Figma specification.
+- LAYOUT SIGNATURE: Header ("WHAT OUR LEARNER SAY", subtitle description) followed by 2-column review cards (`rounded-[14px] border border-neutral-200/80 bg-white p-5 sm:p-6 shadow-xs`) with 5 golden stars (`★★★★★`), testimonial quote, and author name/role; bottom row features circular slider navigation controls (`←` and `→`).
+- Props / variants:
+  | Prop        | Type                | Default     | Description                   |
+  | :---------- | :------------------ | :---------- | :---------------------------- |
+  | `reviews`   | `CourseReviewDto[]` | mock        | List of student reviews       |
+  | `className` | `string`            | `undefined` | Custom outer styling overrides |
+- Slots / composition: Star ratings, quote text, author metadata, slider buttons.
+- Example usage:
+  ```tsx
+  <CourseReviewsSection />
+  ```
+- Used in: `src/app/[locale]/(marketing)/courses/[...slug]/page.tsx`
+
+
 ### CoursesPagination
 
 - Path: `src/features/courses/components/CoursesPagination.tsx`
@@ -607,4 +737,134 @@ Before creating any component, agents must consult this catalog to match existin
   <CoursesPagination page={2} totalPages={15} />
   ```
 - Used in: `src/app/[locale]/(marketing)/courses/page.tsx`
+
+### CourseDetailsHero
+
+- Path: `src/features/courses/components/CourseDetailsHero.tsx`
+- Type: feature
+- Purpose: Primary hero banner for the Course Details page matching Figma specification.
+- LAYOUT SIGNATURE: 2-column layout (`grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12`): Left Column (Col 7: pill badges for Live/Online, 5-star rating `4.9 (312)`, Manrope 40px bold title, Plus Jakarta Sans description, pricing row with ৳ currency and green promo pill `Ismail`, 4-item icon highlights row for classes/modules/certificate/projects, 3-column batch schedule card, and dual CTAs: orange "Get Admitted To The Batch ->" and black "Add to cart ->"); Right Column (Col 5: dark frame video preview card with course poster, central circular orange play button, and bottom feature pills).
+- Props / variants:
+  | Prop        | Type               | Default     | Description                   |
+  | :---------- | :----------------- | :---------- | :---------------------------- |
+  | `course`    | `CourseDetailsDto` | required    | Detailed course data object   |
+  | `className` | `string`           | `undefined` | Custom outer styling overrides |
+- Slots / composition: Badges, Typography, Video player preview, Buttons.
+- Example usage:
+  ```tsx
+  <CourseDetailsHero course={course} />
+  ```
+- Used in: `src/app/[locale]/(marketing)/courses/[...slug]/page.tsx`
+
+### CourseStickyCard
+
+- Path: `src/features/courses/components/CourseStickyCard.tsx`
+- Type: feature
+- Purpose: Sticky sidebar card for course pricing, feature checklist, and enrollment actions.
+- LAYOUT SIGNATURE: Card with `rounded-[16px] bg-[#FAF8F5] border border-neutral-200/90 p-5 sm:p-6 sticky top-24 self-start`: Top 16:9 banner image, bold price with strikethrough regular price, green promo discount badge, 2-column feature checklist with checkmarks `✓`, and dual full-width action buttons (Orange "Get Admitted To The Batch ->" and Black "Add to cart ->").
+- Props / variants:
+  | Prop        | Type               | Default     | Description                   |
+  | :---------- | :----------------- | :---------- | :---------------------------- |
+  | `course`    | `CourseDetailsDto` | required    | Detailed course data object   |
+  | `className` | `string`           | `undefined` | Custom outer styling overrides |
+- Slots / composition: Course image, Price display, Checklist items, Dual CTA buttons.
+- Example usage:
+  ```tsx
+  <CourseStickyCard course={course} />
+  ```
+- Used in: `src/app/[locale]/(marketing)/courses/[...slug]/page.tsx`
+
+### CourseModulesAccordion
+
+- Path: `src/features/courses/components/CourseModulesAccordion.tsx`
+- Type: feature
+- Purpose: Interactive curriculum modules accordion matching Figma specification.
+- LAYOUT SIGNATURE: Header with 2-tier title ("6 Modules, 32 Classes", "11 Projects, 23 resources") followed by a vertical stack of module cards (`rounded-[14px] bg-[#F2F0ED] p-4 sm:p-5`) featuring black rounded number badge (`size-10 rounded-[8px] bg-neutral-900 text-white font-bold`), module title, class/project/resource stats, and chevron indicator opening an expandable topic checklist.
+- Props / variants:
+  | Prop            | Type                 | Default     | Description                     |
+  | :-------------- | :------------------- | :---------- | :------------------------------ |
+  | `modules`       | `CourseModuleDto[]`  | mock list   | Array of curriculum module data |
+  | `totalModules`  | `string \| number`   | `6`         | Total modules count label       |
+  | `totalClasses`  | `string \| number`   | `32`        | Total classes count label       |
+  | `totalProjects` | `string \| number`   | `11`        | Total projects count label      |
+  | `totalResources`| `string \| number`   | `23`        | Total resources count label     |
+  | `className`     | `string`             | `undefined` | Custom outer styling overrides  |
+- Slots / composition: Accordion items, topic list.
+- Example usage:
+  ```tsx
+  <CourseModulesAccordion modules={course.modules} />
+  ```
+- Used in: `src/app/[locale]/(marketing)/courses/[...slug]/page.tsx`
+
+### CourseToolsSection
+
+- Path: `src/features/courses/components/CourseToolsSection.tsx`
+- Type: feature
+- Purpose: Tools and software learned showcase matching Figma specification.
+- LAYOUT SIGNATURE: Heading ("What Tools You Will Learn") followed by a flex row of tool cards (`h-14 sm:h-16 rounded-[12px] bg-[#F2F0ED] px-5 py-3`) displaying brand icon badges and bold typography (Meta, Google Ads, ChatGPT, Google Analytics, OpenAI).
+- Props / variants:
+  | Prop        | Type     | Default     | Description                   |
+  | :---------- | :------- | :---------- | :---------------------------- |
+  | `className` | `string` | `undefined` | Custom outer styling overrides |
+- Slots / composition: Tool cards.
+- Example usage:
+  ```tsx
+  <CourseToolsSection />
+  ```
+- Used in: `src/app/[locale]/(marketing)/courses/[...slug]/page.tsx`
+
+### CourseInstructorCard
+
+- Path: `src/features/courses/components/CourseInstructorCard.tsx`
+- Type: feature
+- Purpose: Instructor profile showcase card matching Figma specification.
+- LAYOUT SIGNATURE: Heading ("Instructor") followed by a responsive card (`rounded-[16px] bg-[#F2F0ED] p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-8`): Left text area with instructor name ("Mohammad Alamgir Kabir") and rich multi-line career bio; Right square image frame (`size-36 sm:size-44 rounded-[12px] overflow-hidden`) with high-resolution photo.
+- Props / variants:
+  | Prop         | Type                   | Default     | Description                   |
+  | :----------- | :--------------------- | :---------- | :---------------------------- |
+  | `instructor` | `CourseInstructorDto`  | mock        | Instructor profile data       |
+  | `className`  | `string`               | `undefined` | Custom outer styling overrides |
+- Slots / composition: Instructor details, Image asset.
+- Example usage:
+  ```tsx
+  <CourseInstructorCard instructor={course.instructor} />
+  ```
+- Used in: `src/app/[locale]/(marketing)/courses/[...slug]/page.tsx`
+
+### CourseCertificateSection
+
+- Path: `src/features/courses/components/CourseCertificateSection.tsx`
+- Type: feature
+- Purpose: Course certificate preview section matching Figma specification.
+- LAYOUT SIGNATURE: Header ("Certificate", "After Completing This Course You Will Get A Certificate") followed by a framed container (`rounded-[16px] bg-[#EAE7E1] p-3 sm:p-5 max-w-[620px] aspect-[16/10]`) displaying an official verification certificate graphic with gold foil seal.
+- Props / variants:
+  | Prop               | Type     | Default                         | Description                   |
+  | :----------------- | :------- | :------------------------------ | :---------------------------- |
+  | `certificateImage` | `string` | `"/courses/course-certificate.jpg"` | Certificate image asset path  |
+  | `className`        | `string` | `undefined`                     | Custom outer styling overrides |
+- Slots / composition: Next.js Image certificate asset.
+- Example usage:
+  ```tsx
+  <CourseCertificateSection />
+  ```
+- Used in: `src/app/[locale]/(marketing)/courses/[...slug]/page.tsx`
+
+### CourseReviewsSection
+
+- Path: `src/features/courses/components/CourseReviewsSection.tsx`
+- Type: feature
+- Purpose: Student testimonials and review carousel matching Figma specification.
+- LAYOUT SIGNATURE: Header ("WHAT OUR LEARNER SAY", subtitle description) followed by 2-column review cards (`rounded-[14px] border border-neutral-200/80 bg-white p-5 sm:p-6 shadow-xs`) with 5 golden stars (`★★★★★`), testimonial quote, and author name/role; bottom row features circular slider navigation controls (`←` and `→`).
+- Props / variants:
+  | Prop        | Type                | Default     | Description                   |
+  | :---------- | :------------------ | :---------- | :---------------------------- |
+  | `reviews`   | `CourseReviewDto[]` | mock        | List of student reviews       |
+  | `className` | `string`            | `undefined` | Custom outer styling overrides |
+- Slots / composition: Star ratings, quote text, author metadata, slider buttons.
+- Example usage:
+  ```tsx
+  <CourseReviewsSection />
+  ```
+- Used in: `src/app/[locale]/(marketing)/courses/[...slug]/page.tsx`
+
 

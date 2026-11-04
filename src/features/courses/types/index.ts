@@ -1,3 +1,56 @@
+export interface CourseModuleDto {
+  number: string;
+  title: string;
+  classesCount: number;
+  projectsCount: number;
+  resourcesCount: number;
+  topics?: string[];
+}
+
+export interface CourseInstructorDto {
+  name: string;
+  role: string;
+  bio: string;
+  avatar: string;
+}
+
+export interface CourseReviewDto {
+  id: string;
+  author: string;
+  role: string;
+  rating: number;
+  content: string;
+}
+
+export interface CourseToolDto {
+  name: string;
+  icon?: string;
+  logo?: string;
+}
+
+export interface CourseDetailsDto extends CourseDto {
+  rating?: number;
+  ratingCount?: number;
+  promoCode?: string;
+  promoDiscountText?: string;
+  liveClassesCount?: string;
+  modulesCount?: string;
+  projectsCount?: string;
+  scheduleTime?: string;
+  videoPreviewUrl?: string;
+  aboutParagraphs?: string[];
+  learningOutcomes?: string[];
+  afterCompletionText?: string;
+  experienceRequirements?: string;
+  closingNote?: string;
+  stickyChecklist?: string[];
+  modules?: CourseModuleDto[];
+  tools?: CourseToolDto[];
+  instructor?: CourseInstructorDto;
+  certificateImage?: string;
+  reviews?: CourseReviewDto[];
+}
+
 export interface CourseDto {
   id: string;
   categoryId: string;

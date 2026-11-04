@@ -1,4 +1,4 @@
-import type { CourseCategoryDto, CourseDto } from "../types";
+import type { CourseCategoryDto, CourseDetailsDto, CourseDto } from "../types";
 
 export const MOCK_COURSE_CATEGORIES: CourseCategoryDto[] = [
   {
@@ -621,3 +621,177 @@ export const MOCK_COURSES_BY_CATEGORY: Record<string, CourseDto[]> = {
     },
   ],
 };
+
+export const FLAGSHIP_COURSE_DETAILS: CourseDetailsDto = {
+  id: "dm-1",
+  categoryId: "digital-marketing",
+  title: "Complete Digital Marketing Masterclass",
+  description:
+    "Ready to build a career in digital marketing? With the right mindset, practical skills, and a passion for learning, you can turn your ambition into a profession. Join this course and take your first step toward becoming a confident, job-ready digital marketer.",
+  thumbnail: "/courses/course-digital-marketing.jpg",
+  badgeLive: "Live Course",
+  badgeType: "Online",
+  startDate: "October 31, 2026",
+  seatsAvailable: 4,
+  totalSeats: 20,
+  price: 4680,
+  originalPrice: 7680,
+  discountText: "40% Discount",
+  offerDeadlineText: "This offer will last for 8 days",
+  href: "/courses/digital-marketing/masterclass",
+  rating: 4.9,
+  ratingCount: 312,
+  promoCode: "Ismail",
+  promoDiscountText: "40%",
+  liveClassesCount: "88",
+  modulesCount: "12",
+  projectsCount: "8",
+  scheduleTime: "9:00 PM - 10:00 PM (Sat, Mon, Thu)",
+  videoPreviewUrl: "/institute-showcase.mp4",
+  aboutParagraphs: [
+    "In today's digital world, Digital Marketing skills are essential for building an online career, starting a freelancing journey, or growing your own business. Our Full Stack Digital Marketing Course is designed to take you from the fundamentals to advanced marketing strategies, including Facebook Ads, Google Ads, SEO, Social Media Marketing, Content Marketing, Web Analytics, and Server-Side Tracking.",
+    "This course goes beyond theory. You'll gain hands-on experience through practical assignments, industry-relevant tools, and real-world projects. Learn how to reach the right audience through Facebook and Google Ads, increase organic website traffic with SEO, analyze campaign performance using data, and develop effective marketing strategies for clients and businesses.",
+  ],
+  learningOutcomes: [
+    "Digital Marketing Fundamentals",
+    "Facebook & Instagram Ads",
+    "Google Ads & YouTube Ads",
+    "Search Engine Optimization (SEO)",
+    "Social Media Marketing",
+    "Content Marketing Strategy",
+    "Web Analytics & Server-Side Tracking",
+    "Marketing Funnel & Lead Generation",
+    "E-Commerce Marketing",
+    "Campaign Optimization & Performance Tracking",
+    "Freelancing Marketplace & Client Communication",
+    "Real-World Digital Marketing Projects",
+  ],
+  afterCompletionText:
+    "You'll get access to the complete study plan, step-by-step learning guidelines, practical assignments, opportunities to work on real-world projects, and freelancing guidelines at the end of each module. You'll also receive guidance and support to improve your skills, find clients, and get started on freelancing marketplaces.",
+  experienceRequirements:
+    "Absolutely! We'll start from the very basics, so you don't need any prior experience. With consistent practice, regular participation, and a willingness to learn, you can gradually develop your skills and work toward becoming a professional digital marketer.",
+  closingNote:
+    "Don't just learn Digital Marketing—turn your skills into real opportunities and start building your future today!",
+  stickyChecklist: [
+    "7-Month Study Plan",
+    "Everything About Facebook Ads",
+    "Google Ads",
+    "Web Analytics & Server-Side Tracking",
+    "Other Social Media Marketing Strategies",
+    "SEO (Search Engine Optimization)",
+    "Freelancing Guidelines at the End of Each Module",
+    "Ongoing Support Until You Start Earning",
+  ],
+  modules: [
+    {
+      number: "01",
+      title: "Google Ads Foundation & AI Integration",
+      classesCount: 10,
+      projectsCount: 2,
+      resourcesCount: 6,
+    },
+    {
+      number: "02",
+      title: "Conversion Tracking, GTM & Shopping Ads",
+      classesCount: 9,
+      projectsCount: 2,
+      resourcesCount: 5,
+    },
+    {
+      number: "03",
+      title: "Advanced Google Ads & Analytics",
+      classesCount: 6,
+      projectsCount: 2,
+      resourcesCount: 4,
+    },
+    {
+      number: "04",
+      title: "Shopify Store Customization & SEO Optimization",
+      classesCount: 11,
+      projectsCount: 2,
+      resourcesCount: 6,
+    },
+    {
+      number: "05",
+      title: "Advanced Shopify SEO & Analytics",
+      classesCount: 5,
+      projectsCount: 2,
+      resourcesCount: 2,
+    },
+    {
+      number: "06",
+      title: "Integration & Final Exam",
+      classesCount: 1,
+      projectsCount: 1,
+      resourcesCount: 1,
+    },
+  ],
+  tools: [
+    { name: "Meta" },
+    { name: "Google Ads" },
+    { name: "ChatGPT" },
+    { name: "Google AdSense" },
+    { name: "OpenAI" },
+  ],
+  instructor: {
+    name: "Mohammad Alamgir Kabir",
+    role: "Chief Growth Architect at BizPartner 360",
+    bio: "Chief Growth Architect at BizPartner 360 | Digital Marketing Assessor at Bangladesh Technical Education Board | Former Digital Marketing Manager at Fingerprint Information Technology Limited | Former Digital Marketing Strategist at BBC Media Action | Former Affiliate Marketing Specialist at Impact | Former Digital Marketing Specialist at PIXELESEO | Former Digital Marketing Specialist at Upwork",
+    avatar: "/courses/instructor-alamgir.jpg",
+  },
+  certificateImage: "/courses/course-certificate.jpg",
+  reviews: [
+    {
+      id: "rev-1",
+      author: "Sabo Masties",
+      role: "Founder @ Rolex",
+      rating: 5,
+      content:
+        "Creating professional paystubs has never been this easy. The process was simple, fast, and the final document looked clean and professional. Highly recommended!",
+    },
+    {
+      id: "rev-2",
+      author: "Sam",
+      role: "Founder @ Migeko",
+      rating: 5,
+      content:
+        "I needed a paystub quickly and Paystubs USA made the entire process straightforward. I could enter my information, review the document, and download it without creating.",
+    },
+    {
+      id: "rev-3",
+      author: "Arif Rahman",
+      role: "Digital Lead @ ShopUp",
+      rating: 5,
+      content:
+        "The hands-on guidance on Google Ads and Server-Side Tracking was exceptional. I was able to scale campaigns and get freelance clients within 2 months!",
+    },
+  ],
+};
+
+export function getMockCourseDetails(slugOrId: string): CourseDetailsDto | null {
+  const all = Object.values(MOCK_COURSES_BY_CATEGORY).flat();
+  const clean = slugOrId.toLowerCase().replace(/^\/|\/$/g, "");
+
+  // 1. Direct match on id or exact href or slug
+  const matched = all.find(
+    (c) =>
+      c.id.toLowerCase() === clean ||
+      c.href.toLowerCase().includes(clean) ||
+      clean.includes(c.id.toLowerCase()),
+  );
+
+  if (matched) {
+    return {
+      ...FLAGSHIP_COURSE_DETAILS,
+      ...matched,
+      title: matched.title,
+      description: matched.description ?? FLAGSHIP_COURSE_DETAILS.description,
+      thumbnail: matched.thumbnail,
+      price: matched.price ?? FLAGSHIP_COURSE_DETAILS.price,
+      originalPrice: matched.originalPrice ?? FLAGSHIP_COURSE_DETAILS.originalPrice,
+    };
+  }
+
+  // Fallback to flagship course
+  return FLAGSHIP_COURSE_DETAILS;
+}

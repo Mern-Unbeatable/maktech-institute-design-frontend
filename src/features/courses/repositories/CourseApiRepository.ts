@@ -3,6 +3,7 @@ import type { ApiClient } from "@/lib/http/ApiClient";
 import { MOCK_COURSE_CATEGORIES, MOCK_COURSES_BY_CATEGORY } from "../mocks/coursesData";
 import type {
   CourseCategoryDto,
+  CourseDetailsDto,
   CourseDto,
   CourseFilterOptions,
   CoursesMegaMenuData,
@@ -45,6 +46,16 @@ export class CourseApiRepository implements ICourseRepository {
       return await this.apiClient.get<CourseDto[]>(`/api/courses?locale=${locale}`);
     } catch {
       return this.fallbackRepo.getAllCourses(locale);
+    }
+  }
+
+  public async getCourseBySlug(slug: string, locale: string): Promise<CourseDetailsDto | null> {
+    try {
+      return await this.apiClient.get<CourseDetailsDto>(
+        `/api/courses/details?slug=${encodeURIComponent(slug)}&locale=${locale}`,
+      );
+    } catch {
+      return this.fallbackRepo.getCourseBySlug(slug, locale);
     }
   }
 

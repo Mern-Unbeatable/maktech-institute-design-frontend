@@ -1,6 +1,12 @@
-import { MOCK_COURSE_CATEGORIES, MOCK_COURSES_BY_CATEGORY } from "../mocks/coursesData";
+import {
+  FLAGSHIP_COURSE_DETAILS,
+  getMockCourseDetails,
+  MOCK_COURSE_CATEGORIES,
+  MOCK_COURSES_BY_CATEGORY,
+} from "../mocks/coursesData";
 import type {
   CourseCategoryDto,
+  CourseDetailsDto,
   CourseDto,
   CourseFilterOptions,
   CoursesMegaMenuData,
@@ -26,6 +32,10 @@ export class CourseMockRepository implements ICourseRepository {
 
   public async getAllCourses(_locale: string): Promise<CourseDto[]> {
     return Object.values(MOCK_COURSES_BY_CATEGORY).flat();
+  }
+
+  public async getCourseBySlug(slug: string, _locale: string): Promise<CourseDetailsDto | null> {
+    return getMockCourseDetails(slug) ?? FLAGSHIP_COURSE_DETAILS;
   }
 
   public async getCatalogCourses(

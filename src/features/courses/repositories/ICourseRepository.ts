@@ -1,5 +1,6 @@
 import type {
   CourseCategoryDto,
+  CourseDetailsDto,
   CourseDto,
   CourseFilterOptions,
   CoursesMegaMenuData,
@@ -12,4 +13,5 @@ export interface ICourseRepository {
   getCoursesByCategory(categoryId: string, locale: string): Promise<CourseDto[]>;
   getAllCourses(locale: string): Promise<CourseDto[]>;
   getCatalogCourses(filters: CourseFilterOptions, locale: string): Promise<PaginatedCoursesResult>;
+  getCourseBySlug(slug: string, locale: string): Promise<CourseDetailsDto | null>;
 }
