@@ -85,11 +85,12 @@ export function buildMetadata({
     },
     icons: {
       icon: [
+        { url: "/favicon.ico", sizes: "any" },
         { url: "/logo.png", type: "image/png" },
         { url: "/icon.png", type: "image/png" },
       ],
-      shortcut: "/logo.png",
-      apple: "/logo.png",
+      shortcut: "/favicon.ico",
+      apple: "/apple-icon.png",
     },
   };
 }
