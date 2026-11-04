@@ -88,3 +88,4 @@
   <!-- Warm ambient library ceiling light glow -->
   <ellipse cx="250" cy="10" rx="140" ry="60" fill="url(#warmLamp)"/>
 </svg>
+
