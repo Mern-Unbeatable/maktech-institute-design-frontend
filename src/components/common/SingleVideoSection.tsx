@@ -23,7 +23,7 @@ export interface SingleVideoSectionProps extends SingleVideoPlayerProps {
 export function SingleVideoSection({
   id = "video-showcase-section",
   videoSrc = "/institute-showcase.mp4",
-  posterSrc = "/video-poster.jpg",
+  posterSrc,
   autoPlay = false,
   loop = false,
   muted = false,

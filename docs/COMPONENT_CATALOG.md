@@ -493,22 +493,23 @@ Before creating any component, agents must consult this catalog to match existin
 
 - Path: `src/components/common/SingleVideoPlayer.tsx`
 - Type: common
-- Purpose: Interactive client component for responsive HTML5 video playback with poster and custom play button.
-- LAYOUT SIGNATURE: Full-bleed poster image, rounded corners (`rounded-[16px] sm:rounded-[20px] lg:rounded-[24px]`), prominent centered Play button with circular glass/white background (`size-16 sm:size-20 lg:size-24`) and brand orange play icon (`#FD640F`), activating HTML5 controls upon playback.
+- Purpose: Interactive client component for responsive HTML5 video playback rendering video directly in paused state with native controls.
+- LAYOUT SIGNATURE: Container with rounded corners (`rounded-[16px] sm:rounded-[20px] lg:rounded-[24px]`), direct video presentation loaded at first frame (`#t=0.001`, `preload="auto"`) in paused state without poster/thumbnail or overlay, native browser controls (`controls`), and full-bleed `size-full object-cover`.
 - Props / variants:
   | Prop          | Type                                  | Default                     | Description                   |
   | :------------ | :------------------------------------ | :-------------------------- | :---------------------------- |
   | `videoSrc`    | `string`                              | `"/institute-showcase.mp4"` | Video source path or URL      |
-  | `posterSrc`   | `string`                              | `"/video-poster.jpg"`       | Static preview poster image   |
+  | `posterSrc`   | `string`                              | `undefined`                 | Optional preview poster image |
   | `autoPlay`    | `boolean`                             | `false`                     | Autoplay on mount             |
   | `loop`        | `boolean`                             | `false`                     | Loop playback                 |
   | `muted`       | `boolean`                             | `false`                     | Mute audio                    |
+  | `controls`    | `boolean`                             | `true`                      | Native controls visible       |
   | `aspectRatio` | `"16/9" \| "2/1" \| "21/9" \| "auto"` | `"2/1"`                     | Responsive aspect ratio class |
   | `className`   | `string`                              | `undefined`                 | Custom styling overrides      |
-- Slots / composition: HTML5 `<video>`, Lucide `Play` icon, accessible translations.
+- Slots / composition: HTML5 `<video>`, native controls.
 - Example usage:
   ```tsx
-  <SingleVideoPlayer videoSrc="/institute-showcase.mp4" posterSrc="/video-poster.jpg" />
+  <SingleVideoPlayer videoSrc="/institute-showcase.mp4" />
   ```
 - Used in: `src/components/common/SingleVideoSection.tsx`
 

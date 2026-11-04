@@ -50,7 +50,6 @@ export default async function HomePage({ params }: HomePageProps) {
       <SingleVideoSection
         id="video-showcase"
         videoSrc="/institute-showcase.mp4"
-        posterSrc="/video-poster.jpg"
         paddingTop="none"
         paddingBottom="lg"
       />
