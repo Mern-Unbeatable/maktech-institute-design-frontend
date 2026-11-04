@@ -1,6 +1,7 @@
 export * from "./components/HeroBackground";
 export * from "./components/HeroBadge";
 export * from "./components/HeroSection";
+export * from "./components/HeroTypewriterHeading";
 export * from "./components/LiveCoursesFeaturesSection";
 export * from "./components/StatCard";
 export * from "./components/StatsSection";

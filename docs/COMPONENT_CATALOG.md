@@ -197,7 +197,7 @@ Before creating any component, agents must consult this catalog to match existin
   | Prop        | Type     | Default     | Description              |
   | :---------- | :------- | :---------- | :----------------------- |
   | `className` | `string` | `undefined` | Custom styling overrides |
-- Slots / composition: Composed of `HeroBackground`, `HeroBadge`, `Badge`, `Button`, `Section`, and `Container`.
+- Slots / composition: Composed of `HeroTypewriterHeading`, `HeroBackground`, `HeroBadge`, `Badge`, `Button`, `Section`, and `Container`.
 - Example usage:
   ```tsx
   <HeroSection />
@@ -239,11 +239,31 @@ Before creating any component, agents must consult this catalog to match existin
   <HeroBackground />
   ```
 - Used in: `src/features/home/components/HeroSection.tsx`
+
+### HeroTypewriterHeading
+
+- Path: `src/features/home/components/HeroTypewriterHeading.tsx`
+- Type: feature
+- Purpose: Interactive client typewriter animation for the 3-line Hero headline with dual-accent colors and orange cursor.
+- LAYOUT SIGNATURE: Isolated client leaf component (`"use client"`) rendering an `h1` element (`font-manrope`, exact responsive font sizes, leading `1.14`/`1.15`). Sequentially types Line 1 (part 1 plain + part 2 `text-brand-action`), Line 2 (plain), and Line 3 (`text-brand-action`) with an animated pulsing brand-action orange cursor (`size-[0.82em] w-[3px] bg-brand-action`). Features a 3.2s reading pause, smooth backspacing deletion, and seamless loop. Includes `sr-only` full headline text for SEO/accessibility, `min-h-[1.14em]` on each line to prevent CLS, and respects `prefers-reduced-motion`.
+- Props / variants:
+  | Prop           | Type     | Default     | Description                                           |
+  | :------------- | :------- | :---------- | :---------------------------------------------------- |
+  | `titlePart1`   | `string` | required    | Line 1 initial segment (e.g. "Stop")                  |
+  | `titleAccent1` | `string` | required    | Line 1 accent segment (e.g. "Scrolling.")             |
+  | `titlePart2`   | `string` | required    | Line 2 text (e.g. "Start Building")                   |
+  | `titleAccent2` | `string` | required    | Line 3 accent text (e.g. "Your Future.")              |
+  | `className`    | `string` | `undefined` | Custom outer styling overrides                        |
 - Example usage:
   ```tsx
-  <Badge variant="brand">New</Badge>
+  <HeroTypewriterHeading
+    titlePart1={t("titlePart1")}
+    titleAccent1={t("titleAccent1")}
+    titlePart2={t("titlePart2")}
+    titleAccent2={t("titleAccent2")}
+  />
   ```
-- Used in: Component library
+- Used in: `src/features/home/components/HeroSection.tsx`
 
 ### LanguageSwitcher
 

@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils/cn";
 
 import { HeroBackground } from "./HeroBackground";
 import { HeroBadge } from "./HeroBadge";
+import { HeroTypewriterHeading } from "./HeroTypewriterHeading";
 
 export interface HeroSectionProps {
   className?: string;
@@ -63,17 +64,13 @@ export function HeroSection({ className }: HeroSectionProps) {
               </span>
             </Badge>
 
-            {/* Main Headline (H1): Strictly 3 lines matching Figma */}
-            <h1 className="font-manrope text-brand-hero-dark text-[28px] leading-[1.14] font-extrabold tracking-tight sm:text-[32px] md:text-[25px] md:leading-[1.14] lg:text-[38px] lg:leading-[1.14] xl:text-[53px] xl:leading-[1.15] 2xl:text-[60px] 2xl:leading-[1.15]">
-              <span className="block">
-                <span>{t("titlePart1")} </span>
-                <span className="text-brand-action">{t("titleAccent1")}</span>
-              </span>
-              <span className="block sm:whitespace-nowrap">{t("titlePart2")}</span>
-              <span className="text-brand-action block sm:whitespace-nowrap">
-                {t("titleAccent2")}
-              </span>
-            </h1>
+            {/* Main Headline (H1): Animated Typewriter across 3 lines matching Figma */}
+            <HeroTypewriterHeading
+              titlePart1={t("titlePart1")}
+              titleAccent1={t("titleAccent1")}
+              titlePart2={t("titlePart2")}
+              titleAccent2={t("titleAccent2")}
+            />
 
             {/* Subtitle / Paragraph */}
             <p className="text-brand-hero-text max-w-xl font-sans text-base leading-[26px] font-medium sm:text-lg sm:leading-[28px] md:text-[13px] md:leading-[19px] lg:text-base lg:leading-[25px] xl:text-lg xl:leading-[28px]">
