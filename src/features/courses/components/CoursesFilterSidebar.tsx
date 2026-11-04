@@ -36,9 +36,11 @@ const CATEGORY_OPTIONS = [
 
 /**
  * Filter Sidebar matching Figma Courses Catalog layout:
- * - Top Group: Course Type (All Type, Online Course, Offline Course, Recorded Course, Free Course)
- * - Bottom Group: Course Category (All Category, Digital Marketing, Web Development, etc.)
- * - Figma-matched custom orange radio button with dot indicator
+ * - 2 Separate Cards with #F2F0ED background & rounded-[16px]
+ * - Card 1: Course Type (All Type, Online Course, Offline Course, Recorded Course, Free Course)
+ * - Card 2: Course Category (All Category, Digital Marketing, Web Development, etc.)
+ * - Exact Figma radio buttons: active orange dot with orange ring, inactive solid dark #151515 ring
+ * - Sticky on desktop (sticky top-24 self-start)
  * - Mobile responsive drawer toggle
  */
 export function CoursesFilterSidebar({
@@ -96,13 +98,17 @@ export function CoursesFilterSidebar({
   };
 
   const renderFilterContent = () => (
-    <div className="flex flex-col">
-      {/* Group 1: Course Type */}
-      <div>
-        <h3 className="font-manrope text-sm font-semibold tracking-wide text-neutral-500">
+    <div className="flex flex-col gap-4">
+      {/* Card 1: Course Type Box */}
+      <div className="rounded-[16px] bg-[#F2F0ED] p-5 sm:p-6 transition-colors">
+        <h3 className="font-manrope text-[15px] font-bold text-neutral-900">
           {t("filterTypeHeading")}
         </h3>
-        <div className="mt-4 flex flex-col gap-3" role="radiogroup" aria-label={t("filterTypeHeading")}>
+        <div
+          className="mt-4 flex flex-col gap-3.5"
+          role="radiogroup"
+          aria-label={t("filterTypeHeading")}
+        >
           {TYPE_OPTIONS.map((opt) => {
             const isSelected = activeType === opt.id;
             return (
@@ -115,27 +121,15 @@ export function CoursesFilterSidebar({
                 className="group flex cursor-pointer items-center gap-3 text-left focus-visible:outline-none"
               >
                 {/* Figma Custom Radio Circle */}
-                <div
-                  className={cn(
-                    "flex size-4.5 shrink-0 items-center justify-center rounded-full border transition-all duration-150",
-                    isSelected
-                      ? "border-brand-action bg-white shadow-xs"
-                      : "border-neutral-300 bg-white group-hover:border-neutral-400",
-                  )}
-                >
-                  {isSelected && (
-                    <div className="size-2 rounded-full bg-brand-action" />
-                  )}
-                </div>
+                {isSelected ? (
+                  <div className="flex size-5 shrink-0 items-center justify-center rounded-full border-[2px] border-brand-action bg-white shadow-xs">
+                    <div className="size-2.5 rounded-full bg-brand-action" />
+                  </div>
+                ) : (
+                  <div className="flex size-5 shrink-0 items-center justify-center rounded-full border-[2px] border-neutral-900 bg-transparent transition-colors group-hover:border-brand-action" />
+                )}
 
-                <span
-                  className={cn(
-                    "text-sm leading-tight transition-colors",
-                    isSelected
-                      ? "font-semibold text-neutral-900"
-                      : "font-normal text-neutral-600 group-hover:text-neutral-900",
-                  )}
-                >
+                <span className="text-[14px] font-medium leading-none text-neutral-900 transition-colors group-hover:text-brand-action">
                   {tTypes(opt.key)}
                 </span>
               </button>
@@ -144,12 +138,16 @@ export function CoursesFilterSidebar({
         </div>
       </div>
 
-      {/* Group 2: Course Category */}
-      <div className="mt-8">
-        <h3 className="font-manrope text-sm font-semibold tracking-wide text-neutral-500">
+      {/* Card 2: Course Category Box */}
+      <div className="rounded-[16px] bg-[#F2F0ED] p-5 sm:p-6 transition-colors">
+        <h3 className="font-manrope text-[15px] font-bold text-neutral-900">
           {t("filterCategoryHeading")}
         </h3>
-        <div className="mt-4 flex flex-col gap-3" role="radiogroup" aria-label={t("filterCategoryHeading")}>
+        <div
+          className="mt-4 flex flex-col gap-3.5"
+          role="radiogroup"
+          aria-label={t("filterCategoryHeading")}
+        >
           {CATEGORY_OPTIONS.map((opt) => {
             const isSelected = activeCategory === opt.id;
             return (
@@ -162,27 +160,15 @@ export function CoursesFilterSidebar({
                 className="group flex cursor-pointer items-center gap-3 text-left focus-visible:outline-none"
               >
                 {/* Figma Custom Radio Circle */}
-                <div
-                  className={cn(
-                    "flex size-4.5 shrink-0 items-center justify-center rounded-full border transition-all duration-150",
-                    isSelected
-                      ? "border-brand-action bg-white shadow-xs"
-                      : "border-neutral-300 bg-white group-hover:border-neutral-400",
-                  )}
-                >
-                  {isSelected && (
-                    <div className="size-2 rounded-full bg-brand-action" />
-                  )}
-                </div>
+                {isSelected ? (
+                  <div className="flex size-5 shrink-0 items-center justify-center rounded-full border-[2px] border-brand-action bg-white shadow-xs">
+                    <div className="size-2.5 rounded-full bg-brand-action" />
+                  </div>
+                ) : (
+                  <div className="flex size-5 shrink-0 items-center justify-center rounded-full border-[2px] border-neutral-900 bg-transparent transition-colors group-hover:border-brand-action" />
+                )}
 
-                <span
-                  className={cn(
-                    "text-sm leading-tight transition-colors",
-                    isSelected
-                      ? "font-semibold text-neutral-900"
-                      : "font-normal text-neutral-600 group-hover:text-neutral-900",
-                  )}
-                >
+                <span className="text-[14px] font-medium leading-none text-neutral-900 transition-colors group-hover:text-brand-action">
                   {tCategories(opt.key)}
                 </span>
               </button>
@@ -193,7 +179,7 @@ export function CoursesFilterSidebar({
 
       {/* Reset Filters button if any filter is active */}
       {activeFilterCount > 0 && (
-        <div className="mt-8 pt-4 border-t border-neutral-200">
+        <div className="pt-2 px-1">
           <button
             type="button"
             onClick={handleResetFilters}
@@ -208,10 +194,10 @@ export function CoursesFilterSidebar({
 
   return (
     <>
-      {/* Desktop Sticky/Static Sidebar (Hidden on <lg) */}
+      {/* Desktop Sticky Sidebar (Hidden on <lg) */}
       <aside
         className={cn(
-          "hidden lg:block w-56 xl:w-64 shrink-0 transition-opacity",
+          "hidden lg:block w-64 xl:w-72 shrink-0 sticky top-24 self-start max-h-[calc(100vh-100px)] overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden transition-opacity",
           isPending && "opacity-70",
           className,
         )}

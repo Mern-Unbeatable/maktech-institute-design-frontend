@@ -154,3 +154,4 @@ export default async function CoursesPage({ params, searchParams }: CoursesPageP
     </Section>
   );
 }
+
