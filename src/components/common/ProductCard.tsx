@@ -130,7 +130,7 @@ export function ProductCard({
   return (
     <article
       className={cn(
-        "group relative flex w-full flex-col justify-between overflow-hidden rounded-[12px] bg-[#F8F1E8]",
+        "group relative flex w-full cursor-pointer flex-col justify-between overflow-hidden rounded-[12px] bg-[#F8F1E8]",
         "border border-neutral-300/40 shadow-xs",
         "transition-all duration-300 ease-out",
         "hover:-translate-y-2 hover:border-[#FD640F]/40 hover:shadow-[0_20px_40px_-15px_rgba(253,100,15,0.2),0_10px_20px_-10px_rgba(0,0,0,0.06)]",
