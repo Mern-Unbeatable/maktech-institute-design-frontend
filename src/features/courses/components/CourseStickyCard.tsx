@@ -47,7 +47,7 @@ export function CourseStickyCard({ course, className }: CourseStickyCardProps) {
     <div
       className={cn(
         "rounded-[16px] border border-neutral-300/60 bg-[#F8F1E8] p-5 sm:p-6 shadow-sm",
-        "sticky top-24 self-start font-plus-jakarta-sans transition-all",
+        "w-full font-plus-jakarta-sans transition-all",
         className,
       )}
     >

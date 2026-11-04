@@ -101,7 +101,7 @@ export default async function CourseDetailsPage({ params }: CourseDetailsPagePro
         <CourseDetailsHero course={course} />
 
         {/* 2. Main Body: Left Content + Right Sticky Enrollment Card */}
-        <div className="mt-8 sm:mt-10 lg:mt-12 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+        <div className="mt-8 sm:mt-10 lg:mt-12 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
           {/* Left Column: Comprehensive Course Details */}
           <div className="flex flex-col font-plus-jakarta-sans min-w-0">
             {/* About This Course Section */}
@@ -213,7 +213,7 @@ export default async function CourseDetailsPage({ params }: CourseDetailsPagePro
           </div>
 
           {/* Right Column: Sticky Enrollment Card */}
-          <div className="w-full min-w-0">
+          <div className="w-full min-w-0 lg:sticky lg:top-24 lg:self-start z-20">
             <CourseStickyCard course={course} />
           </div>
         </div>
