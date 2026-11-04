@@ -213,7 +213,7 @@ export default async function CourseDetailsPage({ params }: CourseDetailsPagePro
           </div>
 
           {/* Right Column: Sticky Enrollment Card */}
-          <div className="w-full min-w-0 lg:sticky lg:top-24 lg:self-start z-20">
+          <div className="w-full min-w-0 lg:sticky lg:top-28 lg:self-start z-20">
             <CourseStickyCard course={course} />
           </div>
         </div>
