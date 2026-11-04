@@ -131,6 +131,10 @@ export function ProductCard({
     <article
       className={cn(
         "group relative flex w-full flex-col justify-between overflow-hidden rounded-[12px] bg-[#F8F1E8]",
+        "border border-neutral-300/40 shadow-xs",
+        "transition-all duration-300 ease-out",
+        "hover:-translate-y-2 hover:border-[#FD640F]/40 hover:shadow-[0_20px_40px_-15px_rgba(253,100,15,0.2),0_10px_20px_-10px_rgba(0,0,0,0.06)]",
+        "motion-reduce:transition-none motion-reduce:hover:transform-none",
         className,
       )}
     >
@@ -141,7 +145,7 @@ export function ProductCard({
           alt={thumbnailAlt ?? title}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="object-cover"
+          className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
         />
       </div>
 
@@ -171,8 +175,8 @@ export function ProductCard({
             )}
           </div>
 
-          {/* Title (Manrope) - Plain semantic heading, no nested anchor */}
-          <h3 className="font-manrope mt-4 text-lg leading-snug font-bold tracking-tight text-neutral-900 sm:text-[19px]">
+          {/* Title (Manrope) - Plain semantic heading with smooth hover highlight */}
+          <h3 className="font-manrope mt-4 text-lg leading-snug font-bold tracking-tight text-neutral-900 transition-colors duration-300 group-hover:text-[#FD640F] sm:text-[19px]">
             {title}
           </h3>
 
@@ -303,14 +307,14 @@ export function ProductCard({
             </div>
           )}
 
-          {/* Action CTA Button - Pure <button type="button"> (zero page reload in SPA) */}
+          {/* Action CTA Button - Interactive brand hover with animated arrow */}
           <button
             type="button"
             onClick={handleCtaClick}
-            className="font-plus-jakarta-sans inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-[8px] bg-[#121212] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-neutral-800 active:scale-[0.99] sm:text-base"
+            className="font-plus-jakarta-sans inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-[8px] bg-[#121212] px-4 py-3 text-sm font-semibold text-white transition-all duration-300 group-hover:bg-[#FD640F] group-hover:shadow-[0_4px_16px_rgba(253,100,15,0.4)] active:scale-[0.99] sm:text-base"
           >
             <span>{resolvedCtaText}</span>
-            <ArrowRight className="size-4.5" aria-hidden="true" />
+            <ArrowRight className="size-4.5 transition-transform duration-300 group-hover:translate-x-1.5" aria-hidden="true" />
           </button>
         </div>
       </div>
