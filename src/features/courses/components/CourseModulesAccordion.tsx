@@ -179,50 +179,59 @@ export function CourseModulesAccordion({
                 </div>
               </button>
 
-              {/* Accordion Expandable Topics */}
-              {isOpen && (
-                <div className="border-t border-neutral-300/60 bg-white/50 px-4 sm:px-6 py-4 animate-fade-in">
-                  <div className="flex flex-col gap-2">
-                    {displayTopics.map((topic, topicIdx) => {
-                      const isProject = topic.toLowerCase().includes("project");
-                      return (
-                        <div
-                          key={topicIdx}
-                          className="flex items-center justify-between gap-3 rounded-[8px] bg-white/80 px-3.5 py-2.5 text-xs sm:text-sm text-neutral-800 border border-neutral-200/60 shadow-xs"
-                        >
-                          <div className="flex items-center gap-2.5 min-w-0">
-                            {isProject ? (
-                              <FolderGit2 className="size-4 text-[#FD640F] shrink-0" />
-                            ) : (
-                              <PlayCircle className="size-4 text-neutral-500 shrink-0" />
+              {/* Accordion Expandable Topics with Smooth Transition */}
+              <div
+                className={cn(
+                  "grid transition-all duration-300 ease-in-out",
+                  isOpen
+                    ? "grid-rows-[1fr] opacity-100"
+                    : "grid-rows-[0fr] opacity-0 pointer-events-none",
+                )}
+              >
+                <div className="overflow-hidden">
+                  <div className="border-t border-neutral-300/60 bg-white/50 px-4 sm:px-6 py-4">
+                    <div className="flex flex-col gap-2">
+                      {displayTopics.map((topic, topicIdx) => {
+                        const isProject = topic.toLowerCase().includes("project");
+                        return (
+                          <div
+                            key={topicIdx}
+                            className="flex items-center justify-between gap-3 rounded-[8px] bg-white/80 px-3.5 py-2.5 text-xs sm:text-sm text-neutral-800 border border-neutral-200/60 shadow-xs transition-colors hover:bg-white"
+                          >
+                            <div className="flex items-center gap-2.5 min-w-0">
+                              {isProject ? (
+                                <FolderGit2 className="size-4 text-[#FD640F] shrink-0" />
+                              ) : (
+                                <PlayCircle className="size-4 text-neutral-500 shrink-0" />
+                              )}
+                              <span className="font-medium text-neutral-800 truncate">
+                                {topic}
+                              </span>
+                            </div>
+                            {isProject && (
+                              <span className="rounded-full bg-[#FD640F]/10 px-2 py-0.5 text-[10px] font-bold text-[#FD640F] shrink-0">
+                                Project
+                              </span>
                             )}
-                            <span className="font-medium text-neutral-800 truncate">
-                              {topic}
-                            </span>
                           </div>
-                          {isProject && (
-                            <span className="rounded-full bg-[#FD640F]/10 px-2 py-0.5 text-[10px] font-bold text-[#FD640F] shrink-0">
-                              Project
-                            </span>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-
-                  {/* Summary Bar */}
-                  <div className="mt-3.5 flex flex-wrap items-center justify-between border-t border-neutral-200/80 pt-3 text-[11px] font-semibold text-neutral-500">
-                    <div className="flex items-center gap-1.5">
-                      <FolderGit2 className="size-3.5 text-[#FD640F]" />
-                      <span>{mod.projectsCount} Hands-on Projects</span>
+                        );
+                      })}
                     </div>
-                    <div className="flex items-center gap-1.5">
-                      <FileDown className="size-3.5 text-neutral-600" />
-                      <span>{mod.resourcesCount} Downloadable Resources</span>
+
+                    {/* Summary Bar */}
+                    <div className="mt-3.5 flex flex-wrap items-center justify-between border-t border-neutral-200/80 pt-3 text-[11px] font-semibold text-neutral-500">
+                      <div className="flex items-center gap-1.5">
+                        <FolderGit2 className="size-3.5 text-[#FD640F]" />
+                        <span>{mod.projectsCount} Hands-on Projects</span>
+                      </div>
+                      <div className="flex items-center gap-1.5">
+                        <FileDown className="size-3.5 text-neutral-600" />
+                        <span>{mod.resourcesCount} Downloadable Resources</span>
+                      </div>
                     </div>
                   </div>
                 </div>
-              )}
+              </div>
             </div>
           );
         })}
