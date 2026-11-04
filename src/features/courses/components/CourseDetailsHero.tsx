@@ -3,11 +3,9 @@
 import {
   ArrowRight,
   Award,
-  FileText,
   FolderGit2,
   Layers,
   Play,
-  SlidersHorizontal,
   Star,
   Video,
 } from "lucide-react";
@@ -166,70 +164,44 @@ export function CourseDetailsHero({ course, className }: CourseDetailsHeroProps)
           </div>
         </div>
 
-        {/* Right Column: Framed Showcase Video Player Card */}
+        {/* Right Column: Clean Video Preview Player Card */}
         <div className="w-full min-w-0">
-          <div className="rounded-[16px] bg-[#220C04] p-3.5 sm:p-4 text-white shadow-xl flex flex-col">
-            {/* Top Pill Badge */}
-            <div className="flex justify-center">
-              <span className="rounded-full bg-white/10 px-3 py-0.5 text-[9px] sm:text-[10px] font-semibold tracking-wider text-white/80 uppercase">
-                Images Not Included
-              </span>
-            </div>
-
-            {/* Video / Banner Container */}
-            <div className="relative mt-2.5 aspect-[16/10] w-full overflow-hidden rounded-[10px] bg-black shadow-md">
-              {isPlaying && course.videoPreviewUrl ? (
-                <video
-                  src={course.videoPreviewUrl}
-                  controls
-                  autoPlay
-                  className="h-full w-full object-cover"
+          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[16px] bg-black shadow-lg">
+            {isPlaying && course.videoPreviewUrl ? (
+              <video
+                src={course.videoPreviewUrl}
+                controls
+                autoPlay
+                className="h-full w-full object-cover"
+              />
+            ) : (
+              <div className="relative h-full w-full">
+                {/* Course Banner Poster */}
+                <Image
+                  src={course.thumbnail}
+                  alt={course.title}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 580px"
+                  className="object-cover"
                 />
-              ) : (
-                <div className="relative h-full w-full">
-                  {/* Course Banner Poster */}
-                  <Image
-                    src={course.thumbnail}
-                    alt={course.title}
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 580px"
-                    className="object-cover"
-                  />
 
-                  {/* Dark Overlay */}
-                  <div className="absolute inset-0 bg-black/20" />
+                {/* Dark Overlay */}
+                <div className="absolute inset-0 bg-black/25" />
 
-                  {/* Center Circular Play Button */}
-                  <button
-                    type="button"
-                    onClick={() => setIsPlaying(true)}
-                    aria-label="Play Course Video Preview"
-                    className="group absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex size-14 sm:size-16 items-center justify-center rounded-full bg-white shadow-2xl transition-transform duration-200 hover:scale-110 active:scale-95 cursor-pointer"
-                  >
-                    <div className="flex size-11 sm:size-13 items-center justify-center rounded-full bg-[#FD640F] text-white">
-                      <Play className="size-5 sm:size-6 fill-white translate-x-0.5" />
-                    </div>
-                  </button>
-                </div>
-              )}
-            </div>
-
-            {/* Bottom Showcase Features Bar */}
-            <div className="mt-3 flex items-center justify-between px-1 text-[10px] sm:text-[11px] text-white/75 font-medium">
-              <div className="flex items-center gap-1.5">
-                <Layers className="size-3.5 text-white/70" />
-                <span>{t("videoOverlayBadge1")}</span>
+                {/* Center Circular Play Button */}
+                <button
+                  type="button"
+                  onClick={() => setIsPlaying(true)}
+                  aria-label="Play Course Video Preview"
+                  className="group absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex size-14 sm:size-16 items-center justify-center rounded-full bg-white shadow-2xl transition-transform duration-200 hover:scale-110 active:scale-95 cursor-pointer"
+                >
+                  <div className="flex size-11 sm:size-13 items-center justify-center rounded-full bg-[#FD640F] text-white">
+                    <Play className="size-5 sm:size-6 fill-white translate-x-0.5" />
+                  </div>
+                </button>
               </div>
-              <div className="flex items-center gap-1.5">
-                <SlidersHorizontal className="size-3.5 text-white/70" />
-                <span>{t("videoOverlayBadge2")}</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <FileText className="size-3.5 text-white/70" />
-                <span>{t("videoOverlayBadge3")}</span>
-              </div>
-            </div>
+            )}
           </div>
         </div>
       </div>
