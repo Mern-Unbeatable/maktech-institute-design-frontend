@@ -33,7 +33,7 @@ export function StatCard({ item, stagger = false, className }: StatCardProps) {
   return (
     <div
       className={cn(
-        "group h-full [perspective:1000px]",
+        "group h-full [perspective:1400px]",
         stagger && "lg:translate-y-8 xl:translate-y-10",
         className,
       )}
@@ -41,8 +41,8 @@ export function StatCard({ item, stagger = false, className }: StatCardProps) {
       <article
         className={cn(
           "relative flex h-full min-h-[200px] flex-col justify-between overflow-visible p-3.5 sm:min-h-[280px] sm:p-6 lg:min-h-[360px] lg:p-7 xl:min-h-[380px]",
-          "cursor-pointer [transform-style:preserve-3d]",
-          "transition-transform duration-700 ease-in-out",
+          "cursor-pointer [transform-style:preserve-3d] [transform-origin:center] will-change-transform",
+          "transition-transform duration-[1200ms] [transition-timing-function:cubic-bezier(0.45,0.05,0.55,0.95)]",
           "group-hover:[transform:rotateY(360deg)]",
           "motion-reduce:transition-none motion-reduce:group-hover:[transform:none]",
         )}
