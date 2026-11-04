@@ -591,8 +591,8 @@ Before creating any component, agents must consult this catalog to match existin
 
 - Path: `src/features/courses/components/CoursesPagination.tsx`
 - Type: feature
-- Purpose: Accessible course catalog pagination bar matching Figma specification (`< 1 [2] 3 ... 15 >`).
-- LAYOUT SIGNATURE: Centered horizontal flex row (`flex items-center justify-center gap-1.5 sm:gap-2`) with left/right Chevron icons, active page rendered as solid brand orange box/pill (`bg-brand-action text-white size-8 rounded-[6px] font-bold text-sm shadow-xs`), inactive page buttons (`size-8 rounded-[6px] font-medium text-neutral-600 hover:text-neutral-900 hover:bg-neutral-200/60`), and truncated ellipsis (`...`) for gaps. Preserves URL search params (`type`, `category`).
+- Purpose: Accessible course catalog pagination bar matching Figma specification (`« < 1 2 3 ... 10 > »`).
+- LAYOUT SIGNATURE: Centered horizontal flex row (`flex items-center justify-center gap-1.5 sm:gap-2`) where every element is an individual `rounded-[8px]` box (`size-8 sm:size-9`): double left chevron (`«`), single left chevron (`<`), inactive page boxes (`bg-white border border-neutral-200/90 text-neutral-800`), ellipsis box (`...` in `bg-white border border-neutral-200/90 text-neutral-700`), active page box (`bg-brand-action text-white font-bold shadow-xs`), single right chevron (`>`), and double right chevron (`»`). Preserves URL filter search params (`type`, `category`).
 - Props / variants:
   | Prop              | Type     | Default   | Description                          |
   | :---------------- | :------- | :-------- | :----------------------------------- |

@@ -136,8 +136,10 @@
     "filterButton": "কোর্স ফিল্টার করুন",
     "closeFilters": "ফিল্টার বন্ধ করুন",
     "activeFilters": "সক্রিয় ফিল্টারসমূহ",
+    "firstPage": "প্রথম পৃষ্ঠা",
     "previousPage": "পূর্ববর্তী পৃষ্ঠা",
     "nextPage": "পরবর্তী পৃষ্ঠা",
+    "lastPage": "শেষ পৃষ্ঠা",
     "pageNumber": "পৃষ্ঠা {page}"
   },
   "megaMenu": {

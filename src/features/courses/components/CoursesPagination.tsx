@@ -1,4 +1,9 @@
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  ChevronsLeft,
+  ChevronsRight,
+} from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Link } from "@/i18n/navigation";
@@ -13,10 +18,11 @@ export interface CoursesPaginationProps {
 }
 
 /**
- * Pagination component matching Figma specification:
- * - `<  1  [2]  3  ...  15  >`
- * - Active page with solid brand orange box/pill
- * - Left and right chevrons with accessible disabled states
+ * High-fidelity pagination matching exact Figma specification:
+ * - « < 1 2 3 ... 10 > »
+ * - Every item (including chevrons and ellipsis) is housed in its own rounded-[8px] box
+ * - Inactive items: bg-white border border-neutral-200/90 text-neutral-800
+ * - Active item: solid brand orange (bg-brand-action text-white font-bold)
  * - Preserves existing URL filter params (type, category)
  */
 export function CoursesPagination({
@@ -53,7 +59,7 @@ export function CoursesPagination({
     const items: (number | "ellipsis")[] = [];
 
     // If small page count, render all directly
-    if (totalPages <= 7) {
+    if (totalPages <= 5) {
       for (let i = 1; i <= totalPages; i++) {
         items.push(i);
       }
@@ -91,33 +97,52 @@ export function CoursesPagination({
       aria-label="Pagination"
       className={cn("flex items-center justify-center gap-1.5 sm:gap-2", className)}
     >
-      {/* Previous Page Chevron Button */}
+      {/* 1. First Page Button («) */}
+      {page > 1 ? (
+        <Link
+          href={getPageHref(1)}
+          aria-label={t("firstPage")}
+          scroll={false}
+          className="flex size-8 sm:size-9 items-center justify-center rounded-[8px] border border-neutral-200/90 bg-white text-neutral-800 transition-colors hover:border-brand-action hover:text-brand-action"
+        >
+          <ChevronsLeft className="size-3.5 sm:size-4" aria-hidden="true" />
+        </Link>
+      ) : (
+        <span
+          aria-hidden="true"
+          className="flex size-8 sm:size-9 items-center justify-center rounded-[8px] border border-neutral-200/50 bg-white/60 text-neutral-300 pointer-events-none"
+        >
+          <ChevronsLeft className="size-3.5 sm:size-4" aria-hidden="true" />
+        </span>
+      )}
+
+      {/* 2. Previous Page Button (<) */}
       {page > 1 ? (
         <Link
           href={getPageHref(page - 1)}
           aria-label={t("previousPage")}
           scroll={false}
-          className="flex size-8 items-center justify-center rounded-[6px] text-neutral-600 transition-colors hover:bg-neutral-200/60 hover:text-neutral-900"
+          className="flex size-8 sm:size-9 items-center justify-center rounded-[8px] border border-neutral-200/90 bg-white text-neutral-800 transition-colors hover:border-brand-action hover:text-brand-action"
         >
-          <ChevronLeft className="size-4" aria-hidden="true" />
+          <ChevronLeft className="size-3.5 sm:size-4" aria-hidden="true" />
         </Link>
       ) : (
         <span
           aria-hidden="true"
-          className="flex size-8 items-center justify-center rounded-[6px] text-neutral-300 pointer-events-none"
+          className="flex size-8 sm:size-9 items-center justify-center rounded-[8px] border border-neutral-200/50 bg-white/60 text-neutral-300 pointer-events-none"
         >
-          <ChevronLeft className="size-4" aria-hidden="true" />
+          <ChevronLeft className="size-3.5 sm:size-4" aria-hidden="true" />
         </span>
       )}
 
-      {/* Numbered Page Buttons & Ellipsis */}
+      {/* 3. Numbered Page Buttons & Ellipsis */}
       {pageItems.map((item, index) => {
         if (item === "ellipsis") {
           return (
             <span
               key={`ellipsis-${index}`}
               aria-hidden="true"
-              className="flex size-8 items-center justify-center text-sm font-medium text-neutral-400 select-none"
+              className="flex size-8 sm:size-9 items-center justify-center rounded-[8px] border border-neutral-200/90 bg-white text-sm font-medium text-neutral-700 select-none"
             >
               ...
             </span>
@@ -134,10 +159,10 @@ export function CoursesPagination({
             aria-label={t("pageNumber", { page: item })}
             aria-current={isCurrent ? "page" : undefined}
             className={cn(
-              "flex size-8 items-center justify-center rounded-[6px] text-sm font-medium transition-all duration-150",
+              "flex size-8 sm:size-9 items-center justify-center rounded-[8px] text-sm font-medium transition-all duration-150",
               isCurrent
                 ? "bg-brand-action text-white font-bold shadow-xs select-none"
-                : "text-neutral-600 hover:bg-neutral-200/60 hover:text-neutral-900",
+                : "border border-neutral-200/90 bg-white text-neutral-800 hover:border-brand-action hover:text-brand-action",
             )}
           >
             {item}
@@ -145,25 +170,43 @@ export function CoursesPagination({
         );
       })}
 
-      {/* Next Page Chevron Button */}
+      {/* 4. Next Page Button (>) */}
       {page < totalPages ? (
         <Link
           href={getPageHref(page + 1)}
           aria-label={t("nextPage")}
           scroll={false}
-          className="flex size-8 items-center justify-center rounded-[6px] text-neutral-600 transition-colors hover:bg-neutral-200/60 hover:text-neutral-900"
+          className="flex size-8 sm:size-9 items-center justify-center rounded-[8px] border border-neutral-200/90 bg-white text-neutral-800 transition-colors hover:border-brand-action hover:text-brand-action"
         >
-          <ChevronRight className="size-4" aria-hidden="true" />
+          <ChevronRight className="size-3.5 sm:size-4" aria-hidden="true" />
         </Link>
       ) : (
         <span
           aria-hidden="true"
-          className="flex size-8 items-center justify-center rounded-[6px] text-neutral-300 pointer-events-none"
+          className="flex size-8 sm:size-9 items-center justify-center rounded-[8px] border border-neutral-200/50 bg-white/60 text-neutral-300 pointer-events-none"
         >
-          <ChevronRight className="size-4" aria-hidden="true" />
+          <ChevronRight className="size-3.5 sm:size-4" aria-hidden="true" />
+        </span>
+      )}
+
+      {/* 5. Last Page Button (») */}
+      {page < totalPages ? (
+        <Link
+          href={getPageHref(totalPages)}
+          aria-label={t("lastPage")}
+          scroll={false}
+          className="flex size-8 sm:size-9 items-center justify-center rounded-[8px] border border-neutral-200/90 bg-white text-neutral-800 transition-colors hover:border-brand-action hover:text-brand-action"
+        >
+          <ChevronsRight className="size-3.5 sm:size-4" aria-hidden="true" />
+        </Link>
+      ) : (
+        <span
+          aria-hidden="true"
+          className="flex size-8 sm:size-9 items-center justify-center rounded-[8px] border border-neutral-200/50 bg-white/60 text-neutral-300 pointer-events-none"
+        >
+          <ChevronsRight className="size-3.5 sm:size-4" aria-hidden="true" />
         </span>
       )}
     </nav>
   );
 }
-

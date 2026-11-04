@@ -136,8 +136,10 @@
     "filterButton": "Filter Courses",
     "closeFilters": "Close Filters",
     "activeFilters": "Active filters",
+    "firstPage": "First page",
     "previousPage": "Previous page",
     "nextPage": "Next page",
+    "lastPage": "Last page",
     "pageNumber": "Page {page}"
   },
   "megaMenu": {
