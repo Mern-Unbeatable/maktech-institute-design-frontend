@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import {
   ArrowRight,
   Check,
@@ -11,6 +10,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
+import { useState } from "react";
 
 import { Container, Section } from "@/components/common";
 import { Link } from "@/i18n/navigation";
