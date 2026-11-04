@@ -45,7 +45,8 @@ export function CourseInstructorCard({
             src={instructor.avatar}
             alt={instructor.name}
             fill
-            sizes="176px"
+            quality={90}
+            sizes="(max-width: 640px) 144px, 176px"
             className="object-cover"
           />
         </div>

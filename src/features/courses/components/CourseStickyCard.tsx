@@ -56,6 +56,7 @@ export function CourseStickyCard({ course, className }: CourseStickyCardProps) {
           src={cardImage}
           alt={course.title}
           fill
+          quality={90}
           sizes="(max-width: 1024px) 100vw, 580px"
           className="object-cover"
         />

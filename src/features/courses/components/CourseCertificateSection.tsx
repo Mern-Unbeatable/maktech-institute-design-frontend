@@ -29,6 +29,7 @@ export function CourseCertificateSection({
             src={certificateImage}
             alt={t("certificateHeading")}
             fill
+            quality={95}
             sizes="(max-width: 768px) 100vw, 620px"
             className="object-cover"
           />
