@@ -197,7 +197,7 @@ export function CoursesFilterSidebar({
       {/* Desktop Sticky Sidebar (Hidden on <lg) */}
       <aside
         className={cn(
-          "hidden lg:block w-64 xl:w-72 shrink-0 sticky top-24 self-start max-h-[calc(100vh-100px)] overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden transition-opacity font-plus-jakarta-sans",
+          "hidden lg:block w-64 xl:w-72 shrink-0 sticky top-32 self-start max-h-[calc(100vh-100px)] overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden transition-opacity font-plus-jakarta-sans",
           isPending && "opacity-70",
           className,
         )}

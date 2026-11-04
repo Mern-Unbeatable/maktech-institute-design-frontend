@@ -1,3 +1,5 @@
+"use client";
+
 import {
   ChevronLeft,
   ChevronRight,
@@ -24,6 +26,7 @@ export interface CoursesPaginationProps {
  * - Inactive items: bg-white border border-neutral-200/90 text-neutral-800
  * - Active item: solid brand orange (bg-brand-action text-white font-bold)
  * - Preserves existing URL filter params (type, category)
+ * - Smoothly scrolls to the top of the course catalog upon page change
  */
 export function CoursesPagination({
   page,
@@ -37,6 +40,16 @@ export function CoursesPagination({
   if (totalPages <= 1) {
     return null;
   }
+
+  // Smoothly scroll back to the top of the course catalog
+  const handlePageClick = () => {
+    const target = document.getElementById("courses-catalog-top");
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
 
   // Helper to build the query URL for a specific page number
   const getPageHref = (pageNum: number) => {
@@ -101,6 +114,7 @@ export function CoursesPagination({
       {page > 1 ? (
         <Link
           href={getPageHref(1)}
+          onClick={handlePageClick}
           aria-label={t("firstPage")}
           scroll={false}
           className="flex size-8 sm:size-9 items-center justify-center rounded-[8px] border border-neutral-200/90 bg-white text-neutral-800 transition-colors hover:border-brand-action hover:text-brand-action"
@@ -120,6 +134,7 @@ export function CoursesPagination({
       {page > 1 ? (
         <Link
           href={getPageHref(page - 1)}
+          onClick={handlePageClick}
           aria-label={t("previousPage")}
           scroll={false}
           className="flex size-8 sm:size-9 items-center justify-center rounded-[8px] border border-neutral-200/90 bg-white text-neutral-800 transition-colors hover:border-brand-action hover:text-brand-action"
@@ -155,6 +170,7 @@ export function CoursesPagination({
           <Link
             key={item}
             href={getPageHref(item)}
+            onClick={handlePageClick}
             scroll={false}
             aria-label={t("pageNumber", { page: item })}
             aria-current={isCurrent ? "page" : undefined}
@@ -174,6 +190,7 @@ export function CoursesPagination({
       {page < totalPages ? (
         <Link
           href={getPageHref(page + 1)}
+          onClick={handlePageClick}
           aria-label={t("nextPage")}
           scroll={false}
           className="flex size-8 sm:size-9 items-center justify-center rounded-[8px] border border-neutral-200/90 bg-white text-neutral-800 transition-colors hover:border-brand-action hover:text-brand-action"
@@ -193,6 +210,7 @@ export function CoursesPagination({
       {page < totalPages ? (
         <Link
           href={getPageHref(totalPages)}
+          onClick={handlePageClick}
           aria-label={t("lastPage")}
           scroll={false}
           className="flex size-8 sm:size-9 items-center justify-center rounded-[8px] border border-neutral-200/90 bg-white text-neutral-800 transition-colors hover:border-brand-action hover:text-brand-action"

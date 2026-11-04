@@ -78,7 +78,11 @@ export default async function CoursesPage({ params, searchParams }: CoursesPageP
   ];
 
   return (
-    <Section as="main" className="bg-[#FAF8F5] py-8 sm:py-12 lg:py-14 min-h-[calc(100vh-160px)]">
+    <Section
+      as="main"
+      id="courses-catalog-top"
+      className="bg-[#FAF8F5] py-8 sm:py-12 lg:py-14 min-h-[calc(100vh-160px)] scroll-mt-20 sm:scroll-mt-24"
+    >
       <BreadcrumbJsonLd items={breadcrumbs} />
       <Container>
         <div className="flex flex-col lg:flex-row lg:items-start lg:gap-10 xl:gap-12">
