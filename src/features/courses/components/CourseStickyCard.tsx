@@ -40,7 +40,8 @@ export function CourseStickyCard({ course, className }: CourseStickyCardProps) {
 
   const promoCode = course.promoCode ?? "Ismail";
   const promoDiscount = course.promoDiscountText ?? "40%";
-  const cardImage = course.cardBanner ?? "/courses/dm-masterclass-hq.jpg";
+  const cardImage = course.cardBanner ?? "/courses/dm-creative-agency.svg";
+  const isSvg = cardImage.endsWith(".svg");
 
   return (
     <div
@@ -56,7 +57,7 @@ export function CourseStickyCard({ course, className }: CourseStickyCardProps) {
           src={cardImage}
           alt={course.title}
           fill
-          quality={90}
+          unoptimized={isSvg}
           sizes="(max-width: 1024px) 100vw, 580px"
           className="object-cover"
         />

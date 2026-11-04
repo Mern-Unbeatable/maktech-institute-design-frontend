@@ -629,7 +629,7 @@ export const FLAGSHIP_COURSE_DETAILS: CourseDetailsDto = {
   description:
     "Ready to build a career in digital marketing? With the right mindset, practical skills, and a passion for learning, you can turn your ambition into a profession. Join this course and take your first step toward becoming a confident, job-ready digital marketer.",
   thumbnail: "/courses/course-digital-marketing.jpg",
-  cardBanner: "/courses/dm-masterclass-hq.jpg",
+  cardBanner: "/courses/dm-creative-agency.svg",
   badgeLive: "Live Course",
   badgeType: "Online",
   startDate: "October 31, 2026",
@@ -740,7 +740,7 @@ export const FLAGSHIP_COURSE_DETAILS: CourseDetailsDto = {
     bio: "Chief Growth Architect at BizPartner 360 | Digital Marketing Assessor at Bangladesh Technical Education Board | Former Digital Marketing Manager at Fingerprint Information Technology Limited | Former Digital Marketing Strategist at BBC Media Action | Former Affiliate Marketing Specialist at Impact | Former Digital Marketing Specialist at PIXELESEO | Former Digital Marketing Specialist at Upwork",
     avatar: "/courses/instructor-alamgir.jpg",
   },
-  certificateImage: "/courses/course-certificate.jpg",
+  certificateImage: "/courses/course-certificate.svg",
   reviews: [
     {
       id: "rev-1",

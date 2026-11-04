@@ -9,10 +9,12 @@ export interface CourseCertificateSectionProps {
 }
 
 export function CourseCertificateSection({
-  certificateImage = "/courses/course-certificate.jpg",
+  certificateImage = "/courses/course-certificate.svg",
   className,
 }: CourseCertificateSectionProps) {
   const t = useTranslations("courseDetails");
+
+  const isSvg = certificateImage.endsWith(".svg");
 
   return (
     <div className={cn("flex flex-col font-plus-jakarta-sans", className)}>
@@ -23,15 +25,17 @@ export function CourseCertificateSection({
         {t("certificateSubtitle")}
       </p>
 
-      <div className="mt-6 relative aspect-[16/10] max-w-[620px] w-full overflow-hidden rounded-[16px] bg-[#EAE7E1] p-3 sm:p-5 shadow-xs">
-        <div className="relative h-full w-full overflow-hidden rounded-[10px] shadow-sm">
+      {/* Certificate Framed Showcase Container */}
+      <div className="mt-6 relative aspect-[16/10] max-w-[620px] w-full overflow-hidden rounded-[16px] bg-[#EAE6DF] p-3 sm:p-5 shadow-xs">
+        <div className="relative h-full w-full overflow-hidden rounded-[10px] shadow-md bg-white border border-neutral-300/40">
           <Image
             src={certificateImage}
             alt={t("certificateHeading")}
             fill
-            quality={95}
+            unoptimized={isSvg}
+            priority
             sizes="(max-width: 768px) 100vw, 620px"
-            className="object-cover"
+            className="object-contain"
           />
         </div>
       </div>
