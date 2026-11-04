@@ -112,18 +112,18 @@ export function CourseStickyCard({ course, className }: CourseStickyCardProps) {
         </div>
       </div>
 
-      {/* Action Buttons: Horizontal Row */}
-      <div className="mt-6 flex flex-row items-center gap-3">
+      {/* Action Buttons: Responsive Vertical on Mobile, Horizontal Row on Tablet/Desktop */}
+      <div className="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
         <Button
           variant="primary"
-          className="group flex-1 justify-center rounded-[8px] py-3 text-xs sm:text-sm font-semibold shadow-xs"
+          className="group w-full sm:flex-1 justify-center rounded-[8px] py-3 text-xs sm:text-sm font-semibold shadow-xs"
         >
           <span>{t("getAdmitted")}</span>
           <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
         </Button>
         <button
           type="button"
-          className="group flex-1 inline-flex items-center justify-center gap-2 rounded-[8px] bg-neutral-900 py-3 text-xs sm:text-sm font-semibold text-white hover:bg-neutral-800 transition-colors cursor-pointer"
+          className="group w-full sm:flex-1 inline-flex items-center justify-center gap-2 rounded-[8px] bg-neutral-900 py-3 text-xs sm:text-sm font-semibold text-white hover:bg-neutral-800 transition-colors cursor-pointer"
         >
           <span>{t("addToCart")}</span>
           <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />

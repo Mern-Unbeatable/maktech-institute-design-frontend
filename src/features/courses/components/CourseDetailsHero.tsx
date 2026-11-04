@@ -146,17 +146,17 @@ export function CourseDetailsHero({ course, className }: CourseDetailsHeroProps)
           </div>
 
           {/* CTAs Row */}
-          <div className="mt-6 flex flex-row items-center gap-3.5">
+          <div className="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
             <Button
               variant="primary"
-              className="group flex-1 sm:flex-none justify-center px-6 py-3 rounded-[8px] font-semibold text-sm sm:text-base shadow-xs"
+              className="group w-full sm:w-auto justify-center px-6 py-3 rounded-[8px] font-semibold text-sm sm:text-base shadow-xs"
             >
               <span>{t("getAdmitted")}</span>
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
             </Button>
             <button
               type="button"
-              className="group flex-1 sm:flex-none inline-flex items-center justify-center gap-2 rounded-[8px] bg-neutral-900 px-6 py-3 font-semibold text-sm sm:text-base text-white hover:bg-neutral-800 transition-colors cursor-pointer"
+              className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-[8px] bg-neutral-900 px-6 py-3 font-semibold text-sm sm:text-base text-white hover:bg-neutral-800 transition-colors cursor-pointer"
             >
               <span>{t("addToCart")}</span>
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
