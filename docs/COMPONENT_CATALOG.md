@@ -429,7 +429,7 @@ Before creating any component, agents must consult this catalog to match existin
 - Path: `src/features/home/components/StatCard.tsx`
 - Type: feature
 - Purpose: Atomic impact stat card primitive matching exact Figma vector geometry.
-- LAYOUT SIGNATURE: Peach/orange-tinted background (`#FD640F1A`, 10% opacity orange) with dual-chamfer vector shape (top-right and bottom-left 45-degree diagonal cuts, subtle top-left and bottom-right rounded corners r=10), top-left GraduationCap icon badge in solid peach square (`#FBD8BE`, `bg-[#FBD8BE]`) with `#FD640F` icon, bold stat number in brand orange (`#FD640F`, 36-42px), bold stat label (`#FD640F`), and right-aligned description paragraph (`#E85402`). No hover animations.
+- LAYOUT SIGNATURE: Outer wrapper with `group h-full [perspective:1000px]`, inner article with peach/orange-tinted background (`#FD640F1A`, 10% opacity orange) with dual-chamfer vector shape (top-right and bottom-left 45-degree diagonal cuts, subtle top-left and bottom-right rounded corners r=10), top-left GraduationCap icon badge in solid peach square (`#FBD8BE`, `bg-[#FBD8BE]`) with `#FD640F` icon, bold stat number in brand orange (`#FD640F`, 36-42px), bold stat label (`#FD640F`), and right-aligned description paragraph (`#E85402`). On hover, smoothly executes a 360° 3D Y-axis rotation (`group-hover:[transform:rotateY(360deg)]`, `transition-transform duration-700 ease-in-out`, `[transform-style:preserve-3d]`) with flicker-free outer trigger bounds and `motion-reduce` support.
 - Props / variants:
   | Prop        | Type          | Default     | Description                            |
   | :---------- | :------------ | :---------- | :------------------------------------- |
