@@ -301,7 +301,72 @@ Before creating any component, agents must consult this catalog to match existin
     stats={[{ value: "50+", label: "Courses" }]}
   />
   ```
-- Used in: `src/app/[locale]/(marketing)/store/page.tsx`
+- Used in: `src/app/[locale]/(marketing)/store/page.tsx`, `src/app/[locale]/(marketing)/contact/page.tsx`
+
+### ContactForm
+
+- Path: `src/components/common/ContactForm.tsx`
+- Type: common
+- Purpose: Universal interactive inquiry submission desk card matching Figma design.
+- LAYOUT SIGNATURE: Rounded-[24px] white card with subtle shadow and border: Top header row (`ONLINE INQUIRY DESK` uppercase badge left, `🔒 Secure 256-bit SSL` green security badge right), 32px Manrope heading ("Send Us a Message"), subtitle, 2-column input fields (Full Name with User icon, Phone Number with Phone icon, Email Address with Mail icon, Inquiry Subject custom select with Layers icon), full-width inquiry message textarea, SMS/WhatsApp consent checkbox, bottom action row with orange CTA submit button (`Send Message`, hover, active, loading spinner state) and spam-free privacy note.
+- Props / variants:
+  | Prop        | Type                                           | Default     | Description                          |
+  | :---------- | :--------------------------------------------- | :---------- | :----------------------------------- |
+  | `badge`     | `string`                                       | `undefined` | Optional custom top eyebrow badge    |
+  | `title`     | `string`                                       | `undefined` | Optional custom form heading title   |
+  | `subtitle`  | `string`                                       | `undefined` | Optional custom subtitle paragraph   |
+  | `subjects`  | `Array<{ label: string; value: string }>`     | `undefined` | Optional custom dropdown subject list|
+  | `onSubmit`  | `(values: ContactFormValues) => Promise<void>` | `undefined` | Custom async form submission handler |
+  | `className` | `string`                                       | `undefined` | Custom outer styling overrides       |
+- Slots / composition: Form fields, select dropdown, consent checkbox, submit button with loader.
+- Example usage:
+  ```tsx
+  <ContactForm />
+  ```
+- Used in: `src/app/[locale]/(marketing)/contact/page.tsx`, common library
+
+### ContactDirectCard
+
+- Path: `src/components/common/ContactDirectCard.tsx`
+- Type: common
+- Purpose: Direct campus contact and advisory details dark card.
+- LAYOUT SIGNATURE: Rounded-[24px] dark surface (`#141414`) with ambient orange radial glow: Heading ("Get in Touch Directly"), description, 4 glassmorphic contact item cards with orange icons (Official Phone Number with direct `tel:` link, Official Email Address with `mailto:` link, Official Office Address with Google Maps transit directions link, and Office Hours & Visits), on-campus walk-in counseling notice banner, and bottom social hubs bar with circular icon buttons (Facebook, LinkedIn, YouTube, Website).
+- Props / variants:
+  | Prop        | Type     | Default     | Description                    |
+  | :---------- | :------- | :---------- | :----------------------------- |
+  | `className` | `string` | `undefined` | Custom outer styling overrides |
+- Slots / composition: Contact details stack, info callout, social buttons.
+- Example usage:
+  ```tsx
+  <ContactDirectCard />
+  ```
+- Used in: `src/app/[locale]/(marketing)/contact/page.tsx`
+
+### LocationMapSection
+
+- Path: `src/components/common/LocationMapSection.tsx`
+- Type: common
+- Purpose: Universal split office information and interactive Google Map section ("Find Us Near You").
+- LAYOUT SIGNATURE: Centered header (eyebrow badge with pin `📍 OUR LOCATION`, 40px Manrope heading "Find Us Near You", description) + split card container (`rounded-[24px] overflow-hidden border border-neutral-200/90 shadow-sm`): Left column (`lg:col-span-5 bg-[#141414] p-8 lg:p-10 text-white`) with campus badges, office title, physical address, direct desk phone, campus email, walk-in counseling hours, and action buttons ("Call Now" orange CTA and "Open in Google Maps" border button); Right column (`lg:col-span-7`) with full-bleed interactive Google Maps embed, center-floating dark marker pill with glowing orange beacon dot ("MakTech Jamuna Future Park HQ"), and bottom floating glass route pill with direct navigation link ("Get Live Route ↗").
+- Props / variants:
+  | Prop             | Type     | Default     | Description                       |
+  | :--------------- | :------- | :---------- | :-------------------------------- |
+  | `eyebrow`        | `string` | `undefined` | Optional custom section eyebrow   |
+  | `title`          | `string` | `undefined` | Optional custom section heading   |
+  | `subtitle`       | `string` | `undefined` | Optional custom section subtitle  |
+  | `officeTitle`    | `string` | `undefined` | Office card heading title         |
+  | `officeSubtitle` | `string` | `undefined` | Office card description           |
+  | `address`        | `string` | `undefined` | Custom physical address override  |
+  | `phone`          | `string` | `undefined` | Custom direct phone override      |
+  | `email`          | `string` | `undefined` | Custom email override             |
+  | `hours`          | `string` | `undefined` | Custom counseling hours override  |
+  | `className`      | `string` | `undefined` | Custom outer styling overrides    |
+- Slots / composition: Split layout with Google Map iframe and office info card.
+- Example usage:
+  ```tsx
+  <LocationMapSection />
+  ```
+- Used in: `src/app/[locale]/(marketing)/contact/page.tsx`, common library
 
 ### LanguageSwitcher
 
