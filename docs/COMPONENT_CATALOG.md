@@ -301,7 +301,7 @@ Before creating any component, agents must consult this catalog to match existin
     stats={[{ value: "50+", label: "Courses" }]}
   />
   ```
-- Used in: `src/app/[locale]/(marketing)/store/page.tsx`, `src/app/[locale]/(marketing)/contact/page.tsx`, `src/features/help/components/HelpCenterView.tsx`
+- Used in: `src/app/[locale]/(marketing)/store/page.tsx`, `src/app/[locale]/(marketing)/contact/page.tsx`, `src/features/help/components/HelpCenterView.tsx`, `src/features/terms/components/TermsView.tsx`
 
 ### ContactForm
 
@@ -1353,3 +1353,38 @@ Before creating any component, agents must consult this catalog to match existin
   | `className`  | `string`           | `undefined` | Custom outer styling overrides             |
 - Slots / composition: CatalogHero with popular search tags slot, FaqSection, Section with ContactDirectCard & ContactForm.
 - Used in: `src/app/[locale]/(marketing)/help/page.tsx`
+
+### TermsContent
+
+- Path: `src/features/terms/components/TermsContent.tsx`
+- Type: feature
+- Purpose: Numbered legal terms clauses browser, notice agreement card, back to top trigger, and document version badge matching Figma specification.
+- LAYOUT SIGNATURE: Centered container (`max-w-[920px] mx-auto`): Top Notice card (`rounded-[16px] border border-neutral-200/90 bg-white p-6 sm:p-7 shadow-sm`) with orange `NOTICE OF BINDING AGREEMENT` pill and binding declaration; followed by 13 vertically stacked legal clauses (`divide-y divide-neutral-200/80`) with two-digit orange index (`01` - `13`), dark heading (`font-manrope text-xl sm:text-2xl`), paragraph text with email linking (`contact@maktech.edu`), and bottom action row with `↑ Back to Top` button, orange indicator dot with `Document Version: 3.4.1`, and legal disclaimer note.
+- Props / variants:
+  | Prop                   | Type                 | Default     | Description                                |
+  | :--------------------- | :------------------- | :---------- | :----------------------------------------- |
+  | `sections`             | `TermsSectionDto[]`  | required    | List of 13 legal terms clauses             |
+  | `metadata`             | `TermsMetadataDto`   | required    | Legal metadata (date, jurisdiction, code)  |
+  | `bindingNoticeBadge`   | `string`             | required    | Notice card eyebrow badge text             |
+  | `bindingNoticeText`    | `string`             | required    | Notice card body text                      |
+  | `backToTopText`        | `string`             | required    | Scroll to top button label                 |
+  | `documentVersionLabel` | `string`             | required    | Version string prefix label                |
+  | `legalDisclaimer`      | `string`             | required    | Bottom disclaimer note text                |
+  | `className`            | `string`             | `undefined` | Custom outer styling overrides             |
+- Slots / composition: Notice box, 13 clause articles, scroll-to-top button, version badge.
+- Used in: `src/features/terms/components/TermsView.tsx`
+
+### TermsView
+
+- Path: `src/features/terms/components/TermsView.tsx`
+- Type: feature
+- Purpose: Master composite Terms & Conditions page coordinating dark hero with legal metadata and main content section.
+- LAYOUT SIGNATURE: Full-page layout composed of: 1) `CatalogHero` dark ambient hero (`#121212`) with `• INSTITUTIONAL POLICY` badge, "Terms & Conditions" title, subtitle, and metadata strip (`Last Updated`, `Applies`, `Governing Code`); 2) `<Section className="bg-[#FAF8F5]">` + `<Container>` wrapping `TermsContent`.
+- Props / variants:
+  | Prop        | Type                | Default     | Description                                |
+  | :---------- | :------------------ | :---------- | :----------------------------------------- |
+  | `sections`  | `TermsSectionDto[]` | required    | Pre-fetched 13 legal clauses for locale    |
+  | `metadata`  | `TermsMetadataDto`  | required    | Pre-fetched metadata for locale            |
+  | `className` | `string`            | `undefined` | Custom outer styling overrides             |
+- Slots / composition: CatalogHero with legal metadata strip, Section, Container, TermsContent.
+- Used in: `src/app/[locale]/(marketing)/terms/page.tsx`

@@ -633,5 +633,21 @@
       "title": "We're Here to Help",
       "description": "Whether you need comprehensive course syllabi, fee structures, corporate training details, or step-by-step admission guidance, reach out via your preferred channel."
     }
+  },
+  "termsPage": {
+    "metaTitle": "Terms & Conditions — MAKTECH Institute",
+    "metaDescription": "Please read these terms carefully to understand the guidelines and conditions that apply when using MakTech Institute and its learning services.",
+    "breadcrumb": "Terms & Conditions",
+    "badge": "INSTITUTIONAL POLICY",
+    "title": "Terms & Conditions",
+    "subtitle": "Please read these terms carefully to understand the guidelines and conditions that apply when using MakTech Institute and its learning services.",
+    "lastUpdatedLabel": "Last Updated",
+    "appliesLabel": "Applies",
+    "governingCodeLabel": "Governing Code",
+    "bindingNoticeBadge": "NOTICE OF BINDING AGREEMENT",
+    "bindingNoticeText": "By accessing any courseware, interactive virtual labs, live masterclasses, or communication servers operated by MakTech Institute, you formally acknowledge that you have reviewed, understood, and consented to comply with all provisions delineated in Sections 01 through 13 below.",
+    "backToTop": "Back to Top",
+    "documentVersionLabel": "Document Version",
+    "legalDisclaimer": "All legal copy is placeholder content and must be reviewed against MakTech Institute's actual policies before publication."
   }
 }

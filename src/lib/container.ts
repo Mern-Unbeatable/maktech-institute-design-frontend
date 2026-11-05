@@ -14,6 +14,9 @@ import { HelpService } from "@/features/help/services/HelpService";
 import { ProductApiRepository } from "@/features/products/repositories/ProductApiRepository";
 import { ProductMockRepository } from "@/features/products/repositories/ProductMockRepository";
 import { ProductService } from "@/features/products/services/ProductService";
+import { TermsApiRepository } from "@/features/terms/repositories/TermsApiRepository";
+import { TermsMockRepository } from "@/features/terms/repositories/TermsMockRepository";
+import { TermsService } from "@/features/terms/services/TermsService";
 import { ApiClient } from "@/lib/http/ApiClient";
 
 export class Container {
@@ -98,6 +101,16 @@ export class Container {
       return new HelpService(repository);
     });
   }
+
+  public getTermsService(): TermsService {
+    return this.resolve("TermsService", () => {
+      const isMock = this.shouldMockFeature(env.USE_MOCK_DATA);
+      const repository = isMock
+        ? new TermsMockRepository()
+        : new TermsApiRepository(this.apiClient);
+      return new TermsService(repository);
+    });
+  }
 }
 
 export const container = Container.getInstance();
@@ -120,4 +133,8 @@ export function getCheckoutService(): CheckoutService {
 
 export function getHelpService(): HelpService {
   return container.getHelpService();
+}
+
+export function getTermsService(): TermsService {
+  return container.getTermsService();
 }
