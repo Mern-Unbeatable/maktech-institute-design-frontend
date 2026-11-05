@@ -58,7 +58,7 @@ export function ContactForm({
     emailAddress: "",
     subject: "",
     message: "",
-    consent: true,
+    consent: false,
   });
 
   const [isSubjectOpen, setIsSubjectOpen] = useState(false);
@@ -142,7 +142,7 @@ export function ContactForm({
       emailAddress: "",
       subject: "",
       message: "",
-      consent: true,
+      consent: false,
     });
     setIsSubmitted(false);
     setErrorMessage(null);
@@ -165,10 +165,10 @@ export function ContactForm({
         <span className="text-[11px] font-bold uppercase tracking-[1.8px] text-[#FD640F]">
           {badge ?? t("badge")}
         </span>
-        {/* <div className="flex items-center gap-1.5 text-xs font-semibold text-[#027A48]">
+        <div className="flex items-center gap-1.5 text-xs font-semibold text-[#027A48]">
           <Lock className="size-3.5 shrink-0" aria-hidden="true" />
           <span>{t("secure")}</span>
-        </div> */}
+        </div>
       </div>
 
       {/* Title & Subtitle */}
@@ -410,7 +410,7 @@ export function ContactForm({
               onChange={(e) =>
                 setValues({ ...values, consent: e.target.checked })
               }
-              className="mt-0.5 size-4 rounded border-neutral-300 text-[#FD640F] focus:ring-[#FD640F] cursor-pointer"
+              className="mt-0.5 size-4 rounded-[4px] border border-neutral-300 text-[#FD640F] focus:ring-[#FD640F] accent-[#FD640F] cursor-pointer shrink-0"
             />
             <label
               htmlFor="contact-consent"
