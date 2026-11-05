@@ -383,5 +383,50 @@
     "notFoundTitle": "Book Not Found",
     "notFoundMessage": "The requested book could not be found.",
     "backToStore": "Back to Store"
+  },
+  "cart": {
+    "pageTitle": "Your Learning Cart",
+    "pageSubtitle": "You're one step closer to your next big skill. Review your selected courses and continue to checkout.",
+    "securedBadge": "Secured Session Checkout",
+    "youHave": "You have",
+    "coursesCount": "{count, plural, =1 {1 course} other {# courses}}",
+    "inYourCart": "in your cart.",
+    "continueBrowsing": "Continue Browsing Courses",
+    "clearEntireCart": "Clear Entire Cart",
+    "recordedCourse": "Recorded Course",
+    "liveCourse": "Live Course",
+    "skillLevel": "Skill Level:",
+    "reviews": "reviews",
+    "saveForLater": "Save for Later",
+    "remove": "Remove",
+    "emptyCartTitle": "Your cart is currently empty",
+    "emptyCartSubtitle": "Explore our courses and start learning new high-demand skills today.",
+    "browseCourses": "Browse All Courses",
+    "trust": {
+      "accessTitle": "Lifetime Portal Access",
+      "accessDesc": "Review lectures & code anytime",
+      "certTitle": "Verified Certification",
+      "certDesc": "Industry accredited credentials",
+      "mentorTitle": "Dedicated Mentorship",
+      "mentorDesc": "Direct slack & office hours"
+    },
+    "summary": {
+      "title": "Order Summary",
+      "bdtCheckout": "BDT CHECKOUT",
+      "coursesCount": "Number of Courses",
+      "coursesCountVal": "{count, plural, =1 {1 course} other {# courses}}",
+      "originalSubtotal": "Original Subtotal",
+      "courseDiscounts": "Course Discounts",
+      "totalPayable": "Total Payable",
+      "vatNote": "(Including VAT & 1-yr complete cloud lab access)",
+      "couponQuestion": "Have a coupon or referral code?",
+      "saveExtra": "SAVE EXTRA",
+      "couponPlaceholder": "ENTER COUPON CODE",
+      "apply": "Apply",
+      "invalidCoupon": "Invalid coupon code",
+      "proceedToCheckout": "Proceed to Checkout",
+      "sslGuarantee": "256-Bit SSL Encrypted Checkout • Instant Portal Access",
+      "securePaymentNote": "Secure payment. Your learning journey starts right here."
+    }
   }
 }

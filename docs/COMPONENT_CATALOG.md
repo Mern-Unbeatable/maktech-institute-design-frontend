@@ -1025,3 +1025,101 @@ Before creating any component, agents must consult this catalog to match existin
   <BookInfoSection book={book} locale="en" />
   ```
 - Used in: `src/app/[locale]/(marketing)/store/[slug]/page.tsx`
+
+
+### CartHeader
+
+- Path: `src/features/cart/components/CartHeader.tsx`
+- Type: feature
+- Purpose: Primary heading banner and session info for the Cart page matching Figma specification.
+- LAYOUT SIGNATURE: Responsive header with Left column containing "#FFDBCD" pill badge with "#FE6510" dot and "Secured Session Checkout", 40px bold Manrope title ("Your Learning Cart"), and 17px Plus Jakarta Sans description, paired with Right "#EAE8E5" badge pill displaying "You have X courses in your cart." with graduation cap icon.
+- Props / variants:
+  | Prop        | Type     | Default     | Description                               |
+  | :---------- | :------- | :---------- | :---------------------------------------- |
+  | `itemCount` | `number` | required    | Active count of items currently in cart   |
+  | `className` | `string` | `undefined` | Custom outer styling overrides            |
+- Slots / composition: Status pill, Page title, Description, Cart count badge.
+- Example usage:
+  ```tsx
+  <CartHeader itemCount={2} />
+  ```
+- Used in: `src/features/cart/components/CartView.tsx`
+
+### CartItemList
+
+- Path: `src/features/cart/components/CartItemList.tsx`
+- Type: feature
+- Purpose: Interactive course list within the cart with browsing links and removal actions.
+- LAYOUT SIGNATURE: Vertical stack (`flex flex-col gap-5 sm:gap-6`): Top sub-header bar with "← Continue Browsing Courses" on left and "Clear Entire Cart" on right, rendering a list of `CartItemCard` components (each with 192x144 thumbnail, category overlay badge, "Recorded Course" pill in "#FFDBCD", video duration, 18px Manrope title, instructor & review row, and price row with "Save for Later" and red "#BA1A1A" "Remove" buttons). Displays an empty cart prompt when all items are cleared.
+- Props / variants:
+  | Prop             | Type                        | Default     | Description                               |
+  | :--------------- | :-------------------------- | :---------- | :---------------------------------------- |
+  | `items`          | `CartItemDto[]`             | required    | List of items in the cart                 |
+  | `locale`         | `string`                    | required    | Active locale ("en" / "bn")               |
+  | `onRemove`       | `(id: string) => void`      | required    | Callback invoked when item is removed     |
+  | `onClearCart`    | `() => void`                | required    | Callback invoked to clear entire cart     |
+  | `onSaveForLater` | `(id: string) => void`      | `undefined` | Callback for saving an item for later     |
+  | `className`      | `string`                    | `undefined` | Custom outer styling overrides            |
+- Slots / composition: Sub-header navigation, CartItemCards, Empty state.
+- Example usage:
+  ```tsx
+  <CartItemList items={items} locale="en" onRemove={handleRemove} onClearCart={handleClear} />
+  ```
+- Used in: `src/features/cart/components/CartView.tsx`
+
+### CartTrustBanner
+
+- Path: `src/features/cart/components/CartTrustBanner.tsx`
+- Type: feature
+- Purpose: Trust, credentials, and mentorship guarantee strip matching Figma specification.
+- LAYOUT SIGNATURE: Horizontal strip in "#F5F3F0" container (`rounded-[16px] p-4 sm:p-5 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 sm:gap-6`): 3 equal items each featuring a 40x40 white square icon box with orange "#FE6510" icon (Lifetime Portal Access, Verified Certification, Dedicated Mentorship) and bold 12px title with 13px description.
+- Props / variants:
+  | Prop        | Type     | Default     | Description                    |
+  | :---------- | :------- | :---------- | :----------------------------- |
+  | `className` | `string` | `undefined` | Custom outer styling overrides |
+- Slots / composition: White icon boxes with Lucide icons and benefit copy.
+- Example usage:
+  ```tsx
+  <CartTrustBanner />
+  ```
+- Used in: `src/features/cart/components/CartView.tsx`
+
+### CartOrderSummary
+
+- Path: `src/features/cart/components/CartOrderSummary.tsx`
+- Type: feature
+- Purpose: Sticky checkout order summary, pricing breakdown, and coupon redemption card.
+- LAYOUT SIGNATURE: White card with 16px radius, subtle shadow, and 24px padding: Header with 18px Manrope "Order Summary" and "BDT CHECKOUT" pill; breakdown rows (Number of courses, Original Subtotal, Course Discounts); highlighted Total Payable block in "rgba(245, 243, 240, 0.60)" with 32px Manrope 800 total and VAT note; coupon input group with "#F5F3F0" input, tag icon, and black "Apply" button; 56px brand orange "#FD640F" "Proceed to Checkout" button; and 256-Bit SSL Encrypted Checkout guarantees with lock icon.
+- Props / variants:
+  | Prop             | Type                                     | Default     | Description                              |
+  | :--------------- | :--------------------------------------- | :---------- | :--------------------------------------- |
+  | `summary`        | `CartSummaryDto`                         | required    | Calculated pricing summary               |
+  | `appliedCoupon`  | `CouponDto \| null`                      | `undefined` | Currently applied discount coupon        |
+  | `onApplyCoupon`  | `(code: string) => Promise<boolean>`     | required    | Coupon redemption handler                |
+  | `onRemoveCoupon` | `() => void`                             | `undefined` | Remove applied coupon handler            |
+  | `className`      | `string`                                 | `undefined` | Custom outer styling overrides           |
+- Slots / composition: Order breakdown, Total block, Coupon form, Checkout CTA, SSL guarantee.
+- Example usage:
+  ```tsx
+  <CartOrderSummary summary={summary} onApplyCoupon={handleApplyCoupon} />
+  ```
+- Used in: `src/features/cart/components/CartView.tsx`
+
+### CartView
+
+- Path: `src/features/cart/components/CartView.tsx`
+- Type: feature
+- Purpose: Master composite cart section managing client-side interactive state.
+- LAYOUT SIGNATURE: Full `<Section>` + `<Container>` wrapper on "#FAF8F5" background: `CartHeader` followed by 2-column responsive grid (`grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start`) with Left column (Cols 1-8 on xl, 1-7 on lg) holding `CartItemList` and `CartTrustBanner`, and Right column (Cols 9-12 on xl, 8-12 on lg) holding sticky `CartOrderSummary`.
+- Props / variants:
+  | Prop           | Type            | Default     | Description                    |
+  | :------------- | :-------------- | :---------- | :----------------------------- |
+  | `initialItems` | `CartItemDto[]` | required    | Initial items in the cart      |
+  | `locale`       | `string`        | required    | Active locale string           |
+  | `className`    | `string`        | `undefined` | Custom outer styling overrides |
+- Slots / composition: CartHeader, CartItemList, CartTrustBanner, CartOrderSummary.
+- Example usage:
+  ```tsx
+  <CartView initialItems={items} locale="en" />
+  ```
+- Used in: `src/app/[locale]/(marketing)/cart/page.tsx`

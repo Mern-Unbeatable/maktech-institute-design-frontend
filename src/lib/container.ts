@@ -1,4 +1,7 @@
 import { env } from "@/config/env";
+import { CartApiRepository } from "@/features/cart/repositories/CartApiRepository";
+import { CartMockRepository } from "@/features/cart/repositories/CartMockRepository";
+import { CartService } from "@/features/cart/services/CartService";
 import { CourseApiRepository } from "@/features/courses/repositories/CourseApiRepository";
 import { CourseMockRepository } from "@/features/courses/repositories/CourseMockRepository";
 import { CourseService } from "@/features/courses/services/CourseService";
@@ -58,6 +61,16 @@ export class Container {
         ? new CourseMockRepository()
         : new CourseApiRepository(this.apiClient);
       return new CourseService(repository);
+    });
+  }
+
+  public getCartService(): CartService {
+    return this.resolve("CartService", () => {
+      const isMock = this.shouldMockFeature(env.USE_MOCK_DATA);
+      const repository = isMock
+        ? new CartMockRepository()
+        : new CartApiRepository(this.apiClient);
+      return new CartService(repository);
     });
   }
 }
