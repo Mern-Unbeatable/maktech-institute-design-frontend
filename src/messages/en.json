@@ -649,5 +649,19 @@
     "backToTop": "Back to Top",
     "documentVersionLabel": "Document Version",
     "legalDisclaimer": "All legal copy is placeholder content and must be reviewed against MakTech Institute's actual policies before publication."
+  },
+  "privacyPage": {
+    "metaTitle": "Privacy Policy — MAKTECH Institute",
+    "metaDescription": "Your privacy matters to us. Learn how MakTech Institute collects, uses, stores, and protects your personal information when you use our website and learning services.",
+    "breadcrumb": "Privacy Policy",
+    "badge": "DATA PRIVACY & SECURITY POLICY",
+    "title": "Privacy Policy",
+    "subtitle": "Your privacy matters to us. Learn how MakTech Institute collects, uses, stores, and protects your personal information when you use our website and learning services.",
+    "lastUpdatedLabel": "Last Updated",
+    "policyCodeLabel": "Policy Code",
+    "documentVersionLabel": "Document Version",
+    "refLabel": "Ref",
+    "legalNoteLabel": "Legal Note",
+    "legalNoteText": "All policy text is draft placeholder content. It must be reviewed and adapted to MakTech Institute's actual data collection, storage, sharing, and deletion practices, as well as applicable privacy laws, before publication."
   }
 }

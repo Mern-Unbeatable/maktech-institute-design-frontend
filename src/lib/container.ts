@@ -11,6 +11,9 @@ import { CourseService } from "@/features/courses/services/CourseService";
 import { FaqApiRepository } from "@/features/help/repositories/FaqApiRepository";
 import { FaqMockRepository } from "@/features/help/repositories/FaqMockRepository";
 import { HelpService } from "@/features/help/services/HelpService";
+import { PrivacyApiRepository } from "@/features/privacy/repositories/PrivacyApiRepository";
+import { PrivacyMockRepository } from "@/features/privacy/repositories/PrivacyMockRepository";
+import { PrivacyService } from "@/features/privacy/services/PrivacyService";
 import { ProductApiRepository } from "@/features/products/repositories/ProductApiRepository";
 import { ProductMockRepository } from "@/features/products/repositories/ProductMockRepository";
 import { ProductService } from "@/features/products/services/ProductService";
@@ -111,6 +114,16 @@ export class Container {
       return new TermsService(repository);
     });
   }
+
+  public getPrivacyService(): PrivacyService {
+    return this.resolve("PrivacyService", () => {
+      const isMock = this.shouldMockFeature(env.USE_MOCK_DATA);
+      const repository = isMock
+        ? new PrivacyMockRepository()
+        : new PrivacyApiRepository(this.apiClient);
+      return new PrivacyService(repository);
+    });
+  }
 }
 
 export const container = Container.getInstance();
@@ -137,4 +150,8 @@ export function getHelpService(): HelpService {
 
 export function getTermsService(): TermsService {
   return container.getTermsService();
+}
+
+export function getPrivacyService(): PrivacyService {
+  return container.getPrivacyService();
 }

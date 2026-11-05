@@ -301,7 +301,7 @@ Before creating any component, agents must consult this catalog to match existin
     stats={[{ value: "50+", label: "Courses" }]}
   />
   ```
-- Used in: `src/app/[locale]/(marketing)/store/page.tsx`, `src/app/[locale]/(marketing)/contact/page.tsx`, `src/features/help/components/HelpCenterView.tsx`, `src/features/terms/components/TermsView.tsx`
+- Used in: `src/app/[locale]/(marketing)/store/page.tsx`, `src/app/[locale]/(marketing)/contact/page.tsx`, `src/features/help/components/HelpCenterView.tsx`, `src/features/terms/components/TermsView.tsx`, `src/features/privacy/components/PrivacyView.tsx`
 
 ### ContactForm
 
@@ -1401,3 +1401,37 @@ Before creating any component, agents must consult this catalog to match existin
   | `className` | `string`            | `undefined` | Custom outer styling overrides             |
 - Slots / composition: CatalogHero with legal metadata strip, Section, Container, TermsContent.
 - Used in: `src/app/[locale]/(marketing)/terms/page.tsx`
+
+### PrivacyContent
+
+- Path: `src/features/privacy/components/PrivacyContent.tsx`
+- Type: feature
+- Purpose: Numbered data privacy clauses browser (01-12) with custom bullet items, DPO callout card, contact desk details, and document version note matching Figma specification.
+- LAYOUT SIGNATURE: Full-width container content (`w-full` inside `<Container>`): 12 vertically stacked privacy clauses (`divide-y divide-neutral-200/80`) with two-digit orange index (`01` - `12`), dark heading (`font-manrope text-xl sm:text-2xl`), paragraph text, custom orange bullet points (`bg-[#FD640F]`), DPO callout card (Section 08), contact desk card with ShieldCheck and Building2 icons (Section 12), and bottom Document Version/Ref metadata bar + Legal Note disclaimer box.
+- Props / variants:
+  | Prop                   | Type                 | Default     | Description                                |
+  | :--------------------- | :------------------- | :---------- | :----------------------------------------- |
+  | `sections`             | `PrivacySectionDto[]`| required    | List of 12 privacy policy sections         |
+  | `metadata`             | `PrivacyMetadataDto` | required    | Policy metadata (date, read time, code)    |
+  | `documentVersionLabel` | `string`             | required    | Document version label                     |
+  | `refLabel`             | `string`             | required    | Reference label                            |
+  | `legalNoteLabel`       | `string`             | required    | Legal Note prefix title                    |
+  | `legalNoteText`        | `string`             | required    | Disclaimer paragraph text                  |
+  | `className`            | `string`             | `undefined` | Custom outer styling overrides             |
+- Slots / composition: 12 section articles, bullet lists, callout box, contact card, version note.
+- Used in: `src/features/privacy/components/PrivacyView.tsx`
+
+### PrivacyView
+
+- Path: `src/features/privacy/components/PrivacyView.tsx`
+- Type: feature
+- Purpose: Master composite Privacy Policy page coordinating dark hero with privacy metadata and main content section.
+- LAYOUT SIGNATURE: Full-page layout composed of: 1) `CatalogHero` dark ambient hero (`#121212`) with `• DATA PRIVACY & SECURITY POLICY` badge, "Privacy Policy" title, subtitle, and metadata strip (`Last Updated`, `Approx. 8 min read`, `Policy Code: MT-PRIV-2024-V2`); 2) `<Section className="bg-[#FAF8F5]">` + `<Container>` wrapping `PrivacyContent`.
+- Props / variants:
+  | Prop        | Type                  | Default     | Description                                |
+  | :---------- | :-------------------- | :---------- | :----------------------------------------- |
+  | `sections`  | `PrivacySectionDto[]` | required    | Pre-fetched 12 privacy clauses for locale  |
+  | `metadata`  | `PrivacyMetadataDto`  | required    | Pre-fetched metadata for locale            |
+  | `className` | `string`              | `undefined` | Custom outer styling overrides             |
+- Slots / composition: CatalogHero with privacy metadata strip, Section, Container, PrivacyContent.
+- Used in: `src/app/[locale]/(marketing)/privacy/page.tsx`
