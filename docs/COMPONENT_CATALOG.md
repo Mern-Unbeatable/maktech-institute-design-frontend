@@ -1142,3 +1142,98 @@ Before creating any component, agents must consult this catalog to match existin
   <HeaderCartButton ariaLabel="Cart" />
   ```
 - Used in: `src/components/layout/Header.tsx`
+### CheckoutHeader
+
+- Path: `src/features/checkout/components/CheckoutHeader.tsx`
+- Type: feature
+- Purpose: Checkout page header with enrollment title, subtitle, and lifetime access guarantee badge.
+- LAYOUT SIGNATURE: Responsive header flex row (`flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-6`): Left title + subtitle, Right sparkle pill badge in white with subtle border.
+- Props / variants:
+  | Prop        | Type     | Default     | Description                    |
+  | :---------- | :------- | :---------- | :----------------------------- |
+  | `className` | `string` | `undefined` | Custom outer styling overrides |
+- Slots / composition: Headline, Subtitle, Guaranteed Lifetime Access badge.
+- Used in: `src/features/checkout/components/CheckoutView.tsx`
+
+### CheckoutStudentInfoForm
+
+- Path: `src/features/checkout/components/CheckoutStudentInfoForm.tsx`
+- Type: feature
+- Purpose: Step 1 card collecting student full name, phone number, and LMS email address.
+- LAYOUT SIGNATURE: White rounded card (`rounded-[16px] bg-white p-5 sm:p-7 shadow-[0px_1px_2px_rgba(0,0,0,0.05)] border border-neutral-100 flex flex-col gap-5`): Step "1" badge, title, 2-column input row for Name/Phone on desktop, full-width Email input, and detailed helper guidelines.
+- Props / variants:
+  | Prop        | Type                                                | Default     | Description                             |
+  | :---------- | :-------------------------------------------------- | :---------- | :-------------------------------------- |
+  | `formData`  | `StudentInfoDto`                                    | required    | Controlled form state data              |
+  | `onChange`  | `(field: keyof StudentInfoDto, value: string) => void` | required | Callback for individual field updates   |
+  | `className` | `string`                                            | `undefined` | Custom outer styling overrides          |
+- Slots / composition: Step indicator, Name input, Phone input, Email input, helper hints.
+- Used in: `src/features/checkout/components/CheckoutView.tsx`
+
+### CheckoutPaymentMethod
+
+- Path: `src/features/checkout/components/CheckoutPaymentMethod.tsx`
+- Type: feature
+- Purpose: Step 2 card with payment method tabs (Card, Mobile Banking, Net Banking), mobile banking provider grid (bKash, Cashbaba, Pathao Pay, GPay, Tap, Ook Wallet), and regional aggregator security disclaimer.
+- LAYOUT SIGNATURE: White rounded card (`rounded-[16px] bg-white p-5 sm:p-7 shadow-[0px_1px_2px_rgba(0,0,0,0.05)] border border-neutral-100 flex flex-col gap-6`): Step "2" badge, 3-button tab row (Active tab filled with brand orange "#FD640F"), provider selection grid, and bottom green ShieldCheck security disclaimer.
+- Props / variants:
+  | Prop               | Type                                         | Default     | Description                          |
+  | :----------------- | :------------------------------------------- | :---------- | :----------------------------------- |
+  | `selectedMethod`   | `PaymentMethodType`                          | required    | Active payment tab category          |
+  | `onSelectMethod`   | `(method: PaymentMethodType) => void`        | required    | Tab change handler                   |
+  | `selectedProvider` | `MobileBankingProvider`                      | required    | Active mobile banking provider       |
+  | `onSelectProvider` | `(provider: MobileBankingProvider) => void`  | required    | Provider change handler              |
+  | `className`        | `string`                                     | `undefined` | Custom outer styling overrides       |
+- Slots / composition: Step header, Tab bar, Provider grid, Disclaimer box.
+- Used in: `src/features/checkout/components/CheckoutView.tsx`
+
+### CheckoutOrderSummary
+
+- Path: `src/features/checkout/components/CheckoutOrderSummary.tsx`
+- Type: feature
+- Purpose: Sticky checkout order summary with cart item preview (Live Cohort badge, Batch 08, 12 Weeks), coupon section with one-click "TRY: MAKTECH10" recommendation, breakdown, total payable, "Pay Now — ৳X,XXX" CTA, and instant notification card.
+- LAYOUT SIGNATURE: White rounded card (`rounded-[16px] bg-white p-5 sm:p-6 shadow-[0px_1px_2px_rgba(0,0,0,0.05)] border border-neutral-100 flex flex-col gap-4`): Header with "X ITEM IN CART" pill, item preview, coupon form, pricing rows, total payable, orange CTA, and bottom mortarboard notification box.
+- Props / variants:
+  | Prop             | Type                            | Default     | Description                              |
+  | :--------------- | :------------------------------ | :---------- | :--------------------------------------- |
+  | `items`          | `CartItemDto[]`                 | required    | Active cart items                        |
+  | `appliedCoupon`  | `CouponDto \| null`             | `undefined` | Currently applied discount coupon        |
+  | `onApplyCoupon`  | `(code: string) => Promise<boolean>` | required | Coupon validation callback               |
+  | `onRemoveCoupon` | `() => void`                    | `undefined` | Remove coupon handler                    |
+  | `onPayNow`       | `() => void`                    | required    | Checkout submission CTA handler          |
+  | `isSubmitting`   | `boolean`                       | `false`     | Loading submission state                 |
+  | `className`      | `string`                        | `undefined` | Custom outer styling overrides           |
+- Slots / composition: Item preview, Coupon box, Price rows, Pay Now CTA, Instant enrollment alert.
+- Used in: `src/features/checkout/components/CheckoutView.tsx`
+
+### CheckoutUpsellModal
+
+- Path: `src/features/checkout/components/CheckoutUpsellModal.tsx`
+- Type: feature
+- Purpose: Category-matched course upsell popup triggered on navigation from cart offering 70-75% discount ("+ Add This Course for ৳2,000").
+- LAYOUT SIGNATURE: Modal dialog overlay (`fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm`): 560px white card with "EXCLUSIVE OFFER FOR YOU" pill, headline, course card with 48 live sessions checkmark, ৳8,000 struck through ৳2,000 price, 75% discount badge, full-width orange "+ Add This Course" CTA, and "No Thanks, Continue" dismiss button.
+- Props / variants:
+  | Prop               | Type                               | Default     | Description                                  |
+  | :----------------- | :--------------------------------- | :---------- | :------------------------------------------- |
+  | `isOpen`           | `boolean`                          | required    | Whether the modal is visible                 |
+  | `onClose`          | `() => void`                       | required    | Dismiss modal handler                        |
+  | `upsellOffer`      | `UpsellOfferDto`                   | required    | Targeted course upsell data                  |
+  | `cartCategoryName` | `string`                           | `"Digital Marketing"` | Category name of course currently in cart |
+  | `onAddUpsell`      | `(offer: UpsellOfferDto) => void`  | required    | Add discounted course to cart handler        |
+  | `className`        | `string`                           | `undefined` | Custom outer styling overrides               |
+- Slots / composition: Exclusive offer badge, Close button, Course preview, Pricing comparison, Add CTA, Dismiss link.
+- Used in: `src/features/checkout/components/CheckoutView.tsx`
+
+### CheckoutView
+
+- Path: `src/features/checkout/components/CheckoutView.tsx`
+- Type: feature
+- Purpose: Master composite checkout section coordinating student form, payment selection, sticky order summary, and automatic category-matched upsell modal.
+- LAYOUT SIGNATURE: Full `<Section>` + `<Container>` wrapper on "#FAF8F5" background: `CheckoutHeader` followed by 2-column responsive grid (`grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start`) with Left column (Cols 1-8 on xl, 1-7 on lg) holding `CheckoutStudentInfoForm` and `CheckoutPaymentMethod`, and Right column (Cols 9-12 on xl, 8-12 on lg) holding sticky `CheckoutOrderSummary`. Renders `CheckoutUpsellModal` when navigated from cart.
+- Props / variants:
+  | Prop                 | Type             | Default     | Description                                  |
+  | :------------------- | :--------------- | :---------- | :------------------------------------------- |
+  | `initialUpsellOffer` | `UpsellOfferDto` | required    | Pre-fetched default or server-side upsell   |
+  | `className`          | `string`         | `undefined` | Custom outer styling overrides               |
+- Slots / composition: CheckoutHeader, CheckoutStudentInfoForm, CheckoutPaymentMethod, CheckoutOrderSummary, CheckoutUpsellModal.
+- Used in: `src/app/[locale]/(marketing)/checkout/page.tsx`

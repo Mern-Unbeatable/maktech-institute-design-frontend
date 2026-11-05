@@ -428,5 +428,78 @@
       "sslGuarantee": "256-Bit SSL Encrypted Checkout • Instant Portal Access",
       "securePaymentNote": "Secure payment. Your learning journey starts right here."
     }
+  },
+  "checkout": {
+    "fillRequiredFields": "Please fill in all required fields.",
+    "orderSuccessfulTitle": "Enrollment Successful!",
+    "orderSuccessfulDesc": "Your order {orderId} has been confirmed. You will receive an email with your credentials shortly.",
+    "header": {
+      "title": "Complete Your Enrollment",
+      "subtitle": "You're just one step away from starting your learning journey with MakTech Institute.",
+      "guaranteeBadge": "Guaranteed Lifetime Portal Access & Verified Certificate"
+    },
+    "studentInfo": {
+      "title": "Your Information",
+      "subtitle": "Enter your details to register your student account and syllabus credentials.",
+      "nameLabel": "FULL NAME",
+      "namePlaceholder": "Arif Hossain",
+      "nameHelp": "Matches the name printed on your course completion certificate.",
+      "phoneLabel": "PHONE NUMBER",
+      "phonePlaceholder": "+880 1712-345678",
+      "phoneHelp": "For batch session alerts and WhatsApp class groups.",
+      "emailLabel": "EMAIL ADDRESS",
+      "emailPlaceholder": "arif.hossain@example.com",
+      "emailHelp": "Your LMS account login information and invoice receipt will be sent here."
+    },
+    "payment": {
+      "title": "Choose Your Payment Method",
+      "subtitle": "Select your preferred payment option to complete your purchase securely.",
+      "tabCard": "Card",
+      "tabMobile": "Mobile Banking",
+      "tabNet": "Net Banking",
+      "selectMobileProvider": "Select Mobile Banking Provider:",
+      "cardDetailsHeading": "Credit or Debit Card Details",
+      "cardNumberPlaceholder": "Card Number (0000 0000 0000 0000)",
+      "cardExpiryPlaceholder": "MM / YY",
+      "cardCvcPlaceholder": "CVC / CVV",
+      "selectBankHeading": "Select Your Bank:",
+      "disclaimer": "Transactions are authenticated via accredited regional payment aggregators. MakTech Institute never holds or views your card PIN or wallet passwords."
+    },
+    "summary": {
+      "title": "Order Summary",
+      "itemInCart": "{count, plural, =1 {1 ITEM IN CART} other {# ITEMS IN CART}}",
+      "liveCohortCourse": "LIVE COHORT COURSE",
+      "batch": "Batch 08",
+      "weeksMeta": "12 Weeks · 36 Live Sessions · 1-on-1 Mentorship",
+      "baseTuition": "Base Tuition",
+      "haveCoupon": "HAVE A COUPON CODE?",
+      "tryCoupon": "TRY: MAKTECH10",
+      "applyCoupon": "Apply Coupon",
+      "couponApplied": "Coupon {code} applied (৳{amount} OFF)",
+      "removeCoupon": "Remove",
+      "invalidCoupon": "Invalid coupon code",
+      "coursePrice": "Course Price",
+      "couponDiscount": "Coupon Discount",
+      "additionalFees": "Additional Fees",
+      "totalDiscount": "Total Discount",
+      "totalPayable": "Total Payable",
+      "vatNote": "Including all taxes and lab environment",
+      "payNow": "Pay Now — ৳{amount}",
+      "secureProcessed": "Your payment information is processed securely.",
+      "instantEnrollmentTitle": "Instant Batch Enrollment Notification",
+      "instantEnrollmentDesc": "Portal access, calendar invites, and course repository will be sent via email within 5 minutes."
+    },
+    "upsell": {
+      "exclusiveBadge": "EXCLUSIVE OFFER FOR YOU",
+      "closeModal": "Close modal",
+      "title": "Congratulations! Unlock Another Skill for Less.",
+      "subtitle": "Since you're purchasing our {cartCategory} course, we're offering you an exclusive discount on our {upsellTitle} course. Add another valuable skill to your learning journey at a special price.",
+      "specialUpsellBadge": "SPECIAL UPSELL",
+      "cohortAccess": "Cohort Access",
+      "defaultFeature": "48 Live Sessions · 12 Real Projects · Certificate Included",
+      "discountPill": "৳{savings} OFF — {percentage}% Discount",
+      "addThisCourseBtn": "+ Add This Course for ৳{price}",
+      "noThanksBtn": "No Thanks, Continue"
+    }
   }
 }
