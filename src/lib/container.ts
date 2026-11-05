@@ -8,6 +8,9 @@ import { CheckoutService } from "@/features/checkout/services/CheckoutService";
 import { CourseApiRepository } from "@/features/courses/repositories/CourseApiRepository";
 import { CourseMockRepository } from "@/features/courses/repositories/CourseMockRepository";
 import { CourseService } from "@/features/courses/services/CourseService";
+import { FaqApiRepository } from "@/features/help/repositories/FaqApiRepository";
+import { FaqMockRepository } from "@/features/help/repositories/FaqMockRepository";
+import { HelpService } from "@/features/help/services/HelpService";
 import { ProductApiRepository } from "@/features/products/repositories/ProductApiRepository";
 import { ProductMockRepository } from "@/features/products/repositories/ProductMockRepository";
 import { ProductService } from "@/features/products/services/ProductService";
@@ -83,6 +86,16 @@ export class Container {
         ? new CheckoutMockRepository()
         : new CheckoutApiRepository(this.apiClient);
       return new CheckoutService(repository);
+    });
+  }
+
+  public getHelpService(): HelpService {
+    return this.resolve("HelpService", () => {
+      const isMock = this.shouldMockFeature(env.USE_MOCK_DATA);
+      const repository = isMock
+        ? new FaqMockRepository()
+        : new FaqApiRepository(this.apiClient);
+      return new HelpService(repository);
     });
   }
 }

@@ -596,5 +596,42 @@
       "routePill": "Opposite to Jamuna Future Park, Progati Sarani",
       "getLiveRoute": "Get Live Route"
     }
+  },
+  "helpPage": {
+    "metaTitle": "Help Center & Knowledge Base — MAKTECH Institute",
+    "metaDescription": "Find answers to common questions about MAKTECH Institute courses, enrollment, batch schedules, payments, student account portal, and certifications.",
+    "breadcrumb": "Help Center",
+    "hero": {
+      "badge": "HELP CENTER & KNOWLEDGE BASE",
+      "title": "How Can We Help You?",
+      "subtitle": "Find answers to common questions about our courses, enrollment, payments, student accounts, and learning experience.",
+      "searchPlaceholder": "Search for answers to your questions...",
+      "popularSearches": "Popular searches:",
+      "popularTag1": "Enrollment",
+      "popularTag2": "Certificates",
+      "popularTag3": "Refund Policy",
+      "popularTag4": "Live vs Recorded",
+      "popularTag5": "Free Courses"
+    },
+    "faq": {
+      "eyebrow": "FREQUENTLY ASKED QUESTIONS",
+      "title": "Frequently Asked Questions",
+      "subtitle": "Browse by category or search above to find instant answers.",
+      "categoriesTitle": "Categories",
+      "topicsCount": "{count} Topics",
+      "sidebarNotice": "Need quick policies? All responses are editable draft platform guidelines.",
+      "categoryViewBadge": "CATEGORY VIEW",
+      "questionsListed": "{count} Questions Listed",
+      "draftNoticeTitle": "Draft Content Notice",
+      "draftNoticeDesc": "All FAQ responses are editable draft content. Please verify actual platform accreditation, refund schedules, and payment terms before publishing.",
+      "noResultsTitle": "No questions found",
+      "noResultsDesc": "Try searching with different keywords or select another category from the left.",
+      "searchResultHeading": "Search Results for \"{query}\""
+    },
+    "helpSection": {
+      "eyebrow": "REACH OUR TEAM",
+      "title": "We're Here to Help",
+      "description": "Whether you need comprehensive course syllabi, fee structures, corporate training details, or step-by-step admission guidance, reach out via your preferred channel."
+    }
   }
 }

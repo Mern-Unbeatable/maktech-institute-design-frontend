@@ -301,7 +301,7 @@ Before creating any component, agents must consult this catalog to match existin
     stats={[{ value: "50+", label: "Courses" }]}
   />
   ```
-- Used in: `src/app/[locale]/(marketing)/store/page.tsx`, `src/app/[locale]/(marketing)/contact/page.tsx`
+- Used in: `src/app/[locale]/(marketing)/store/page.tsx`, `src/app/[locale]/(marketing)/contact/page.tsx`, `src/features/help/components/HelpCenterView.tsx`
 
 ### ContactForm
 
@@ -323,7 +323,7 @@ Before creating any component, agents must consult this catalog to match existin
   ```tsx
   <ContactForm />
   ```
-- Used in: `src/app/[locale]/(marketing)/contact/page.tsx`, common library
+- Used in: `src/app/[locale]/(marketing)/contact/page.tsx`, `src/features/help/components/HelpCenterView.tsx`, `src/features/help/components/HelpCenterView.tsx`, common library
 
 ### ContactDirectCard
 
@@ -340,7 +340,7 @@ Before creating any component, agents must consult this catalog to match existin
   ```tsx
   <ContactDirectCard />
   ```
-- Used in: `src/app/[locale]/(marketing)/contact/page.tsx`
+- Used in: `src/app/[locale]/(marketing)/contact/page.tsx`, `src/features/help/components/HelpCenterView.tsx`
 
 ### LocationMapSection
 
@@ -366,7 +366,7 @@ Before creating any component, agents must consult this catalog to match existin
   ```tsx
   <LocationMapSection />
   ```
-- Used in: `src/app/[locale]/(marketing)/contact/page.tsx`, common library
+- Used in: `src/app/[locale]/(marketing)/contact/page.tsx`, `src/features/help/components/HelpCenterView.tsx`, `src/features/help/components/HelpCenterView.tsx`, common library
 
 ### LanguageSwitcher
 
@@ -1322,3 +1322,34 @@ Before creating any component, agents must consult this catalog to match existin
   | `className`          | `string`         | `undefined` | Custom outer styling overrides               |
 - Slots / composition: CheckoutHeader, CheckoutStudentInfoForm, CheckoutPaymentMethod, CheckoutOrderSummary, CheckoutUpsellModal.
 - Used in: `src/app/[locale]/(marketing)/checkout/page.tsx`
+
+### FaqSection
+
+- Path: `src/features/help/components/FaqSection.tsx`
+- Type: feature
+- Purpose: Interactive 2-column FAQ browser with category tabs sidebar, active counts, and expandable accordions matching Figma design.
+- LAYOUT SIGNATURE: 2-column responsive layout (`grid grid-cols-1 lg:grid-cols-12 gap-8 items-start`): Left column (`lg:col-span-4`) featuring Categories sidebar with 16 Topics count badge, 8 category filter buttons with icons and active orange pill styling (`#FD640F`), and bottom sticky policy guidance card; Right column (`lg:col-span-8`) with Category View overview card (`CATEGORY VIEW` badge, title, description, and item count) followed by expandable FAQ question accordion cards with plus/minus toggles and smooth open/close answer panels.
+- Props / variants:
+  | Prop         | Type               | Default     | Description                                |
+  | :----------- | :----------------- | :---------- | :----------------------------------------- |
+  | `categories` | `FaqCategoryDto[]` | required    | List of available FAQ categories           |
+  | `faqs`       | `FaqItemDto[]`     | required    | Full list of categorized FAQ items         |
+  | `searchQuery`| `string`           | `""`        | Current keyword search query for filtering |
+  | `className`  | `string`           | `undefined` | Custom outer styling overrides             |
+- Slots / composition: Category sidebar, active category header card, accordion items, draft content notice.
+- Used in: `src/features/help/components/HelpCenterView.tsx`
+
+### HelpCenterView
+
+- Path: `src/features/help/components/HelpCenterView.tsx`
+- Type: feature
+- Purpose: Master composite Help Center page coordinating hero search with popular tags, dynamic FAQ accordion section, and "We're Here to Help" contact section.
+- LAYOUT SIGNATURE: Full-page layout composed of: 1) `CatalogHero` dark ambient hero with "HELP CENTER & KNOWLEDGE BASE" badge, 48px heading ("How Can We Help You?"), centered interactive search input, and 5 popular search pills ("Enrollment", "Certificates", "Refund Policy", "Live vs Recorded", "Free Courses"); 2) `FaqSection` wrapped in `<Section>` + `<Container>` on `#FAF8F5` background; 3) "We're Here to Help" section reusing common `ContactDirectCard` and `ContactForm` in a 2-column grid (`lg:grid-cols-12`).
+- Props / variants:
+  | Prop         | Type               | Default     | Description                                |
+  | :----------- | :----------------- | :---------- | :----------------------------------------- |
+  | `categories` | `FaqCategoryDto[]` | required    | Pre-fetched category list for active locale|
+  | `faqs`       | `FaqItemDto[]`     | required    | Pre-fetched FAQ items for active locale    |
+  | `className`  | `string`           | `undefined` | Custom outer styling overrides             |
+- Slots / composition: CatalogHero with popular search tags slot, FaqSection, Section with ContactDirectCard & ContactForm.
+- Used in: `src/app/[locale]/(marketing)/help/page.tsx`
