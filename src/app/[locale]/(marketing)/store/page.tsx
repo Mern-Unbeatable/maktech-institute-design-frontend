@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
-import { Container, Pagination, Section } from "@/components/common";
+import { CatalogHero, Container, Pagination, Section } from "@/components/common";
 import { BreadcrumbJsonLd } from "@/components/seo";
 import { env } from "@/config/env";
 import {
   EBookCard,
   StoreFilterSidebar,
-  StoreHero,
 } from "@/features/products";
 import { container } from "@/lib/container";
 import { buildMetadata } from "@/lib/seo";
@@ -114,7 +113,20 @@ export default async function StorePage({ params, searchParams }: StorePageProps
       <BreadcrumbJsonLd items={breadcrumbs} />
 
       {/* 1. Hero Section */}
-      <StoreHero initialQuery={resolvedQ} />
+      <CatalogHero
+        eyebrow={t("heroEyebrow")}
+        titlePart1={t("heroTitlePart1")}
+        titlePart2={t("heroTitlePart2")}
+        subtitle={t("heroSubtitle")}
+        initialQuery={resolvedQ}
+        searchPlaceholder={t("searchPlaceholder")}
+        searchButtonText={t("searchButton")}
+        searchParamKey="q"
+        stats={[
+          { value: "12+", label: t("statsGuides") },
+          { value: "Instant", label: t("statsAccess") },
+        ]}
+      />
 
       {/* 2. Catalog Section */}
       <Section

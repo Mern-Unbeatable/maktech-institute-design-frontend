@@ -5,7 +5,6 @@ export * from "./components/EBookCard";
 export * from "./components/ProductCard";
 export * from "./components/ProductList";
 export * from "./components/StoreFilterSidebar";
-export * from "./components/StoreHero";
 export * from "./mocks/productData";
 export * from "./repositories/IProductRepository";
 export * from "./repositories/ProductApiRepository";

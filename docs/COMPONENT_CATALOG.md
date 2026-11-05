@@ -301,7 +301,7 @@ Before creating any component, agents must consult this catalog to match existin
     stats={[{ value: "50+", label: "Courses" }]}
   />
   ```
-- Used in: `src/features/products/components/StoreHero.tsx`, common components library
+- Used in: `src/app/[locale]/(marketing)/store/page.tsx`
 
 ### LanguageSwitcher
 
@@ -916,24 +916,6 @@ Before creating any component, agents must consult this catalog to match existin
 - Used in: `src/app/[locale]/(marketing)/courses/[...slug]/page.tsx`
 
 
-
-### StoreHero
-
-- Path: `src/features/products/components/StoreHero.tsx`
-- Type: feature
-- Purpose: Primary dark hero banner for the E-Book Store page matching Figma specification (domain wrapper around common `CatalogHero`).
-- LAYOUT SIGNATURE: Thin domain-specific wrapper passing `storePage` i18n keys and ebook highlights to `CatalogHero`.
-- Props / variants:
-  | Prop           | Type     | Default     | Description                       |
-  | :------------- | :------- | :---------- | :-------------------------------- |
-  | `initialQuery` | `string` | `""`        | Pre-populated search input string |
-  | `className`    | `string` | `undefined` | Custom outer styling overrides    |
-- Slots / composition: Wraps `CatalogHero`.
-- Example usage:
-  ```tsx
-  <StoreHero initialQuery="marketing" />
-  ```
-- Used in: `src/app/[locale]/(marketing)/store/page.tsx`
 
 ### StoreFilterSidebar
 
