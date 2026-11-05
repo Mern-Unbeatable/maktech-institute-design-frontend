@@ -178,7 +178,7 @@ export function CheckoutView({
             </div>
 
             {/* Right Column (Span 5/4): Order Summary */}
-            <div className="lg:col-span-5 xl:col-span-4 lg:sticky lg:top-28">
+            <div className="lg:col-span-5 xl:col-span-4 lg:sticky lg:top-36">
               <CheckoutOrderSummary
                 items={items}
                 appliedCoupon={appliedCoupon}
@@ -203,3 +203,4 @@ export function CheckoutView({
     </Section>
   );
 }
+

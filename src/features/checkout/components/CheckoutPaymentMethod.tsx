@@ -1,6 +1,6 @@
 "use client";
 
-import { Building2, CreditCard, ShieldCheck, Smartphone } from "lucide-react";
+import { CreditCard, ShieldCheck, Smartphone } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { cn } from "@/lib/utils/cn";
@@ -18,7 +18,7 @@ export interface CheckoutPaymentMethodProps {
 /**
  * Step 2: Payment Method Selection translated directly from design screenshot:
  * - Circle step badge "2" + "Choose Your Payment Method" title
- * - 3 top tabs: "Card", "Mobile Banking" (Active orange), "Net Banking"
+ * - 2 tabs: "Card", "Mobile Banking" (Active orange)
  * - Mobile Banking provider cards grid (bKash, Cashbaba, Pathao Pay, GPay, Tap, Ook Wallet)
  * - Accreditation disclaimer banner with ShieldCheck icon
  */
@@ -56,14 +56,14 @@ export function CheckoutPaymentMethod({
         </div>
       </div>
 
-      {/* Payment Method Tabs */}
-      <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
+      {/* Payment Method Tabs (Card & Mobile Banking) */}
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
         {/* Card Tab */}
         <button
           type="button"
           onClick={() => onSelectMethod("card")}
           className={cn(
-            "h-14 rounded-[12px] flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2 px-3 transition-all cursor-pointer font-plus-jakarta-sans text-xs sm:text-[13px] font-semibold",
+            "h-14 rounded-[12px] flex items-center justify-center gap-2 px-3 transition-all cursor-pointer font-plus-jakarta-sans text-xs sm:text-[13px] font-semibold",
             selectedMethod === "card"
               ? "bg-[#FD640F] text-white shadow-sm"
               : "bg-[#F5F3F0] text-[#1B1C1A] hover:bg-[#eae8e5]",
@@ -78,7 +78,7 @@ export function CheckoutPaymentMethod({
           type="button"
           onClick={() => onSelectMethod("mobile_banking")}
           className={cn(
-            "h-14 rounded-[12px] flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2 px-3 transition-all cursor-pointer font-plus-jakarta-sans text-xs sm:text-[13px] font-semibold",
+            "h-14 rounded-[12px] flex items-center justify-center gap-2 px-3 transition-all cursor-pointer font-plus-jakarta-sans text-xs sm:text-[13px] font-semibold",
             selectedMethod === "mobile_banking"
               ? "bg-[#FD640F] text-white shadow-sm"
               : "bg-[#F5F3F0] text-[#1B1C1A] hover:bg-[#eae8e5]",
@@ -86,21 +86,6 @@ export function CheckoutPaymentMethod({
         >
           <Smartphone className="size-4 shrink-0" aria-hidden="true" />
           <span>{t("tabMobile")}</span>
-        </button>
-
-        {/* Net Banking Tab */}
-        <button
-          type="button"
-          onClick={() => onSelectMethod("net_banking")}
-          className={cn(
-            "h-14 rounded-[12px] flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2 px-3 transition-all cursor-pointer font-plus-jakarta-sans text-xs sm:text-[13px] font-semibold",
-            selectedMethod === "net_banking"
-              ? "bg-[#FD640F] text-white shadow-sm"
-              : "bg-[#F5F3F0] text-[#1B1C1A] hover:bg-[#eae8e5]",
-          )}
-        >
-          <Building2 className="size-4 shrink-0" aria-hidden="true" />
-          <span>{t("tabNet")}</span>
         </button>
       </div>
 
@@ -240,44 +225,6 @@ export function CheckoutPaymentMethod({
                 </span>
               </div>
             </button>
-          </div>
-        </div>
-      )}
-
-      {selectedMethod === "card" && (
-        <div className="rounded-[12px] bg-[#FAF8F5] p-4 border border-neutral-200/80 flex flex-col gap-3 font-plus-jakarta-sans">
-          <p className="text-xs font-semibold text-[#1B1C1A]">{t("cardDetailsHeading")}</p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <input
-              type="text"
-              placeholder={t("cardNumberPlaceholder")}
-              className="h-10 rounded-[8px] bg-white border border-neutral-200 px-3 text-xs"
-            />
-            <div className="grid grid-cols-2 gap-2">
-              <input
-                type="text"
-                placeholder={t("cardExpiryPlaceholder")}
-                className="h-10 rounded-[8px] bg-white border border-neutral-200 px-3 text-xs"
-              />
-              <input
-                type="text"
-                placeholder={t("cardCvcPlaceholder")}
-                className="h-10 rounded-[8px] bg-white border border-neutral-200 px-3 text-xs"
-              />
-            </div>
-          </div>
-        </div>
-      )}
-
-      {selectedMethod === "net_banking" && (
-        <div className="rounded-[12px] bg-[#FAF8F5] p-4 border border-neutral-200/80 flex flex-col gap-2 font-plus-jakarta-sans text-xs">
-          <p className="font-semibold text-[#1B1C1A]">{t("selectBankHeading")}</p>
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-1">
-            {["City Bank", "BRAC Bank", "Dutch-Bangla Bank", "Eastern Bank", "Islami Bank", "Prime Bank"].map((bank) => (
-              <div key={bank} className="rounded-[8px] bg-white border border-neutral-200 p-2.5 text-center font-medium hover:border-[#FE6510] cursor-pointer">
-                {bank}
-              </div>
-            ))}
           </div>
         </div>
       )}

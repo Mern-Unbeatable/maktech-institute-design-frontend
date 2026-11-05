@@ -8,7 +8,7 @@ export interface StudentInfoDto {
   emailAddress: string;
 }
 
-export type PaymentMethodType = "card" | "mobile_banking" | "net_banking";
+export type PaymentMethodType = "card" | "mobile_banking";
 
 export type MobileBankingProvider =
   | "bkash"
@@ -40,3 +40,4 @@ export interface CheckoutOrderDto {
   coupon?: CouponDto | null;
   totalPayable: number;
 }
+

@@ -4,3 +4,4 @@ export interface ICheckoutRepository {
   getUpsellOfferForCategory(category?: string): Promise<UpsellOfferDto>;
   submitOrder(order: CheckoutOrderDto): Promise<{ success: boolean; orderId: string }>;
 }
+

@@ -1174,8 +1174,8 @@ Before creating any component, agents must consult this catalog to match existin
 
 - Path: `src/features/checkout/components/CheckoutPaymentMethod.tsx`
 - Type: feature
-- Purpose: Step 2 card with payment method tabs (Card, Mobile Banking, Net Banking), mobile banking provider grid (bKash, Cashbaba, Pathao Pay, GPay, Tap, Ook Wallet), and regional aggregator security disclaimer.
-- LAYOUT SIGNATURE: White rounded card (`rounded-[16px] bg-white p-5 sm:p-7 shadow-[0px_1px_2px_rgba(0,0,0,0.05)] border border-neutral-100 flex flex-col gap-6`): Step "2" badge, 3-button tab row (Active tab filled with brand orange "#FD640F"), provider selection grid, and bottom green ShieldCheck security disclaimer.
+- Purpose: Step 2 card with payment method tabs (Card, Mobile Banking), mobile banking provider grid (bKash, Cashbaba, Pathao Pay, GPay, Tap, Ook Wallet), and regional aggregator security disclaimer.
+- LAYOUT SIGNATURE: White rounded card (`rounded-[16px] bg-white p-5 sm:p-7 shadow-[0px_1px_2px_rgba(0,0,0,0.05)] border border-neutral-100 flex flex-col gap-6`): Step "2" badge, 2-button tab row (Card, Mobile Banking; Active tab filled with brand orange "#FD640F"), provider selection grid when Mobile Banking is active, and bottom green ShieldCheck security disclaimer.
 - Props / variants:
   | Prop               | Type                                         | Default     | Description                          |
   | :----------------- | :------------------------------------------- | :---------- | :----------------------------------- |
