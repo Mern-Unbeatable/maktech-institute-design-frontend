@@ -1,8 +1,20 @@
 "use client";
 
-import { CheckCircle2, ChevronDown, Layers, Loader2, Lock, Mail, Phone, Send, ShieldCheck, User } from "lucide-react";
+import {
+  Check,
+  CheckCircle2,
+  ChevronDown,
+  Layers,
+  Loader2,
+  Lock,
+  Mail,
+  Phone,
+  Send,
+  ShieldCheck,
+  User,
+} from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { cn } from "@/lib/utils/cn";
 
@@ -49,6 +61,9 @@ export function ContactForm({
     consent: true,
   });
 
+  const [isSubjectOpen, setIsSubjectOpen] = useState(false);
+  const subjectDropdownRef = useRef<HTMLDivElement>(null);
+
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -63,11 +78,43 @@ export function ContactForm({
     { label: t("subjectOption7"), value: "general_query" },
   ];
 
+  // Close dropdown on click outside or Escape key
+  useEffect(() => {
+    if (!isSubjectOpen) return;
+
+    const handleClickOutside = (e: MouseEvent) => {
+      if (
+        subjectDropdownRef.current &&
+        !subjectDropdownRef.current.contains(e.target as Node)
+      ) {
+        setIsSubjectOpen(false);
+      }
+    };
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setIsSubjectOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isSubjectOpen]);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMessage(null);
 
-    if (!values.fullName.trim() || !values.phoneNumber.trim() || !values.emailAddress.trim() || !values.message.trim()) {
+    if (
+      !values.fullName.trim() ||
+      !values.phoneNumber.trim() ||
+      !values.emailAddress.trim() ||
+      !values.message.trim()
+    ) {
       setErrorMessage("Please fill in all required fields.");
       return;
     }
@@ -101,6 +148,11 @@ export function ContactForm({
     setErrorMessage(null);
   };
 
+  const selectedSubjectObj = defaultSubjects.find(
+    (s) => s.value === values.subject,
+  );
+  const selectedSubjectLabel = selectedSubjectObj ? selectedSubjectObj.label : "";
+
   return (
     <div
       className={cn(
@@ -113,10 +165,10 @@ export function ContactForm({
         <span className="text-[11px] font-bold uppercase tracking-[1.8px] text-[#FD640F]">
           {badge ?? t("badge")}
         </span>
-        <div className="flex items-center gap-1.5 text-xs font-semibold text-[#027A48]">
+        {/* <div className="flex items-center gap-1.5 text-xs font-semibold text-[#027A48]">
           <Lock className="size-3.5 shrink-0" aria-hidden="true" />
           <span>{t("secure")}</span>
-        </div>
+        </div> */}
       </div>
 
       {/* Title & Subtitle */}
@@ -159,17 +211,25 @@ export function ContactForm({
           {/* Row 1: Full Name & Phone Number */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="contact-full-name" className="block text-xs font-semibold text-[#1B1C1A] mb-1.5">
+              <label
+                htmlFor="contact-full-name"
+                className="block text-xs font-semibold text-[#1B1C1A] mb-1.5"
+              >
                 {t("nameLabel")} <span className="text-[#FD640F]">*</span>
               </label>
               <div className="relative flex items-center h-12 rounded-[10px] bg-[#F8F7F5] border border-neutral-200/90 px-3.5 focus-within:border-[#FD640F] focus-within:bg-white transition-all">
-                <User className="size-4 text-neutral-400 shrink-0 mr-2.5" aria-hidden="true" />
+                <User
+                  className="size-4 text-neutral-400 shrink-0 mr-2.5"
+                  aria-hidden="true"
+                />
                 <input
                   id="contact-full-name"
                   type="text"
                   required
                   value={values.fullName}
-                  onChange={(e) => setValues({ ...values, fullName: e.target.value })}
+                  onChange={(e) =>
+                    setValues({ ...values, fullName: e.target.value })
+                  }
                   placeholder={t("namePlaceholder")}
                   className="w-full bg-transparent text-xs sm:text-sm text-[#1B1C1A] placeholder:text-neutral-400 focus:outline-none"
                 />
@@ -177,17 +237,25 @@ export function ContactForm({
             </div>
 
             <div>
-              <label htmlFor="contact-phone" className="block text-xs font-semibold text-[#1B1C1A] mb-1.5">
+              <label
+                htmlFor="contact-phone"
+                className="block text-xs font-semibold text-[#1B1C1A] mb-1.5"
+              >
                 {t("phoneLabel")} <span className="text-[#FD640F]">*</span>
               </label>
               <div className="relative flex items-center h-12 rounded-[10px] bg-[#F8F7F5] border border-neutral-200/90 px-3.5 focus-within:border-[#FD640F] focus-within:bg-white transition-all">
-                <Phone className="size-4 text-neutral-400 shrink-0 mr-2.5" aria-hidden="true" />
+                <Phone
+                  className="size-4 text-neutral-400 shrink-0 mr-2.5"
+                  aria-hidden="true"
+                />
                 <input
                   id="contact-phone"
                   type="tel"
                   required
                   value={values.phoneNumber}
-                  onChange={(e) => setValues({ ...values, phoneNumber: e.target.value })}
+                  onChange={(e) =>
+                    setValues({ ...values, phoneNumber: e.target.value })
+                  }
                   placeholder={t("phonePlaceholder")}
                   className="w-full bg-transparent text-xs sm:text-sm text-[#1B1C1A] placeholder:text-neutral-400 focus:outline-none"
                 />
@@ -195,55 +263,127 @@ export function ContactForm({
             </div>
           </div>
 
-          {/* Row 2: Email Address & Inquiry Subject */}
+          {/* Row 2: Email Address & Custom Inquiry Subject Dropdown */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="contact-email" className="block text-xs font-semibold text-[#1B1C1A] mb-1.5">
+              <label
+                htmlFor="contact-email"
+                className="block text-xs font-semibold text-[#1B1C1A] mb-1.5"
+              >
                 {t("emailLabel")} <span className="text-[#FD640F]">*</span>
               </label>
               <div className="relative flex items-center h-12 rounded-[10px] bg-[#F8F7F5] border border-neutral-200/90 px-3.5 focus-within:border-[#FD640F] focus-within:bg-white transition-all">
-                <Mail className="size-4 text-neutral-400 shrink-0 mr-2.5" aria-hidden="true" />
+                <Mail
+                  className="size-4 text-neutral-400 shrink-0 mr-2.5"
+                  aria-hidden="true"
+                />
                 <input
                   id="contact-email"
                   type="email"
                   required
                   value={values.emailAddress}
-                  onChange={(e) => setValues({ ...values, emailAddress: e.target.value })}
+                  onChange={(e) =>
+                    setValues({ ...values, emailAddress: e.target.value })
+                  }
                   placeholder={t("emailPlaceholder")}
                   className="w-full bg-transparent text-xs sm:text-sm text-[#1B1C1A] placeholder:text-neutral-400 focus:outline-none"
                 />
               </div>
             </div>
 
-            <div>
-              <label htmlFor="contact-subject" className="block text-xs font-semibold text-[#1B1C1A] mb-1.5">
+            {/* Custom Styled Select Dropdown */}
+            <div ref={subjectDropdownRef} className="relative">
+              <label
+                htmlFor="contact-subject-trigger"
+                className="block text-xs font-semibold text-[#1B1C1A] mb-1.5"
+              >
                 {t("subjectLabel")} <span className="text-[#FD640F]">*</span>
               </label>
-              <div className="relative flex items-center h-12 rounded-[10px] bg-[#F8F7F5] border border-neutral-200/90 px-3.5 focus-within:border-[#FD640F] focus-within:bg-white transition-all">
-                <Layers className="size-4 text-neutral-400 shrink-0 mr-2.5" aria-hidden="true" />
-                <select
-                  id="contact-subject"
-                  value={values.subject}
-                  onChange={(e) => setValues({ ...values, subject: e.target.value })}
-                  className="w-full bg-transparent text-xs sm:text-sm text-[#1B1C1A] focus:outline-none cursor-pointer appearance-none pr-6"
+
+              {/* Trigger Button */}
+              <button
+                id="contact-subject-trigger"
+                type="button"
+                onClick={() => setIsSubjectOpen((prev) => !prev)}
+                aria-haspopup="listbox"
+                aria-expanded={isSubjectOpen}
+                className={cn(
+                  "w-full h-12 rounded-[10px] bg-[#F8F7F5] border px-3.5 flex items-center justify-between transition-all cursor-pointer text-left",
+                  isSubjectOpen
+                    ? "border-[#FD640F] bg-white ring-2 ring-[#FD640F]/15"
+                    : "border-neutral-200/90 hover:border-neutral-300",
+                )}
+              >
+                <div className="flex items-center min-w-0 mr-2">
+                  <Layers
+                    className="size-4 text-neutral-400 shrink-0 mr-2.5"
+                    aria-hidden="true"
+                  />
+                  <span
+                    className={cn(
+                      "text-xs sm:text-sm truncate",
+                      values.subject
+                        ? "text-[#1B1C1A] font-medium"
+                        : "text-neutral-400",
+                    )}
+                  >
+                    {selectedSubjectLabel || t("subjectPlaceholder")}
+                  </span>
+                </div>
+                <ChevronDown
+                  className={cn(
+                    "size-4 text-neutral-400 transition-transform duration-200 shrink-0",
+                    isSubjectOpen && "rotate-180 text-[#FD640F]",
+                  )}
+                  aria-hidden="true"
+                />
+              </button>
+
+              {/* Floating Custom Dropdown Menu */}
+              {isSubjectOpen && (
+                <div
+                  role="listbox"
+                  className="absolute left-0 right-0 top-full mt-1.5 z-50 rounded-[12px] bg-white border border-neutral-200 shadow-[0px_12px_32px_rgba(0,0,0,0.12)] p-1.5 max-h-60 overflow-y-auto font-plus-jakarta-sans animate-in fade-in-50 zoom-in-98 duration-150"
                 >
-                  <option value="" disabled>
-                    {t("subjectPlaceholder")}
-                  </option>
-                  {defaultSubjects.map((sub) => (
-                    <option key={sub.value} value={sub.value}>
-                      {sub.label}
-                    </option>
-                  ))}
-                </select>
-                <ChevronDown className="size-4 text-neutral-400 pointer-events-none absolute right-3.5" aria-hidden="true" />
-              </div>
+                  {defaultSubjects.map((sub) => {
+                    const isSelected = values.subject === sub.value;
+                    return (
+                      <div
+                        key={sub.value}
+                        role="option"
+                        aria-selected={isSelected}
+                        onClick={() => {
+                          setValues((prev) => ({ ...prev, subject: sub.value }));
+                          setIsSubjectOpen(false);
+                        }}
+                        className={cn(
+                          "px-3.5 py-2.5 rounded-[8px] text-xs sm:text-sm font-medium transition-colors flex items-center justify-between cursor-pointer",
+                          isSelected
+                            ? "bg-[#FFF4ED] text-[#FD640F] font-semibold"
+                            : "text-[#1B1C1A] hover:bg-[#F8F7F5] hover:text-[#FD640F]",
+                        )}
+                      >
+                        <span className="truncate pr-2">{sub.label}</span>
+                        {isSelected && (
+                          <Check
+                            className="size-4 text-[#FD640F] shrink-0"
+                            aria-hidden="true"
+                          />
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
             </div>
           </div>
 
           {/* Row 3: Message Textarea */}
           <div>
-            <label htmlFor="contact-message" className="block text-xs font-semibold text-[#1B1C1A] mb-1.5">
+            <label
+              htmlFor="contact-message"
+              className="block text-xs font-semibold text-[#1B1C1A] mb-1.5"
+            >
               {t("messageLabel")} <span className="text-[#FD640F]">*</span>
             </label>
             <div className="rounded-[10px] bg-[#F8F7F5] border border-neutral-200/90 p-3.5 focus-within:border-[#FD640F] focus-within:bg-white transition-all">
@@ -252,7 +392,9 @@ export function ContactForm({
                 required
                 rows={4}
                 value={values.message}
-                onChange={(e) => setValues({ ...values, message: e.target.value })}
+                onChange={(e) =>
+                  setValues({ ...values, message: e.target.value })
+                }
                 placeholder={t("messagePlaceholder")}
                 className="w-full bg-transparent text-xs sm:text-sm text-[#1B1C1A] placeholder:text-neutral-400 focus:outline-none resize-none leading-relaxed"
               />
@@ -265,10 +407,15 @@ export function ContactForm({
               id="contact-consent"
               type="checkbox"
               checked={values.consent}
-              onChange={(e) => setValues({ ...values, consent: e.target.checked })}
+              onChange={(e) =>
+                setValues({ ...values, consent: e.target.checked })
+              }
               className="mt-0.5 size-4 rounded border-neutral-300 text-[#FD640F] focus:ring-[#FD640F] cursor-pointer"
             />
-            <label htmlFor="contact-consent" className="text-xs text-[#555555] leading-normal cursor-pointer select-none">
+            <label
+              htmlFor="contact-consent"
+              className="text-xs text-[#555555] leading-normal cursor-pointer select-none"
+            >
               {t("consent")}
             </label>
           </div>
@@ -294,7 +441,10 @@ export function ContactForm({
             </button>
 
             <div className="flex items-center gap-1.5 text-xs text-neutral-500">
-              <ShieldCheck className="size-4 text-[#027A48] shrink-0" aria-hidden="true" />
+              <ShieldCheck
+                className="size-4 text-[#027A48] shrink-0"
+                aria-hidden="true"
+              />
               <span>{t("privacyNotice")}</span>
             </div>
           </div>
