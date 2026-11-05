@@ -40,3 +40,4 @@ export class FaqMockRepository implements IFaqRepository {
     return locale === "bn" ? mockFaqsBn : mockFaqsEn;
   }
 }
+

@@ -393,3 +393,4 @@ export const mockFaqsBn: FaqItemDto[] = [
     tags: ["certificates", "recognition", "iso", "jobs"],
   },
 ];
+

@@ -26,3 +26,4 @@ export class HelpService {
     return this.repository.getAllFaqs(locale);
   }
 }
+

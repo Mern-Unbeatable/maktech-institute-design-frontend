@@ -101,3 +101,23 @@ export class Container {
 }
 
 export const container = Container.getInstance();
+
+export function getProductService(): ProductService {
+  return container.getProductService();
+}
+
+export function getCourseService(): CourseService {
+  return container.getCourseService();
+}
+
+export function getCartService(): CartService {
+  return container.getCartService();
+}
+
+export function getCheckoutService(): CheckoutService {
+  return container.getCheckoutService();
+}
+
+export function getHelpService(): HelpService {
+  return container.getHelpService();
+}

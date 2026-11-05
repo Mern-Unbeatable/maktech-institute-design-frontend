@@ -6,3 +6,4 @@ export interface IFaqRepository {
   searchFaqs(query: string, locale?: string): Promise<FaqItemDto[]>;
   getAllFaqs(locale?: string): Promise<FaqItemDto[]>;
 }
+

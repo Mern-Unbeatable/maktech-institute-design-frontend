@@ -32,3 +32,4 @@ export class FaqApiRepository implements IFaqRepository {
     return this.apiClient.get<FaqItemDto[]>(`/api/faqs?locale=${locale}`);
   }
 }
+

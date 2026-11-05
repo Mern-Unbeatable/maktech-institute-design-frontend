@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import { BreadcrumbJsonLd } from "@/components/seo";
 import { env } from "@/config/env";
 import { HelpCenterView } from "@/features/help";
-import { container } from "@/lib/container";
+import { getHelpService } from "@/lib/container";
 import { buildMetadata } from "@/lib/seo";
 
 interface HelpPageProps {
@@ -39,7 +39,7 @@ export default async function HelpPage({ params, searchParams }: HelpPageProps) 
   const initialQuery = resolvedSearchParams.q ?? "";
 
   const t = await getTranslations("helpPage");
-  const helpService = container.getHelpService();
+  const helpService = getHelpService();
 
   const [categories, faqs] = await Promise.all([
     helpService.getCategories(locale),
@@ -76,3 +76,4 @@ export default async function HelpPage({ params, searchParams }: HelpPageProps) 
     </>
   );
 }
+
