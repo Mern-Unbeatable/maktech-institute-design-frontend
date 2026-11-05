@@ -11,3 +11,4 @@ export interface TermsMetadataDto {
   governingCode: string;
   documentVersion: string;
 }
+

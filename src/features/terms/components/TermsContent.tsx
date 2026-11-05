@@ -60,7 +60,7 @@ export function TermsContent({
   };
 
   return (
-    <div className={cn("mx-auto w-full max-w-[920px]", className)}>
+    <div className={cn("w-full", className)}>
       {/* Notice of Binding Agreement Card */}
       <div className="rounded-[16px] border border-neutral-200/90 bg-white p-6 sm:p-7 shadow-[0px_1px_3px_rgba(0,0,0,0.03)]">
         <div className="flex items-center gap-2 text-[#FD640F]">
@@ -128,3 +128,4 @@ export function TermsContent({
     </div>
   );
 }
+

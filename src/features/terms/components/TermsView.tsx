@@ -87,3 +87,4 @@ export function TermsView({ sections, metadata, className }: TermsViewProps) {
     </div>
   );
 }
+

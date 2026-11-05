@@ -12,3 +12,4 @@ export class TermsService {
     return this.repository.getTermsSections(locale);
   }
 }
+

@@ -1359,7 +1359,7 @@ Before creating any component, agents must consult this catalog to match existin
 - Path: `src/features/terms/components/TermsContent.tsx`
 - Type: feature
 - Purpose: Numbered legal terms clauses browser, notice agreement card, back to top trigger, and document version badge matching Figma specification.
-- LAYOUT SIGNATURE: Centered container (`max-w-[920px] mx-auto`): Top Notice card (`rounded-[16px] border border-neutral-200/90 bg-white p-6 sm:p-7 shadow-sm`) with orange `NOTICE OF BINDING AGREEMENT` pill and binding declaration; followed by 13 vertically stacked legal clauses (`divide-y divide-neutral-200/80`) with two-digit orange index (`01` - `13`), dark heading (`font-manrope text-xl sm:text-2xl`), paragraph text with email linking (`contact@maktech.edu`), and bottom action row with `↑ Back to Top` button, orange indicator dot with `Document Version: 3.4.1`, and legal disclaimer note.
+- LAYOUT SIGNATURE: Full-width container content (`w-full` inside `<Container>`): Top Notice card (`rounded-[16px] border border-neutral-200/90 bg-white p-6 sm:p-7 shadow-sm`) with orange `NOTICE OF BINDING AGREEMENT` pill and binding declaration; followed by 13 vertically stacked legal clauses (`divide-y divide-neutral-200/80`) with two-digit orange index (`01` - `13`), dark heading (`font-manrope text-xl sm:text-2xl`), paragraph text with email linking (`contact@maktech.edu`), and bottom action row with `↑ Back to Top` button, orange indicator dot with `Document Version: 3.4.1`, and legal disclaimer note.
 - Props / variants:
   | Prop                   | Type                 | Default     | Description                                |
   | :--------------------- | :------------------- | :---------- | :----------------------------------------- |

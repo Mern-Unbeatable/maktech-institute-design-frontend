@@ -16,3 +16,4 @@ export class TermsMockRepository implements ITermsRepository {
     return locale === "bn" ? mockTermsSectionsBn : mockTermsSectionsEn;
   }
 }
+

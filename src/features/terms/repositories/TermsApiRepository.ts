@@ -14,3 +14,4 @@ export class TermsApiRepository implements ITermsRepository {
     return this.client.get<TermsSectionDto[]>(`/api/terms/sections?locale=${locale}`);
   }
 }
+
