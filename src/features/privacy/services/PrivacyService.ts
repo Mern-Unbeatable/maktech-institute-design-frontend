@@ -12,3 +12,4 @@ export class PrivacyService {
     return this.repository.getPrivacySections(locale);
   }
 }
+

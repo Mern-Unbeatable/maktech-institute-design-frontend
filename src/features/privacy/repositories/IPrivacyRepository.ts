@@ -4,3 +4,4 @@ export interface IPrivacyRepository {
   getPrivacyMetadata(locale?: string): Promise<PrivacyMetadataDto>;
   getPrivacySections(locale?: string): Promise<PrivacySectionDto[]>;
 }
+

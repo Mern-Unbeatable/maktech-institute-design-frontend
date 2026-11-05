@@ -6,3 +6,4 @@ export * from "./repositories/PrivacyApiRepository";
 export * from "./repositories/PrivacyMockRepository";
 export * from "./services/PrivacyService";
 export * from "./types";
+

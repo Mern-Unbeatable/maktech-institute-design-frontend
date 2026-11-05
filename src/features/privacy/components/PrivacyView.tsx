@@ -85,3 +85,4 @@ export function PrivacyView({ sections, metadata, className }: PrivacyViewProps)
     </div>
   );
 }
+

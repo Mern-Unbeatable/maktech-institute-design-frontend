@@ -16,3 +16,4 @@ export class PrivacyMockRepository implements IPrivacyRepository {
     return locale === "bn" ? mockPrivacySectionsBn : mockPrivacySectionsEn;
   }
 }
+

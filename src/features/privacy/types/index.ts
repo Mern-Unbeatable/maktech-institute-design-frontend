@@ -31,3 +31,4 @@ export interface PrivacyMetadataDto {
   documentVersion: string;
   refCode: string;
 }
+

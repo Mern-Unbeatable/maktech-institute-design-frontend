@@ -14,3 +14,4 @@ export class PrivacyApiRepository implements IPrivacyRepository {
     return this.client.get<PrivacySectionDto[]>(`/api/privacy/sections?locale=${locale}`);
   }
 }
+
