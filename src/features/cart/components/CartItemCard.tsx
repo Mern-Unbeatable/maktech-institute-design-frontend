@@ -1,6 +1,6 @@
 "use client";
 
-import { Bookmark, PlayCircle, Star, Trash2, User } from "lucide-react";
+import { PlayCircle, Star, Trash2, User } from "lucide-react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 
@@ -13,7 +13,6 @@ export interface CartItemCardProps {
   item: CartItemDto;
   locale: string;
   onRemove: (id: string) => void;
-  onSaveForLater?: (id: string) => void;
   className?: string;
 }
 
@@ -47,13 +46,12 @@ function formatDuration(val: string, locale: string): string {
  * - Manrope 18px semibold title
  * - Instructor, skill level, and star rating row
  * - Price row: current price (Manrope 22px bold), struck-through original price, and "#FFB598" discount badge
- * - Action buttons: "Save for Later" and red "#BA1A1A" "Remove"
+ * - Action button: red "#BA1A1A" "Remove"
  */
 export function CartItemCard({
   item,
   locale,
   onRemove,
-  onSaveForLater,
   className,
 }: CartItemCardProps) {
   const t = useTranslations("cart");
@@ -178,26 +176,15 @@ export function CartItemCard({
             )}
           </div>
 
-          {/* Actions Block */}
-          <div className="flex items-center gap-3 sm:gap-4 shrink-0">
-            <button
-              type="button"
-              onClick={() => onSaveForLater?.(item.id)}
-              className="inline-flex items-center gap-1.5 font-plus-jakarta-sans text-xs font-semibold text-[#444748] hover:text-[#1B1C1A] transition-colors cursor-pointer shrink-0 whitespace-nowrap"
-            >
-              <Bookmark className="size-3.5 text-[#444748] shrink-0" aria-hidden="true" />
-              <span className="whitespace-nowrap">{t("saveForLater")}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => onRemove(item.id)}
-              className="inline-flex items-center gap-1.5 rounded-[8px] px-2.5 py-1 font-plus-jakarta-sans text-xs font-semibold text-[#BA1A1A] hover:bg-red-50 transition-colors cursor-pointer shrink-0 whitespace-nowrap"
-            >
-              <Trash2 className="size-3.5 text-[#BA1A1A] shrink-0" aria-hidden="true" />
-              <span className="whitespace-nowrap">{t("remove")}</span>
-            </button>
-          </div>
+          {/* Action: Remove */}
+          <button
+            type="button"
+            onClick={() => onRemove(item.id)}
+            className="inline-flex items-center gap-1.5 rounded-[8px] px-2.5 py-1 font-plus-jakarta-sans text-xs font-semibold text-[#BA1A1A] hover:bg-red-50 transition-colors cursor-pointer shrink-0 whitespace-nowrap"
+          >
+            <Trash2 className="size-3.5 text-[#BA1A1A] shrink-0" aria-hidden="true" />
+            <span className="whitespace-nowrap">{t("remove")}</span>
+          </button>
         </div>
       </div>
     </div>

@@ -14,7 +14,6 @@ export interface CartItemListProps {
   locale: string;
   onRemove: (id: string) => void;
   onClearCart: () => void;
-  onSaveForLater?: (id: string) => void;
   className?: string;
 }
 
@@ -29,7 +28,6 @@ export function CartItemList({
   locale,
   onRemove,
   onClearCart,
-  onSaveForLater,
   className,
 }: CartItemListProps) {
   const t = useTranslations("cart");
@@ -67,7 +65,6 @@ export function CartItemList({
               item={item}
               locale={locale}
               onRemove={onRemove}
-              onSaveForLater={onSaveForLater}
             />
           ))}
         </div>

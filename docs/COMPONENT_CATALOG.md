@@ -1050,7 +1050,7 @@ Before creating any component, agents must consult this catalog to match existin
 - Path: `src/features/cart/components/CartItemList.tsx`
 - Type: feature
 - Purpose: Interactive course list within the cart with browsing links and removal actions.
-- LAYOUT SIGNATURE: Vertical stack (`flex flex-col gap-5 sm:gap-6`): Top sub-header bar with "← Continue Browsing Courses" on left and "Clear Entire Cart" on right, rendering a list of `CartItemCard` components (each with 192x144 thumbnail, category overlay badge, "Recorded Course" pill in "#FFDBCD", video duration, 18px Manrope title, instructor & review row, and price row with "Save for Later" and red "#BA1A1A" "Remove" buttons). Displays an empty cart prompt when all items are cleared.
+- LAYOUT SIGNATURE: Vertical stack (`flex flex-col gap-5 sm:gap-6`): Top sub-header bar with "← Continue Browsing Courses" on left and "Clear Entire Cart" on right, rendering a list of `CartItemCard` components (each with 192x144 thumbnail, category overlay badge, "Recorded Course" pill in "#FFDBCD", video duration, 18px Manrope title, instructor & review row, and price row with red "#BA1A1A" "Remove" button). Displays an empty cart prompt when all items are cleared.
 - Props / variants:
   | Prop             | Type                        | Default     | Description                               |
   | :--------------- | :-------------------------- | :---------- | :---------------------------------------- |
@@ -1058,7 +1058,6 @@ Before creating any component, agents must consult this catalog to match existin
   | `locale`         | `string`                    | required    | Active locale ("en" / "bn")               |
   | `onRemove`       | `(id: string) => void`      | required    | Callback invoked when item is removed     |
   | `onClearCart`    | `() => void`                | required    | Callback invoked to clear entire cart     |
-  | `onSaveForLater` | `(id: string) => void`      | `undefined` | Callback for saving an item for later     |
   | `className`      | `string`                    | `undefined` | Custom outer styling overrides            |
 - Slots / composition: Sub-header navigation, CartItemCards, Empty state.
 - Example usage:
