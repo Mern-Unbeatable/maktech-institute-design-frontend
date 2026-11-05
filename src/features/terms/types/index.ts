@@ -7,8 +7,7 @@ export interface TermsSectionDto {
 
 export interface TermsMetadataDto {
   lastUpdated: string;
-  applies: string;
+  readTime: string;
   governingCode: string;
   documentVersion: string;
 }
-

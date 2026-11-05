@@ -10,6 +10,7 @@ export * from "./Link";
 export * from "./LocationMapSection";
 export * from "./Pagination";
 export * from "./ProductCard";
+export * from "./ScrollToTopButton";
 export * from "./Section";
 export * from "./SingleVideoPlayer";
 export * from "./SingleVideoSection";

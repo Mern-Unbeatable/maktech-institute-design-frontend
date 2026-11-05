@@ -2,15 +2,15 @@ import { TermsMetadataDto, TermsSectionDto } from "../types";
 
 export const mockTermsMetadataEn: TermsMetadataDto = {
   lastUpdated: "October 24, 2024",
-  applies: "Worldwide",
-  governingCode: "MT-LEG-TOS-2024",
+  readTime: "Approx. 9 min read",
+  governingCode: "MT-LEG-2024-V3",
   documentVersion: "3.4.1",
 };
 
 export const mockTermsMetadataBn: TermsMetadataDto = {
   lastUpdated: "২৪ অক্টোবর, ২০২৪",
-  applies: "বিশ্বব্যাপী",
-  governingCode: "MT-LEG-TOS-2024",
+  readTime: "আনুমানিক ৯ মিনিট পাঠ",
+  governingCode: "MT-LEG-2024-V3",
   documentVersion: "৩.৪.১",
 };
 

@@ -1359,20 +1359,33 @@ Before creating any component, agents must consult this catalog to match existin
 - Path: `src/features/terms/components/TermsContent.tsx`
 - Type: feature
 - Purpose: Numbered legal terms clauses browser, notice agreement card, back to top trigger, and document version badge matching Figma specification.
-- LAYOUT SIGNATURE: Full-width container content (`w-full` inside `<Container>`): Top Notice card (`rounded-[16px] border border-neutral-200/90 bg-white p-6 sm:p-7 shadow-sm`) with orange `NOTICE OF BINDING AGREEMENT` pill and binding declaration; followed by 13 vertically stacked legal clauses (`divide-y divide-neutral-200/80`) with two-digit orange index (`01` - `13`), dark heading (`font-manrope text-xl sm:text-2xl`), paragraph text with email linking (`contact@maktech.edu`), and bottom action row with `↑ Back to Top` button, orange indicator dot with `Document Version: 3.4.1`, and legal disclaimer note.
+- LAYOUT SIGNATURE: Full-width container content (`w-full` inside `<Container>`): Top Notice card (`rounded-[16px] border border-neutral-200/90 bg-white p-6 sm:p-7 shadow-sm`) with orange `NOTICE OF BINDING AGREEMENT` pill and binding declaration; followed by 13 vertically stacked legal clauses (`divide-y divide-neutral-200/80`) with two-digit orange index (`01` - `13`), dark heading (`font-manrope text-xl sm:text-2xl`), paragraph text with email linking (`contact@maktech.edu`), and bottom action row with orange indicator dot with `Document Version: 3.4.1`, and legal disclaimer note.
 - Props / variants:
   | Prop                   | Type                 | Default     | Description                                |
   | :--------------------- | :------------------- | :---------- | :----------------------------------------- |
   | `sections`             | `TermsSectionDto[]`  | required    | List of 13 legal terms clauses             |
-  | `metadata`             | `TermsMetadataDto`   | required    | Legal metadata (date, jurisdiction, code)  |
+  | `metadata`             | `TermsMetadataDto`   | required    | Legal metadata (date, read time, code)     |
   | `bindingNoticeBadge`   | `string`             | required    | Notice card eyebrow badge text             |
   | `bindingNoticeText`    | `string`             | required    | Notice card body text                      |
-  | `backToTopText`        | `string`             | required    | Scroll to top button label                 |
   | `documentVersionLabel` | `string`             | required    | Version string prefix label                |
   | `legalDisclaimer`      | `string`             | required    | Bottom disclaimer note text                |
   | `className`            | `string`             | `undefined` | Custom outer styling overrides             |
-- Slots / composition: Notice box, 13 clause articles, scroll-to-top button, version badge.
+- Slots / composition: Notice box, 13 clause articles, version badge.
 - Used in: `src/features/terms/components/TermsView.tsx`
+
+### ScrollToTopButton
+
+- Path: `src/components/common/ScrollToTopButton.tsx`
+- Type: common
+- Purpose: Universal floating scroll-to-top circular trigger button appearing automatically when scrolling down on any page.
+- LAYOUT SIGNATURE: Floating circular button (`fixed bottom-6 right-6 z-40 size-11 sm:size-12 rounded-full bg-[#121212]/90 border border-white/15 text-white shadow-2xl backdrop-blur-md hover:bg-[#FD640F] hover:border-[#FD640F]`): Smooth visibility transition based on scroll position (`scrollY > 300`), Lucide `ArrowUp` icon with hover lift animation, and smooth scroll to top onClick.
+- Props / variants:
+  | Prop        | Type     | Default     | Description                                  |
+  | :---------- | :------- | :---------- | :------------------------------------------- |
+  | `threshold` | `number` | `300`       | Pixel scroll offset before button becomes visible |
+  | `className` | `string` | `undefined` | Custom outer styling overrides               |
+- Slots / composition: Floating circular trigger, ArrowUp icon.
+- Used in: `src/app/[locale]/layout.tsx`
 
 ### TermsView
 

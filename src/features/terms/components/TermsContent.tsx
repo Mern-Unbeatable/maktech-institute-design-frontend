@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertCircle, ArrowUp } from "lucide-react";
+import { AlertCircle } from "lucide-react";
 import React from "react";
 
 import { cn } from "@/lib/utils/cn";
@@ -12,7 +12,6 @@ export interface TermsContentProps {
   metadata: TermsMetadataDto;
   bindingNoticeBadge: string;
   bindingNoticeText: string;
-  backToTopText: string;
   documentVersionLabel: string;
   legalDisclaimer: string;
   className?: string;
@@ -23,18 +22,10 @@ export function TermsContent({
   metadata,
   bindingNoticeBadge,
   bindingNoticeText,
-  backToTopText,
   documentVersionLabel,
   legalDisclaimer,
   className,
 }: TermsContentProps) {
-  const handleScrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-  };
-
   /**
    * Helper to format content text, transforming email addresses (like contact@maktech.edu)
    * into clickable orange mailto links.
@@ -100,19 +91,8 @@ export function TermsContent({
         ))}
       </div>
 
-      {/* Bottom Footer Actions & Document Version Bar */}
-      <div className="mt-6 border-t border-neutral-200/80 pt-6 sm:pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-        {/* Back to top button */}
-        <button
-          type="button"
-          onClick={handleScrollToTop}
-          className="inline-flex items-center gap-1.5 font-plus-jakarta-sans text-xs sm:text-sm font-semibold text-neutral-600 hover:text-[#FD640F] transition-colors cursor-pointer group"
-        >
-          <ArrowUp className="h-4 w-4 transition-transform group-hover:-translate-y-0.5" />
-          <span>{backToTopText}</span>
-        </button>
-
-        {/* Document Version metadata */}
+      {/* Bottom Document Version Bar */}
+      <div className="mt-6 border-t border-neutral-200/80 pt-6 sm:pt-8 flex items-center justify-end">
         <div className="flex items-center gap-2 font-mono text-xs sm:text-sm text-neutral-500">
           <span className="inline-block h-2 w-2 rounded-full bg-[#FD640F]" />
           <span>
@@ -122,10 +102,9 @@ export function TermsContent({
       </div>
 
       {/* Legal Copy Disclaimer Notice */}
-      <p className="mt-8 text-center font-plus-jakarta-sans text-xs leading-relaxed text-neutral-400 italic">
+      <p className="mt-6 text-center font-plus-jakarta-sans text-xs leading-relaxed text-neutral-400 italic">
         {legalDisclaimer}
       </p>
     </div>
   );
 }
-

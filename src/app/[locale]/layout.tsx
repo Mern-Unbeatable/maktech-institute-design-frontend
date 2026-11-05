@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 
-import { WebVitals } from "@/components/common";
+import { ScrollToTopButton, WebVitals } from "@/components/common";
 import { Footer, Header } from "@/components/layout";
 import { OrganizationJsonLd, WebSiteJsonLd } from "@/components/seo";
 import { CartProvider } from "@/features/cart";
@@ -66,6 +66,7 @@ export default async function RootLayout({ children, params }: RootLayoutProps) 
             <Header />
             <div className="flex flex-1 flex-col">{children}</div>
             <Footer />
+            <ScrollToTopButton />
           </CartProvider>
         </NextIntlClientProvider>
       </body>
