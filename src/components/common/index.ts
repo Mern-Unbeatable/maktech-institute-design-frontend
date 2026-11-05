@@ -1,4 +1,5 @@
 export * from "./BrandLogo";
+export * from "./CatalogHero";
 export * from "./Container";
 export * from "./CourseGridSection";
 export * from "./Image";

@@ -265,6 +265,44 @@ Before creating any component, agents must consult this catalog to match existin
   ```
 - Used in: `src/features/home/components/HeroSection.tsx`
 
+### CatalogHero
+
+- Path: `src/components/common/CatalogHero.tsx`
+- Type: common
+- Purpose: Universal dark ambient hero banner for catalog, archive, store, and listing pages.
+- LAYOUT SIGNATURE: Full-width dark surface (`bg-[#121212] py-14 sm:py-20 lg:py-24 relative overflow-hidden`) with 2 ambient warm radial glows (`bg-orange-500/35 blur-[150px]`): Centered content stack containing uppercase eyebrow (11px font-semibold tracking-[2.2px]), 64px Manrope heading (with orange accent highlight support `#FD640F`), 15px Plus Jakarta Sans subtitle, centered 730px white rounded-[14px] search input card with `#FD640F` search button, optional highlights/metrics row, and optional action slots/children.
+- Props / variants:
+  | Prop                 | Type                      | Default              | Description                                         |
+  | :------------------- | :------------------------ | :------------------- | :-------------------------------------------------- |
+  | `eyebrow`            | `ReactNode`               | `undefined`          | Optional uppercase eyebrow text/badge               |
+  | `title`              | `ReactNode`               | `undefined`          | Full custom heading title element                   |
+  | `titlePart1`         | `string`                  | `undefined`          | Heading first part (white)                          |
+  | `titlePart2`         | `string`                  | `undefined`          | Heading second part (highlighted orange `#FD640F`)  |
+  | `subtitle`           | `ReactNode`               | `undefined`          | Subtitle / description below heading                |
+  | `showSearch`         | `boolean`                 | `true`               | Whether search card is rendered                     |
+  | `initialQuery`       | `string`                  | `""`                 | Initial query in search input                       |
+  | `searchPlaceholder`  | `string`                  | `"Search..."`        | Input placeholder text                              |
+  | `searchButtonText`   | `string`                  | `"Search"`           | Search submit button label                          |
+  | `searchParamKey`     | `string`                  | `"q"`                | URL query parameter name                            |
+  | `onSearch`           | `(query: string) => void` | `undefined`          | Custom search callback (overrides URL query update) |
+  | `stats`              | `CatalogHeroStat[]`       | `undefined`          | Array of `{ value, label }` metrics                 |
+  | `children`           | `ReactNode`               | `undefined`          | Custom action buttons or content slot               |
+  | `className`          | `string`                  | `undefined`          | Custom outer styling overrides                      |
+  | `glowColorClassName` | `string`                  | `"bg-orange-500/35"` | Ambient radial glow color override                  |
+- Slots / composition: Search card, stats row, action slot.
+- Example usage:
+  ```tsx
+  <CatalogHero
+    eyebrow="BROWSE CATALOG"
+    titlePart1="Find your next"
+    titlePart2="dream skill."
+    subtitle="Choose from our top-rated industry masterclasses."
+    searchPlaceholder="Search courses..."
+    stats={[{ value: "50+", label: "Courses" }]}
+  />
+  ```
+- Used in: `src/features/products/components/StoreHero.tsx`, common components library
+
 ### LanguageSwitcher
 
 - Path: `src/components/common/LanguageSwitcher.tsx`
@@ -883,14 +921,14 @@ Before creating any component, agents must consult this catalog to match existin
 
 - Path: `src/features/products/components/StoreHero.tsx`
 - Type: feature
-- Purpose: Primary dark hero banner for the E-Book Store page matching Figma specification.
-- LAYOUT SIGNATURE: Full-width dark surface (`bg-[#121212] py-14 sm:py-20 lg:py-24 relative overflow-hidden`) with 2 ambient warm orange radial glows (`bg-orange-500/35 blur-[150px]`): Centered content stack containing uppercase eyebrow ("LEARN AT YOUR OWN PACE", 11px tracking-[2.2px]), 64px Manrope heading ("Explore our" in white + "e-book collection." in orange `#FD640F`), 15px Plus Jakarta Sans subtitle, centered 730px white rounded-[14px] search input card with `#FD640F` search CTA button, and bottom highlights row ("12+ Expert guides" & "Instant Digital access").
+- Purpose: Primary dark hero banner for the E-Book Store page matching Figma specification (domain wrapper around common `CatalogHero`).
+- LAYOUT SIGNATURE: Thin domain-specific wrapper passing `storePage` i18n keys and ebook highlights to `CatalogHero`.
 - Props / variants:
   | Prop           | Type     | Default     | Description                       |
   | :------------- | :------- | :---------- | :-------------------------------- |
   | `initialQuery` | `string` | `""`        | Pre-populated search input string |
   | `className`    | `string` | `undefined` | Custom outer styling overrides    |
-- Slots / composition: Search form input, CTA button, stats metrics.
+- Slots / composition: Wraps `CatalogHero`.
 - Example usage:
   ```tsx
   <StoreHero initialQuery="marketing" />
