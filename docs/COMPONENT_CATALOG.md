@@ -1123,3 +1123,23 @@ Before creating any component, agents must consult this catalog to match existin
   <CartView initialItems={items} locale="en" />
   ```
 - Used in: `src/app/[locale]/(marketing)/cart/page.tsx`
+
+
+### HeaderCartButton
+
+- Path: `src/components/layout/HeaderCartButton.tsx`
+- Type: layout
+- Purpose: Client leaf component for the Header cart button with real-time count badge.
+- LAYOUT SIGNATURE: Interactive cart icon button wrapped in `<Link href="/cart">` displaying an absolute-positioned rounded-full "#FD640F" badge with white count text when `itemCount > 0`.
+- Props / variants:
+  | Prop            | Type     | Default     | Description                      |
+  | :-------------- | :------- | :---------- | :------------------------------- |
+  | `ariaLabel`     | `string` | required    | Accessible label for cart link   |
+  | `className`     | `string` | `undefined` | Custom outer button styling      |
+  | `iconClassName` | `string` | `undefined` | Custom ShoppingCart icon styling |
+- Slots / composition: ShoppingCart icon, count badge pill.
+- Example usage:
+  ```tsx
+  <HeaderCartButton ariaLabel="Cart" />
+  ```
+- Used in: `src/components/layout/Header.tsx`

@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { BrandLogo } from "@/components/common/BrandLogo";
 import { LanguageSwitcher } from "@/components/common/LanguageSwitcher";
 import { Button } from "@/components/ui/Button";
+import { useCart } from "@/features/cart";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils/cn";
 
@@ -22,6 +23,7 @@ export interface MobileMenuProps {
 export function MobileMenu({ className }: MobileMenuProps) {
   const [isMounted, setIsMounted] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
+  const { itemCount } = useCart();
   const t = useTranslations("header");
   const tLang = useTranslations("language");
 
@@ -143,7 +145,14 @@ export function MobileMenu({ className }: MobileMenuProps) {
                     <ShoppingCart className="size-5" aria-hidden="true" />
                     <span>{t("cart")}</span>
                   </div>
-                  <ChevronRight className="text-brand-primary/60 size-4" aria-hidden="true" />
+                  <div className="flex items-center gap-2">
+                    {isMounted && itemCount > 0 && (
+                      <span className="rounded-full bg-[#FD640F] px-2 py-0.5 text-xs font-bold text-white shadow-xs">
+                        {itemCount}
+                      </span>
+                    )}
+                    <ChevronRight className="text-brand-primary/60 size-4" aria-hidden="true" />
+                  </div>
                 </Link>
               </nav>
 

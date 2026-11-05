@@ -5,7 +5,9 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/Button";
+import { useCart } from "@/features/cart";
 import type { CourseDetailsDto } from "@/features/courses/types";
+import { useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils/cn";
 
 export interface CourseStickyCardProps {
@@ -37,11 +39,62 @@ const RIGHT_COLUMN_CHECKLIST = [
  */
 export function CourseStickyCard({ course, className }: CourseStickyCardProps) {
   const t = useTranslations("courseDetails");
+  const { addItem, isInCart } = useCart();
+  const router = useRouter();
+
+  const inCart = isInCart(course.id);
 
   const promoCode = course.promoCode ?? "Ismail";
   const promoDiscount = course.promoDiscountText ?? "40%";
   const cardImage = course.cardBanner ?? "/courses/dm-creative-agency.svg";
   const isSvg = cardImage.endsWith(".svg");
+
+  const handleAddToCart = () => {
+    const numericPrice =
+      typeof course.price === "number"
+        ? course.price
+        : parseInt(String(course.price).replace(/[^0-9]/g, ""), 10) || 4680;
+    const numericOriginal =
+      typeof course.originalPrice === "number"
+        ? course.originalPrice
+        : parseInt(String(course.originalPrice).replace(/[^0-9]/g, ""), 10) || 7680;
+
+    addItem({
+      id: course.id,
+      slug: course.href?.replace(/^\/?(en|bn)?\/?courses\//, "") || course.id,
+      title: {
+        en: course.title,
+        bn: course.title,
+      },
+      category: course.badgeType || "Recorded Course",
+      categoryBadge: (course.categoryId || "COURSE").toUpperCase(),
+      courseType: course.variant === "recorded" ? "recorded" : "live",
+      duration: {
+        en: course.liveClassesCount || "38 hours on-demand video",
+        bn: course.liveClassesCount || "৩৮ ঘণ্টার অন-ডিমান্ড ভিডিও",
+      },
+      instructorName: {
+        en: course.instructor?.name || "Expert Instructor",
+        bn: course.instructor?.name || "অভিজ্ঞ প্রশিক্ষক",
+      },
+      skillLevel: {
+        en: "All Levels",
+        bn: "সকল স্তর",
+      },
+      rating: course.rating || 4.8,
+      reviewsCount: course.ratingCount || 1420,
+      price: numericPrice,
+      originalPrice: numericOriginal,
+      discountBadge: course.discountText || "40% OFF",
+      currency: "BDT",
+      thumbnail: course.thumbnail || "/courses/course-digital-marketing.jpg",
+    });
+  };
+
+  const handleGetAdmitted = () => {
+    handleAddToCart();
+    router.push("/cart");
+  };
 
   return (
     <div
@@ -116,17 +169,33 @@ export function CourseStickyCard({ course, className }: CourseStickyCardProps) {
       <div className="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
         <Button
           variant="primary"
-          className="group w-full sm:flex-1 justify-center rounded-[8px] py-3 text-xs sm:text-sm font-semibold shadow-xs"
+          onClick={handleGetAdmitted}
+          className="group w-full sm:flex-1 justify-center rounded-[8px] py-3 text-xs sm:text-sm font-semibold shadow-xs cursor-pointer"
         >
           <span>{t("getAdmitted")}</span>
           <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
         </Button>
         <button
           type="button"
-          className="group w-full sm:flex-1 inline-flex items-center justify-center gap-2 rounded-[8px] bg-neutral-900 py-3 text-xs sm:text-sm font-semibold text-white hover:bg-neutral-800 transition-colors cursor-pointer"
+          onClick={handleAddToCart}
+          className={cn(
+            "group w-full sm:flex-1 inline-flex items-center justify-center gap-2 rounded-[8px] py-3 text-xs sm:text-sm font-semibold transition-all cursor-pointer",
+            inCart
+              ? "bg-emerald-600 text-white hover:bg-emerald-700"
+              : "bg-neutral-900 text-white hover:bg-neutral-800",
+          )}
         >
-          <span>{t("addToCart")}</span>
-          <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+          {inCart ? (
+            <>
+              <Check className="size-4" aria-hidden="true" />
+              <span>Added to cart</span>
+            </>
+          ) : (
+            <>
+              <span>{t("addToCart")}</span>
+              <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+            </>
+          )}
         </button>
       </div>
     </div>

@@ -4,7 +4,6 @@ import { setRequestLocale } from "next-intl/server";
 import { BreadcrumbJsonLd } from "@/components/seo";
 import { env } from "@/config/env";
 import { CartView } from "@/features/cart";
-import { container } from "@/lib/container";
 import { buildMetadata } from "@/lib/seo";
 
 interface CartPageProps {
@@ -37,9 +36,6 @@ export default async function CartPage({ params }: CartPageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
 
-  const cartService = container.getCartService();
-  const items = await cartService.getCartItems();
-
   const breadcrumbs = [
     {
       name: locale === "bn" ? "হোম" : "Home",
@@ -54,7 +50,7 @@ export default async function CartPage({ params }: CartPageProps) {
   return (
     <main className="min-h-screen bg-[#FAF8F5]">
       <BreadcrumbJsonLd items={breadcrumbs} />
-      <CartView initialItems={items} locale={locale} />
+      <CartView locale={locale} />
     </main>
   );
 }

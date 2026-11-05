@@ -3,6 +3,7 @@
 import {
   ArrowRight,
   Award,
+  Check,
   FolderGit2,
   Layers,
   Play,
@@ -14,7 +15,9 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/Button";
+import { useCart } from "@/features/cart";
 import type { CourseDetailsDto } from "@/features/courses/types";
+import { useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils/cn";
 
 export interface CourseDetailsHeroProps {
@@ -31,11 +34,62 @@ export interface CourseDetailsHeroProps {
 export function CourseDetailsHero({ course, className }: CourseDetailsHeroProps) {
   const t = useTranslations("courseDetails");
   const [isPlaying, setIsPlaying] = useState(false);
+  const { addItem, isInCart } = useCart();
+  const router = useRouter();
+
+  const inCart = isInCart(course.id);
 
   const rating = course.rating ?? 4.9;
   const ratingCount = course.ratingCount ?? 312;
   const promoCode = course.promoCode ?? "Ismail";
   const promoDiscount = course.promoDiscountText ?? "40%";
+
+  const handleAddToCart = () => {
+    const numericPrice =
+      typeof course.price === "number"
+        ? course.price
+        : parseInt(String(course.price).replace(/[^0-9]/g, ""), 10) || 4680;
+    const numericOriginal =
+      typeof course.originalPrice === "number"
+        ? course.originalPrice
+        : parseInt(String(course.originalPrice).replace(/[^0-9]/g, ""), 10) || 7680;
+
+    addItem({
+      id: course.id,
+      slug: course.href?.replace(/^\/?(en|bn)?\/?courses\//, "") || course.id,
+      title: {
+        en: course.title,
+        bn: course.title,
+      },
+      category: course.badgeType || "Recorded Course",
+      categoryBadge: (course.categoryId || "COURSE").toUpperCase(),
+      courseType: course.variant === "recorded" ? "recorded" : "live",
+      duration: {
+        en: course.liveClassesCount || "38 hours on-demand video",
+        bn: course.liveClassesCount || "৩৮ ঘণ্টার অন-ডিমান্ড ভিডিও",
+      },
+      instructorName: {
+        en: course.instructor?.name || "Expert Instructor",
+        bn: course.instructor?.name || "অভিজ্ঞ প্রশিক্ষক",
+      },
+      skillLevel: {
+        en: "All Levels",
+        bn: "সকল স্তর",
+      },
+      rating: course.rating || 4.8,
+      reviewsCount: course.ratingCount || 1420,
+      price: numericPrice,
+      originalPrice: numericOriginal,
+      discountBadge: course.discountText || "40% OFF",
+      currency: "BDT",
+      thumbnail: course.thumbnail || "/courses/course-digital-marketing.jpg",
+    });
+  };
+
+  const handleGetAdmitted = () => {
+    handleAddToCart();
+    router.push("/cart");
+  };
 
   return (
     <section className={cn("relative py-6 sm:py-8 lg:py-10", className)}>
@@ -149,17 +203,33 @@ export function CourseDetailsHero({ course, className }: CourseDetailsHeroProps)
           <div className="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
             <Button
               variant="primary"
-              className="group w-full sm:w-auto justify-center px-6 py-3 rounded-[8px] font-semibold text-sm sm:text-base shadow-xs"
+              onClick={handleGetAdmitted}
+              className="group w-full sm:w-auto justify-center px-6 py-3 rounded-[8px] font-semibold text-sm sm:text-base shadow-xs cursor-pointer"
             >
               <span>{t("getAdmitted")}</span>
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
             </Button>
             <button
               type="button"
-              className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-[8px] bg-neutral-900 px-6 py-3 font-semibold text-sm sm:text-base text-white hover:bg-neutral-800 transition-colors cursor-pointer"
+              onClick={handleAddToCart}
+              className={cn(
+                "group w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-[8px] px-6 py-3 font-semibold text-sm sm:text-base transition-all cursor-pointer",
+                inCart
+                  ? "bg-emerald-600 text-white hover:bg-emerald-700"
+                  : "bg-neutral-900 text-white hover:bg-neutral-800",
+              )}
             >
-              <span>{t("addToCart")}</span>
-              <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+              {inCart ? (
+                <>
+                  <Check className="size-4" aria-hidden="true" />
+                  <span>Added to cart</span>
+                </>
+              ) : (
+                <>
+                  <span>{t("addToCart")}</span>
+                  <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+                </>
+              )}
             </button>
           </div>
         </div>

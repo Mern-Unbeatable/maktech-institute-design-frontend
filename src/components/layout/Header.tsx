@@ -1,4 +1,3 @@
-import { ShoppingCart } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { BrandLogo } from "@/components/common/BrandLogo";
@@ -9,6 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils/cn";
 
+import { HeaderCartButton } from "./HeaderCartButton";
 import { MobileMenu } from "./MobileMenu";
 import { Navbar } from "./Navbar";
 import { SearchBar } from "./SearchBar";
@@ -67,13 +67,11 @@ export function Header({ className, logoSrc }: HeaderProps) {
         <div className="hidden shrink-0 items-center gap-6 lg:flex xl:gap-7">
           <div className="flex items-center gap-5">
             <LanguageSwitcher variant="pill" />
-            <Link
-              href="/cart"
-              aria-label={t("cart")}
-              className="text-brand-primary flex size-6 items-center justify-center transition-opacity hover:opacity-80"
-            >
-              <ShoppingCart className="text-brand-primary size-6" aria-hidden="true" />
-            </Link>
+            <HeaderCartButton
+              ariaLabel={t("cart")}
+              className="size-7"
+              iconClassName="size-6"
+            />
           </div>
 
           <div className="flex items-center gap-5">
@@ -91,13 +89,11 @@ export function Header({ className, logoSrc }: HeaderProps) {
 
         {/* Mobile & Tablet: Cart + Menu Toggle */}
         <div className="flex shrink-0 items-center gap-1 sm:gap-2 lg:hidden">
-          <Link
-            href="/cart"
-            aria-label={t("cart")}
-            className="text-brand-primary flex size-9 items-center justify-center sm:size-10"
-          >
-            <ShoppingCart className="text-brand-primary size-5" aria-hidden="true" />
-          </Link>
+          <HeaderCartButton
+            ariaLabel={t("cart")}
+            className="size-9 sm:size-10"
+            iconClassName="size-5"
+          />
           <MobileMenu />
         </div>
       </Container>

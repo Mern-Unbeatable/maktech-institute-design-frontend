@@ -8,6 +8,7 @@ import { getMessages, setRequestLocale } from "next-intl/server";
 import { WebVitals } from "@/components/common";
 import { Footer, Header } from "@/components/layout";
 import { OrganizationJsonLd, WebSiteJsonLd } from "@/components/seo";
+import { CartProvider } from "@/features/cart";
 import { routing } from "@/i18n/routing";
 import { buildMetadata } from "@/lib/seo";
 import { cn } from "@/lib/utils/cn";
@@ -60,10 +61,12 @@ export default async function RootLayout({ children, params }: RootLayoutProps) 
         suppressHydrationWarning
       >
         <NextIntlClientProvider messages={messages} locale={locale}>
-          <WebVitals />
-          <Header />
-          <div className="flex flex-1 flex-col">{children}</div>
-          <Footer />
+          <CartProvider>
+            <WebVitals />
+            <Header />
+            <div className="flex flex-1 flex-col">{children}</div>
+            <Footer />
+          </CartProvider>
         </NextIntlClientProvider>
       </body>
     </html>

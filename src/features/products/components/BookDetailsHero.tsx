@@ -13,7 +13,8 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 
 import { Container, Section } from "@/components/common";
-import { Link } from "@/i18n/navigation";
+import { useCart } from "@/features/cart";
+import { Link, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils/cn";
 
 import type { ProductDto } from "../types";
@@ -48,12 +49,54 @@ export function BookDetailsHero({
   className,
 }: BookDetailsHeroProps) {
   const t = useTranslations("bookDetails");
+  const { addItem, isInCart } = useCart();
+  const router = useRouter();
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
+
+  const inCart = isInCart(book.id);
 
   const title = book.title[locale] ?? book.title["en"] ?? "";
   const description = book.description[locale] ?? book.description["en"] ?? "";
   const currencySymbol = book.currency === "USD" ? "$" : "৳";
+
+  const handleAddToCart = () => {
+    addItem({
+      id: book.id,
+      slug: book.slug,
+      title: {
+        en: book.title.en ?? book.title["en"] ?? "",
+        bn: book.title.bn ?? book.title["bn"] ?? book.title["en"] ?? "",
+      },
+      category: book.category,
+      categoryBadge: book.category.toUpperCase(),
+      courseType: "recorded",
+      duration: {
+        en: `${book.pages ?? 320} pages e-book`,
+        bn: `${book.pages ?? 320} পৃষ্ঠার ই-বুক`,
+      },
+      instructorName: {
+        en: book.author,
+        bn: book.author,
+      },
+      skillLevel: {
+        en: "All Levels",
+        bn: "সকল স্তর",
+      },
+      rating: 4.9,
+      reviewsCount: 520,
+      price: book.price,
+      originalPrice: book.originalPrice || Math.round(book.price * 1.33),
+      discountBadge: book.discountBadge || "25% OFF",
+      currency: book.currency === "USD" ? "USD" : "BDT",
+      thumbnail: book.thumbnail || "/books/gallery-open-book.svg",
+    });
+  };
+
+  const handleBuyNow = () => {
+    handleAddToCart();
+    router.push("/cart");
+  };
 
   const gallery =
     book.galleryImages && book.galleryImages.length > 0
@@ -322,6 +365,7 @@ export function BookDetailsHero({
             <div className="mt-6 sm:mt-7 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
               <button
                 type="button"
+                onClick={handleBuyNow}
                 className="flex items-center justify-center gap-2 rounded-[12px] bg-[#FD640F] px-8 py-3.5 text-sm sm:text-base font-semibold text-white shadow-md hover:bg-[#e05609] active:scale-95 transition-all cursor-pointer font-plus-jakarta-sans"
               >
                 <span>{t("buyNow")}</span>
@@ -330,10 +374,25 @@ export function BookDetailsHero({
 
               <button
                 type="button"
-                className="flex items-center justify-center gap-2 rounded-[12px] border border-neutral-300 bg-white px-6 py-3.5 text-sm sm:text-base font-semibold text-neutral-800 shadow-2xs hover:bg-neutral-50 active:scale-95 transition-all cursor-pointer font-plus-jakarta-sans"
+                onClick={handleAddToCart}
+                className={cn(
+                  "flex items-center justify-center gap-2 rounded-[12px] px-6 py-3.5 text-sm sm:text-base font-semibold shadow-2xs transition-all cursor-pointer font-plus-jakarta-sans",
+                  inCart
+                    ? "bg-emerald-50 border border-emerald-300 text-emerald-700"
+                    : "border border-neutral-300 bg-white text-neutral-800 hover:bg-neutral-50 active:scale-95",
+                )}
               >
-                <ShoppingBag className="size-4 text-neutral-700" aria-hidden="true" />
-                <span>{t("addToCart")}</span>
+                {inCart ? (
+                  <>
+                    <Check className="size-4 text-emerald-600" aria-hidden="true" />
+                    <span>Added to cart</span>
+                  </>
+                ) : (
+                  <>
+                    <ShoppingBag className="size-4 text-neutral-700" aria-hidden="true" />
+                    <span>{t("addToCart")}</span>
+                  </>
+                )}
               </button>
             </div>
 

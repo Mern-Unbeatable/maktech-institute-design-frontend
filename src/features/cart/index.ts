@@ -4,6 +4,7 @@ export * from "./components/CartItemList";
 export * from "./components/CartOrderSummary";
 export * from "./components/CartTrustBanner";
 export * from "./components/CartView";
+export * from "./context/CartContext";
 export * from "./mocks/cartData";
 export * from "./repositories/CartApiRepository";
 export * from "./repositories/CartMockRepository";
