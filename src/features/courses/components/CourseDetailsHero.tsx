@@ -65,8 +65,12 @@ export function CourseDetailsHero({ course, className }: CourseDetailsHeroProps)
       categoryBadge: (course.categoryId || "COURSE").toUpperCase(),
       courseType: course.variant === "recorded" ? "recorded" : "live",
       duration: {
-        en: course.liveClassesCount || "38 hours on-demand video",
-        bn: course.liveClassesCount || "৩৮ ঘণ্টার অন-ডিমান্ড ভিডিও",
+        en: course.liveClassesCount
+          ? `${course.liveClassesCount} Live Classes`
+          : "38 hours on-demand video",
+        bn: course.liveClassesCount
+          ? `${String(course.liveClassesCount).replace(/[0-9]/g, (d) => ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"][parseInt(d, 10)] ?? d)}টি লাইভ ক্লাস`
+          : "৩৮ ঘণ্টার অন-ডিমান্ড ভিডিও",
       },
       instructorName: {
         en: course.instructor?.name || "Expert Instructor",

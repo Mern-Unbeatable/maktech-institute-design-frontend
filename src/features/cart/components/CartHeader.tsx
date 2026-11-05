@@ -1,13 +1,21 @@
 "use client";
 
 import { GraduationCap } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 import { cn } from "@/lib/utils/cn";
 
 export interface CartHeaderProps {
   itemCount: number;
   className?: string;
+}
+
+/**
+ * Converts Western digits in a string or number to Bengali numerals
+ */
+function toBengaliNumber(val: string | number): string {
+  const bengaliDigits = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+  return String(val).replace(/[0-9]/g, (d) => bengaliDigits[parseInt(d, 10)] ?? d);
 }
 
 /**
@@ -19,6 +27,10 @@ export interface CartHeaderProps {
  */
 export function CartHeader({ itemCount, className }: CartHeaderProps) {
   const t = useTranslations("cart");
+  const locale = useLocale();
+
+  const displayCount =
+    locale === "bn" ? toBengaliNumber(itemCount) : itemCount;
 
   return (
     <div
@@ -55,7 +67,7 @@ export function CartHeader({ itemCount, className }: CartHeaderProps) {
           <p className="font-plus-jakarta-sans text-xs sm:text-sm font-semibold text-[#1B1C1A]">
             <span>{t("youHave")} </span>
             <span className="font-bold text-[#A53C00]">
-              {t("coursesCount", { count: itemCount })}
+              {t("coursesCount", { count: displayCount })}
             </span>
             <span> {t("inYourCart")}</span>
           </p>
@@ -64,4 +76,3 @@ export function CartHeader({ itemCount, className }: CartHeaderProps) {
     </div>
   );
 }
-

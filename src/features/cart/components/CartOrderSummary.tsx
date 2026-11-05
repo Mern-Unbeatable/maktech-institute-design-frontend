@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowRight, Lock, Tag } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 
 import { cn } from "@/lib/utils/cn";
@@ -14,6 +14,14 @@ export interface CartOrderSummaryProps {
   onApplyCoupon: (code: string) => Promise<boolean>;
   onRemoveCoupon?: () => void;
   className?: string;
+}
+
+/**
+ * Converts Western digits in a string or number to Bengali numerals
+ */
+function toBengaliNumber(val: string | number): string {
+  const bengaliDigits = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+  return String(val).replace(/[0-9]/g, (d) => bengaliDigits[parseInt(d, 10)] ?? d);
 }
 
 /**
@@ -34,11 +42,22 @@ export function CartOrderSummary({
   className,
 }: CartOrderSummaryProps) {
   const t = useTranslations("cart.summary");
+  const locale = useLocale();
   const [couponCode, setCouponCode] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [isApplying, setIsApplying] = useState(false);
 
   const currencySymbol = summary.currency === "USD" ? "$" : "৳";
+
+  const formatPrice = (val: number) =>
+    locale === "bn"
+      ? toBengaliNumber(val.toLocaleString("en-US"))
+      : val.toLocaleString("en-US");
+
+  const displayCount =
+    locale === "bn"
+      ? toBengaliNumber(summary.itemCount)
+      : summary.itemCount;
 
   const handleApply = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -81,7 +100,7 @@ export function CartOrderSummary({
         <div className="flex items-center justify-between text-sm sm:text-[15px]">
           <span className="text-[#444748] font-normal">{t("coursesCount")}</span>
           <span className="font-semibold text-[#1B1C1A]">
-            {t("coursesCountVal", { count: summary.itemCount })}
+            {t("coursesCountVal", { count: displayCount })}
           </span>
         </div>
 
@@ -89,7 +108,7 @@ export function CartOrderSummary({
         <div className="flex items-center justify-between text-sm sm:text-[15px]">
           <span className="text-[#444748] font-normal">{t("originalSubtotal")}</span>
           <span className="font-normal text-[#1B1C1A]">
-            {currencySymbol}{summary.originalSubtotal.toLocaleString()}
+            {currencySymbol}{formatPrice(summary.originalSubtotal)}
           </span>
         </div>
 
@@ -100,7 +119,7 @@ export function CartOrderSummary({
             <Tag className="size-3.5 text-[#A53C00]" aria-hidden="true" />
           </div>
           <span className="font-semibold text-[#A53C00]">
-            -{currencySymbol}{summary.courseDiscounts.toLocaleString()}
+            -{currencySymbol}{formatPrice(summary.courseDiscounts)}
           </span>
         </div>
 
@@ -120,7 +139,7 @@ export function CartOrderSummary({
               )}
             </div>
             <span className="font-semibold text-[#A53C00]">
-              -{currencySymbol}{appliedCoupon.discountAmount.toLocaleString()}
+              -{currencySymbol}{formatPrice(appliedCoupon.discountAmount)}
             </span>
           </div>
         )}
@@ -133,7 +152,7 @@ export function CartOrderSummary({
             {t("totalPayable")}
           </span>
           <span className="font-manrope text-2xl sm:text-[32px] font-extrabold text-[#1B1C1A] leading-10">
-            {currencySymbol}{summary.totalPayable.toLocaleString()}
+            {currencySymbol}{formatPrice(summary.totalPayable)}
           </span>
         </div>
         <p className="text-right font-plus-jakarta-sans text-[11px] font-bold text-[#444748] leading-3.5">
@@ -153,7 +172,7 @@ export function CartOrderSummary({
         </div>
 
         <form onSubmit={handleApply} className="flex items-center gap-2">
-          <div className="relative flex-1">
+          <div className="relative flex-1 min-w-0">
             <input
               type="text"
               value={couponCode}
@@ -167,7 +186,7 @@ export function CartOrderSummary({
           <button
             type="submit"
             disabled={isApplying || !couponCode.trim()}
-            className="h-11 rounded-[12px] bg-black px-4 sm:px-5 font-plus-jakarta-sans text-xs sm:text-sm font-semibold text-white hover:bg-neutral-800 disabled:opacity-50 transition-colors cursor-pointer shrink-0"
+            className="h-11 rounded-[12px] bg-black px-4 sm:px-5 font-plus-jakarta-sans text-xs sm:text-sm font-semibold text-white hover:bg-neutral-800 disabled:opacity-50 transition-colors cursor-pointer shrink-0 whitespace-nowrap"
           >
             {isApplying ? "..." : t("apply")}
           </button>
@@ -183,19 +202,19 @@ export function CartOrderSummary({
         <button
           type="button"
           disabled={summary.itemCount === 0}
-          className="w-full h-14 rounded-[12px] bg-[#FD640F] hover:bg-[#ea580c] active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed text-white font-plus-jakarta-sans text-sm sm:text-base font-bold shadow-[0px_2px_4px_-2px_rgba(0,0,0,0.1),0px_4px_6px_-1px_rgba(0,0,0,0.1)] transition-all flex items-center justify-center gap-2 cursor-pointer"
+          className="w-full h-14 rounded-[12px] bg-[#FD640F] hover:bg-[#ea580c] active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed text-white font-plus-jakarta-sans text-sm sm:text-base font-bold shadow-[0px_2px_4px_-2px_rgba(0,0,0,0.1),0px_4px_6px_-1px_rgba(0,0,0,0.1)] transition-all flex items-center justify-center gap-2 cursor-pointer shrink-0"
         >
-          <span>{t("proceedToCheckout")}</span>
-          <ArrowRight className="size-4" aria-hidden="true" />
+          <span className="whitespace-nowrap">{t("proceedToCheckout")}</span>
+          <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
         </button>
 
         {/* Security & Guarantees Text */}
         <div className="flex flex-col items-center text-center gap-1.5 pt-1">
-          <div className="inline-flex items-center justify-center gap-1.5 font-plus-jakarta-sans text-[11px] font-normal text-[#444748]">
+          <div className="inline-flex items-center justify-center gap-1.5 font-plus-jakarta-sans text-[11px] font-normal text-[#444748] text-center">
             <Lock className="size-3.5 text-[#A53C00] shrink-0" aria-hidden="true" />
-            <span>{t("sslGuarantee")}</span>
+            <span className="leading-4">{t("sslGuarantee")}</span>
           </div>
-          <p className="font-plus-jakarta-sans text-xs font-normal text-[#747878]">
+          <p className="font-plus-jakarta-sans text-xs font-normal text-[#747878] leading-4">
             {t("securePaymentNote")}
           </p>
         </div>
@@ -203,4 +222,3 @@ export function CartOrderSummary({
     </div>
   );
 }
-

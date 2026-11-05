@@ -30,8 +30,8 @@
   --color-brand-product-card: #f8f1e8; /* Figma: #F8F1E8 100% (Common Product Card background) */
   --color-brand-live-features-bg: #f3f0ec; /* Figma: #F3F0EC 100% (Live Courses Features Section background) */
 
-  --font-manrope: var(--font-manrope);
-  --font-plus-jakarta-sans: var(--font-plus-jakarta-sans);
+  --font-manrope: var(--font-manrope), var(--font-bangla), sans-serif;
+  --font-plus-jakarta-sans: var(--font-plus-jakarta-sans), var(--font-bangla), sans-serif;
 
   --shadow-cta: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
   --shadow-hero-cta: 0px 20px 40px -15px rgba(249, 87, 33, 0.25);
@@ -194,8 +194,8 @@
   /* Font Families */
   --font-sans-en: var(--font-english);
   --font-sans-bn: var(--font-bangla);
-  --font-manrope: var(--font-manrope);
-  --font-plus-jakarta-sans: var(--font-plus-jakarta-sans);
+  --font-manrope: var(--font-manrope), var(--font-bangla), sans-serif;
+  --font-plus-jakarta-sans: var(--font-plus-jakarta-sans), var(--font-bangla), sans-serif;
 
   /* Brand Tokens (Synced from Figma) */
   --color-brand-primary: var(--color-brand-primary);
