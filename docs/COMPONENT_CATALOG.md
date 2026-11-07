@@ -1701,7 +1701,7 @@ Before creating any component, agents must consult this catalog to match existin
 - Path: `src/features/about/components/AboutTeamSection.tsx`
 - Type: feature
 - Purpose: Interactive team showcase featuring an all-hands campus faculty photograph with caption overlay and 5 thumbnail carousel selectors.
-- LAYOUT SIGNATURE: Centered header with orange capsule badge (`OUR TEAM`), title, and subtitle on `bg-[#FAF8F5]` (`py-14 sm:py-20`); Featured large image card (`aspect-[16/9] sm:aspect-[2.1/1] rounded-[20px] sm:rounded-[26px]`) with bottom gradient text overlay (Title, Subtitle, and Tag); Bottom carousel controls with left/right circular arrow buttons and 5 interactive thumbnail buttons with orange active ring indicator.
+- LAYOUT SIGNATURE: Centered header with uppercase eyebrow (`OUR TEAM` in `#A73300`, `font-bold tracking-[1.65px]`), 60px Manrope bold title, and Plus Jakarta Sans subtitle on `bg-[#FAF8F5]` (`py-14 sm:py-20 lg:py-24`); Featured large 16:9 image card (`aspect-[16/9] rounded-[20px] sm:rounded-[28px] lg:rounded-[36px]` with custom dual ambient shadow and `#2F312F` gradient) with bottom text overlay (Title, Subtitle, and glassmorphism pill Tag); Bottom carousel controls with 60px circular arrow buttons (`#E9E8E5`) and 5 interactive thumbnail buttons with 126px active size and orange glow indicator.
 - Props / variants:
   | Prop        | Type               | Default     | Description                    |
   | :---------- | :----------------- | :---------- | :----------------------------- |

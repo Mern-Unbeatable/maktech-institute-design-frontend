@@ -15,6 +15,25 @@ export interface AboutTeamSectionProps {
   className?: string;
 }
 
+/**
+ * About Team Section
+ *
+ * Translated directly from Figma design export:
+ * - Section Header:
+ *   - Eyebrow: "OUR TEAM" in #A73300, 700 bold, tracking-[1.65px]
+ *   - Title: "The People Behind MakTech Institute." in #1A1C1A, Manrope 700, 60px / leading 72px
+ *   - Subtitle: Plus Jakarta Sans, 22.5px / leading 36px, #5A4139
+ * - Featured 16:9 Showcase Card (1536 x 864):
+ *   - Rounded 36px (`rounded-[20px] sm:rounded-[28px] lg:rounded-[36px]`)
+ *   - Custom ambient dual-layer shadow: `shadow-[0px_12px_15px_-9px_rgba(0,0,0,0.10),0px_30px_37.5px_-7.5px_rgba(0,0,0,0.10)]`
+ *   - Linear gradient overlay from bottom rgba(47, 49, 47, 0.80) to transparent
+ *   - Bottom overlay info: Title (30px Manrope 600), Subtitle (19.5px #E3E2E0), Right glass pill badge (18px white, blur 9px, bg white/30)
+ * - Carousel Controls & Thumbnails:
+ *   - 60px circular arrow buttons (#E9E8E5, text #1A1C1A)
+ *   - Centered thumbnails (rounded 24px):
+ *     - Active thumbnail: 126x126, border-2 border-[#A73300], orange ambient glow shadow
+ *     - Inactive thumbnails: 120x120, 70% opacity, hover to 100%
+ */
 export function AboutTeamSection({ data, className }: AboutTeamSectionProps) {
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -31,67 +50,67 @@ export function AboutTeamSection({ data, className }: AboutTeamSectionProps) {
   if (!activeMember) return null;
 
   return (
-    <Section className={cn("bg-[#FAF8F5] py-14 sm:py-20", className)}>
+    <Section className={cn("bg-[#FAF8F5] py-14 sm:py-20 lg:py-24", className)}>
       <Container>
         {/* Section Header */}
-        <div className="mx-auto max-w-2xl text-center mb-10 sm:mb-14">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FD640F]/10 border border-[#FD640F]/20 text-[#FD640F] text-xs font-bold uppercase tracking-wider mb-4">
-            <span className="size-1.5 rounded-full bg-[#FD640F] animate-pulse" />
+        <div className="mx-auto max-w-4xl text-center mb-8 sm:mb-12 lg:mb-14">
+          <div className="text-center text-[#A73300] text-sm sm:text-[16.5px] font-bold font-plus-jakarta-sans uppercase tracking-[1.65px] leading-snug mb-2 sm:mb-3">
             {data.badge}
           </div>
-          <h2 className="font-manrope text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#121212] tracking-tight">
+          <h2 className="font-manrope text-2xl sm:text-4xl md:text-5xl lg:text-[56px] xl:text-[60px] font-bold text-[#1A1C1A] leading-[1.18] tracking-tight">
             {data.title}
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-neutral-600 font-plus-jakarta-sans leading-relaxed">
+          <p className="mt-3 sm:mt-4 text-sm sm:text-base md:text-lg lg:text-[22.5px] text-[#5A4139] font-plus-jakarta-sans leading-relaxed lg:leading-[36px] max-w-4xl mx-auto">
             {data.subtitle}
           </p>
         </div>
 
-        {/* Big Featured Showcase Card */}
-        <div className="relative aspect-[16/9] sm:aspect-[2.1/1] w-full overflow-hidden rounded-[20px] sm:rounded-[26px] shadow-lg border border-neutral-200/80 bg-neutral-900 group">
+        {/* Big Featured Showcase Card (1536 x 864 = 16:9) */}
+        <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[20px] sm:rounded-[28px] lg:rounded-[36px] bg-[#EFEEEB] shadow-[0px_12px_15px_-9px_rgba(0,0,0,0.10),0px_30px_37.5px_-7.5px_rgba(0,0,0,0.10)] group">
           <Image
             key={activeMember.id}
             src={activeMember.imageSrc}
             alt={activeMember.imageAlt}
             fill
-            sizes="100vw"
+            sizes="(max-width: 1536px) 100vw, 1536px"
             className="object-cover transition-opacity duration-300"
+            priority={false}
           />
 
-          {/* Gradient Overlay for Text Readability */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
+          {/* Gradient Overlay for Text Readability: rgba(47, 49, 47, 0.80) to transparent */}
+          <div className="absolute inset-0 bg-gradient-to-t from-[rgba(47,49,47,0.85)] via-[rgba(47,49,47,0.30)] via-50% to-transparent pointer-events-none" />
 
-          {/* Bottom Overlay Info */}
-          <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 flex items-end justify-between gap-4 flex-wrap z-10 font-plus-jakarta-sans">
-            <div>
-              <h3 className="font-manrope text-lg sm:text-xl lg:text-2xl font-bold text-white drop-shadow-xs">
+          {/* Bottom Overlay Info (in Figma: left: 36, top: 756) */}
+          <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 lg:bottom-9 lg:left-9 lg:right-9 flex items-end justify-between gap-4 flex-wrap z-10 font-plus-jakarta-sans">
+            <div className="max-w-3xl">
+              <h3 className="font-manrope text-base sm:text-xl md:text-2xl lg:text-[30px] font-semibold text-white leading-tight drop-shadow-xs">
                 {activeMember.title}
               </h3>
-              <p className="text-xs sm:text-sm text-neutral-200 mt-1 drop-shadow-xs">
+              <p className="text-xs sm:text-sm md:text-base lg:text-[19.5px] text-[#E3E2E0] mt-1 sm:mt-1.5 leading-snug tracking-[0.19px] drop-shadow-xs">
                 {activeMember.subtitle}
               </p>
             </div>
 
-            <div className="px-3.5 py-1.5 rounded-full bg-black/50 backdrop-blur-md text-white/95 text-xs font-semibold border border-white/20 shadow-sm shrink-0">
+            <div className="px-4 sm:px-6 py-1.5 sm:py-2 rounded-full bg-white/30 backdrop-blur-[9px] text-white font-plus-jakarta-sans font-semibold text-xs sm:text-sm lg:text-[18px] border border-white/20 tracking-[0.54px] whitespace-nowrap shadow-sm shrink-0">
               {activeMember.tag}
             </div>
           </div>
         </div>
 
         {/* Carousel Thumbnail Navigation Row */}
-        <div className="mt-6 sm:mt-8 flex items-center justify-center gap-3 sm:gap-4 flex-wrap">
-          {/* Previous Arrow */}
+        <div className="mt-8 sm:mt-10 lg:mt-12 flex items-center justify-center gap-3 sm:gap-4 md:gap-5">
+          {/* Previous Arrow Button: 60px circle (#E9E8E5) */}
           <button
             type="button"
             onClick={handlePrev}
-            className="size-10 sm:size-11 rounded-full border border-neutral-300 bg-white hover:bg-neutral-50 flex items-center justify-center text-neutral-700 shadow-xs transition-colors cursor-pointer"
+            className="size-10 sm:size-12 md:size-[60px] rounded-full bg-[#E9E8E5] hover:bg-[#DDDCD8] flex items-center justify-center text-[#1A1C1A] transition-colors cursor-pointer shrink-0"
             aria-label="Previous team member"
           >
-            <ChevronLeft className="size-5" />
+            <ChevronLeft className="size-5 sm:size-6" />
           </button>
 
-          {/* 5 Thumbnails */}
-          <div className="flex items-center gap-2.5 sm:gap-3">
+          {/* Centered Thumbnails List */}
+          <div className="flex items-center justify-center gap-2.5 sm:gap-3 md:gap-3.5 overflow-x-auto py-2 px-1 scrollbar-none">
             {data.members.map((member, index) => {
               const isActive = index === activeIndex;
               return (
@@ -100,10 +119,10 @@ export function AboutTeamSection({ data, className }: AboutTeamSectionProps) {
                   type="button"
                   onClick={() => setActiveIndex(index)}
                   className={cn(
-                    "relative size-12 sm:size-16 rounded-xl overflow-hidden border-2 transition-all cursor-pointer bg-neutral-200",
+                    "relative overflow-hidden transition-all duration-300 cursor-pointer shrink-0 rounded-[16px] sm:rounded-[20px] lg:rounded-[24px]",
                     isActive
-                      ? "border-[#FD640F] ring-2 ring-[#FD640F]/30 scale-105 shadow-md"
-                      : "border-transparent opacity-65 hover:opacity-100 hover:scale-102",
+                      ? "size-14 sm:size-20 md:size-24 lg:size-[126px] opacity-100 ring-3 ring-[#A73300] shadow-[0px_3px_6px_-3px_rgba(167,51,0,0.25),0px_6px_9px_-1.5px_rgba(167,51,0,0.25)] scale-105 z-10"
+                      : "size-13 sm:size-18 md:size-22 lg:size-[120px] opacity-70 hover:opacity-100 hover:scale-102 bg-neutral-200",
                   )}
                   aria-label={member.title}
                 >
@@ -111,7 +130,7 @@ export function AboutTeamSection({ data, className }: AboutTeamSectionProps) {
                     src={member.thumbnailSrc}
                     alt={member.title}
                     fill
-                    sizes="64px"
+                    sizes="(max-width: 1024px) 96px, 126px"
                     className="object-cover"
                   />
                 </button>
@@ -119,18 +138,17 @@ export function AboutTeamSection({ data, className }: AboutTeamSectionProps) {
             })}
           </div>
 
-          {/* Next Arrow */}
+          {/* Next Arrow Button: 60px circle (#E9E8E5) */}
           <button
             type="button"
             onClick={handleNext}
-            className="size-10 sm:size-11 rounded-full border border-neutral-300 bg-white hover:bg-neutral-50 flex items-center justify-center text-neutral-700 shadow-xs transition-colors cursor-pointer"
+            className="size-10 sm:size-12 md:size-[60px] rounded-full bg-[#E9E8E5] hover:bg-[#DDDCD8] flex items-center justify-center text-[#1A1C1A] transition-colors cursor-pointer shrink-0"
             aria-label="Next team member"
           >
-            <ChevronRight className="size-5" />
+            <ChevronRight className="size-5 sm:size-6" />
           </button>
         </div>
       </Container>
     </Section>
   );
 }
-

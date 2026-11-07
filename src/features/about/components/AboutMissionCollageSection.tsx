@@ -49,7 +49,7 @@ export function AboutMissionCollageSection({
           {/* Left Section (7 cols): Headline spanning on top + 2 photo columns below */}
           <div className="lg:col-span-7 flex flex-col">
             {/* Headline spanning across both sub-columns */}
-            <h2 className="font-manrope text-xl sm:text-2xl lg:text-[27px] font-bold text-[#1B1C1A] leading-[1.32] tracking-tight mb-5 sm:mb-6 lg:mb-7 max-w-xl">
+            <h2 className="font-manrope text-xl sm:text-2xl lg:text-[27px] font-bold text-[#1B1C1A] leading-[1.32] tracking-tight mb-5 sm:mb-6 lg:mb-7">
               {data.missionText}
             </h2>
 
