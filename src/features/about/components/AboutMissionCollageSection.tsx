@@ -16,12 +16,12 @@ export interface AboutMissionCollageSectionProps {
 /**
  * About Mission & 5-Photo Asymmetric Collage Grid Section
  *
- * Exact match to Figma design (Image 1):
+ * Exact match to Figma design:
  * - 3 equal-width columns (grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6):
- *   - Column 1 (Left): Mission headline text on top + Classroom/workshop photo on bottom.
- *   - Column 2 (Middle): Offset from top + Discussion photo on top + Collaboration photo on bottom.
- *   - Column 3 (Right): Starts at very top + Tall workstation photo on top + Celebration photo on bottom.
- * - All three columns align precisely at the bottom.
+ *   - Column 1 (Left): Mission headline text on top, directly followed by the Classroom photo with standard margin (NO empty gap!).
+ *   - Column 2 (Middle): Offset from top, with Discussion photo on top & Collaboration photo on bottom.
+ *   - Column 3 (Right): Starts at top, with tall Workstation photo on top & Celebration photo on bottom.
+ * - All three columns stretch to the same uniform height and align cleanly at the bottom baseline.
  */
 export function AboutMissionCollageSection({
   data,
@@ -42,14 +42,14 @@ export function AboutMissionCollageSection({
       <Container>
         {/* 3-Column Equal Grid Matching Figma Layout */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 lg:gap-7 items-stretch">
-          {/* Column 1 (Left): Mission Headline Text + Classroom Photo */}
-          <div className="flex flex-col justify-between h-full">
-            <h2 className="font-manrope text-xl sm:text-2xl lg:text-[26px] xl:text-[28px] font-bold text-[#1B1C1A] leading-[1.32] tracking-tight mb-6 sm:mb-8 lg:mb-10">
+          {/* Column 1 (Left): Mission Headline Text + Classroom Photo (No Gap!) */}
+          <div className="flex flex-col h-full">
+            <h2 className="font-manrope text-xl sm:text-2xl lg:text-[26px] xl:text-[28px] font-bold text-[#1B1C1A] leading-[1.32] tracking-tight mb-5 sm:mb-6 lg:mb-7">
               {data.missionText}
             </h2>
 
             {classroomImg && (
-              <div className="relative aspect-[4/4.5] sm:aspect-[4/4.2] w-full overflow-hidden rounded-[16px] sm:rounded-[20px] shadow-sm border border-neutral-200/60 bg-neutral-100 mt-auto">
+              <div className="relative w-full flex-1 min-h-[280px] sm:min-h-[320px] lg:min-h-[350px] overflow-hidden rounded-[16px] sm:rounded-[20px] shadow-sm border border-neutral-200/60 bg-neutral-100">
                 <Image
                   src={classroomImg.src}
                   alt={classroomImg.alt}
@@ -62,9 +62,9 @@ export function AboutMissionCollageSection({
           </div>
 
           {/* Column 2 (Middle): Staggered Offset + Discussion & Collaboration Stack */}
-          <div className="flex flex-col justify-end h-full gap-5 sm:gap-6 pt-0 md:pt-10 lg:pt-16">
+          <div className="flex flex-col justify-end h-full gap-5 sm:gap-6 pt-0 md:pt-8 lg:pt-12">
             {discussionImg && (
-              <div className="relative aspect-[4/3.2] w-full overflow-hidden rounded-[16px] sm:rounded-[20px] shadow-sm border border-neutral-200/60 bg-neutral-100">
+              <div className="relative aspect-[4/3] w-full flex-1 overflow-hidden rounded-[16px] sm:rounded-[20px] shadow-sm border border-neutral-200/60 bg-neutral-100">
                 <Image
                   src={discussionImg.src}
                   alt={discussionImg.alt}
@@ -76,7 +76,7 @@ export function AboutMissionCollageSection({
             )}
 
             {collaborationImg && (
-              <div className="relative aspect-[4/3.2] w-full overflow-hidden rounded-[16px] sm:rounded-[20px] shadow-sm border border-neutral-200/60 bg-neutral-100">
+              <div className="relative aspect-[4/3] w-full flex-1 overflow-hidden rounded-[16px] sm:rounded-[20px] shadow-sm border border-neutral-200/60 bg-neutral-100">
                 <Image
                   src={collaborationImg.src}
                   alt={collaborationImg.alt}
@@ -91,7 +91,7 @@ export function AboutMissionCollageSection({
           {/* Column 3 (Right): Starts at Top + Tall Workstation & Celebration Stack */}
           <div className="flex flex-col justify-between h-full gap-5 sm:gap-6">
             {workstationImg && (
-              <div className="relative aspect-[4/4.8] w-full overflow-hidden rounded-[16px] sm:rounded-[20px] shadow-sm border border-neutral-200/60 bg-neutral-100">
+              <div className="relative aspect-[4/4.5] w-full flex-[1.4] overflow-hidden rounded-[16px] sm:rounded-[20px] shadow-sm border border-neutral-200/60 bg-neutral-100">
                 <Image
                   src={workstationImg.src}
                   alt={workstationImg.alt}
@@ -103,7 +103,7 @@ export function AboutMissionCollageSection({
             )}
 
             {celebrationImg && (
-              <div className="relative aspect-[4/2.6] w-full overflow-hidden rounded-[16px] sm:rounded-[20px] shadow-sm border border-neutral-200/60 bg-neutral-100">
+              <div className="relative aspect-[4/2.6] w-full flex-[0.8] overflow-hidden rounded-[16px] sm:rounded-[20px] shadow-sm border border-neutral-200/60 bg-neutral-100">
                 <Image
                   src={celebrationImg.src}
                   alt={celebrationImg.alt}
