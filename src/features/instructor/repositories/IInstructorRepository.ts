@@ -10,3 +10,4 @@ export interface IInstructorRepository {
     data: InstructorApplicationSubmissionDto,
   ): Promise<InstructorSubmissionResponseDto>;
 }
+

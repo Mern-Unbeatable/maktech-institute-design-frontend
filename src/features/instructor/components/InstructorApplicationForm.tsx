@@ -1,8 +1,14 @@
 "use client";
 
-import { CheckCircle2, ChevronDown, Loader2, Play } from "lucide-react";
+import {
+  Check,
+  CheckCircle2,
+  ChevronDown,
+  Loader2,
+  Play,
+} from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { Container } from "@/components/common/Container";
 import { Section } from "@/components/common/Section";
@@ -35,9 +41,47 @@ export function InstructorApplicationForm({
   const [areaOfSpeciality, setAreaOfSpeciality] = useState("");
   const [address, setAddress] = useState("");
 
+  const [isSpecialityOpen, setIsSpecialityOpen] = useState(false);
+  const specialityDropdownRef = useRef<HTMLDivElement>(null);
+
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  // Close dropdown on click outside or Escape key
+  useEffect(() => {
+    if (!isSpecialityOpen) return;
+
+    const handleClickOutside = (e: MouseEvent) => {
+      if (
+        specialityDropdownRef.current &&
+        !specialityDropdownRef.current.contains(e.target as Node)
+      ) {
+        setIsSpecialityOpen(false);
+      }
+    };
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setIsSpecialityOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isSpecialityOpen]);
+
+  const selectedSpecialityObj = data.specialityOptions.find(
+    (opt) => opt.value === areaOfSpeciality,
+  );
+  const selectedSpecialityLabel = selectedSpecialityObj
+    ? selectedSpecialityObj.label
+    : "";
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -207,39 +251,86 @@ export function InstructorApplicationForm({
                   </div>
                 </div>
 
-                {/* Area of Speciality Select */}
-                <div>
+                {/* Custom Styled Area of Speciality Dropdown */}
+                <div ref={specialityDropdownRef} className="relative">
                   <label
-                    htmlFor="instructor-speciality"
+                    id="instructor-speciality-label"
                     className="block text-xs font-semibold text-[#1B1C1A] mb-1.5"
                   >
                     {t("specialityLabel")}
                   </label>
-                  <div className="relative flex items-center h-12 rounded-[10px] bg-white border border-neutral-200/90 px-3.5 focus-within:border-[#FD640F] focus-within:ring-2 focus-within:ring-[#FD640F]/10 transition-all">
-                    <select
-                      id="instructor-speciality"
-                      required
-                      value={areaOfSpeciality}
-                      onChange={(e) => setAreaOfSpeciality(e.target.value)}
+
+                  {/* Trigger Button */}
+                  <button
+                    id="instructor-speciality-trigger"
+                    type="button"
+                    onClick={() => setIsSpecialityOpen((prev) => !prev)}
+                    aria-haspopup="listbox"
+                    aria-expanded={isSpecialityOpen}
+                    aria-labelledby="instructor-speciality-label"
+                    className={cn(
+                      "w-full h-12 rounded-[10px] bg-white border px-3.5 flex items-center justify-between transition-all cursor-pointer text-left",
+                      isSpecialityOpen
+                        ? "border-[#FD640F] ring-2 ring-[#FD640F]/15"
+                        : "border-neutral-200/90 hover:border-neutral-300",
+                    )}
+                  >
+                    <span
                       className={cn(
-                        "w-full bg-transparent text-xs sm:text-sm focus:outline-none cursor-pointer appearance-none pr-6",
-                        areaOfSpeciality ? "text-[#1B1C1A]" : "text-neutral-400",
+                        "text-xs sm:text-sm truncate mr-2",
+                        areaOfSpeciality
+                          ? "text-[#1B1C1A] font-medium"
+                          : "text-neutral-400",
                       )}
                     >
-                      <option value="" disabled>
-                        {t("specialityPlaceholder")}
-                      </option>
-                      {data.specialityOptions.map((opt) => (
-                        <option key={opt.value} value={opt.value} className="text-[#1B1C1A]">
-                          {opt.label}
-                        </option>
-                      ))}
-                    </select>
+                      {selectedSpecialityLabel || t("specialityPlaceholder")}
+                    </span>
                     <ChevronDown
-                      className="size-4 text-neutral-400 pointer-events-none absolute right-3.5"
+                      className={cn(
+                        "size-4 text-neutral-400 transition-transform duration-200 shrink-0",
+                        isSpecialityOpen && "rotate-180 text-[#FD640F]",
+                      )}
                       aria-hidden="true"
                     />
-                  </div>
+                  </button>
+
+                  {/* Floating Custom Dropdown Menu */}
+                  {isSpecialityOpen && (
+                    <div
+                      role="listbox"
+                      aria-labelledby="instructor-speciality-label"
+                      className="absolute left-0 right-0 top-full mt-1.5 z-50 rounded-[12px] bg-white border border-neutral-200 shadow-[0px_12px_32px_rgba(0,0,0,0.12)] p-1.5 max-h-60 overflow-y-auto font-plus-jakarta-sans animate-in fade-in-50 zoom-in-98 duration-150"
+                    >
+                      {data.specialityOptions.map((opt) => {
+                        const isSelected = areaOfSpeciality === opt.value;
+                        return (
+                          <div
+                            key={opt.value}
+                            role="option"
+                            aria-selected={isSelected}
+                            onClick={() => {
+                              setAreaOfSpeciality(opt.value);
+                              setIsSpecialityOpen(false);
+                            }}
+                            className={cn(
+                              "px-3.5 py-2.5 rounded-[8px] text-xs sm:text-sm font-medium transition-colors flex items-center justify-between cursor-pointer",
+                              isSelected
+                                ? "bg-[#FFF4ED] text-[#FD640F] font-semibold"
+                                : "text-[#1B1C1A] hover:bg-[#F8F7F5] hover:text-[#FD640F]",
+                            )}
+                          >
+                            <span className="truncate pr-2">{opt.label}</span>
+                            {isSelected && (
+                              <Check
+                                className="size-4 text-[#FD640F] shrink-0"
+                                aria-hidden="true"
+                              />
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
                 </div>
               </div>
 
@@ -294,3 +385,5 @@ export function InstructorApplicationForm({
     </Section>
   );
 }
+
+

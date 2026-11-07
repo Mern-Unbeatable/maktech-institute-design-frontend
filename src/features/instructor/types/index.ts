@@ -43,3 +43,4 @@ export interface InstructorSubmissionResponseDto {
   success: boolean;
   message: string;
 }
+

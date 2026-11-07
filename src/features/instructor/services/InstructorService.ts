@@ -18,3 +18,4 @@ export class InstructorService {
     return this.repository.submitApplication(data);
   }
 }
+
