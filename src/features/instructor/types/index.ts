@@ -36,6 +36,7 @@ export interface InstructorApplicationSubmissionDto {
   phoneNumber: string;
   emailAddress: string;
   areaOfSpeciality: string;
+  otherSpeciality?: string;
   address: string;
 }
 

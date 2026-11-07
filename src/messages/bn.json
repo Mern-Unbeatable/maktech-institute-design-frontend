@@ -735,6 +735,8 @@
       "emailPlaceholder": "alex.mercer@example.com",
       "specialityLabel": "স্পেশালিটির ক্ষেত্র",
       "specialityPlaceholder": "আপনার ডোমেইন নির্বাচন করুন...",
+      "otherSpecialityLabel": "অন্যান্য টেকনিক্যাল ডোমেইনের নাম লিখুন",
+      "otherSpecialityPlaceholder": "যেমন: গেম ডেভেলপমেন্ট, ব্লকচেইন, এমবেডেড সিস্টেমস...",
       "addressLabel": "ঠিকানা",
       "addressPlaceholder": "রাস্তা, শহর, পোস্টাল কোড ও দেশ",
       "submitButton": "আবেদন জমা দিন",

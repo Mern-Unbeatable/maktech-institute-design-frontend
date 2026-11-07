@@ -39,6 +39,7 @@ export function InstructorApplicationForm({
   const [phoneNumber, setPhoneNumber] = useState("");
   const [emailAddress, setEmailAddress] = useState("");
   const [areaOfSpeciality, setAreaOfSpeciality] = useState("");
+  const [otherSpeciality, setOtherSpeciality] = useState("");
   const [address, setAddress] = useState("");
 
   const [isSpecialityOpen, setIsSpecialityOpen] = useState(false);
@@ -92,6 +93,7 @@ export function InstructorApplicationForm({
       !phoneNumber.trim() ||
       !emailAddress.trim() ||
       !areaOfSpeciality ||
+      (areaOfSpeciality === "other" && !otherSpeciality.trim()) ||
       !address.trim()
     ) {
       setErrorMessage("Please complete all fields before submitting.");
@@ -107,6 +109,8 @@ export function InstructorApplicationForm({
           phoneNumber: phoneNumber.trim(),
           emailAddress: emailAddress.trim(),
           areaOfSpeciality,
+          otherSpeciality:
+            areaOfSpeciality === "other" ? otherSpeciality.trim() : undefined,
           address: address.trim(),
         });
       } else {
@@ -127,6 +131,7 @@ export function InstructorApplicationForm({
     setPhoneNumber("");
     setEmailAddress("");
     setAreaOfSpeciality("");
+    setOtherSpeciality("");
     setAddress("");
     setIsSubmitted(false);
     setErrorMessage(null);
@@ -333,6 +338,29 @@ export function InstructorApplicationForm({
                   )}
                 </div>
               </div>
+
+              {/* Conditional Field: Other Technical Domain */}
+              {areaOfSpeciality === "other" && (
+                <div className="mt-4 sm:mt-5 animate-in fade-in-50 duration-200">
+                  <label
+                    htmlFor="instructor-other-speciality"
+                    className="block text-xs font-semibold text-[#1B1C1A] mb-1.5"
+                  >
+                    {t("otherSpecialityLabel")} <span className="text-[#FD640F]">*</span>
+                  </label>
+                  <div className="flex items-center h-12 rounded-[10px] bg-white border border-neutral-200/90 px-3.5 focus-within:border-[#FD640F] focus-within:ring-2 focus-within:ring-[#FD640F]/10 transition-all">
+                    <input
+                      id="instructor-other-speciality"
+                      type="text"
+                      required
+                      value={otherSpeciality}
+                      onChange={(e) => setOtherSpeciality(e.target.value)}
+                      placeholder={t("otherSpecialityPlaceholder")}
+                      className="w-full bg-transparent text-xs sm:text-sm text-[#1B1C1A] placeholder:text-neutral-400 focus:outline-none"
+                    />
+                  </div>
+                </div>
+              )}
 
               {/* Row 3: Address (Full Width) */}
               <div className="mt-4 sm:mt-5">

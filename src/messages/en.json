@@ -735,6 +735,8 @@
       "emailPlaceholder": "alex.mercer@example.com",
       "specialityLabel": "Area of Speciality",
       "specialityPlaceholder": "Select your domain...",
+      "otherSpecialityLabel": "Specify Other Technical Domain",
+      "otherSpecialityPlaceholder": "e.g. Game Development, Blockchain, Embedded Systems...",
       "addressLabel": "Address",
       "addressPlaceholder": "Street address, city, state, postal code and country",
       "submitButton": "Submit Application",
