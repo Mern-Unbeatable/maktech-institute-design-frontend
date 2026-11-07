@@ -47,3 +47,4 @@ export function AboutView({ data, className }: AboutViewProps) {
     </div>
   );
 }
+

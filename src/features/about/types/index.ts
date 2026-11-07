@@ -77,3 +77,4 @@ export interface AboutPageDataDto {
   pedagogy: AboutPedagogyDataDto;
   story: AboutStoryDataDto;
 }
+

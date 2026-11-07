@@ -133,3 +133,4 @@ export function AboutTeamSection({ data, className }: AboutTeamSectionProps) {
     </Section>
   );
 }
+

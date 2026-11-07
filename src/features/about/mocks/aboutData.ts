@@ -10,7 +10,7 @@ export const mockAboutDataEn: AboutPageDataDto = {
     imageSrc: "/images/about/about-hero.jpg",
     imageAlt: "MakTech Institute collaborative learning team in contemporary office",
     metric1Value: "98%",
-    metric1Label: "success rate",
+    metric1Label: "success ratio",
     metric2Value: "500+",
     metric2Label: "Student Learned",
     metricDescription:
@@ -305,3 +305,4 @@ export const mockAboutDataBn: AboutPageDataDto = {
     floatingCardDesc: "কোনো তাড়াহুড়ো নয়, নিখুঁত কারিগরি উৎকর্ষ।",
   },
 };
+

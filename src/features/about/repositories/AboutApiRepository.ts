@@ -12,3 +12,4 @@ export class AboutApiRepository implements IAboutRepository {
     );
   }
 }
+

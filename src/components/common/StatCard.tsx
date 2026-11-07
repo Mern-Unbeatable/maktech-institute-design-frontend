@@ -98,3 +98,4 @@ export function StatCard({ item, stagger = false, className }: StatCardProps) {
     </div>
   );
 }
+

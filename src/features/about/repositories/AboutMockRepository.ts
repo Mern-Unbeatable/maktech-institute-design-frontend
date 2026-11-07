@@ -7,3 +7,4 @@ export class AboutMockRepository implements IAboutRepository {
     return locale === "bn" ? mockAboutDataBn : mockAboutDataEn;
   }
 }
+

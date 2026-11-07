@@ -84,3 +84,4 @@ export function AboutStorySection({ data, className }: AboutStorySectionProps) {
     </Section>
   );
 }
+

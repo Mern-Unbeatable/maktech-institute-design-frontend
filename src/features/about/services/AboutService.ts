@@ -8,3 +8,4 @@ export class AboutService {
     return this.repository.getAboutPageData(locale);
   }
 }
+
