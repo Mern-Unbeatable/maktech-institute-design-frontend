@@ -10,3 +10,4 @@ export interface IAffiliateRepository {
     data: AffiliateInterestSubmissionDto,
   ): Promise<AffiliateSubmissionResponseDto>;
 }
+

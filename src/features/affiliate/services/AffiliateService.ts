@@ -18,3 +18,4 @@ export class AffiliateService {
     return this.repository.submitInterest(data);
   }
 }
+

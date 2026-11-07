@@ -37,3 +37,4 @@ export interface AffiliateSubmissionResponseDto {
   success: boolean;
   message: string;
 }
+
