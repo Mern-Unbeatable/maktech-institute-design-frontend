@@ -1,4 +1,7 @@
 import { env } from "@/config/env";
+import { AffiliateApiRepository } from "@/features/affiliate/repositories/AffiliateApiRepository";
+import { AffiliateMockRepository } from "@/features/affiliate/repositories/AffiliateMockRepository";
+import { AffiliateService } from "@/features/affiliate/services/AffiliateService";
 import { CartApiRepository } from "@/features/cart/repositories/CartApiRepository";
 import { CartMockRepository } from "@/features/cart/repositories/CartMockRepository";
 import { CartService } from "@/features/cart/services/CartService";
@@ -137,6 +140,16 @@ export class Container {
       return new SubProcessorsService(repository);
     });
   }
+
+  public getAffiliateService(): AffiliateService {
+    return this.resolve("AffiliateService", () => {
+      const isMock = this.shouldMockFeature(env.USE_MOCK_DATA);
+      const repository = isMock
+        ? new AffiliateMockRepository()
+        : new AffiliateApiRepository(this.apiClient);
+      return new AffiliateService(repository);
+    });
+  }
 }
 
 export const container = Container.getInstance();
@@ -171,4 +184,8 @@ export function getPrivacyService(): PrivacyService {
 
 export function getSubProcessorsService(): SubProcessorsService {
   return container.getSubProcessorsService();
+}
+
+export function getAffiliateService(): AffiliateService {
+  return container.getAffiliateService();
 }

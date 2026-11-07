@@ -1497,3 +1497,64 @@ Before creating any component, agents must consult this catalog to match existin
   | `className`  | `string`                   | `undefined` | Custom outer styling overrides             |
 - Slots / composition: CatalogHero with compliance metadata strip, Section, Container, SubProcessorsContent.
 - Used in: `src/app/[locale]/(marketing)/sub-processors/page.tsx`
+
+### AffiliateStepCard
+
+- Path: `src/features/affiliate/components/AffiliateStepCard.tsx`
+- Type: feature
+- Purpose: Atomic process step card displaying step number, peach icon container, title, and description.
+- LAYOUT SIGNATURE: Card with `rounded-[16px] sm:rounded-[20px] bg-white p-5 sm:p-6 border border-neutral-200/80 shadow-[0px_4px_20px_rgba(0,0,0,0.02)]`: top row with soft peach icon container (`size-10 rounded-[10px] bg-[#FFDBCD] text-[#FD640F]`) on the left and two-digit step number (`01`, `02`, `03` in `text-neutral-300 font-manrope font-bold text-lg`) on the right; bottom block with `font-manrope` title and `font-plus-jakarta-sans` body text.
+- Props / variants:
+  | Prop          | Type     | Default     | Description                          |
+  | :------------ | :------- | :---------- | :----------------------------------- |
+  | `stepNumber`  | `string` | required    | Two-digit index ("01", "02", "03")   |
+  | `title`       | `string` | required    | Step card heading                    |
+  | `description` | `string` | required    | Step explanation text                |
+  | `iconName`    | `string` | required    | Name of Lucide icon                  |
+  | `className`   | `string` | `undefined` | Custom outer styling overrides       |
+- Slots / composition: Icon, step number, title, description.
+- Used in: `src/features/affiliate/components/AffiliateHeroSection.tsx`
+
+### AffiliateHeroSection
+
+- Path: `src/features/affiliate/components/AffiliateHeroSection.tsx`
+- Type: feature
+- Purpose: 2-column hero split section presenting affiliate value proposition, 3-step cards, and lifestyle photo.
+- LAYOUT SIGNATURE: 2-column split layout on `bg-[#FAF8F5]` (`pt-10 sm:pt-16 pb-12 sm:pb-20`): Left column (`lg:col-span-7`) contains large `h1` heading (`font-manrope text-3xl sm:text-4xl lg:text-[44px]`), descriptive paragraph, and a 2x1 grid of `AffiliateStepCard` (Step 01 & Step 02 in 2 columns on top, Step 03 spanning full-width below); Right column (`lg:col-span-5`) contains a rounded aspect-ratio container (`rounded-[24px] sm:rounded-[28px] overflow-hidden border border-neutral-200/80 shadow-[0px_10px_35px_rgba(0,0,0,0.06)]`) with lifestyle photo.
+- Props / variants:
+  | Prop        | Type                    | Default     | Description                          |
+  | :---------- | :---------------------- | :---------- | :----------------------------------- |
+  | `data`      | `AffiliateHeroDataDto`  | required    | Title, description, steps, and image |
+  | `className` | `string`                | `undefined` | Custom outer styling overrides       |
+- Slots / composition: Section, Container, AffiliateStepCard (3 instances), Next.js Image.
+- Used in: `src/features/affiliate/components/AffiliateView.tsx`
+
+### AffiliateInterestForm
+
+- Path: `src/features/affiliate/components/AffiliateInterestForm.tsx`
+- Type: feature
+- Purpose: Expression of Interest form section with centered pill header, 3-field card, submit button, and legal disclaimer.
+- LAYOUT SIGNATURE: Centered container layout on `bg-[#FAF8F5]` (`pb-16 sm:pb-24 pt-4 sm:pt-8`): Centered header with soft peach pill badge (`bg-[#FFDBCD] text-[#A53C00]`), `h2` heading (`font-manrope text-2xl sm:text-3xl lg:text-[36px]`), and subtitle; Centered white card (`max-w-4xl mx-auto rounded-[20px] sm:rounded-[24px] bg-white p-6 sm:p-10 border border-neutral-200/80 shadow-[0px_4px_25px_rgba(0,0,0,0.03)]`) with 2-column inputs for Full Name & Phone Number, 1-column input for Email Address, full-width orange submit button (`bg-[#FD640F]` with play icon `▷`), and centered disclaimer note.
+- Props / variants:
+  | Prop             | Type                                     | Default     | Description                                |
+  | :--------------- | :--------------------------------------- | :---------- | :----------------------------------------- |
+  | `data`           | `AffiliateFormDataDto`                   | required    | Form badge, titles, and disclaimer text    |
+  | `onSubmitAction` | `(values) => Promise<ResponseDto>`       | `undefined` | Optional submission action callback        |
+  | `className`      | `string`                                 | `undefined` | Custom outer styling overrides             |
+- Slots / composition: Section, Container, controlled input fields with Lucide icons, loading/success states.
+- Used in: `src/features/affiliate/components/AffiliateView.tsx`
+
+### AffiliateView
+
+- Path: `src/features/affiliate/components/AffiliateView.tsx`
+- Type: feature
+- Purpose: Master page coordinator for the Affiliate Program page.
+- LAYOUT SIGNATURE: Vertical stack coordinating `AffiliateHeroSection` and `AffiliateInterestForm`.
+- Props / variants:
+  | Prop               | Type                                     | Default     | Description                                |
+  | :----------------- | :--------------------------------------- | :---------- | :----------------------------------------- |
+  | `data`             | `AffiliatePageDataDto`                   | required    | Complete affiliate page data structure     |
+  | `onSubmitInterest` | `(values) => Promise<ResponseDto>`       | `undefined` | Server action or client handler            |
+  | `className`        | `string`                                 | `undefined` | Custom outer styling overrides             |
+- Slots / composition: AffiliateHeroSection, AffiliateInterestForm.
+- Used in: `src/app/[locale]/(marketing)/affiliate/page.tsx`

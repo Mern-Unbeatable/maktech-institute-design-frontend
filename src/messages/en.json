@@ -690,5 +690,30 @@
       "directDesksLabel": "DIRECT PRIVACY DESKS",
       "physicalOfficeLabel": "PHYSICAL COMPLIANCE OFFICE"
     }
+  },
+  "affiliatePage": {
+    "metaTitle": "Affiliate Program — MakTech Institute",
+    "metaDescription": "Love sharing valuable learning opportunities? Join our upcoming affiliate program to help more learners discover quality courses. Register your interest today.",
+    "breadcrumb": "Affiliate Program",
+    "hero": {
+      "title": "Learn, Share, and Earn With MakTech Institute",
+      "subtitle": "Love sharing valuable learning opportunities? Join our upcoming affiliate program to help more learners discover quality courses. Register your interest today and let us know what commission you would expect per course."
+    },
+    "form": {
+      "badge": "Expression of Interest",
+      "title": "Be Among the First to Join",
+      "subtitle": "Interested in our upcoming affiliate program? Share your contact details and expected commission percentage. We will keep your interest on record and may contact you when we have more details.",
+      "nameLabel": "Full Name",
+      "namePlaceholder": "Enter your full name",
+      "phoneLabel": "Phone Number",
+      "phonePlaceholder": "Enter your phone number",
+      "emailLabel": "Email Address",
+      "emailPlaceholder": "Enter your email address",
+      "submitButton": "Register My Interest",
+      "disclaimer": "Submitting this form does not activate an affiliate account or guarantee acceptance or a commission rate. Our team may contact you with future program updates.",
+      "successTitle": "Interest Registered Successfully!",
+      "successDesc": "Thank you for sharing your interest in our affiliate program. We have recorded your information and will notify you as soon as program details and launch dates are announced.",
+      "submitAnother": "Submit Another Response"
+    }
   }
 }
