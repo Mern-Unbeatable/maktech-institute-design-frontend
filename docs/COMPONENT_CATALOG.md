@@ -511,25 +511,28 @@ Before creating any component, agents must consult this catalog to match existin
 
 ### StatsSection
 
-- Path: `src/features/home/components/StatsSection.tsx`
-- Type: feature
-- Purpose: Impact statistics showcase placed immediately below the hero section on the homepage.
-- LAYOUT SIGNATURE: Full-width background (`bg-[#FAF8F5]`), top row with 2-column header (left-aligned Manrope H2 title, right-aligned Plus Jakarta Sans description), bottom row with 4-column responsive grid (`grid-cols-1 sm:grid-cols-2 lg:grid-cols-4`) displaying `StatCard` items with alternating downward stagger on even items (`lg:translate-y-8`).
+- Path: `src/components/common/StatsSection.tsx`
+- Type: common
+- Purpose: Impact statistics showcase placed below hero sections on homepage and about page.
+- LAYOUT SIGNATURE: Full-width background (`bg-[#FAF8F5]`), top row with 2-column header (left-aligned Manrope H2 title, right-aligned Plus Jakarta Sans description), bottom row with 4-column responsive grid (`grid-cols-2 md:grid-cols-4 lg:grid-cols-4`) displaying `StatCard` items with alternating downward stagger on even items (`lg:translate-y-8`).
 - Props / variants:
-  | Prop        | Type            | Default            | Description                  |
-  | :---------- | :-------------- | :----------------- | :--------------------------- |
-  | `className` | `string`        | `undefined`        | Custom outer styling classes |
-  | `items`     | `StatItemDto[]` | `MOCK_STATS_ITEMS` | Optional custom stats items  |
+  | Prop          | Type            | Default              | Description                  |
+  | :------------ | :-------------- | :------------------- | :--------------------------- |
+  | `heading`     | `string`        | `undefined`          | Optional heading override    |
+  | `description` | `string`        | `undefined`          | Optional desc override       |
+  | `className`   | `string`        | `undefined`          | Custom outer styling classes |
+  | `items`       | `StatItemDto[]` | `DEFAULT_STATS_ITEMS`| Optional custom stats items  |
 - Slots / composition: Section, Container, StatCard.
 - Example usage:
   ```tsx
   <StatsSection />
   ```
-- Used in: `src/app/[locale]/(marketing)/page.tsx`
+- Used in: `src/app/[locale]/(marketing)/page.tsx`, `src/features/about/components/AboutView.tsx`
 
 ### StatCard
 
-- Path: `src/features/home/components/StatCard.tsx`
+- Path: `src/components/common/StatCard.tsx`
+- Type: common
 - Type: feature
 - Purpose: Atomic impact stat card primitive matching exact Figma vector geometry.
 - LAYOUT SIGNATURE: Outer wrapper with `group h-full [perspective:1400px]`, inner article with peach/orange-tinted background (`#FD640F1A`, 10% opacity orange) with dual-chamfer vector shape (top-right and bottom-left 45-degree diagonal cuts, subtle top-left and bottom-right rounded corners r=10), top-left GraduationCap icon badge in solid peach square (`#FBD8BE`, `bg-[#FBD8BE]`) with `#FD640F` icon, bold stat number in brand orange (`#FD640F`, 36-42px), bold stat label (`#FD640F`), and right-aligned description paragraph (`#E85402`). On hover, smoothly executes a refined, butter-smooth 360° 3D Y-axis rotation (`group-hover:[transform:rotateY(360deg)]`, `transition-transform duration-[1200ms] [transition-timing-function:cubic-bezier(0.45,0.05,0.55,0.95)]`, `[transform-style:preserve-3d] [transform-origin:center] will-change-transform`) with flicker-free outer trigger bounds and `motion-reduce` support.
@@ -1664,4 +1667,89 @@ Before creating any component, agents must consult this catalog to match existin
   | `initialResult` | `CertificateVerificationResultDto` | `undefined` | Server-resolved verification result |
 - Slots / composition: CatalogHero, CertificateResultCard, CertificateHowItWorks.
 - Used in: `src/app/[locale]/(marketing)/certificate/verify/page.tsx`
+
+### AboutHeroSection
+
+- Path: `src/features/about/components/AboutHeroSection.tsx`
+- Type: feature
+- Purpose: Hero section for the About page featuring a prominent heading with italicized orange accent words, large collaborative team image, and floating dark glassmorphic metric card.
+- LAYOUT SIGNATURE: Container layout on `bg-[#FAF8F5]` (`pt-10 sm:pt-14 pb-8 sm:pb-12`): Left-aligned `h1` heading (`font-manrope text-3xl sm:text-4xl md:text-5xl lg:text-[54px]`) with serif italic brand orange words; Large wide hero image (`aspect-[16/10] sm:aspect-[16/8.5] rounded-[20px] sm:rounded-[28px] overflow-hidden`) with top-right floating dark card (`w-[200px] sm:w-[240px] bg-[#121212]/90 backdrop-blur-md rounded-[16px] sm:rounded-[20px] p-4 sm:p-5`) containing 98% success rate, 500+ students learned, and "Our Story →" button.
+- Props / variants:
+  | Prop        | Type               | Default     | Description                    |
+  | :---------- | :----------------- | :---------- | :----------------------------- |
+  | `data`      | `AboutHeroDataDto` | required    | Hero headings, images, metrics |
+  | `className` | `string`           | `undefined` | Custom outer styling overrides |
+- Slots / composition: Section, Container, Next/Image, Next/Link.
+- Used in: `src/features/about/components/AboutView.tsx`
+
+### AboutMissionCollageSection
+
+- Path: `src/features/about/components/AboutMissionCollageSection.tsx`
+- Type: feature
+- Purpose: Mission statement alongside a 5-photo asymmetric collage grid demonstrating hands-on labs, engineering collaboration, and graduate celebration.
+- LAYOUT SIGNATURE: 12-column responsive asymmetric grid on `bg-[#FAF8F5]` (`pt-6 pb-12 sm:pb-16`): Left column (5 cols) with bold mission statement (`font-manrope text-xl sm:text-2xl lg:text-[28px]`) and classroom workshop photo; Middle column (3.5 cols) with stacked discussion and peer collaboration photos; Right column (3.5 cols) with stacked dual-monitor workstation and team celebration photos.
+- Props / variants:
+  | Prop        | Type                  | Default     | Description                    |
+  | :---------- | :-------------------- | :---------- | :----------------------------- |
+  | `data`      | `AboutMissionDataDto` | required    | Mission text & 5 collage images|
+  | `className` | `string`              | `undefined` | Custom outer styling overrides |
+- Slots / composition: Section, Container, Next/Image with zoom hover effect.
+- Used in: `src/features/about/components/AboutView.tsx`
+
+### AboutTeamSection
+
+- Path: `src/features/about/components/AboutTeamSection.tsx`
+- Type: feature
+- Purpose: Interactive team showcase featuring an all-hands campus faculty photograph with caption overlay and 5 thumbnail carousel selectors.
+- LAYOUT SIGNATURE: Centered header with orange capsule badge (`OUR TEAM`), title, and subtitle on `bg-[#FAF8F5]` (`py-14 sm:py-20`); Featured large image card (`aspect-[16/9] sm:aspect-[2.1/1] rounded-[20px] sm:rounded-[26px]`) with bottom gradient text overlay (Title, Subtitle, and Tag); Bottom carousel controls with left/right circular arrow buttons and 5 interactive thumbnail buttons with orange active ring indicator.
+- Props / variants:
+  | Prop        | Type               | Default     | Description                    |
+  | :---------- | :----------------- | :---------- | :----------------------------- |
+  | `data`      | `AboutTeamDataDto` | required    | Team header & member showcases |
+  | `className` | `string`           | `undefined` | Custom outer styling overrides |
+- Slots / composition: Section, Container, interactive state, Next/Image.
+- Used in: `src/features/about/components/AboutView.tsx`
+
+### AboutPedagogySection
+
+- Path: `src/features/about/components/AboutPedagogySection.tsx`
+- Type: feature
+- Purpose: 6-card feature grid highlighting MakTech's pedagogical edge (practical learning, clear paths, flexible cadence, industry relevance, continuous feedback, growth mindset).
+- LAYOUT SIGNATURE: 3-column responsive card grid inside `<Section>` + `<Container>` on `bg-[#FAF8F5]` (`py-14 sm:py-20`): Centered header with orange badge (`OUR PEDAGOGICAL EDGE`), title, and subtitle; 6 white cards (`rounded-[20px] sm:rounded-[24px] bg-white p-6 sm:p-8 border border-neutral-200/80 shadow-[0_4px_25px_rgba(0,0,0,0.02)]`), each with peach icon container (`bg-[#FFDBCD] text-[#FD640F]`), title, and description.
+- Props / variants:
+  | Prop        | Type                   | Default     | Description                    |
+  | :---------- | :--------------------- | :---------- | :----------------------------- |
+  | `data`      | `AboutPedagogyDataDto` | required    | Section titles & 6 feature items|
+  | `className` | `string`               | `undefined` | Custom outer styling overrides |
+- Slots / composition: Section, Container, Lucide icons (Wrench, GitFork, Clock, Award, MessageSquare, Lightbulb).
+- Used in: `src/features/about/components/AboutView.tsx`
+
+### AboutStorySection
+
+- Path: `src/features/about/components/AboutStorySection.tsx`
+- Type: feature
+- Purpose: 2-column storytelling section pairing mentor coding visual with founder vision and inspirational quote.
+- LAYOUT SIGNATURE: 2-column 50/50 split on `bg-[#FAF8F5]` (`py-14 sm:py-24`): Left column features mentorship coding image (`aspect-[4/3] sm:aspect-[5/4] rounded-[24px] sm:rounded-[28px]`) with floating terracotta card (`bg-[#A83800] text-white p-4 sm:p-5 rounded-[18px]` with terminal icon and "Built for Real Comprehension"); Right column features orange badge (`OUR STORY`), title (`font-manrope text-2xl sm:text-3xl lg:text-[38px]`), narrative paragraph, and Founder quote box (`bg-[#FFEDE4]/60 p-5 sm:p-6 rounded-2xl border-l-4 border-[#FD640F]`).
+- Props / variants:
+  | Prop        | Type                | Default     | Description                    |
+  | :---------- | :------------------ | :---------- | :----------------------------- |
+  | `data`      | `AboutStoryDataDto` | required    | Story narrative, quote, images |
+  | `className` | `string`            | `undefined` | Custom outer styling overrides |
+- Slots / composition: Section, Container, Next/Image, Terminal icon.
+- Used in: `src/features/about/components/AboutView.tsx`
+
+### AboutView
+
+- Path: `src/features/about/components/AboutView.tsx`
+- Type: feature
+- Purpose: Master page coordinator for the About Us page, seamlessly stacking the 6 sections matching user specification.
+- LAYOUT SIGNATURE: Vertical section stack: `AboutHeroSection` -> `AboutMissionCollageSection` -> `StatsSection` -> `AboutTeamSection` -> `AboutPedagogySection` -> `AboutStorySection`.
+- Props / variants:
+  | Prop        | Type               | Default     | Description                    |
+  | :---------- | :----------------- | :---------- | :----------------------------- |
+  | `data`      | `AboutPageDataDto` | required    | Complete about page dataset    |
+  | `className` | `string`           | `undefined` | Custom outer styling overrides |
+- Slots / composition: AboutHeroSection, AboutMissionCollageSection, StatsSection, AboutTeamSection, AboutPedagogySection, AboutStorySection.
+- Used in: `src/app/[locale]/(marketing)/about/page.tsx`
+
 

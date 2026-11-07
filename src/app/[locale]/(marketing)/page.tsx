@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
-import { CourseGridSection, SingleVideoSection } from "@/components/common";
+import {
+  CourseGridSection,
+  SingleVideoSection,
+  StatsSection,
+} from "@/components/common";
 import {
   HeroSection,
   LiveCoursesFeaturesSection,
-  StatsSection,
   StudentPortalSection,
   TestimonialsSection,
 } from "@/features/home";

@@ -1,4 +1,7 @@
 import { env } from "@/config/env";
+import { AboutApiRepository } from "@/features/about/repositories/AboutApiRepository";
+import { AboutMockRepository } from "@/features/about/repositories/AboutMockRepository";
+import { AboutService } from "@/features/about/services/AboutService";
 import { AffiliateApiRepository } from "@/features/affiliate/repositories/AffiliateApiRepository";
 import { AffiliateMockRepository } from "@/features/affiliate/repositories/AffiliateMockRepository";
 import { AffiliateService } from "@/features/affiliate/services/AffiliateService";
@@ -176,6 +179,16 @@ export class Container {
       return new CertificateService(repository);
     });
   }
+
+  public getAboutService(): AboutService {
+    return this.resolve("AboutService", () => {
+      const isMock = this.shouldMockFeature(env.USE_MOCK_DATA);
+      const repository = isMock
+        ? new AboutMockRepository()
+        : new AboutApiRepository(this.apiClient);
+      return new AboutService(repository);
+    });
+  }
 }
 
 export const container = Container.getInstance();
@@ -222,4 +235,8 @@ export function getInstructorService(): InstructorService {
 
 export function getCertificateService(): CertificateService {
   return container.getCertificateService();
+}
+
+export function getAboutService(): AboutService {
+  return container.getAboutService();
 }

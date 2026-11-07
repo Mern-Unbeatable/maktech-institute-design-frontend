@@ -803,5 +803,10 @@
       "step3Title": "Official Transcript",
       "step3Desc": "Instantly view graduate credentials, course details, honors, and verified digital signatures for recruiters worldwide."
     }
+  },
+  "aboutPage": {
+    "metaTitle": "About Us — MakTech Institute",
+    "metaDescription": "Empowering minds through learning and turning skills into opportunities. Meet the team, pedagogical model, and vision behind MakTech Institute.",
+    "breadcrumb": "About Us"
   }
 }

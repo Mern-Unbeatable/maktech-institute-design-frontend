@@ -14,4 +14,6 @@ export * from "./ScrollToTopButton";
 export * from "./Section";
 export * from "./SingleVideoPlayer";
 export * from "./SingleVideoSection";
+export * from "./StatCard";
+export * from "./StatsSection";
 export * from "./WebVitals";
