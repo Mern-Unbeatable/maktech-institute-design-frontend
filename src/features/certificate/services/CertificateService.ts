@@ -18,3 +18,4 @@ export class CertificateService {
     return this.repository.verifyCertificate(certificateId, locale);
   }
 }
+

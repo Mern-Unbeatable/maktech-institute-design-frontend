@@ -52,7 +52,6 @@ export default async function VerifyCertificatePage({
 
   const t = await getTranslations("verifyCertificatePage");
   const certificateService = getCertificateService();
-  const pageData = await certificateService.getPageData(locale);
 
   let initialResult: CertificateVerificationResultDto | undefined;
   if (initialQuery) {
@@ -79,8 +78,8 @@ export default async function VerifyCertificatePage({
       <VerifyCertificateView
         initialQuery={initialQuery}
         initialResult={initialResult}
-        sampleCertificates={pageData.sampleCertificates}
       />
     </>
   );
 }
+

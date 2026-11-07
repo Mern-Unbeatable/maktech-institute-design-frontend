@@ -9,29 +9,18 @@ import { Container } from "@/components/common/Container";
 import { Section } from "@/components/common/Section";
 import { getCertificateService } from "@/lib/container";
 
-import {
-  CertificateVerificationResultDto,
-  SampleCertificateDto,
-} from "../types";
+import { CertificateVerificationResultDto } from "../types";
 import { CertificateHowItWorks } from "./CertificateHowItWorks";
 import { CertificateResultCard } from "./CertificateResultCard";
 
 export interface VerifyCertificateViewProps {
   initialQuery?: string;
   initialResult?: CertificateVerificationResultDto;
-  sampleCertificates?: SampleCertificateDto[];
 }
-
-const DEFAULT_SAMPLES: SampleCertificateDto[] = [
-  { id: "MT-2024-FS8902", course: "Full-Stack Web Development" },
-  { id: "MT-2024-AI5410", course: "AI & Machine Learning" },
-  { id: "MT-2024-CY7719", course: "Cyber Security & Ethical Hacking" },
-];
 
 export function VerifyCertificateView({
   initialQuery = "",
   initialResult,
-  sampleCertificates = DEFAULT_SAMPLES,
 }: VerifyCertificateViewProps) {
   const locale = useLocale();
   const t = useTranslations("verifyCertificatePage");
@@ -41,11 +30,6 @@ export function VerifyCertificateView({
   const [result, setResult] = useState<CertificateVerificationResultDto | null>(
     initialResult || null,
   );
-
-  const samples =
-    sampleCertificates && sampleCertificates.length > 0
-      ? sampleCertificates
-      : DEFAULT_SAMPLES;
 
   const performSearch = async (targetId: string) => {
     const trimmed = targetId.trim();
@@ -87,7 +71,7 @@ export function VerifyCertificateView({
 
   return (
     <div className="min-h-screen bg-[#FAF8F5]">
-      {/* Dark Ambient Hero Section */}
+      {/* Dark Ambient Hero Section with Search */}
       <CatalogHero
         eyebrow={
           <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FD640F]/15 border border-[#FD640F]/30 text-[#FD640F] text-xs font-bold tracking-wider uppercase">
@@ -103,25 +87,7 @@ export function VerifyCertificateView({
         searchPlaceholder={t("hero.searchPlaceholder")}
         searchButtonText={t("hero.searchButton")}
         onSearch={performSearch}
-      >
-        {/* Sample Certificates Tag List */}
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm font-plus-jakarta-sans text-neutral-400">
-          <span className="font-medium text-neutral-300">
-            {t("hero.sampleSearches")}
-          </span>
-          {samples.map((sample) => (
-            <button
-              key={sample.id}
-              type="button"
-              onClick={() => performSearch(sample.id)}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 hover:border-[#FD640F]/50 text-neutral-200 hover:text-white transition-all duration-200 cursor-pointer text-xs font-mono font-medium shadow-sm hover:shadow-[0_0_12px_rgba(253,100,15,0.2)]"
-            >
-              <span className="size-1.5 rounded-full bg-[#FD640F]" />
-              <span>{sample.id}</span>
-            </button>
-          ))}
-        </div>
-      </CatalogHero>
+      />
 
       {/* Main Dynamic Verification Content */}
       {isSearching ? (

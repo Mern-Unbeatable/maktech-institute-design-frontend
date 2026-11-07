@@ -95,3 +95,4 @@ export const mockCertificatesBn: Record<string, CertificateRecordDto> = {
     accreditation: "ম্যাকটেক ইনস্টিটিউট একাডেমিক ডিরেক্টরেট ও টেকনিক্যাল কাউন্সিল",
   },
 };
+

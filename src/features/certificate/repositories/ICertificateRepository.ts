@@ -10,3 +10,4 @@ export interface ICertificateRepository {
     locale?: string,
   ): Promise<CertificateVerificationResultDto>;
 }
+

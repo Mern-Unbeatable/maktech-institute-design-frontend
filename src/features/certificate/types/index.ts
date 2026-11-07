@@ -27,3 +27,4 @@ export interface SampleCertificateDto {
 export interface CertificatePageDataDto {
   sampleCertificates: SampleCertificateDto[];
 }
+
