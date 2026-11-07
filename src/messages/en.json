@@ -762,6 +762,9 @@
     "results": {
       "verifying": "Authenticating certificate against registry...",
       "verifiedBadge": "Officially Verified & Authentic",
+      "registryStatus": "Active & Valid in Central Registry",
+      "awardedTo": "Awarded To",
+      "curriculumNotice": "Has successfully completed the institutional curriculum and examinations for",
       "studentName": "Student Name",
       "courseCompleted": "Course Completed",
       "certificateId": "Certificate ID",
@@ -772,6 +775,9 @@
       "credentialHash": "Cryptographic Hash",
       "copyId": "Copy ID",
       "copied": "Copied!",
+      "copyHash": "Copy Hash",
+      "immutableNotice": "This credential is permanently logged in MakTech Institute's tamper-proof registry.",
+      "verifyAnother": "Verify Another Certificate",
       "downloadPdf": "Download Certificate",
       "print": "Print Record",
       "share": "Share Verification"
