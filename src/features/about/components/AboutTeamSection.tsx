@@ -67,13 +67,26 @@ export function AboutTeamSection({ data, className }: AboutTeamSectionProps) {
 
         {/* Big Featured Showcase Card (1536 x 864 = 16:9) */}
         <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[20px] sm:rounded-[28px] lg:rounded-[36px] bg-[#EFEEEB] shadow-[0px_12px_15px_-9px_rgba(0,0,0,0.10),0px_30px_37.5px_-7.5px_rgba(0,0,0,0.10)] group">
+          {/* Ambient blurred backdrop for seamless edge blending */}
+          <div className="absolute inset-0 overflow-hidden pointer-events-none">
+            <Image
+              key={`bg-${activeMember.id}`}
+              src={activeMember.imageSrc}
+              alt=""
+              fill
+              sizes="(max-width: 1536px) 100vw, 1536px"
+              className="object-cover blur-2xl scale-110 opacity-35 brightness-75 transition-all duration-500"
+              aria-hidden="true"
+            />
+          </div>
+
           <Image
             key={activeMember.id}
             src={activeMember.imageSrc}
             alt={activeMember.imageAlt}
             fill
             sizes="(max-width: 1536px) 100vw, 1536px"
-            className="object-cover transition-opacity duration-300"
+            className="object-cover object-center transition-opacity duration-300"
             priority={false}
           />
 
