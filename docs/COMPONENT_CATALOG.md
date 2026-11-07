@@ -1618,3 +1618,51 @@ Before creating any component, agents must consult this catalog to match existin
   | `className`           | `string`                                 | `undefined` | Custom outer styling overrides          |
 - Slots / composition: InstructorHeroSection, InstructorApplicationForm.
 - Used in: `src/app/[locale]/(marketing)/instructor/page.tsx`
+
+### CertificateResultCard
+
+- Path: `src/features/certificate/components/CertificateResultCard.tsx`
+- Type: feature
+- Purpose: Displays official cryptographic verification results for accredited MakTech students or a troubleshooting alert card if the certificate ID is not found.
+- LAYOUT SIGNATURE: Conditional card layout on `bg-white` (`rounded-2xl border border-neutral-200/90 shadow-[0_4px_24px_rgba(0,0,0,0.04)]`):
+  - Verified state: Top authenticity banner (`bg-[#ECFDF3] border-b border-[#D1FADF]` with `ShieldCheck` & verified badge); 2-column desktop split: Left column features Student Name heading (`h2`), Course title with `GraduationCap` badge, 4-cell metadata grid (Certificate ID with copy button, Issue Date, Academic Standing, Instructor), Accrediting body + Cryptographic hash bar, and 3 action buttons (Print Record, Download Certificate, Share Verification); Right column features a framed, realistic visual diploma replica (`aspect-[1.414/1] bg-[#121212]` with SVG certificate template, student name, and credential ID watermark).
+  - Not-found state: Centered alert card with `ShieldAlert` icon badge, explanation copy with searched ID, bulleted troubleshooting guidance, and "Clear & Try Again" button.
+- Props / variants:
+  | Prop            | Type                     | Default     | Description                                  |
+  | :-------------- | :----------------------- | :---------- | :------------------------------------------- |
+  | `searchedId`    | `string`                 | required    | Query certificate ID searched by the student |
+  | `found`         | `boolean`                | required    | Whether certificate exists in registry       |
+  | `certificate`   | `CertificateRecordDto`   | `undefined` | Detailed accredited certificate payload      |
+  | `onClearSearch` | `() => void`             | `undefined` | Callback to reset and search again           |
+  | `className`     | `string`                 | `undefined` | Custom outer styling overrides               |
+- Slots / composition: Verified badge, metadata grid, framed diploma preview, not-found troubleshooting checklist.
+- Used in: `src/features/certificate/components/VerifyCertificateView.tsx`
+
+### CertificateHowItWorks
+
+- Path: `src/features/certificate/components/CertificateHowItWorks.tsx`
+- Type: feature
+- Purpose: Educational 3-step trust & security workflow explaining how MakTech's cryptographic credential validation functions.
+- LAYOUT SIGNATURE: 3-column responsive card grid inside `<Section>` + `<Container>` on `bg-[#FAF8F5]`: Centered section heading with uppercase badge (`TRUST & SECURITY`), title, and subtitle; 3 equal cards each with orange icon box (`bg-[#FD640F]/10 text-[#FD640F]`), step number badge (`01`, `02`, `03` in `text-neutral-300 font-manrope`), title, description, and footer validation standard note.
+- Props / variants:
+  | Prop        | Type     | Default     | Description                    |
+  | :---------- | :------- | :---------- | :----------------------------- |
+  | `className` | `string` | `undefined` | Custom outer styling overrides |
+- Slots / composition: Section, Container, 3 trust workflow cards with Lucide icons (`Hash`, `ShieldCheck`, `Award`).
+- Used in: `src/features/certificate/components/VerifyCertificateView.tsx`
+
+### VerifyCertificateView
+
+- Path: `src/features/certificate/components/VerifyCertificateView.tsx`
+- Type: feature
+- Purpose: Master coordinator component for the Certificate Verification page.
+- LAYOUT SIGNATURE: Full-page layout combining dark ambient `CatalogHero` (with Credential Registry badge, live search bar, and sample certificate ID pills), dynamic loading state, `CertificateResultCard` for search results, and `CertificateHowItWorks` trust section.
+- Props / variants:
+  | Prop                 | Type                               | Default           | Description                             |
+  | :------------------- | :--------------------------------- | :---------------- | :-------------------------------------- |
+  | `initialQuery`       | `string`                           | `""`              | Optional query param from URL           |
+  | `initialResult`      | `CertificateVerificationResultDto` | `undefined`       | Server-resolved verification result     |
+  | `sampleCertificates` | `SampleCertificateDto[]`           | `DEFAULT_SAMPLES` | Quick sample test certificate IDs       |
+- Slots / composition: CatalogHero, CertificateResultCard, CertificateHowItWorks.
+- Used in: `src/app/[locale]/(marketing)/certificate/verify/page.tsx`
+

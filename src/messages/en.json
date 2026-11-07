@@ -745,5 +745,57 @@
       "successDesc": "Thank you for applying to teach at MakTech Institute. Our academic recruitment board will review your credentials and contact you shortly.",
       "submitAnother": "Submit Another Application"
     }
+  },
+  "verifyCertificatePage": {
+    "metaTitle": "Verify Certificate — MakTech Institute",
+    "metaDescription": "Authenticate your MakTech Institute certificate. Enter your unique certificate ID to verify graduate accreditation, issue date, and academic honors.",
+    "breadcrumb": "Verify Certificate",
+    "hero": {
+      "badge": "INSTITUTIONAL CREDENTIAL REGISTRY",
+      "titlePart1": "Verify Student",
+      "titlePart2": "Certificate",
+      "subtitle": "Authenticate your MakTech Institute certificate. Enter your unique certificate ID to verify graduate accreditation, issue date, and academic honors.",
+      "searchPlaceholder": "Enter Certificate ID (e.g. MT-2024-FS8902)...",
+      "searchButton": "Verify Certificate",
+      "sampleSearches": "Sample Certificates:"
+    },
+    "results": {
+      "verifying": "Authenticating certificate against registry...",
+      "verifiedBadge": "Officially Verified & Authentic",
+      "studentName": "Student Name",
+      "courseCompleted": "Course Completed",
+      "certificateId": "Certificate ID",
+      "issueDate": "Issue Date",
+      "academicGrade": "Academic Standing",
+      "instructor": "Instructor & Mentors",
+      "accreditation": "Accrediting Body",
+      "credentialHash": "Cryptographic Hash",
+      "copyId": "Copy ID",
+      "copied": "Copied!",
+      "downloadPdf": "Download Certificate",
+      "print": "Print Record",
+      "share": "Share Verification"
+    },
+    "notFound": {
+      "badge": "Verification Notice",
+      "title": "Certificate Not Found",
+      "desc": "We couldn't locate any officially accredited credential matching the ID \"{id}\". Please verify the certificate number printed at the bottom of the diploma and try again.",
+      "tipTitle": "Helpful verification tips:",
+      "tip1": "Verify alphanumeric format (e.g. MT-2024-XXXX).",
+      "tip2": "Recent graduates: credentials may take up to 24 hours to sync with the public registry.",
+      "tip3": "Need assistance? Contact our academic registry office at support@maktech.edu.",
+      "tryAgain": "Clear & Try Again"
+    },
+    "howItWorks": {
+      "badge": "TRUST & SECURITY",
+      "title": "How Certificate Verification Works",
+      "subtitle": "Our cryptographic credential pipeline guarantees tamper-proof validation for employers and academic institutions.",
+      "step1Title": "Locate Credential ID",
+      "step1Desc": "Find the unique alphanumeric credential identifier printed at the bottom corner of your official diploma or digital certificate.",
+      "step2Title": "Cryptographic Validation",
+      "step2Desc": "Our system verifies the certificate hash directly against MakTech Institute's tamper-resistant academic registry.",
+      "step3Title": "Official Transcript",
+      "step3Desc": "Instantly view graduate credentials, course details, honors, and verified digital signatures for recruiters worldwide."
+    }
   }
 }

@@ -5,7 +5,7 @@ export const mockInstructorDataEn: InstructorPageDataDto = {
     title: "Share Your Expertise. Inspire the Next Generation.",
     description:
       "Turn your knowledge into meaningful impact. Join MakTech Institute as an instructor and help learners develop the skills they need to build successful careers.",
-    imageSrc: "/images/instructor/instructor-hero.jpg",
+    imageSrc: "/instructor_hero.png",
     imageAlt: "Hand holding an illuminated lightbulb against a soft sunset sky",
     benefits: [
       {

@@ -5,6 +5,9 @@ import { AffiliateService } from "@/features/affiliate/services/AffiliateService
 import { CartApiRepository } from "@/features/cart/repositories/CartApiRepository";
 import { CartMockRepository } from "@/features/cart/repositories/CartMockRepository";
 import { CartService } from "@/features/cart/services/CartService";
+import { CertificateApiRepository } from "@/features/certificate/repositories/CertificateApiRepository";
+import { CertificateMockRepository } from "@/features/certificate/repositories/CertificateMockRepository";
+import { CertificateService } from "@/features/certificate/services/CertificateService";
 import { CheckoutApiRepository } from "@/features/checkout/repositories/CheckoutApiRepository";
 import { CheckoutMockRepository } from "@/features/checkout/repositories/CheckoutMockRepository";
 import { CheckoutService } from "@/features/checkout/services/CheckoutService";
@@ -163,6 +166,16 @@ export class Container {
       return new InstructorService(repository);
     });
   }
+
+  public getCertificateService(): CertificateService {
+    return this.resolve("CertificateService", () => {
+      const isMock = this.shouldMockFeature(env.USE_MOCK_DATA);
+      const repository = isMock
+        ? new CertificateMockRepository()
+        : new CertificateApiRepository(this.apiClient);
+      return new CertificateService(repository);
+    });
+  }
 }
 
 export const container = Container.getInstance();
@@ -205,4 +218,8 @@ export function getAffiliateService(): AffiliateService {
 
 export function getInstructorService(): InstructorService {
   return container.getInstructorService();
+}
+
+export function getCertificateService(): CertificateService {
+  return container.getCertificateService();
 }
