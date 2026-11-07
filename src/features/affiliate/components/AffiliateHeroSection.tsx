@@ -21,8 +21,8 @@ export function AffiliateHeroSection({ data, className }: AffiliateHeroSectionPr
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-14 items-center">
           {/* Left Column (7 cols on lg): Heading, Subtitle & 3 Step Cards */}
           <div className="lg:col-span-7 flex flex-col justify-center">
-            {/* Heading */}
-            <h1 className="font-manrope text-3xl sm:text-4xl lg:text-[44px] font-bold text-[#1B1C1A] tracking-tight leading-[1.2]">
+            {/* Heading with fluid responsive scale for all device breakpoints */}
+            <h1 className="font-manrope text-2xl sm:text-3xl md:text-4xl lg:text-[38px] xl:text-[44px] font-bold text-[#1B1C1A] tracking-tight leading-[1.2] max-w-xl">
               {data.title}
             </h1>
 
@@ -87,3 +87,4 @@ export function AffiliateHeroSection({ data, className }: AffiliateHeroSectionPr
     </Section>
   );
 }
+

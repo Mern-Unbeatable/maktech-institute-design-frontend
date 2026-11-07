@@ -5,7 +5,7 @@ export const mockAffiliateDataEn: AffiliatePageDataDto = {
     title: "Learn, Share, and Earn With MakTech Institute",
     description:
       "Love sharing valuable learning opportunities? Join our upcoming affiliate program to help more learners discover quality courses. Register your interest today and let us know what commission you would expect per course.",
-    imageSrc: "/images/affiliate/affiliate-hero.jpg",
+    imageSrc: "/affiliate_banner.png",
     imageAlt: "Student holding a smartphone with community updates in front of a laptop",
     steps: [
       {
@@ -50,7 +50,7 @@ export const mockAffiliateDataBn: AffiliatePageDataDto = {
     title: "শিখুন, শেয়ার করুন এবং উপার্জন করুন ম্যাকটেক ইনস্টিটিউটের সাথে",
     description:
       "মূল্যবান শিক্ষার সুযোগ ছড়িয়ে দিতে ভালোবাসেন? আরও বেশি শিক্ষার্থীর কাছে মানসম্মত কোর্স পৌঁছে দিতে আমাদের আসন্ন অ্যাফিলিয়েট প্রোগ্রামে যোগ দিন। আজই আপনার আগ্রহ প্রকাশ করুন এবং প্রতি কোর্সে আপনার প্রত্যাশিত কমিশন জানান।",
-    imageSrc: "/images/affiliate/affiliate-hero.jpg",
+    imageSrc: "/affiliate_banner.png",
     imageAlt: "ল্যাপটপের সামনে স্মার্টফোন হাতে শিক্ষার্থী",
     steps: [
       {
@@ -89,3 +89,4 @@ export const mockAffiliateDataBn: AffiliatePageDataDto = {
     submitButtonText: "আমার আগ্রহ নিবন্ধন করুন",
   },
 };
+
