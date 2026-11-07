@@ -58,7 +58,7 @@ export function AboutMissionCollageSection({
               {/* Sub-column 1: Classroom Photo (7 cols of 12 in left section) */}
               <div className="sm:col-span-7">
                 {classroomImg && (
-                  <div className="relative aspect-[4/4.8] w-full overflow-hidden rounded-[16px] sm:rounded-[20px] shadow-sm border border-neutral-200/60 bg-neutral-100">
+                  <div className="relative aspect-[4/4.8] w-full overflow-hidden rounded-[8px] sm:rounded-[12px] shadow-sm border border-neutral-200/60 bg-neutral-100">
                     <Image
                       src={classroomImg.src}
                       alt={classroomImg.alt}
@@ -73,7 +73,7 @@ export function AboutMissionCollageSection({
               {/* Sub-column 2: Discussion + Collaboration Stack (5 cols of 12 in left section) */}
               <div className="sm:col-span-5 flex flex-col gap-4 sm:gap-5 lg:gap-6">
                 {discussionImg && (
-                  <div className="relative aspect-[4/4.3] w-full overflow-hidden rounded-[16px] sm:rounded-[20px] shadow-sm border border-neutral-200/60 bg-neutral-100">
+                  <div className="relative aspect-[4/4.3] w-full overflow-hidden rounded-[8px] sm:rounded-[12px] shadow-sm border border-neutral-200/60 bg-neutral-100">
                     <Image
                       src={discussionImg.src}
                       alt={discussionImg.alt}
@@ -85,7 +85,7 @@ export function AboutMissionCollageSection({
                 )}
 
                 {collaborationImg && (
-                  <div className="relative aspect-[4/2.9] w-full overflow-hidden rounded-[16px] sm:rounded-[20px] shadow-sm border border-neutral-200/60 bg-neutral-100">
+                  <div className="relative aspect-[4/2.9] w-full overflow-hidden rounded-[8px] sm:rounded-[12px] shadow-sm border border-neutral-200/60 bg-neutral-100">
                     <Image
                       src={collaborationImg.src}
                       alt={collaborationImg.alt}
@@ -102,7 +102,7 @@ export function AboutMissionCollageSection({
           {/* Right Section (5 cols): Starts at top level with headline + Workstation & Celebration Stack */}
           <div className="lg:col-span-5 flex flex-col gap-4 sm:gap-5 lg:gap-6">
             {workstationImg && (
-              <div className="relative aspect-[4/3.6] w-full overflow-hidden rounded-[16px] sm:rounded-[20px] shadow-sm border border-neutral-200/60 bg-neutral-100">
+              <div className="relative aspect-[4/3.6] w-full overflow-hidden rounded-[8px] sm:rounded-[12px] shadow-sm border border-neutral-200/60 bg-neutral-100">
                 <Image
                   src={workstationImg.src}
                   alt={workstationImg.alt}
@@ -114,7 +114,7 @@ export function AboutMissionCollageSection({
             )}
 
             {celebrationImg && (
-              <div className="relative aspect-[4/1.7] w-full overflow-hidden rounded-[16px] sm:rounded-[20px] shadow-sm border border-neutral-200/60 bg-neutral-100">
+              <div className="relative aspect-[4/1.7] w-full overflow-hidden rounded-[8px] sm:rounded-[12px] shadow-sm border border-neutral-200/60 bg-neutral-100">
                 <Image
                   src={celebrationImg.src}
                   alt={celebrationImg.alt}
