@@ -301,7 +301,7 @@ Before creating any component, agents must consult this catalog to match existin
     stats={[{ value: "50+", label: "Courses" }]}
   />
   ```
-- Used in: `src/app/[locale]/(marketing)/store/page.tsx`, `src/app/[locale]/(marketing)/contact/page.tsx`, `src/features/help/components/HelpCenterView.tsx`, `src/features/terms/components/TermsView.tsx`, `src/features/privacy/components/PrivacyView.tsx`
+- Used in: `src/app/[locale]/(marketing)/store/page.tsx`, `src/app/[locale]/(marketing)/contact/page.tsx`, `src/features/help/components/HelpCenterView.tsx`, `src/features/terms/components/TermsView.tsx`, `src/features/privacy/components/PrivacyView.tsx`, `src/features/sub-processors/components/SubProcessorsView.tsx`
 
 ### ContactForm
 
@@ -1435,3 +1435,65 @@ Before creating any component, agents must consult this catalog to match existin
   | `className` | `string`              | `undefined` | Custom outer styling overrides             |
 - Slots / composition: CatalogHero with privacy metadata strip, Section, Container, PrivacyContent.
 - Used in: `src/app/[locale]/(marketing)/privacy/page.tsx`
+
+### SubProcessorsTable
+
+- Path: `src/features/sub-processors/components/SubProcessorsTable.tsx`
+- Type: feature
+- Purpose: Responsive registry table displaying authorized external service providers, categories, processing purposes, and official links.
+- LAYOUT SIGNATURE: Rounded card table container (`rounded-[16px] border border-neutral-200/90 bg-white overflow-hidden shadow-sm`): 4-column responsive layout (`PROVIDER NAME`, `SERVICE PROVIDED`, `PURPOSE OF PROCESSING`, `WEBSITE / PRIVACY POLICY`), Category icons (Cloud, CreditCard, Mail, BarChart2, Video, ShieldCheck) in brand orange `#FD640F`, clean row hover transitions, and outbound links (`Official Website ↗`).
+- Props / variants:
+  | Prop                 | Type                    | Default     | Description                                |
+  | :------------------- | :---------------------- | :---------- | :----------------------------------------- |
+  | `items`              | `SubProcessorItemDto[]` | required    | List of registered service provider rows   |
+  | `colProviderName`    | `string`                | required    | Column header for provider name            |
+  | `colServiceProvided` | `string`                | required    | Column header for service category         |
+  | `colPurpose`         | `string`                | required    | Column header for processing purpose       |
+  | `colWebsite`         | `string`                | required    | Column header for official website link    |
+  | `linkText`           | `string`                | required    | Link anchor label text                     |
+  | `className`          | `string`                | `undefined` | Custom outer styling overrides             |
+- Slots / composition: Responsive scroll table, icon headers, outbound link buttons.
+- Used in: `src/features/sub-processors/components/SubProcessorsContent.tsx`
+
+### SubProcessorsContent
+
+- Path: `src/features/sub-processors/components/SubProcessorsContent.tsx`
+- Type: feature
+- Purpose: 8-section legal registry browser, service providers table, data minimization card, and vendor oversight inquiries card matching Figma specification.
+- LAYOUT SIGNATURE: Full-width container content (`w-full` inside `<Container>`): 8 vertically stacked sections (`divide-y divide-neutral-200/80`) with two-digit orange index (`01` - `08`), dark heading (`font-manrope text-xl sm:text-2xl`), custom bullet points, embedded `SubProcessorsTable`, Data Minimization card with ShieldCheck icon, Contact card with 2-column privacy desks and compliance office, and bottom Legal Note disclaimer (inline back to top button excluded per design direction).
+- Props / variants:
+  | Prop                   | Type                       | Default     | Description                                |
+  | :--------------------- | :------------------------- | :---------- | :----------------------------------------- |
+  | `sections`             | `SubProcessorSectionDto[]` | required    | List of 8 sub-processor policy sections    |
+  | `tableItems`           | `SubProcessorItemDto[]`    | required    | Registered service provider rows           |
+  | `metadata`             | `SubProcessorsMetadataDto` | required    | Policy metadata                            |
+  | `colProviderName`      | `string`                   | required    | Column header for provider name            |
+  | `colServiceProvided`   | `string`                   | required    | Column header for service category         |
+  | `colPurpose`           | `string`                   | required    | Column header for processing purpose       |
+  | `colWebsite`           | `string`                   | required    | Column header for official website link    |
+  | `linkText`             | `string`                   | required    | Link anchor label text                     |
+  | `directDesksLabel`     | `string`                   | required    | Direct privacy desks column title          |
+  | `physicalOfficeLabel`  | `string`                   | required    | Compliance office column title             |
+  | `contactCardTitle`     | `string`                   | required    | Inquiries card heading                     |
+  | `contactCardSubtitle`  | `string`                   | required    | Inquiries card subtitle                    |
+  | `legalNoteLabel`       | `string`                   | required    | Legal Note prefix title                    |
+  | `legalNoteText`        | `string`                   | required    | Disclaimer paragraph text                  |
+  | `className`            | `string`                   | `undefined` | Custom outer styling overrides             |
+- Slots / composition: 8 section articles, SubProcessorsTable, Minimization card, Contact card, Legal Note.
+- Used in: `src/features/sub-processors/components/SubProcessorsView.tsx`
+
+### SubProcessorsView
+
+- Path: `src/features/sub-processors/components/SubProcessorsView.tsx`
+- Type: feature
+- Purpose: Master composite Sub-processors Registry page coordinating dark hero with compliance metadata and main content section.
+- LAYOUT SIGNATURE: Full-page layout composed of: 1) `CatalogHero` dark ambient hero (`#121212`) with `• DATA PRIVACY & COMPLIANCE REGISTRY` badge, "Sub-processors" title, subtitle, and metadata strip (`Last Updated`, `Policy Code`, `Approx. 5 min read`, `Compliance Tier: ISO/GDPR Aligned`); 2) `<Section className="bg-[#FAF8F5]">` + `<Container>` wrapping `SubProcessorsContent`.
+- Props / variants:
+  | Prop         | Type                       | Default     | Description                                |
+  | :----------- | :------------------------- | :---------- | :----------------------------------------- |
+  | `sections`   | `SubProcessorSectionDto[]` | required    | Pre-fetched 8 sections for locale          |
+  | `tableItems` | `SubProcessorItemDto[]`    | required    | Pre-fetched provider rows for locale       |
+  | `metadata`   | `SubProcessorsMetadataDto` | required    | Pre-fetched metadata for locale            |
+  | `className`  | `string`                   | `undefined` | Custom outer styling overrides             |
+- Slots / composition: CatalogHero with compliance metadata strip, Section, Container, SubProcessorsContent.
+- Used in: `src/app/[locale]/(marketing)/sub-processors/page.tsx`

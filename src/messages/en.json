@@ -663,5 +663,32 @@
     "refLabel": "Ref",
     "legalNoteLabel": "Legal Note",
     "legalNoteText": "All policy text is draft placeholder content. It must be reviewed and adapted to MakTech Institute's actual data collection, storage, sharing, and deletion practices, as well as applicable privacy laws, before publication."
+  },
+  "subProcessorsPage": {
+    "metaTitle": "Sub-processors & Third-Party Service Providers — MAKTECH Institute",
+    "metaDescription": "Learn how MakTech Institute works with trusted third-party service providers to support our learning platform, process information, and deliver our services.",
+    "breadcrumb": "Sub-processors",
+    "badge": "DATA PRIVACY & COMPLIANCE REGISTRY",
+    "title": "Sub-processors",
+    "subtitle": "Learn how MakTech Institute works with trusted third-party service providers to support our learning platform, process information, and deliver our services.",
+    "lastUpdatedLabel": "Last Updated",
+    "policyCodeLabel": "Policy Code",
+    "readTimeLabel": "Read Time",
+    "complianceTierLabel": "Compliance Tier",
+    "legalNoteLabel": "Legal Note",
+    "legalNoteText": "All content and provider entries are placeholders until MakTech Institute's actual third-party services, data-processing arrangements, and legal requirements have been verified.",
+    "table": {
+      "colProviderName": "PROVIDER NAME",
+      "colServiceProvided": "SERVICE PROVIDED",
+      "colPurpose": "PURPOSE OF PROCESSING",
+      "colWebsite": "WEBSITE / PRIVACY POLICY",
+      "officialWebsite": "Official Website"
+    },
+    "contact": {
+      "cardTitle": "Data Protection & Legal Inquiries",
+      "cardSubtitle": "Direct liaison for data subject requests & vendor oversight",
+      "directDesksLabel": "DIRECT PRIVACY DESKS",
+      "physicalOfficeLabel": "PHYSICAL COMPLIANCE OFFICE"
+    }
   }
 }

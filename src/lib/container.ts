@@ -17,6 +17,9 @@ import { PrivacyService } from "@/features/privacy/services/PrivacyService";
 import { ProductApiRepository } from "@/features/products/repositories/ProductApiRepository";
 import { ProductMockRepository } from "@/features/products/repositories/ProductMockRepository";
 import { ProductService } from "@/features/products/services/ProductService";
+import { SubProcessorsApiRepository } from "@/features/sub-processors/repositories/SubProcessorsApiRepository";
+import { SubProcessorsMockRepository } from "@/features/sub-processors/repositories/SubProcessorsMockRepository";
+import { SubProcessorsService } from "@/features/sub-processors/services/SubProcessorsService";
 import { TermsApiRepository } from "@/features/terms/repositories/TermsApiRepository";
 import { TermsMockRepository } from "@/features/terms/repositories/TermsMockRepository";
 import { TermsService } from "@/features/terms/services/TermsService";
@@ -124,6 +127,16 @@ export class Container {
       return new PrivacyService(repository);
     });
   }
+
+  public getSubProcessorsService(): SubProcessorsService {
+    return this.resolve("SubProcessorsService", () => {
+      const isMock = this.shouldMockFeature(env.USE_MOCK_DATA);
+      const repository = isMock
+        ? new SubProcessorsMockRepository()
+        : new SubProcessorsApiRepository(this.apiClient);
+      return new SubProcessorsService(repository);
+    });
+  }
 }
 
 export const container = Container.getInstance();
@@ -154,4 +167,8 @@ export function getTermsService(): TermsService {
 
 export function getPrivacyService(): PrivacyService {
   return container.getPrivacyService();
+}
+
+export function getSubProcessorsService(): SubProcessorsService {
+  return container.getSubProcessorsService();
 }
