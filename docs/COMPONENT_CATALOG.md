@@ -1558,3 +1558,63 @@ Before creating any component, agents must consult this catalog to match existin
   | `className`        | `string`                                 | `undefined` | Custom outer styling overrides             |
 - Slots / composition: AffiliateHeroSection, AffiliateInterestForm.
 - Used in: `src/app/[locale]/(marketing)/affiliate/page.tsx`
+
+### InstructorBenefitCard
+
+- Path: `src/features/instructor/components/InstructorBenefitCard.tsx`
+- Type: feature
+- Purpose: Value proposition benefit card displaying top-left icon container, title, and body description.
+- LAYOUT SIGNATURE: Card with `rounded-[16px] bg-white p-4 sm:p-5 border border-neutral-200/80 shadow-[0px_4px_20px_rgba(0,0,0,0.02)]`: top-left rounded container (`size-8 rounded-[8px] bg-[#FFDBCD] text-[#FD640F]`) with Lucide icon; bold `font-manrope text-sm sm:text-base` title; and `font-plus-jakarta-sans text-xs text-neutral-600` description.
+- Props / variants:
+  | Prop          | Type     | Default     | Description                     |
+  | :------------ | :------- | :---------- | :------------------------------ |
+  | `title`       | `string` | required    | Benefit card heading            |
+  | `description` | `string` | required    | Benefit explanation text        |
+  | `iconName`    | `string` | required    | Name of Lucide icon             |
+  | `className`   | `string` | `undefined` | Custom outer styling overrides  |
+- Slots / composition: Icon, title, description.
+- Used in: `src/features/instructor/components/InstructorHeroSection.tsx`
+
+### InstructorHeroSection
+
+- Path: `src/features/instructor/components/InstructorHeroSection.tsx`
+- Type: feature
+- Purpose: 2-column hero split section presenting instructor mission statement, 4-benefit cards (2x2 grid), and inspirational visual.
+- LAYOUT SIGNATURE: 2-column split layout on `bg-[#FAF8F5]` (`pt-10 sm:pt-16 pb-12 sm:pb-20`): Left column (`lg:col-span-7`) contains responsive `h1` heading (`font-manrope text-2xl sm:text-3xl md:text-4xl lg:text-[38px] xl:text-[44px]`), descriptive paragraph, and a 2x2 grid of `InstructorBenefitCard`; Right column (`lg:col-span-5`) contains a rounded aspect-ratio container (`rounded-[24px] sm:rounded-[28px] overflow-hidden border border-neutral-200/80 shadow-[0px_10px_35px_rgba(0,0,0,0.06)]`) with inspirational lightbulb photo.
+- Props / variants:
+  | Prop        | Type                     | Default     | Description                             |
+  | :---------- | :----------------------- | :---------- | :-------------------------------------- |
+  | `data`      | `InstructorHeroDataDto`  | required    | Title, description, benefits, and image |
+  | `className` | `string`                 | `undefined` | Custom outer styling overrides          |
+- Slots / composition: Section, Container, InstructorBenefitCard (4 instances), Next.js Image.
+- Used in: `src/features/instructor/components/InstructorView.tsx`
+
+### InstructorApplicationForm
+
+- Path: `src/features/instructor/components/InstructorApplicationForm.tsx`
+- Type: feature
+- Purpose: 5-field application form section with centered title, speciality select, address input, submit button, and legal disclaimer.
+- LAYOUT SIGNATURE: Centered container layout on `bg-[#FAF8F5]` (`pb-16 sm:pb-24 pt-4 sm:pt-8`): Centered header with `h2` heading (`font-manrope text-2xl sm:text-3xl lg:text-[36px]`) and subtitle; Centered white card (`max-w-4xl mx-auto rounded-[20px] sm:rounded-[24px] bg-white p-6 sm:p-10 border border-neutral-200/80 shadow-[0px_4px_25px_rgba(0,0,0,0.03)]`) with 2-column inputs for Full Name & Phone Number, 2-column inputs for Email Address & Area of Speciality dropdown select, full-width Address input, full-width orange submit button (`bg-[#FD640F]` with play icon `▷`), and centered disclaimer note.
+- Props / variants:
+  | Prop             | Type                                     | Default     | Description                             |
+  | :--------------- | :--------------------------------------- | :---------- | :-------------------------------------- |
+  | `data`           | `InstructorFormDataDto`                  | required    | Form titles, options, & disclaimer text |
+  | `onSubmitAction` | `(values) => Promise<ResponseDto>`       | `undefined` | Optional submission action callback     |
+  | `className`      | `string`                                 | `undefined` | Custom outer styling overrides          |
+- Slots / composition: Section, Container, controlled inputs, select dropdown with ChevronDown, loading/success states.
+- Used in: `src/features/instructor/components/InstructorView.tsx`
+
+### InstructorView
+
+- Path: `src/features/instructor/components/InstructorView.tsx`
+- Type: feature
+- Purpose: Master page coordinator for the Instructor application page.
+- LAYOUT SIGNATURE: Vertical stack coordinating `InstructorHeroSection` and `InstructorApplicationForm`.
+- Props / variants:
+  | Prop                  | Type                                     | Default     | Description                             |
+  | :-------------------- | :--------------------------------------- | :---------- | :-------------------------------------- |
+  | `data`                | `InstructorPageDataDto`                  | required    | Complete instructor page data structure |
+  | `onSubmitApplication` | `(values) => Promise<ResponseDto>`       | `undefined` | Server action or client handler         |
+  | `className`           | `string`                                 | `undefined` | Custom outer styling overrides          |
+- Slots / composition: InstructorHeroSection, InstructorApplicationForm.
+- Used in: `src/app/[locale]/(marketing)/instructor/page.tsx`

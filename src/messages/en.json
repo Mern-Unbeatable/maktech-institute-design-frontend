@@ -715,5 +715,33 @@
       "successDesc": "Thank you for sharing your interest in our affiliate program. We have recorded your information and will notify you as soon as program details and launch dates are announced.",
       "submitAnother": "Submit Another Response"
     }
+  },
+  "instructorPage": {
+    "metaTitle": "Become an Instructor — MakTech Institute",
+    "metaDescription": "Turn your knowledge into meaningful impact. Join MakTech Institute as an instructor and help learners develop the skills they need to build successful careers.",
+    "breadcrumb": "Become an Instructor",
+    "hero": {
+      "title": "Share Your Expertise. Inspire the Next Generation.",
+      "subtitle": "Turn your knowledge into meaningful impact. Join MakTech Institute as an instructor and help learners develop the skills they need to build successful careers."
+    },
+    "form": {
+      "title": "Ready to Become an Instructor?",
+      "subtitle": "Tell us a little about yourself and your expertise. Our team will review your application and contact you to discuss the next steps.",
+      "nameLabel": "Full Name",
+      "namePlaceholder": "e.g. Dr. Alex Mercer",
+      "phoneLabel": "Phone Number",
+      "phonePlaceholder": "+1 (555) 000-0000",
+      "emailLabel": "Email Address",
+      "emailPlaceholder": "alex.mercer@example.com",
+      "specialityLabel": "Area of Speciality",
+      "specialityPlaceholder": "Select your domain...",
+      "addressLabel": "Address",
+      "addressPlaceholder": "Street address, city, state, postal code and country",
+      "submitButton": "Submit Application",
+      "disclaimer": "Your information will only be used to review your instructor application and contact you about potential opportunities.",
+      "successTitle": "Application Submitted Successfully!",
+      "successDesc": "Thank you for applying to teach at MakTech Institute. Our academic recruitment board will review your credentials and contact you shortly.",
+      "submitAnother": "Submit Another Application"
+    }
   }
 }

@@ -1,0 +1,296 @@
+"use client";
+
+import { CheckCircle2, ChevronDown, Loader2, Play } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { useState } from "react";
+
+import { Container } from "@/components/common/Container";
+import { Section } from "@/components/common/Section";
+import { cn } from "@/lib/utils/cn";
+
+import {
+  InstructorApplicationSubmissionDto,
+  InstructorFormDataDto,
+  InstructorSubmissionResponseDto,
+} from "../types";
+
+export interface InstructorApplicationFormProps {
+  data: InstructorFormDataDto;
+  onSubmitAction?: (
+    values: InstructorApplicationSubmissionDto,
+  ) => Promise<InstructorSubmissionResponseDto>;
+  className?: string;
+}
+
+export function InstructorApplicationForm({
+  data,
+  onSubmitAction,
+  className,
+}: InstructorApplicationFormProps) {
+  const t = useTranslations("instructorPage.form");
+
+  const [fullName, setFullName] = useState("");
+  const [phoneNumber, setPhoneNumber] = useState("");
+  const [emailAddress, setEmailAddress] = useState("");
+  const [areaOfSpeciality, setAreaOfSpeciality] = useState("");
+  const [address, setAddress] = useState("");
+
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setErrorMessage(null);
+
+    if (
+      !fullName.trim() ||
+      !phoneNumber.trim() ||
+      !emailAddress.trim() ||
+      !areaOfSpeciality ||
+      !address.trim()
+    ) {
+      setErrorMessage("Please complete all fields before submitting.");
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    try {
+      if (onSubmitAction) {
+        await onSubmitAction({
+          fullName: fullName.trim(),
+          phoneNumber: phoneNumber.trim(),
+          emailAddress: emailAddress.trim(),
+          areaOfSpeciality,
+          address: address.trim(),
+        });
+      } else {
+        await new Promise((resolve) => setTimeout(resolve, 600));
+      }
+      setIsSubmitted(true);
+    } catch {
+      setErrorMessage(
+        "Failed to submit your application. Please check your connection and try again.",
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleReset = () => {
+    setFullName("");
+    setPhoneNumber("");
+    setEmailAddress("");
+    setAreaOfSpeciality("");
+    setAddress("");
+    setIsSubmitted(false);
+    setErrorMessage(null);
+  };
+
+  return (
+    <Section
+      as="section"
+      id="instructor-form"
+      className={cn("bg-[#FAF8F5] pb-16 sm:pb-24 pt-4 sm:pt-8", className)}
+    >
+      <Container>
+        {/* Section Header */}
+        <div className="flex flex-col items-center text-center max-w-2xl mx-auto">
+          {/* Heading */}
+          <h2 className="font-manrope text-2xl sm:text-3xl lg:text-[36px] font-bold text-[#1B1C1A] tracking-tight leading-tight">
+            {data.title || t("title")}
+          </h2>
+
+          {/* Subtitle */}
+          <p className="font-plus-jakarta-sans text-xs sm:text-sm text-neutral-600 mt-2.5 max-w-xl leading-relaxed">
+            {data.description || t("subtitle")}
+          </p>
+        </div>
+
+        {/* Form Card */}
+        <div className="max-w-4xl mx-auto mt-8 sm:mt-10 rounded-[20px] sm:rounded-[24px] bg-white p-6 sm:p-10 border border-neutral-200/80 shadow-[0px_4px_25px_rgba(0,0,0,0.03)] font-plus-jakarta-sans">
+          {isSubmitted ? (
+            /* Success State */
+            <div className="py-6 sm:py-8 text-center animate-in fade-in zoom-in-95 duration-200">
+              <div className="size-14 rounded-full bg-[#D1FADF] flex items-center justify-center mx-auto text-[#027A48]">
+                <CheckCircle2 className="size-8" aria-hidden="true" />
+              </div>
+              <h3 className="font-manrope text-xl sm:text-2xl font-bold text-[#054F31] mt-4">
+                {t("successTitle")}
+              </h3>
+              <p className="text-xs sm:text-sm text-[#05603A] mt-2 max-w-md mx-auto leading-relaxed">
+                {t("successDesc")}
+              </p>
+              <button
+                type="button"
+                onClick={handleReset}
+                className="mt-6 inline-flex items-center justify-center rounded-[10px] bg-[#FD640F] hover:bg-[#e05609] text-white px-5 py-2.5 text-xs font-semibold shadow-sm transition-all cursor-pointer"
+              >
+                {t("submitAnother")}
+              </button>
+            </div>
+          ) : (
+            /* Application Form */
+            <form onSubmit={handleSubmit} noValidate>
+              {errorMessage && (
+                <div className="mb-5 rounded-[10px] bg-red-50 border border-red-200 p-3 text-xs font-medium text-red-700">
+                  {errorMessage}
+                </div>
+              )}
+
+              {/* Row 1: Full Name & Phone Number */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                {/* Full Name */}
+                <div>
+                  <label
+                    htmlFor="instructor-full-name"
+                    className="block text-xs font-semibold text-[#1B1C1A] mb-1.5"
+                  >
+                    {t("nameLabel")}
+                  </label>
+                  <div className="flex items-center h-12 rounded-[10px] bg-white border border-neutral-200/90 px-3.5 focus-within:border-[#FD640F] focus-within:ring-2 focus-within:ring-[#FD640F]/10 transition-all">
+                    <input
+                      id="instructor-full-name"
+                      type="text"
+                      required
+                      value={fullName}
+                      onChange={(e) => setFullName(e.target.value)}
+                      placeholder={t("namePlaceholder")}
+                      className="w-full bg-transparent text-xs sm:text-sm text-[#1B1C1A] placeholder:text-neutral-400 focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                {/* Phone Number */}
+                <div>
+                  <label
+                    htmlFor="instructor-phone-number"
+                    className="block text-xs font-semibold text-[#1B1C1A] mb-1.5"
+                  >
+                    {t("phoneLabel")}
+                  </label>
+                  <div className="flex items-center h-12 rounded-[10px] bg-white border border-neutral-200/90 px-3.5 focus-within:border-[#FD640F] focus-within:ring-2 focus-within:ring-[#FD640F]/10 transition-all">
+                    <input
+                      id="instructor-phone-number"
+                      type="tel"
+                      required
+                      value={phoneNumber}
+                      onChange={(e) => setPhoneNumber(e.target.value)}
+                      placeholder={t("phonePlaceholder")}
+                      className="w-full bg-transparent text-xs sm:text-sm text-[#1B1C1A] placeholder:text-neutral-400 focus:outline-none"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Row 2: Email Address & Area of Speciality */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 mt-4 sm:mt-5">
+                {/* Email Address */}
+                <div>
+                  <label
+                    htmlFor="instructor-email-address"
+                    className="block text-xs font-semibold text-[#1B1C1A] mb-1.5"
+                  >
+                    {t("emailLabel")}
+                  </label>
+                  <div className="flex items-center h-12 rounded-[10px] bg-white border border-neutral-200/90 px-3.5 focus-within:border-[#FD640F] focus-within:ring-2 focus-within:ring-[#FD640F]/10 transition-all">
+                    <input
+                      id="instructor-email-address"
+                      type="email"
+                      required
+                      value={emailAddress}
+                      onChange={(e) => setEmailAddress(e.target.value)}
+                      placeholder={t("emailPlaceholder")}
+                      className="w-full bg-transparent text-xs sm:text-sm text-[#1B1C1A] placeholder:text-neutral-400 focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                {/* Area of Speciality Select */}
+                <div>
+                  <label
+                    htmlFor="instructor-speciality"
+                    className="block text-xs font-semibold text-[#1B1C1A] mb-1.5"
+                  >
+                    {t("specialityLabel")}
+                  </label>
+                  <div className="relative flex items-center h-12 rounded-[10px] bg-white border border-neutral-200/90 px-3.5 focus-within:border-[#FD640F] focus-within:ring-2 focus-within:ring-[#FD640F]/10 transition-all">
+                    <select
+                      id="instructor-speciality"
+                      required
+                      value={areaOfSpeciality}
+                      onChange={(e) => setAreaOfSpeciality(e.target.value)}
+                      className={cn(
+                        "w-full bg-transparent text-xs sm:text-sm focus:outline-none cursor-pointer appearance-none pr-6",
+                        areaOfSpeciality ? "text-[#1B1C1A]" : "text-neutral-400",
+                      )}
+                    >
+                      <option value="" disabled>
+                        {t("specialityPlaceholder")}
+                      </option>
+                      {data.specialityOptions.map((opt) => (
+                        <option key={opt.value} value={opt.value} className="text-[#1B1C1A]">
+                          {opt.label}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown
+                      className="size-4 text-neutral-400 pointer-events-none absolute right-3.5"
+                      aria-hidden="true"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Row 3: Address (Full Width) */}
+              <div className="mt-4 sm:mt-5">
+                <label
+                  htmlFor="instructor-address"
+                  className="block text-xs font-semibold text-[#1B1C1A] mb-1.5"
+                >
+                  {t("addressLabel")}
+                </label>
+                <div className="flex items-center h-12 rounded-[10px] bg-white border border-neutral-200/90 px-3.5 focus-within:border-[#FD640F] focus-within:ring-2 focus-within:ring-[#FD640F]/10 transition-all">
+                  <input
+                    id="instructor-address"
+                    type="text"
+                    required
+                    value={address}
+                    onChange={(e) => setAddress(e.target.value)}
+                    placeholder={t("addressPlaceholder")}
+                    className="w-full bg-transparent text-xs sm:text-sm text-[#1B1C1A] placeholder:text-neutral-400 focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              {/* Submit Button */}
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="mt-6 w-full flex items-center justify-center gap-2 h-12 sm:h-13 rounded-[12px] bg-[#FD640F] hover:bg-[#e05609] active:scale-[0.99] disabled:opacity-70 disabled:cursor-not-allowed text-white font-semibold text-xs sm:text-sm shadow-[0px_8px_22px_rgba(253,100,15,0.20)] transition-all cursor-pointer"
+              >
+                {isSubmitting ? (
+                  <>
+                    <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+                    <span>Submitting...</span>
+                  </>
+                ) : (
+                  <>
+                    <span>{data.submitButtonText || t("submitButton")}</span>
+                    <Play className="size-3.5 fill-current ml-1" aria-hidden="true" />
+                  </>
+                )}
+              </button>
+
+              {/* Disclaimer */}
+              <p className="text-[11px] sm:text-xs text-neutral-500 text-center mt-4 sm:mt-5 leading-relaxed max-w-2xl mx-auto">
+                {data.disclaimer || t("disclaimer")}
+              </p>
+            </form>
+          )}
+        </div>
+      </Container>
+    </Section>
+  );
+}
