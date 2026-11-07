@@ -1687,7 +1687,7 @@ Before creating any component, agents must consult this catalog to match existin
 - Path: `src/features/about/components/AboutMissionCollageSection.tsx`
 - Type: feature
 - Purpose: Mission statement alongside a 5-photo asymmetric collage grid demonstrating hands-on labs, engineering collaboration, and graduate celebration.
-- LAYOUT SIGNATURE: 12-column responsive asymmetric grid on `bg-[#FAF8F5]` (`pt-6 pb-12 sm:pb-16`): Left column (5 cols) with bold mission statement (`font-manrope text-xl sm:text-2xl lg:text-[28px]`) and classroom workshop photo; Middle column (3.5 cols) with stacked discussion and peer collaboration photos; Right column (3.5 cols) with stacked dual-monitor workstation and team celebration photos.
+- LAYOUT SIGNATURE: 12-column responsive asymmetric grid on `bg-[#FAF8F5]` (`pt-4 sm:pt-8 pb-14 sm:pb-20`): Left Section (`lg:col-span-7`) with bold mission headline (`font-manrope text-xl sm:text-2xl lg:text-[27px] font-bold`) spanning above two side-by-side sub-columns starting at the exact same level (Sub-col 1 Classroom photo `aspect-[4/4.8]` spanning `sm:col-span-7`, Sub-col 2 Discussion `aspect-[4/4.3]` + Collaboration `aspect-[4/2.9]` stacked spanning `sm:col-span-5`); Right Section (`lg:col-span-5`) starting level with top of headline, featuring tall Workstation photo `aspect-[4/3.6]` on top and Celebration photo `aspect-[4/1.7]` on bottom. Bottom baselines of both sections align harmoniously with zero gap beneath headline.
 - Props / variants:
   | Prop        | Type                  | Default     | Description                    |
   | :---------- | :-------------------- | :---------- | :----------------------------- |

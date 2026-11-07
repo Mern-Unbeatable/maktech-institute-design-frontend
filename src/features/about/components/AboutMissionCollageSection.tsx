@@ -14,14 +14,18 @@ export interface AboutMissionCollageSectionProps {
 }
 
 /**
- * About Mission & 5-Photo Asymmetric Collage Grid Section
+ * About Mission & 5-Photo Collage Section
  *
  * Exact match to Figma design:
- * - 3 equal-width columns (grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6):
- *   - Column 1 (Left): Mission headline text on top, directly followed by the Classroom photo with standard margin (NO empty gap!).
- *   - Column 2 (Middle): Offset from top, with Discussion photo on top & Collaboration photo on bottom.
- *   - Column 3 (Right): Starts at top, with tall Workstation photo on top & Celebration photo on bottom.
- * - All three columns stretch to the same uniform height and align cleanly at the bottom baseline.
+ * - Left Section (7 columns out of 12):
+ *   - Mission headline spanning across the left section above both sub-columns.
+ *   - Directly below the headline, two side-by-side sub-columns starting at the exact same level (Zero gap!):
+ *     - Sub-column A (Classroom photo, ~58% of left section).
+ *     - Sub-column B (Discussion photo top + Collaboration photo bottom, ~42% of left section).
+ * - Right Section (5 columns out of 12):
+ *   - Starts at the very top (aligned with the mission headline top).
+ *   - Tall Workstation photo on top.
+ *   - Celebration photo on bottom.
  */
 export function AboutMissionCollageSection({
   data,
@@ -40,75 +44,82 @@ export function AboutMissionCollageSection({
       className={cn("bg-[#FAF8F5] pt-4 sm:pt-8 pb-14 sm:pb-20", className)}
     >
       <Container>
-        {/* 3-Column Equal Grid Matching Figma Layout */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 lg:gap-7 items-stretch">
-          {/* Column 1 (Left): Mission Headline Text + Classroom Photo (No Gap!) */}
-          <div className="flex flex-col h-full">
-            <h2 className="font-manrope text-xl sm:text-2xl lg:text-[26px] xl:text-[28px] font-bold text-[#1B1C1A] leading-[1.32] tracking-tight mb-5 sm:mb-6 lg:mb-7">
+        {/* 12-Column Responsive Layout Matching Figma Exactly */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-7 items-start">
+          {/* Left Section (7 cols): Headline spanning on top + 2 photo columns below */}
+          <div className="lg:col-span-7 flex flex-col">
+            {/* Headline spanning across both sub-columns */}
+            <h2 className="font-manrope text-xl sm:text-2xl lg:text-[27px] font-bold text-[#1B1C1A] leading-[1.32] tracking-tight mb-5 sm:mb-6 lg:mb-7 max-w-xl">
               {data.missionText}
             </h2>
 
-            {classroomImg && (
-              <div className="relative w-full flex-1 min-h-[280px] sm:min-h-[320px] lg:min-h-[350px] overflow-hidden rounded-[16px] sm:rounded-[20px] shadow-sm border border-neutral-200/60 bg-neutral-100">
-                <Image
-                  src={classroomImg.src}
-                  alt={classroomImg.alt}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover transition-transform duration-500 hover:scale-105"
-                />
+            {/* Sub-grid of photos starting immediately beneath the headline */}
+            <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-5 lg:gap-6 items-start">
+              {/* Sub-column 1: Classroom Photo (7 cols of 12 in left section) */}
+              <div className="sm:col-span-7">
+                {classroomImg && (
+                  <div className="relative aspect-[4/4.8] w-full overflow-hidden rounded-[16px] sm:rounded-[20px] shadow-sm border border-neutral-200/60 bg-neutral-100">
+                    <Image
+                      src={classroomImg.src}
+                      alt={classroomImg.alt}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 35vw"
+                      className="object-cover transition-transform duration-500 hover:scale-105"
+                    />
+                  </div>
+                )}
               </div>
-            )}
+
+              {/* Sub-column 2: Discussion + Collaboration Stack (5 cols of 12 in left section) */}
+              <div className="sm:col-span-5 flex flex-col gap-4 sm:gap-5 lg:gap-6">
+                {discussionImg && (
+                  <div className="relative aspect-[4/4.3] w-full overflow-hidden rounded-[16px] sm:rounded-[20px] shadow-sm border border-neutral-200/60 bg-neutral-100">
+                    <Image
+                      src={discussionImg.src}
+                      alt={discussionImg.alt}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 25vw"
+                      className="object-cover transition-transform duration-500 hover:scale-105"
+                    />
+                  </div>
+                )}
+
+                {collaborationImg && (
+                  <div className="relative aspect-[4/2.9] w-full overflow-hidden rounded-[16px] sm:rounded-[20px] shadow-sm border border-neutral-200/60 bg-neutral-100">
+                    <Image
+                      src={collaborationImg.src}
+                      alt={collaborationImg.alt}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 25vw"
+                      className="object-cover transition-transform duration-500 hover:scale-105"
+                    />
+                  </div>
+                )}
+              </div>
+            </div>
           </div>
 
-          {/* Column 2 (Middle): Staggered Offset + Discussion & Collaboration Stack */}
-          <div className="flex flex-col justify-end h-full gap-5 sm:gap-6 pt-0 md:pt-8 lg:pt-12">
-            {discussionImg && (
-              <div className="relative aspect-[4/3] w-full flex-1 overflow-hidden rounded-[16px] sm:rounded-[20px] shadow-sm border border-neutral-200/60 bg-neutral-100">
-                <Image
-                  src={discussionImg.src}
-                  alt={discussionImg.alt}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover transition-transform duration-500 hover:scale-105"
-                />
-              </div>
-            )}
-
-            {collaborationImg && (
-              <div className="relative aspect-[4/3] w-full flex-1 overflow-hidden rounded-[16px] sm:rounded-[20px] shadow-sm border border-neutral-200/60 bg-neutral-100">
-                <Image
-                  src={collaborationImg.src}
-                  alt={collaborationImg.alt}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover transition-transform duration-500 hover:scale-105"
-                />
-              </div>
-            )}
-          </div>
-
-          {/* Column 3 (Right): Starts at Top + Tall Workstation & Celebration Stack */}
-          <div className="flex flex-col justify-between h-full gap-5 sm:gap-6">
+          {/* Right Section (5 cols): Starts at top level with headline + Workstation & Celebration Stack */}
+          <div className="lg:col-span-5 flex flex-col gap-4 sm:gap-5 lg:gap-6">
             {workstationImg && (
-              <div className="relative aspect-[4/4.5] w-full flex-[1.4] overflow-hidden rounded-[16px] sm:rounded-[20px] shadow-sm border border-neutral-200/60 bg-neutral-100">
+              <div className="relative aspect-[4/3.6] w-full overflow-hidden rounded-[16px] sm:rounded-[20px] shadow-sm border border-neutral-200/60 bg-neutral-100">
                 <Image
                   src={workstationImg.src}
                   alt={workstationImg.alt}
                   fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
+                  sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover transition-transform duration-500 hover:scale-105"
                 />
               </div>
             )}
 
             {celebrationImg && (
-              <div className="relative aspect-[4/2.6] w-full flex-[0.8] overflow-hidden rounded-[16px] sm:rounded-[20px] shadow-sm border border-neutral-200/60 bg-neutral-100">
+              <div className="relative aspect-[4/1.7] w-full overflow-hidden rounded-[16px] sm:rounded-[20px] shadow-sm border border-neutral-200/60 bg-neutral-100">
                 <Image
                   src={celebrationImg.src}
                   alt={celebrationImg.alt}
                   fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
+                  sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover transition-transform duration-500 hover:scale-105"
                 />
               </div>
