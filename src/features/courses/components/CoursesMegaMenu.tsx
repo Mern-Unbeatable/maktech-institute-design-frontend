@@ -99,7 +99,7 @@ export function CoursesMegaMenu({ data, className, onItemClick }: CoursesMegaMen
     hoverTimeoutRef.current = setTimeout(() => {
       setActiveCategory(categoryId);
       hoverTimeoutRef.current = null;
-    }, 1500);
+    }, 400);
   };
 
   const handleCategoryMouseLeave = () => {
