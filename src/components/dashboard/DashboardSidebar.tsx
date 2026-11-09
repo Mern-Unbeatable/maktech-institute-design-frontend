@@ -77,21 +77,21 @@ export function DashboardSidebar({
         )}
       >
         {/* 1. Header: Brand Logo & Navigation Section Label (Fixed at top) */}
-        <div className="shrink-0 p-4 pb-2 flex flex-col gap-5">
-          <div className="flex items-center justify-between px-2 pt-1">
+        <div className="shrink-0 px-4 pt-5 pb-3 flex flex-col gap-4">
+          <div className="relative flex w-full items-center justify-center">
             <Link
               href="/"
-              className="flex items-center gap-2.5 transition-opacity hover:opacity-90"
+              className="flex items-center justify-center transition-opacity hover:opacity-90"
               aria-label="MAKTECH Institute Home"
             >
-              <BrandLogo className="h-8 w-auto" />
+              <BrandLogo className="h-14 w-auto sm:h-16 object-contain" priority />
             </Link>
 
             {/* Mobile Close Button */}
             <button
               type="button"
               onClick={onClose}
-              className="rounded-md p-1.5 text-neutral-400 hover:bg-neutral-800 hover:text-white lg:hidden"
+              className="absolute right-0 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-neutral-400 hover:bg-neutral-800 hover:text-white lg:hidden"
               aria-label="Close navigation"
             >
               <X className="size-5" />
@@ -99,7 +99,7 @@ export function DashboardSidebar({
           </div>
 
           {/* Role Navigation Section Header */}
-          <span className="px-2 font-plus-jakarta-sans text-[11px] font-bold tracking-[1.5px] uppercase text-neutral-400">
+          <span className="px-2 pt-2 font-plus-jakarta-sans text-[11px] font-bold tracking-[1.5px] uppercase text-neutral-400">
             {isBangla ? roleConfig.sectionTitleBn : roleConfig.sectionTitle}
           </span>
         </div>
