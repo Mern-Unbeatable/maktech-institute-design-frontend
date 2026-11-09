@@ -68,17 +68,17 @@ export function DashboardSidebar({
         />
       )}
 
-      {/* Main Sidebar Shell */}
+      {/* Main Sidebar Shell: Sticky on Desktop, Fixed Drawer on Mobile */}
       <aside
         className={cn(
-          "fixed top-0 bottom-0 left-0 z-50 flex w-72 flex-col justify-between bg-[#1A1A1A] p-4 text-white transition-transform duration-300 ease-in-out lg:static lg:w-68 lg:translate-x-0 xl:w-72",
+          "fixed top-0 bottom-0 left-0 z-50 flex h-screen max-h-screen w-72 flex-col justify-between bg-[#1A1A1A] text-white transition-transform duration-300 ease-in-out lg:sticky lg:top-0 lg:h-screen lg:max-h-screen lg:w-68 lg:translate-x-0 xl:w-72 shrink-0 overflow-hidden select-none",
           isOpen ? "translate-x-0" : "-translate-x-full",
           className,
         )}
       >
-        {/* Top: Brand Logo + Mobile Close */}
-        <div className="flex flex-col gap-6">
-          <div className="flex items-center justify-between px-2 pt-2">
+        {/* 1. Header: Brand Logo & Navigation Section Label (Fixed at top) */}
+        <div className="shrink-0 p-4 pb-2 flex flex-col gap-5">
+          <div className="flex items-center justify-between px-2 pt-1">
             <Link
               href="/"
               className="flex items-center gap-2.5 transition-opacity hover:opacity-90"
@@ -99,66 +99,63 @@ export function DashboardSidebar({
           </div>
 
           {/* Role Navigation Section Header */}
-          <div className="flex flex-col gap-2">
-            <span className="px-2 font-plus-jakarta-sans text-[11px] font-bold tracking-[1.5px] uppercase text-neutral-400">
-              {isBangla ? roleConfig.sectionTitleBn : roleConfig.sectionTitle}
-            </span>
-
-            {/* Navigation Items List */}
-            <nav className="flex flex-col gap-1 overflow-y-auto pr-1" aria-label="Dashboard navigation">
-              {roleConfig.items.map((item) => {
-                const Icon = item.icon;
-
-                // Match exact or child tabs
-                const isActive =
-                  pathname === item.href ||
-                  (item.href !== `/${currentRole}/dashboard` &&
-                    pathname.startsWith(item.href.split("?")[0] ?? ""));
-
-                return (
-                  <Link
-                    key={item.id}
-                    href={item.href}
-                    onClick={() => {
-                      if (onClose) onClose();
-                    }}
-                    className={cn(
-                      "group flex w-full items-center justify-between transition-all duration-150 font-plus-jakarta-sans text-base font-normal leading-6",
-                      isActive
-                        ? "w-full px-2 py-3 bg-[#292522] rounded-[8px] border-l-4 border-[#FD640F] text-white"
-                        : "w-full px-2 py-3 border-l-4 border-transparent text-neutral-400 hover:text-white hover:bg-white/5 rounded-[8px]",
-                    )}
-                  >
-                    <div className="flex items-center gap-3">
-                      <div className="flex size-5 items-center justify-center shrink-0">
-                        <Icon
-                          className={cn(
-                            "size-5 transition-colors",
-                            isActive ? "text-white" : "text-neutral-400 group-hover:text-white",
-                          )}
-                        />
-                      </div>
-                      <span className="truncate">
-                        {isBangla && item.nameBn ? item.nameBn : item.name}
-                      </span>
-                    </div>
-
-                    {item.badge && (
-                      <span className="rounded-full bg-[#FD640F] px-2 py-0.5 text-[10px] font-bold text-white">
-                        {item.badge}
-                      </span>
-                    )}
-                  </Link>
-                );
-              })}
-            </nav>
-          </div>
+          <span className="px-2 font-plus-jakarta-sans text-[11px] font-bold tracking-[1.5px] uppercase text-neutral-400">
+            {isBangla ? roleConfig.sectionTitleBn : roleConfig.sectionTitle}
+          </span>
         </div>
 
-        {/* Bottom Section: Profile Card & Logout Button */}
-        <div className="flex flex-col gap-3 border-t border-neutral-800/80 pt-4">
+        {/* 2. Middle: Scrollable Menu Navigation Items */}
+        <div className="flex-1 overflow-y-auto px-4 py-1 min-h-0">
+          <nav className="flex flex-col gap-1 pb-2" aria-label="Dashboard navigation">
+            {roleConfig.items.map((item) => {
+              const Icon = item.icon;
+
+              // Only the exactly active path gets the active effect
+              const isActive = pathname === item.href;
+
+              return (
+                <Link
+                  key={item.id}
+                  href={item.href}
+                  onClick={() => {
+                    if (onClose) onClose();
+                  }}
+                  className={cn(
+                    "group flex w-full items-center justify-between transition-all duration-150 font-plus-jakarta-sans text-base font-normal leading-6",
+                    isActive
+                      ? "w-full px-2 py-3 bg-[#292522] rounded-[8px] border-l-4 border-[#FD640F] text-white"
+                      : "w-full px-2 py-3 border-l-4 border-transparent text-neutral-400 hover:text-white hover:bg-white/5 rounded-[8px]",
+                  )}
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="flex size-5 items-center justify-center shrink-0">
+                      <Icon
+                        className={cn(
+                          "size-5 transition-colors",
+                          isActive ? "text-white" : "text-neutral-400 group-hover:text-white",
+                        )}
+                      />
+                    </div>
+                    <span className="truncate">
+                      {isBangla && item.nameBn ? item.nameBn : item.name}
+                    </span>
+                  </div>
+
+                  {item.badge && (
+                    <span className="rounded-full bg-[#FD640F] px-2 py-0.5 text-[10px] font-bold text-white">
+                      {item.badge}
+                    </span>
+                  )}
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
+
+        {/* 3. Bottom: User Profile Card & Logout Button (ALWAYS PINNED TO BOTTOM) */}
+        <div className="shrink-0 mt-auto border-t border-neutral-800/90 p-4 pt-3 flex flex-col gap-2.5 bg-[#1A1A1A]">
           {/* User Profile Tile */}
-          <div className="flex items-center gap-3 rounded-[12px] bg-neutral-900/60 p-2.5 border border-neutral-800">
+          <div className="flex items-center gap-3 rounded-[12px] bg-neutral-900/80 p-2.5 border border-neutral-800">
             {/* Avatar Pill */}
             <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-action/20 text-brand-action font-bold text-xs border border-brand-action/30">
               {activeUser.name
