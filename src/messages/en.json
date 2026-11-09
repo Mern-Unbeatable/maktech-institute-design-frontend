@@ -812,5 +812,22 @@
     "metaTitle": "About Us — MakTech Institute",
     "metaDescription": "Empowering minds through learning and turning skills into opportunities. Meet the team, pedagogical model, and vision behind MakTech Institute.",
     "breadcrumb": "About Us"
+  },
+  "notFoundPage": {
+    "badge": "404 • PAGE NOT FOUND",
+    "title": "Oops! We Couldn't Find That Page",
+    "description": "The page or course you are looking for may have been moved, renamed, or is temporarily unavailable. Let's get you back on track to your learning journey.",
+    "backHome": "Back to Home",
+    "exploreCourses": "Explore All Courses",
+    "visitStore": "Browse Store",
+    "popularTracksTitle": "Or explore popular learning tracks:",
+    "categories": {
+      "webDev": "Web Development",
+      "digitalMarketing": "Digital Marketing",
+      "aiDataScience": "AI & Data Science",
+      "graphicDesign": "Graphic Design"
+    },
+    "helpPrompt": "Need assistance finding something specific?",
+    "contactSupport": "Contact Support"
   }
 }

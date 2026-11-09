@@ -8,6 +8,8 @@ export * from "./Image";
 export * from "./LanguageSwitcher";
 export * from "./Link";
 export * from "./LocationMapSection";
+export * from "./NotFoundAnimation";
+export * from "./NotFoundView";
 export * from "./Pagination";
 export * from "./ProductCard";
 export * from "./ScrollToTopButton";
