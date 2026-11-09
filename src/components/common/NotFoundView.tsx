@@ -42,7 +42,7 @@ export function NotFoundView({ className }: NotFoundViewProps) {
     <Section
       as="main"
       className={cn(
-        "min-h-[calc(100vh-140px)] bg-[#FAF8F5] py-12 sm:py-16 lg:py-20 flex flex-col justify-center",
+        "min-h-screen flex-1 bg-[#FAF8F5] py-12 sm:py-16 lg:py-20 flex flex-col justify-center items-center",
         className,
       )}
     >

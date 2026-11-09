@@ -39,7 +39,7 @@ Before creating any component, agents must consult this catalog to match existin
   ```tsx
   <Footer />
   ```
-- Used in: `src/app/[locale]/layout.tsx`
+- Used in: `src/app/[locale]/(marketing)/layout.tsx`
 
 ### Header
 
@@ -57,7 +57,7 @@ Before creating any component, agents must consult this catalog to match existin
   ```tsx
   <Header logoSrc="/logo.png" />
   ```
-- Used in: `src/app/[locale]/layout.tsx`
+- Used in: `src/app/[locale]/(marketing)/layout.tsx`
 
 ### Navbar
 
@@ -1388,7 +1388,7 @@ Before creating any component, agents must consult this catalog to match existin
   | `threshold` | `number` | `300`       | Pixel scroll offset before button becomes visible |
   | `className` | `string` | `undefined` | Custom outer styling overrides               |
 - Slots / composition: Floating circular trigger, ArrowUp icon.
-- Used in: `src/app/[locale]/layout.tsx`
+- Used in: `src/app/[locale]/(marketing)/layout.tsx`
 
 ### TermsView
 
