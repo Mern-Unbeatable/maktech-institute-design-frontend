@@ -1777,6 +1777,49 @@ Before creating any component, agents must consult this catalog to match existin
 - Slots / composition: Section, Container, NotFoundAnimation, Link, Lucide icons (Home, BookOpen, ShoppingBag, MessageCircleQuestion).
 - Used in: `src/app/[locale]/not-found.tsx`, `src/app/not-found.tsx`
 
+### LoginForm
+
+- Path: `src/features/auth/components/LoginForm.tsx`
+- Type: feature (auth)
+- Purpose: Interactive authentication form handling email/password credentials, show/hide password toggle, validation, error messaging, and submission loading state.
+- LAYOUT SIGNATURE: Vertical form layout on `#FAF8F5` inputs (`h-11 sm:h-12 rounded-[10px]` with `#FE6510` focus ring): Email input with Mail icon, Password input with Lock icon and Eye/EyeOff toggle, Remember me checkbox, Forgot password link, and full-width orange submit button (`bg-brand-action rounded-[10px] shadow-hero-cta`).
+- Props / variants:
+  | Prop                  | Type                                              | Default     | Description                                           |
+  | :-------------------- | :------------------------------------------------ | :---------- | :---------------------------------------------------- |
+  | `className`           | `string`                                          | `undefined` | Custom outer styling overrides                        |
+  | `externalCredentials` | `{ email: string; password: string } \| null`     | `undefined` | Optional credentials pre-filled from demo role clicks |
+  | `onSuccess`           | `(redirectTo: string) => void`                    | `undefined` | Optional custom post-login redirect handler           |
+- Slots / composition: Mail, Lock, Eye, EyeOff, Loader2, ArrowRight Lucide icons, Next-Intl translations.
+- Used in: `src/features/auth/components/LoginView.tsx`
+
+### DemoRoleSelector
+
+- Path: `src/features/auth/components/DemoRoleSelector.tsx`
+- Type: feature (auth)
+- Purpose: Quick 1-click demo role selector enabling testers and prospective users to authenticate instantly into Student, Instructor, Affiliate, or Admin dashboards.
+- LAYOUT SIGNATURE: Centered section on `bg-[#FAF8F5]` (`gap-3.5 sm:gap-4`): Pill badge (`QUICK 1-CLICK DEMO ACCESS`) with Sparkles icon; 2x2 responsive card grid featuring 4 roles (Student with `GraduationCap`, Instructor with `UserCheck`, Affiliate with `TrendingUp`, Admin with `ShieldCheck`), each with role badge, email handle, 1-click login button, and autofill helper button.
+- Props / variants:
+  | Prop                  | Type                                                 | Default     | Description                                            |
+  | :-------------------- | :--------------------------------------------------- | :---------- | :----------------------------------------------------- |
+  | `className`           | `string`                                             | `undefined` | Custom outer styling overrides                         |
+  | `onSelectCredentials` | `(credentials: { email: string; password: string })` | `undefined` | Callback to populate input fields in the adjacent form |
+- Slots / composition: Lucide role icons (GraduationCap, UserCheck, TrendingUp, ShieldCheck, Sparkles, Loader2), Next.js router.
+- Used in: `src/features/auth/components/LoginView.tsx`
+
+### LoginView
+
+- Path: `src/features/auth/components/LoginView.tsx`
+- Type: feature (auth)
+- Purpose: Master portal login page view encapsulated within Section and Container with brand palette, LoginForm, and DemoRoleSelector.
+- LAYOUT SIGNATURE: Centered page layout on warm surface `#FAF8F5`: Top pill badge (`PORTAL AUTHENTICATION`), bold Manrope H1 heading + Plus Jakarta Sans explanation, centered white card (`rounded-[20px] sm:rounded-[24px] border border-neutral-200/80 shadow-[0px_4px_30px_rgba(0,0,0,0.03)] p-5 sm:p-9 max-w-xl mx-auto`) hosting `LoginForm`, subtle divider, `DemoRoleSelector`, and bottom card footer with Sign Up Free CTA and Help Desk support link.
+- Props / variants:
+  | Prop        | Type     | Default     | Description                    |
+  | :---------- | :------- | :---------- | :----------------------------- |
+  | `className` | `string` | `undefined` | Custom outer styling overrides |
+- Slots / composition: Section, Container, AuthProvider, LoginForm, DemoRoleSelector, Link, UserPlus, MessageCircleQuestion icons.
+- Used in: `src/app/[locale]/(marketing)/login/page.tsx`
+
+
 
 
 

@@ -5,6 +5,9 @@ import { AboutService } from "@/features/about/services/AboutService";
 import { AffiliateApiRepository } from "@/features/affiliate/repositories/AffiliateApiRepository";
 import { AffiliateMockRepository } from "@/features/affiliate/repositories/AffiliateMockRepository";
 import { AffiliateService } from "@/features/affiliate/services/AffiliateService";
+import { AuthApiRepository } from "@/features/auth/repositories/AuthApiRepository";
+import { AuthMockRepository } from "@/features/auth/repositories/AuthMockRepository";
+import { AuthService } from "@/features/auth/services/AuthService";
 import { CartApiRepository } from "@/features/cart/repositories/CartApiRepository";
 import { CartMockRepository } from "@/features/cart/repositories/CartMockRepository";
 import { CartService } from "@/features/cart/services/CartService";
@@ -189,9 +192,23 @@ export class Container {
       return new AboutService(repository);
     });
   }
+
+  public getAuthService(): AuthService {
+    return this.resolve("AuthService", () => {
+      const isMock = this.shouldMockFeature(env.USE_MOCK_DATA);
+      const repository = isMock
+        ? new AuthMockRepository()
+        : new AuthApiRepository(this.apiClient);
+      return new AuthService(repository);
+    });
+  }
 }
 
 export const container = Container.getInstance();
+
+export function getAuthService(): AuthService {
+  return container.getAuthService();
+}
 
 export function getProductService(): ProductService {
   return container.getProductService();

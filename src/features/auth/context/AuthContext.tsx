@@ -1,0 +1,114 @@
+"use client";
+
+import {
+  createContext,
+  type ReactNode,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
+
+import { AuthMockRepository } from "../repositories/AuthMockRepository";
+import { AuthService } from "../services/AuthService";
+import type { AuthUserDto, LoginCredentialsDto, LoginResponseDto, UserRole } from "../types";
+
+interface AuthContextValue {
+  user: AuthUserDto | null;
+  isLoading: boolean;
+  activeAction: UserRole | "credentials" | null;
+  isAuthenticated: boolean;
+  login: (credentials: LoginCredentialsDto) => Promise<LoginResponseDto>;
+  loginAsDemo: (role: UserRole) => Promise<LoginResponseDto>;
+  logout: () => Promise<void>;
+}
+
+const AuthContext = createContext<AuthContextValue | undefined>(undefined);
+
+// Local fallback auth service for client context
+const clientAuthService = new AuthService(new AuthMockRepository());
+
+export function AuthProvider({ children }: { children: ReactNode }) {
+  const [user, setUser] = useState<AuthUserDto | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [activeAction, setActiveAction] = useState<UserRole | "credentials" | null>(null);
+
+  useEffect(() => {
+    let mounted = true;
+    clientAuthService
+      .getCurrentUser()
+      .then((existingUser) => {
+        if (mounted) {
+          setUser(existingUser);
+          setIsLoading(false);
+        }
+      })
+      .catch(() => {
+        if (mounted) setIsLoading(false);
+      });
+
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
+  const login = useCallback(async (credentials: LoginCredentialsDto): Promise<LoginResponseDto> => {
+    setActiveAction("credentials");
+    try {
+      const response = await clientAuthService.login(credentials);
+      if (response.success && response.user) {
+        setUser(response.user);
+      }
+      return response;
+    } finally {
+      setActiveAction(null);
+    }
+  }, []);
+
+  const loginAsDemo = useCallback(async (role: UserRole): Promise<LoginResponseDto> => {
+    setActiveAction(role);
+    try {
+      const response = await clientAuthService.loginAsDemo(role);
+      if (response.success && response.user) {
+        setUser(response.user);
+      }
+      return response;
+    } finally {
+      setActiveAction(null);
+    }
+  }, []);
+
+  const logout = useCallback(async (): Promise<void> => {
+    setIsLoading(true);
+    try {
+      await clientAuthService.logout();
+      setUser(null);
+    } finally {
+      setIsLoading(false);
+    }
+  }, []);
+
+  const value = useMemo<AuthContextValue>(
+    () => ({
+      user,
+      isLoading,
+      activeAction,
+      isAuthenticated: Boolean(user),
+      login,
+      loginAsDemo,
+      logout,
+    }),
+    [user, isLoading, activeAction, login, loginAsDemo, logout],
+  );
+
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+}
+
+export function useAuth(): AuthContextValue {
+  const context = useContext(AuthContext);
+  if (!context) {
+    throw new Error("useAuth must be used within an AuthProvider");
+  }
+  return context;
+}

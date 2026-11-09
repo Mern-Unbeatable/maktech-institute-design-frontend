@@ -829,5 +829,64 @@
     },
     "helpPrompt": "Need assistance finding something specific?",
     "contactSupport": "Contact Support"
+  },
+  "loginPage": {
+    "badge": "PORTAL AUTHENTICATION",
+    "title": "Sign In to MakTech Institute",
+    "description": "Access your student LMS, faculty portal, affiliate center, or management dashboard.",
+    "divider": "Or 1-click test with demo access",
+    "form": {
+      "emailLabel": "EMAIL ADDRESS",
+      "emailPlaceholder": "name@maktech.edu.bd",
+      "passwordLabel": "PASSWORD",
+      "passwordPlaceholder": "••••••••",
+      "forgotPassword": "Forgot password?",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "rememberMe": "Remember this device for 30 days",
+      "submitButton": "Sign In to Portal",
+      "signingIn": "Signing in...",
+      "errors": {
+        "emailRequired": "Please enter your email address.",
+        "passwordRequired": "Please enter your password.",
+        "invalidCredentials": "Invalid email or password. Please try again or use a demo role.",
+        "generalFailure": "Unable to authenticate at this time. Please try again."
+      }
+    },
+    "demo": {
+      "badge": "QUICK 1-CLICK DEMO ACCESS",
+      "subtext": "Click any role to test dashboard navigation",
+      "loggingIn": "Authenticating...",
+      "fill": "Fill Form",
+      "autofillTooltip": "Populate credentials into the form above",
+      "roles": {
+        "student": {
+          "title": "Student",
+          "badge": "Learner",
+          "action": "Demo Student →"
+        },
+        "instructor": {
+          "title": "Instructor",
+          "badge": "Faculty",
+          "action": "Demo Instructor →"
+        },
+        "affiliate": {
+          "title": "Affiliate",
+          "badge": "Partner",
+          "action": "Demo Affiliate →"
+        },
+        "admin": {
+          "title": "Admin",
+          "badge": "HQ Authority",
+          "action": "Demo Admin →"
+        }
+      }
+    },
+    "footer": {
+      "noAccount": "Don't have a MakTech account yet?",
+      "signUpCta": "Sign Up Free",
+      "needHelp": "Need help with your login?",
+      "supportLink": "Visit Help Desk"
+    }
   }
 }
