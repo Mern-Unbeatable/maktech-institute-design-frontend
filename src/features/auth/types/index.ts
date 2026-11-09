@@ -34,3 +34,4 @@ export interface DemoAccountDto {
   roleBadge: string;
   description: string;
 }
+

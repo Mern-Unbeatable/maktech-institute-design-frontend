@@ -49,3 +49,4 @@ export const DEMO_ROLE_LIST: DemoAccountDto[] = [
   DEMO_ACCOUNTS.affiliate,
   DEMO_ACCOUNTS.admin,
 ];
+

@@ -6,3 +6,4 @@ export interface IAuthRepository {
   getCurrentUser(): Promise<AuthUserDto | null>;
   logout(): Promise<void>;
 }
+

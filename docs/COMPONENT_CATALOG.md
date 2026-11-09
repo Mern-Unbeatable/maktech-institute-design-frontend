@@ -1819,6 +1819,38 @@ Before creating any component, agents must consult this catalog to match existin
 - Slots / composition: Section, Container, AuthProvider, LoginForm, DemoRoleSelector, Link, UserPlus, MessageCircleQuestion icons.
 - Used in: `src/app/[locale]/(marketing)/login/page.tsx`
 
+### DashboardSidebar
+
+- Path: `src/components/dashboard/DashboardSidebar.tsx`
+- Type: layout
+- Purpose: Primary application dashboard sidebar with dark background (#1A1A1A), active item styling with #292522 fill and 4px #FD640F left border, role-driven navigation config object, bottom user badge, and mobile drawer support.
+- LAYOUT SIGNATURE: Fixed/sticky dark sidebar on `#1A1A1A` (`w-72 lg:w-68 xl:w-72 p-4 flex flex-col justify-between`): Top brand logo, uppercase section title (e.g. `STUDENT NAVIGATION`), active item matching exact Figma spec (`bg-[#292522] border-l-4 border-[#FD640F] rounded-[8px] px-2 py-3 text-white font-plus-jakarta-sans text-base leading-6`), inactive items (`text-neutral-400 hover:text-white hover:bg-white/5`), and bottom user profile tile with avatar initials, role badge, and Log Out button.
+- Props / variants:
+  | Prop          | Type       | Default     | Description                                |
+  | :------------ | :--------- | :---------- | :----------------------------------------- |
+  | `currentRole` | `UserRole` | required    | Active dashboard role (student, instructor, affiliate, admin) |
+  | `isOpen`      | `boolean`  | `false`     | Mobile drawer open state                   |
+  | `onClose`     | `() => void` | `undefined` | Mobile drawer close handler                |
+  | `className`   | `string`   | `undefined` | Custom outer styling overrides             |
+- Slots / composition: BrandLogo, Lucide icons (Layers, FolderGit2, TrendingUp, Award, Users, MessageSquare, Sparkles, BookMarked, Bell, LogOut, X).
+- Used in: `src/components/dashboard/DashboardLayout.tsx`
+
+### DashboardLayout
+
+- Path: `src/components/dashboard/DashboardLayout.tsx`
+- Type: layout
+- Purpose: Universal master dashboard layout used across all 4 roles with dark left sidebar (#1A1A1A), light off-white right outlet (#F7F7F5), mobile top bar, and role auto-detection.
+- LAYOUT SIGNATURE: 2-column dashboard layout: Left fixed/sticky sidebar on `#1A1A1A` and Right outlet on `#F7F7F5` (`flex-1 min-h-screen overflow-y-auto`); includes responsive mobile header with hamburger drawer toggle on `< lg`.
+- Props / variants:
+  | Prop        | Type        | Default     | Description                                           |
+  | :---------- | :---------- | :---------- | :---------------------------------------------------- |
+  | `children`  | `ReactNode` | required    | Child dashboard page content                          |
+  | `role`      | `UserRole`  | `undefined` | Optional explicit role override (auto-detected by URL) |
+  | `className` | `string`    | `undefined` | Custom outer styling overrides                        |
+- Slots / composition: DashboardSidebar, BrandLogo, Menu icon, AuthProvider.
+- Used in: `src/app/[locale]/(dashboard)/layout.tsx`
+
+
 
 
 

@@ -20,3 +20,4 @@ export class AuthService {
     return this.repository.logout();
   }
 }
+
