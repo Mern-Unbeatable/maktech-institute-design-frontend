@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import type { CourseCategoryDto, CoursesMegaMenuData } from "@/features/courses/types";
 import { Link } from "@/i18n/navigation";
@@ -71,7 +71,7 @@ function CategoryIcon({
  * Features:
  * 1. Full-width #FAF8F5 surface background.
  * 2. 2-column layout (Categories on left, Courses on right).
- * 3. Category selection triggers on hover and click (active state persists as cursor moves to Courses column).
+ * 3. Category selection triggers on 1.5s deliberate hover or instantly on click (active state persists as cursor moves to Courses column).
  * 4. Fixed symmetrical height: switching categories or varying course counts never shifts dropdown height.
  * 5. All action buttons turn orange on hover.
  */
@@ -80,8 +80,53 @@ export function CoursesMegaMenu({ data, className, onItemClick }: CoursesMegaMen
   const [activeCategory, setActiveCategory] = useState<string>(
     data.categories[0]?.id ?? "digital-marketing",
   );
+  const hoverTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   const activeCourses = data.coursesByCategory[activeCategory] ?? [];
+
+  const handleCategoryMouseEnter = (categoryId: string) => {
+    // Clear any existing timer
+    if (hoverTimeoutRef.current) {
+      clearTimeout(hoverTimeoutRef.current);
+      hoverTimeoutRef.current = null;
+    }
+
+    if (categoryId === activeCategory) {
+      return;
+    }
+
+    // Require at least 1.5s hover before switching active category
+    hoverTimeoutRef.current = setTimeout(() => {
+      setActiveCategory(categoryId);
+      hoverTimeoutRef.current = null;
+    }, 1500);
+  };
+
+  const handleCategoryMouseLeave = () => {
+    // Cancel timer if cursor leaves before 1.5s
+    if (hoverTimeoutRef.current) {
+      clearTimeout(hoverTimeoutRef.current);
+      hoverTimeoutRef.current = null;
+    }
+  };
+
+  const handleCategoryClick = (categoryId: string) => {
+    // Immediate switch on click and cancel any pending hover timer
+    if (hoverTimeoutRef.current) {
+      clearTimeout(hoverTimeoutRef.current);
+      hoverTimeoutRef.current = null;
+    }
+    setActiveCategory(categoryId);
+  };
+
+  // Clean up timer on unmount
+  useEffect(() => {
+    return () => {
+      if (hoverTimeoutRef.current) {
+        clearTimeout(hoverTimeoutRef.current);
+      }
+    };
+  }, []);
 
   // Helper to translate category name dynamically or fallback gracefully
   const getCategoryName = (cat: CourseCategoryDto) => {
@@ -112,9 +157,10 @@ export function CoursesMegaMenu({ data, className, onItemClick }: CoursesMegaMen
                 <button
                   type="button"
                   key={cat.id}
-                  onClick={() => setActiveCategory(cat.id)}
-                  onMouseEnter={() => setActiveCategory(cat.id)}
-                  onFocus={() => setActiveCategory(cat.id)}
+                  onClick={() => handleCategoryClick(cat.id)}
+                  onMouseEnter={() => handleCategoryMouseEnter(cat.id)}
+                  onMouseLeave={handleCategoryMouseLeave}
+                  onFocus={() => handleCategoryClick(cat.id)}
                   aria-pressed={isActive}
                   className={cn(
                     "group focus-visible:ring-brand-action flex w-full cursor-pointer items-center justify-between gap-2 rounded-[10px] p-2 text-left transition-all duration-200 focus-visible:ring-2 focus-visible:outline-none lg:p-2.5",
