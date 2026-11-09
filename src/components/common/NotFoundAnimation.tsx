@@ -1,6 +1,6 @@
 "use client";
 
-import { Compass, Sparkles, Terminal } from "lucide-react";
+import { Compass } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { cn } from "@/lib/utils/cn";
@@ -103,24 +103,7 @@ export function NotFoundAnimation({ className }: NotFoundAnimationProps) {
           4
         </span>
       </div>
-
-      {/* 4. Floating Tech Badge: Left (Error Code) */}
-      <div
-        className="absolute top-2 left-2 hidden items-center gap-1.5 rounded-full border border-neutral-200/90 bg-white/95 px-3 py-1 text-xs font-semibold text-neutral-800 shadow-xs backdrop-blur-md transition-all duration-300 hover:border-brand-action/40 sm:flex sm:top-4 sm:left-0 animate-bounce"
-        style={{ animationDuration: "5s" }}
-      >
-        <Terminal className="size-3.5 text-brand-action" aria-hidden="true" />
-        <span>HTTP: 404_NOT_FOUND</span>
-      </div>
-
-      {/* 5. Floating Tech Badge: Right (Signal Lost) */}
-      <div
-        className="absolute top-8 right-2 hidden items-center gap-1.5 rounded-full border border-brand-action/30 bg-[#FD640F]/10 px-3 py-1 text-xs font-semibold text-brand-action shadow-xs backdrop-blur-md transition-all duration-300 hover:bg-[#FD640F]/15 sm:flex sm:top-6 sm:right-0 animate-pulse"
-        style={{ animationDuration: "3.5s" }}
-      >
-        <Sparkles className="size-3.5 text-brand-action" aria-hidden="true" />
-        <span>Skill Path Lost</span>
-      </div>
     </div>
   );
 }
+

@@ -1757,7 +1757,7 @@ Before creating any component, agents must consult this catalog to match existin
 - Path: `src/components/common/NotFoundAnimation.tsx`
 - Type: common
 - Purpose: Branded interactive animated Lottie canvas and 3D typography centerpiece for 404 error pages.
-- LAYOUT SIGNATURE: Centered animated stage with warm brand glow (`#FD640F`/`#FBD8BE` radial blur), client-side Lottie web player rendering `/animations/404-lottie.json` (pulsing radar waves, orbiting electron dots, dashed rotating ring, twinkling sparks), bold `4 [Compass Radar] 4` typography in Manrope font (#1A1C1A to brand action gradient), and floating glassmorphism status badges (`HTTP: 404_NOT_FOUND` and `Skill Path Lost`).
+- LAYOUT SIGNATURE: Centered animated stage with warm brand glow (`#FD640F`/`#FBD8BE` radial blur), client-side Lottie web player rendering `/animations/404-lottie.json` (pulsing radar waves, orbiting electron dots, dashed rotating ring, twinkling sparks), and bold `4 [Compass Radar] 4` typography in Manrope font (#1A1C1A to brand action gradient).
 - Props / variants:
   | Prop        | Type     | Default     | Description                    |
   | :---------- | :------- | :---------- | :----------------------------- |
@@ -1768,14 +1768,15 @@ Before creating any component, agents must consult this catalog to match existin
 
 - Path: `src/components/common/NotFoundView.tsx`
 - Type: common
-- Purpose: Master 404 Not Found layout view wrapped in Section and Container with brand palette, action CTAs, and quick learning track navigation.
-- LAYOUT SIGNATURE: Centered page layout on warm surface `#FAF8F5`: Top pill badge (`404 • PAGE NOT FOUND`), `NotFoundAnimation` centerpiece, bold Manrope H1 heading + Plus Jakarta Sans explanation, 3 responsive action CTAs (Back to Home in brand action orange, Explore Courses in sleek dark, and Browse Store in white border), 4-column quick track card grid (Web Development, Digital Marketing, AI & Data Science, Graphic Design), and support assistance footer link.
+- Purpose: Master 404 Not Found layout view wrapped in Section and Container with brand palette and SPA action CTAs.
+- LAYOUT SIGNATURE: Centered clean page layout on warm surface `#FAF8F5`: Top pill badge (`404 • PAGE NOT FOUND`), `NotFoundAnimation` centerpiece, bold Manrope H1 heading + Plus Jakarta Sans explanation, 3 responsive action CTAs with client-side SPA transitions (Back to Home in brand action orange, Explore Courses in sleek dark, and Browse Store in white border), and support assistance footer link.
 - Props / variants:
   | Prop        | Type     | Default     | Description                    |
   | :---------- | :------- | :---------- | :----------------------------- |
   | `className` | `string` | `undefined` | Custom outer styling overrides |
-- Slots / composition: Section, Container, NotFoundAnimation, Link, Lucide icons (Home, BookOpen, ShoppingBag, Code, Briefcase, Cpu, Palette, MessageCircleQuestion).
+- Slots / composition: Section, Container, NotFoundAnimation, Link, Lucide icons (Home, BookOpen, ShoppingBag, MessageCircleQuestion).
 - Used in: `src/app/[locale]/not-found.tsx`, `src/app/not-found.tsx`
+
 
 
 
