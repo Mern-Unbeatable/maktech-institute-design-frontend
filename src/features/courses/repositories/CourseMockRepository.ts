@@ -1,5 +1,4 @@
 import {
-  FLAGSHIP_COURSE_DETAILS,
   getMockCourseDetails,
   MOCK_COURSE_CATEGORIES,
   MOCK_COURSES_BY_CATEGORY,
@@ -35,7 +34,7 @@ export class CourseMockRepository implements ICourseRepository {
   }
 
   public async getCourseBySlug(slug: string, _locale: string): Promise<CourseDetailsDto | null> {
-    return getMockCourseDetails(slug) ?? FLAGSHIP_COURSE_DETAILS;
+    return getMockCourseDetails(slug);
   }
 
   public async getCatalogCourses(

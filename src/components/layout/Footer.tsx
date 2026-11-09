@@ -52,18 +52,18 @@ function FacebookIcon({ className }: { className?: string }) {
  * Course links definition for clean desktop / mobile rendering.
  */
 const COURSES_COL_1 = [
-  { href: "/courses/web-development", labelKey: "courses.webDev" },
-  { href: "/courses/mobile-app-development", labelKey: "courses.mobileApp" },
-  { href: "/courses/digital-marketing", labelKey: "courses.digitalMarketing" },
-  { href: "/courses/ai-data-science", labelKey: "courses.aiDataScience" },
-  { href: "/courses/graphic-design", labelKey: "courses.graphicDesign" },
+  { href: "/courses?category=web-development", labelKey: "courses.webDev" },
+  { href: "/courses?category=mobile-app-development", labelKey: "courses.mobileApp" },
+  { href: "/courses?category=digital-marketing", labelKey: "courses.digitalMarketing" },
+  { href: "/courses?category=ai-data-science", labelKey: "courses.aiDataScience" },
+  { href: "/courses?category=graphic-design", labelKey: "courses.graphicDesign" },
 ] as const;
 
 const COURSES_COL_2 = [
-  { href: "/courses/video-editing", labelKey: "courses.videoEditing" },
-  { href: "/courses/cyber-security", labelKey: "courses.cyberSecurity" },
-  { href: "/courses/networking-it-support", labelKey: "courses.networking" },
-  { href: "/courses/industrial-automation", labelKey: "courses.industrialAutomation" },
+  { href: "/courses?category=video-editing", labelKey: "courses.videoEditing" },
+  { href: "/courses?category=cyber-security", labelKey: "courses.cyberSecurity" },
+  { href: "/courses?category=networking-it-support", labelKey: "courses.networking" },
+  { href: "/courses?category=industrial-automation", labelKey: "courses.industrialAutomation" },
 ] as const;
 
 const ALL_COURSES = [...COURSES_COL_1, ...COURSES_COL_2] as const;

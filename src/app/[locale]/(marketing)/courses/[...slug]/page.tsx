@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { Container, Section } from "@/components/common";
@@ -13,7 +13,6 @@ import {
   CourseReviewsSection,
   CourseStickyCard,
   CourseToolsSection,
-  FLAGSHIP_COURSE_DETAILS,
 } from "@/features/courses";
 import { container } from "@/lib/container";
 import { buildMetadata } from "@/lib/seo";
@@ -22,13 +21,55 @@ interface CourseDetailsPageProps {
   params: Promise<{ locale: string; slug: string[] }>;
 }
 
+const KNOWN_CATEGORIES = new Set([
+  "web-development",
+  "mobile-app-development",
+  "digital-marketing",
+  "ai-data-science",
+  "ai-automation",
+  "graphic-design",
+  "video-editing",
+  "cyber-security",
+  "networking-it-support",
+  "industrial-automation",
+]);
+
+function getCategoryOrTypeRedirect(slug: string[], locale: string): string | null {
+  if (slug.length !== 1) return null;
+  const target = slug[0]?.toLowerCase() ?? "";
+
+  if (KNOWN_CATEGORIES.has(target)) {
+    return `/${locale}/courses?category=${target}`;
+  }
+  if (target === "recorded-courses" || target === "recorded") {
+    return `/${locale}/courses?type=recorded`;
+  }
+  if (target === "free-courses" || target === "free") {
+    return `/${locale}/courses?type=free`;
+  }
+  if (target === "online" || target === "offline") {
+    return `/${locale}/courses?type=${target}`;
+  }
+
+  return null;
+}
+
 export async function generateMetadata({
   params,
 }: CourseDetailsPageProps): Promise<Metadata> {
   const { locale, slug } = await params;
+  const redirectTarget = getCategoryOrTypeRedirect(slug, locale);
+  if (redirectTarget) {
+    return {};
+  }
+
   const courseService = container.getCourseService();
   const slugPath = slug.join("/");
-  const course = (await courseService.getCourseBySlug(slugPath, locale)) ?? FLAGSHIP_COURSE_DETAILS;
+  const course = await courseService.getCourseBySlug(slugPath, locale);
+
+  if (!course) {
+    return {};
+  }
 
   return buildMetadata({
     title: course.title,
@@ -53,9 +94,14 @@ export default async function CourseDetailsPage({ params }: CourseDetailsPagePro
   const { locale, slug } = await params;
   setRequestLocale(locale);
 
+  const redirectTarget = getCategoryOrTypeRedirect(slug, locale);
+  if (redirectTarget) {
+    redirect(redirectTarget);
+  }
+
   const courseService = container.getCourseService();
   const slugPath = slug.join("/");
-  const course = (await courseService.getCourseBySlug(slugPath, locale)) ?? FLAGSHIP_COURSE_DETAILS;
+  const course = await courseService.getCourseBySlug(slugPath, locale);
 
   if (!course) {
     notFound();

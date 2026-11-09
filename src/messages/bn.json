@@ -137,7 +137,9 @@
       "ai-data-science": "এআই ও ডেটা সায়েন্স",
       "ai-automation": "এআই ও অটোমেশন",
       "graphic-design": "গ্রাফিক্স ডিজাইন",
-      "cyber-security": "সাইবার সিকিউরিটি"
+      "cyber-security": "সাইবার সিকিউরিটি",
+      "video-editing": "ভিডিও এডিটিং",
+      "industrial-automation": "ইন্ডাস্ট্রিয়াল অটোমেশন"
     },
     "noCoursesFound": "আপনার ফিল্টারের সাথে মিলে এমন কোনো কোর্স পাওয়া যায়নি।",
     "resetFilters": "ফিল্টার রিসেট করুন",
@@ -206,7 +208,9 @@
       "aiDataScience": "এআই ও ডাটা সায়েন্স",
       "aiAutomation": "এআই ও অটোমেশন",
       "graphicDesign": "গ্রাফিক ডিজাইন",
+      "videoEditing": "ভিডিও এডিটিং",
       "cyberSecurity": "সাইবার সিকিউরিটি",
+      "industrialAutomation": "ইন্ডাস্ট্রিয়াল অটোমেশন",
       "recordedCourses": "রেকর্ডেড কোর্স",
       "freeCourses": "ফ্রি কোর্স"
     }

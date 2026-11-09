@@ -7,7 +7,7 @@ export const MOCK_COURSE_CATEGORIES: CourseCategoryDto[] = [
     fallbackName: "Digital Marketing",
     icon: "briefcase",
     courseCount: 3,
-    href: "/courses/digital-marketing",
+    href: "/courses?category=digital-marketing",
   },
   {
     id: "web-development",
@@ -15,7 +15,7 @@ export const MOCK_COURSE_CATEGORIES: CourseCategoryDto[] = [
     fallbackName: "Web Development",
     icon: "code",
     courseCount: 6,
-    href: "/courses/web-development",
+    href: "/courses?category=web-development",
   },
   {
     id: "mobile-app-development",
@@ -23,7 +23,7 @@ export const MOCK_COURSE_CATEGORIES: CourseCategoryDto[] = [
     fallbackName: "Mobile App Development",
     icon: "smartphone",
     courseCount: 3,
-    href: "/courses/mobile-app-development",
+    href: "/courses?category=mobile-app-development",
   },
   {
     id: "networking-it-support",
@@ -31,7 +31,7 @@ export const MOCK_COURSE_CATEGORIES: CourseCategoryDto[] = [
     fallbackName: "Networking & IT Support",
     icon: "network",
     courseCount: 3,
-    href: "/courses/networking-it-support",
+    href: "/courses?category=networking-it-support",
   },
   {
     id: "ai-data-science",
@@ -39,7 +39,7 @@ export const MOCK_COURSE_CATEGORIES: CourseCategoryDto[] = [
     fallbackName: "AI & Data Science",
     icon: "cpu",
     courseCount: 3,
-    href: "/courses/ai-data-science",
+    href: "/courses?category=ai-data-science",
   },
   {
     id: "ai-automation",
@@ -47,7 +47,7 @@ export const MOCK_COURSE_CATEGORIES: CourseCategoryDto[] = [
     fallbackName: "AI & Automation",
     icon: "bot",
     courseCount: 3,
-    href: "/courses/ai-automation",
+    href: "/courses?category=ai-automation",
   },
   {
     id: "graphic-design",
@@ -55,7 +55,15 @@ export const MOCK_COURSE_CATEGORIES: CourseCategoryDto[] = [
     fallbackName: "Graphic Design",
     icon: "palette",
     courseCount: 3,
-    href: "/courses/graphic-design",
+    href: "/courses?category=graphic-design",
+  },
+  {
+    id: "video-editing",
+    nameKey: "categories.videoEditing",
+    fallbackName: "Video Editing",
+    icon: "video",
+    courseCount: 3,
+    href: "/courses?category=video-editing",
   },
   {
     id: "cyber-security",
@@ -63,7 +71,15 @@ export const MOCK_COURSE_CATEGORIES: CourseCategoryDto[] = [
     fallbackName: "Cyber Security",
     icon: "shield",
     courseCount: 3,
-    href: "/courses/cyber-security",
+    href: "/courses?category=cyber-security",
+  },
+  {
+    id: "industrial-automation",
+    nameKey: "categories.industrialAutomation",
+    fallbackName: "Industrial Automation",
+    icon: "bot",
+    courseCount: 3,
+    href: "/courses?category=industrial-automation",
   },
   {
     id: "recorded-courses",
@@ -71,7 +87,7 @@ export const MOCK_COURSE_CATEGORIES: CourseCategoryDto[] = [
     fallbackName: "Recorded Courses",
     icon: "video",
     courseCount: 3,
-    href: "/courses/recorded-courses",
+    href: "/courses?type=recorded",
   },
   {
     id: "free-courses",
@@ -79,7 +95,7 @@ export const MOCK_COURSE_CATEGORIES: CourseCategoryDto[] = [
     fallbackName: "Free Courses",
     icon: "gift",
     courseCount: 3,
-    href: "/courses/free-courses",
+    href: "/courses?type=free",
   },
 ];
 
@@ -526,6 +542,106 @@ export const MOCK_COURSES_BY_CATEGORY: Record<string, CourseDto[]> = {
       href: "/courses/cyber-security/network-defense",
     },
   ],
+  "video-editing": [
+    {
+      id: "ve-1",
+      categoryId: "video-editing",
+      title: "Premiere Pro & After Effects Masterclass: Video Creation",
+      description: "Master timeline editing, transitions, sound design, and motion graphics for YouTube and ads.",
+      thumbnail: "/courses/course-video-editing.jpg",
+      badgeLive: "Live Course",
+      badgeType: "Online",
+      startDate: "08 Nov",
+      seatsAvailable: 4,
+      price: 4500,
+      originalPrice: 7000,
+      discountText: "36% Discount",
+      offerDeadlineText: "This offer will last for 6 days",
+      href: "/courses/video-editing/premiere-after-effects",
+    },
+    {
+      id: "ve-2",
+      categoryId: "video-editing",
+      title: "DaVinci Resolve Cinematic Color Grading & Editing",
+      description: "Professional color correction, nodes, Fairlight audio mastering, and studio delivery workflow.",
+      thumbnail: "/courses/course-video-editing.jpg",
+      badgeLive: "Live Course",
+      badgeType: "Offline",
+      startDate: "12 Nov",
+      seatsAvailable: 3,
+      price: 4800,
+      originalPrice: 7500,
+      discountText: "36% Discount",
+      offerDeadlineText: "This offer will last for 5 days",
+      href: "/courses/video-editing/davinci-color-grading",
+    },
+    {
+      id: "ve-3",
+      categoryId: "video-editing",
+      title: "Short-Form Content & Viral Reels Editing Blueprint",
+      description: "Create engaging TikTok, Instagram Reels, and YouTube Shorts with dynamic pacing, sound fx, and captions.",
+      thumbnail: "/courses/course-video-editing.jpg",
+      badgeLive: "Live Course",
+      badgeType: "Online",
+      startDate: "16 Nov",
+      seatsAvailable: 5,
+      price: 4200,
+      originalPrice: 6500,
+      discountText: "35% Discount",
+      offerDeadlineText: "This offer will last for 7 days",
+      href: "/courses/video-editing/reels-short-form",
+    },
+  ],
+  "industrial-automation": [
+    {
+      id: "ia-1",
+      categoryId: "industrial-automation",
+      title: "PLC Programming & SCADA Automation Engineering",
+      description: "Master Siemens S7-1200/1500, Allen Bradley ladder logic, HMI programming, and industrial networking.",
+      thumbnail: "/courses/course-cyber-security.jpg",
+      badgeLive: "Live Course",
+      badgeType: "Offline",
+      startDate: "09 Nov",
+      seatsAvailable: 4,
+      price: 5500,
+      originalPrice: 9000,
+      discountText: "39% Discount",
+      offerDeadlineText: "This offer will last for 7 days",
+      href: "/courses/industrial-automation/plc-scada-engineering",
+    },
+    {
+      id: "ia-2",
+      categoryId: "industrial-automation",
+      title: "Industrial IoT (IIoT), Sensors & Smart Factory Systems",
+      description: "Connect field instruments, Modbus, MQTT, and edge gateways to cloud dashboards for real-time monitoring.",
+      thumbnail: "/courses/course-ai-data-science.jpg",
+      badgeLive: "Live Course",
+      badgeType: "Online",
+      startDate: "14 Nov",
+      seatsAvailable: 3,
+      price: 5200,
+      originalPrice: 8500,
+      discountText: "38% Discount",
+      offerDeadlineText: "This offer will last for 5 days",
+      href: "/courses/industrial-automation/iiot-smart-factory",
+    },
+    {
+      id: "ia-3",
+      categoryId: "industrial-automation",
+      title: "Industrial Robotics & Servo Motion Control",
+      description: "Hands-on robotics arm kinematics, trajectory planning, safety interlocking, and drive tuning.",
+      thumbnail: "/courses/course-python.jpg",
+      badgeLive: "Live Course",
+      badgeType: "Offline",
+      startDate: "18 Nov",
+      seatsAvailable: 2,
+      price: 5800,
+      originalPrice: 9500,
+      discountText: "39% Discount",
+      offerDeadlineText: "This offer will last for 8 days",
+      href: "/courses/industrial-automation/robotics-motion-control",
+    },
+  ],
   "recorded-courses": [
     {
       id: "rc-1",
@@ -824,17 +940,41 @@ export const FLAGSHIP_COURSE_DETAILS: CourseDetailsDto = {
   ],
 };
 
+const KNOWN_CATEGORY_IDS = new Set([
+  "digital-marketing",
+  "web-development",
+  "mobile-app-development",
+  "networking-it-support",
+  "ai-data-science",
+  "ai-automation",
+  "graphic-design",
+  "video-editing",
+  "cyber-security",
+  "industrial-automation",
+  "recorded-courses",
+  "free-courses",
+]);
+
 export function getMockCourseDetails(slugOrId: string): CourseDetailsDto | null {
   const all = Object.values(MOCK_COURSES_BY_CATEGORY).flat();
   const clean = slugOrId.toLowerCase().replace(/^\/|\/$/g, "");
 
-  // 1. Direct match on id or exact href or slug
-  const matched = all.find(
-    (c) =>
+  // Categories are not individual courses
+  if (KNOWN_CATEGORY_IDS.has(clean)) {
+    return null;
+  }
+
+  // 1. Direct match on id, exact href, or exact course slug
+  const matched = all.find((c) => {
+    const coursePath = c.href.replace(/^\/courses\//, "").toLowerCase();
+    const lastSegment = coursePath.split("/").pop() ?? "";
+    return (
       c.id.toLowerCase() === clean ||
-      c.href.toLowerCase().includes(clean) ||
-      clean.includes(c.id.toLowerCase()),
-  );
+      c.href.toLowerCase().replace(/^\/|\/$/g, "") === clean ||
+      coursePath === clean ||
+      lastSegment === clean
+    );
+  });
 
   if (matched) {
     return {
@@ -848,6 +988,10 @@ export function getMockCourseDetails(slugOrId: string): CourseDetailsDto | null 
     };
   }
 
-  // Fallback to flagship course
-  return FLAGSHIP_COURSE_DETAILS;
+  // Multi-segment unknown course path fallback
+  if (clean.includes("/")) {
+    return FLAGSHIP_COURSE_DETAILS;
+  }
+
+  return null;
 }

@@ -137,7 +137,9 @@
       "ai-data-science": "AI & Data Science",
       "ai-automation": "AI & Automation",
       "graphic-design": "Graphics Design",
-      "cyber-security": "Cyber Security"
+      "cyber-security": "Cyber Security",
+      "video-editing": "Video Editing",
+      "industrial-automation": "Industrial Automation"
     },
     "noCoursesFound": "No courses found matching your filter criteria.",
     "resetFilters": "Reset Filters",
@@ -206,7 +208,9 @@
       "aiDataScience": "AI & Data Science",
       "aiAutomation": "AI & Automation",
       "graphicDesign": "Graphic Design",
+      "videoEditing": "Video Editing",
       "cyberSecurity": "Cyber Security",
+      "industrialAutomation": "Industrial Automation",
       "recordedCourses": "Recorded Courses",
       "freeCourses": "Free Courses"
     }

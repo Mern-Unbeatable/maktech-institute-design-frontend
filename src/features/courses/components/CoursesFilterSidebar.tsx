@@ -34,7 +34,9 @@ const CATEGORY_OPTIONS = [
   { id: "ai-data-science", key: "ai-data-science" },
   { id: "ai-automation", key: "ai-automation" },
   { id: "graphic-design", key: "graphic-design" },
+  { id: "video-editing", key: "video-editing" },
   { id: "cyber-security", key: "cyber-security" },
+  { id: "industrial-automation", key: "industrial-automation" },
 ] as const;
 
 /**
