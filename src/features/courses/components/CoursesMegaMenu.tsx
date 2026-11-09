@@ -71,7 +71,7 @@ function CategoryIcon({
  * Features:
  * 1. Full-width #FAF8F5 surface background.
  * 2. 2-column layout (Categories on left, Courses on right).
- * 3. Category selection triggers on click.
+ * 3. Category selection triggers on hover and click (active state persists as cursor moves to Courses column).
  * 4. Fixed symmetrical height: switching categories or varying course counts never shifts dropdown height.
  * 5. All action buttons turn orange on hover.
  */
@@ -113,6 +113,8 @@ export function CoursesMegaMenu({ data, className, onItemClick }: CoursesMegaMen
                   type="button"
                   key={cat.id}
                   onClick={() => setActiveCategory(cat.id)}
+                  onMouseEnter={() => setActiveCategory(cat.id)}
+                  onFocus={() => setActiveCategory(cat.id)}
                   aria-pressed={isActive}
                   className={cn(
                     "group focus-visible:ring-brand-action flex w-full cursor-pointer items-center justify-between gap-2 rounded-[10px] p-2 text-left transition-all duration-200 focus-visible:ring-2 focus-visible:outline-none lg:p-2.5",
