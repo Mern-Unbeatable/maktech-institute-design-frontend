@@ -24,6 +24,10 @@ export interface StudentLearningItemDto {
   moduleTitle?: string;
   moduleNumber?: string;
   description?: string;
+  assignmentBrief?: string;
+  assignmentDeliverables?: string[];
+  assignmentDueDate?: string;
+  assignmentPoints?: number;
 }
 
 export interface StudentCourseModuleDto {

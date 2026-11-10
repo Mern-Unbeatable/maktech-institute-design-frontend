@@ -1,3 +1,4 @@
+export * from "./components/AssignmentWorkspaceView";
 export * from "./components/ClassroomVideoPlayer";
 export * from "./components/CourseLearningView";
 export * from "./components/StudentClassroomPlayerView";

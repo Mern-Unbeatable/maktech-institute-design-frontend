@@ -604,6 +604,24 @@ Before creating any component, agents must consult this catalog to match existin
   ```
 - Used in: `src/app/[locale]/(dashboard)/student/dashboard/learning/[slug]/page.tsx`, `src/app/[locale]/(dashboard)/student/dashboard/learning/[slug]/watch/page.tsx`
 
+### AssignmentWorkspaceView
+
+- Path: `src/features/student/components/AssignmentWorkspaceView.tsx`
+- Type: feature
+- Purpose: Interactive assignment brief and submission workspace rendered in place of the video player when an assignment item is active. Displays project instructions, required deliverables checklist, drag-and-drop file upload, external URL input, and submission form.
+- LAYOUT SIGNATURE: Container (`rounded-[20px] border border-neutral-200/80 bg-white p-5 sm:p-7 lg:p-8 shadow-xs`), top row with FolderGit2 icon, assignment title, module tag, due date pill, and pending/submitted status badge; overview card (`bg-[#FAF8F5] p-5 sm:p-6 rounded-[16px]`) with assignment brief and deliverables checklist (`FileCheck` items); bottom form with drag-and-drop file upload zone (`border-2 border-dashed border-neutral-300 p-7 sm:p-9`), selected file info card with remove action, external project link input, instructor notes textarea, and `#FD640F` Submit Assignment button with success review confirmation banner.
+- Props / variants:
+  | Prop          | Type                     | Default     | Description                                  |
+  | :------------ | :----------------------- | :---------- | :------------------------------------------- |
+  | `item`        | `StudentLearningItemDto` | Required    | Active assignment item dto with deliverables |
+  | `onSubmitted` | `() => void`             | `undefined` | Callback fired on successful submission      |
+  | `className`   | `string`                 | `undefined` | Custom outer styling overrides               |
+- Example usage:
+  ```tsx
+  <AssignmentWorkspaceView item={activeAssignmentItem} onSubmitted={() => setIsCompleted(true)} />
+  ```
+- Used in: `src/features/student/components/StudentClassroomPlayerView.tsx`
+
 ### StatsSection
 
 - Path: `src/components/common/StatsSection.tsx`

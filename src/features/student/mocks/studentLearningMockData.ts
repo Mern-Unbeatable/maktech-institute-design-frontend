@@ -82,6 +82,17 @@ export const MOCK_STUDENT_COURSE_LEARNING: StudentCourseLearningDetailsDto = {
           completed: true,
           actionType: "submit",
           actionLabelKey: "submit",
+          moduleTitle: "Google Ads Foundation & AI Integration",
+          moduleNumber: "01",
+          assignmentDueDate: "16 December, 2026",
+          assignmentPoints: 100,
+          assignmentBrief:
+            "Design and structure a real-world Google Ads Search Campaign for an e-commerce brand. You must perform intent-based keyword research, configure match types, set negative keyword lists, and write high-converting Responsive Search Ads (RSA) headlines and descriptions.",
+          assignmentDeliverables: [
+            "Keyword Research Spreadsheet (.xlsx or Google Sheets link) with search volume and CPC estimates.",
+            "Campaign Account Structure document detailing ad groups and bidding strategy.",
+            "At least 3 Responsive Search Ads copy variations with minimum 5 headlines and 3 descriptions each.",
+          ],
         },
         {
           id: "item-6",
@@ -230,6 +241,18 @@ export const MOCK_STUDENT_COURSE_LEARNING: StudentCourseLearningDetailsDto = {
           completed: false,
           actionType: "submit",
           actionLabelKey: "submit",
+          moduleTitle: "Integration & Final Exam",
+          moduleNumber: "06",
+          assignmentDueDate: "15 February, 2027",
+          assignmentPoints: 200,
+          assignmentBrief:
+            "This capstone project evaluates your end-to-end digital marketing expertise. You are required to build a full-funnel digital marketing strategy including Google Search, Display, Meta Ads, Conversion Tracking via Google Tag Manager, and an Analytics performance dashboard.",
+          assignmentDeliverables: [
+            "Comprehensive Strategy Pitch Deck (.pdf, minimum 12 slides).",
+            "GTM Container JSON export or screenshot verification of event tracking tags.",
+            "Multi-channel budget allocation matrix with projected ROAS and CAC metrics.",
+            "Loom/Video Walkthrough link (optional 3-5 min explaining your decision framework).",
+          ],
         },
       ],
     },

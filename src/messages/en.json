@@ -943,6 +943,7 @@
       "classRecording": "Class Recording",
       "joinClass": "Join Class",
       "submit": "Submit",
+      "submitYourAssignment": "Submit your assignment",
       "startNow": "Start Now",
       "viewResource": "View Resource",
       "downloadResource": "Download Resource"
@@ -994,6 +995,28 @@
       "slidesSize": "2.4 MB • Updated Dec 2026",
       "templateResource": "Campaign Structure Template (XLSX)",
       "templateSize": "1.1 MB • Exercise Sheet"
+    },
+    "assignment": {
+      "heading": "Assignment Workspace",
+      "dueLabel": "Due Date:",
+      "totalPoints": "Total Marks: {points} Points",
+      "pending": "Pending Submission",
+      "submitted": "Submitted for Review",
+      "briefHeading": "Assignment Overview & Instructions",
+      "deliverablesHeading": "What You Need to Upload & Submit",
+      "uploadHeading": "Upload Your Assignment",
+      "dragDropText": "Drag and drop your assignment files here, or click to browse",
+      "supportedFormats": "Supported formats: PDF, ZIP, DOCX, XLSX (Max size: 50MB)",
+      "orLink": "Or provide external project link (Drive, GitHub, Figma)",
+      "linkPlaceholder": "https://drive.google.com/... or https://github.com/...",
+      "notesLabel": "Submission Notes for Instructor (Optional)",
+      "notesPlaceholder": "Add any notes or context about your submission for your mentor...",
+      "submitButton": "Submit Assignment",
+      "submitting": "Submitting...",
+      "resubmitButton": "Re-submit Assignment",
+      "successTitle": "Assignment Submitted Successfully!",
+      "successMessage": "Your assignment has been received. Your lead instructor will review your submission and provide graded evaluation within 48 hours.",
+      "fileUploaded": "File selected: {name} ({size})"
     }
   }
 }

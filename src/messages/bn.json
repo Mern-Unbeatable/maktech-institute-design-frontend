@@ -943,6 +943,7 @@
       "classRecording": "ক্লাস রেকর্ডিং",
       "joinClass": "ক্লাসে যোগ দিন",
       "submit": "জমা দিন",
+      "submitYourAssignment": "আপনার অ্যাসাইনমেন্ট জমা দিন",
       "startNow": "শুরু করুন",
       "viewResource": "রিসোর্স দেখুন",
       "downloadResource": "ডাউনলোড করুন"
@@ -994,6 +995,28 @@
       "slidesSize": "২.৪ মেগাবাইট • আপডেট ডিসেম্বর ২০২৬",
       "templateResource": "ক্যাম্পেইন স্ট্রাকচার টেমপ্লেট (XLSX)",
       "templateSize": "১.১ মেগাবাইট • অনুশীলন শীট"
+    },
+    "assignment": {
+      "heading": "অ্যাসাইনমেন্ট ওয়ার্কস্পেস",
+      "dueLabel": "জমা দেওয়ার শেষ সময়:",
+      "totalPoints": "মোট নম্বর: {points} পয়েন্ট",
+      "pending": "জমা দেওয়া বাকি",
+      "submitted": "পর্যালোচনার জন্য জমা দেওয়া হয়েছে",
+      "briefHeading": "অ্যাসাইনমেন্টের বিবরণ ও নির্দেশাবলী",
+      "deliverablesHeading": "আপনাকে কী কী জমা দিতে হবে",
+      "uploadHeading": "আপনার অ্যাসাইনমেন্ট আপলোড করুন",
+      "dragDropText": "আপনার ফাইল এখানে ড্র্যাগ ও ড্রপ করুন, অথবা ব্রাউজ করতে ক্লিক করুন",
+      "supportedFormats": "সমর্থিত ফরম্যাট: PDF, ZIP, DOCX, XLSX (সর্বোচ্চ: ৫০ মেগাবাইট)",
+      "orLink": "অথবা প্রজেক্টের এক্সটার্নাল লিংক দিন (Drive, GitHub, Figma)",
+      "linkPlaceholder": "https://drive.google.com/... অথবা https://github.com/...",
+      "notesLabel": "প্রশিক্ষকের জন্য নোট (ঐচ্ছিক)",
+      "notesPlaceholder": "আপনার সাবমিশন সম্পর্কে কোনো তথ্য বা প্রাসঙ্গিক বিবরণ লিখুন...",
+      "submitButton": "অ্যাসাইনমেন্ট জমা দিন",
+      "submitting": "জমা হচ্ছে...",
+      "resubmitButton": "পুনরায় অ্যাসাইনমেন্ট জমা দিন",
+      "successTitle": "অ্যাসাইনমেন্ট সফলভাবে জমা হয়েছে!",
+      "successMessage": "আপনার অ্যাসাইনমেন্ট জমা হয়েছে। প্রশিক্ষক আপনার কাজটি পর্যবেক্ষণ করে ৪৮ ঘণ্টার মধ্যে গ্রেড ও বিস্তারিত মূল্যায়ন প্রদান করবেন।",
+      "fileUploaded": "ফাইল নির্বাচিত: {name} ({size})"
     }
   }
 }

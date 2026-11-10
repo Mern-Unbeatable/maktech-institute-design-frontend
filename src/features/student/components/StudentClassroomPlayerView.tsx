@@ -21,6 +21,7 @@ import type {
   StudentCourseModuleDto,
   StudentLearningItemDto,
 } from "../types";
+import { AssignmentWorkspaceView } from "./AssignmentWorkspaceView";
 import { ClassroomVideoPlayer } from "./ClassroomVideoPlayer";
 import { StudentModulesAccordion } from "./StudentModulesAccordion";
 
@@ -136,49 +137,60 @@ export function StudentClassroomPlayerView({
         {/* LEFT COLUMN: Video Player & Lesson Content (7 or 8 cols on lg) */}
         {/* ============================================================== */}
         <div className="flex flex-col gap-5 lg:col-span-7 xl:col-span-8">
-          {/* A. Classroom Video Player */}
-          <ClassroomVideoPlayer
-            src={activeItem.videoUrl || "/institute-showcase.mp4"}
-            poster={activeItem.videoPoster || "/images/student/classroom-video-poster.jpg"}
-            title={activeItem.title}
-          />
+          {activeItem.type === "assignment" ? (
+            /* Assignment Workspace: Instructions, Deliverables, & Submission Form */
+            <AssignmentWorkspaceView
+              item={activeItem}
+              onSubmitted={() => setIsCompleted(true)}
+            />
+          ) : (
+            /* Standard Video Player & Lesson Synopsis */
+            <>
+              {/* A. Classroom Video Player */}
+              <ClassroomVideoPlayer
+                src={activeItem.videoUrl || "/institute-showcase.mp4"}
+                poster={activeItem.videoPoster || "/images/student/classroom-video-poster.jpg"}
+                title={activeItem.title}
+              />
 
-          {/* B. Module Title Heading (Exact text & style from User Screenshot) */}
-          <div className="flex flex-col gap-2 border-b border-neutral-200/80 pb-4">
-            <h1 className="font-manrope text-xl font-bold tracking-tight text-neutral-900 sm:text-2xl lg:text-3xl">
-              {activeItem.moduleTitle || "Google Ads Foundation & AI Integration"}
-            </h1>
+              {/* B. Module Title Heading (Exact text & style from User Screenshot) */}
+              <div className="flex flex-col gap-2 border-b border-neutral-200/80 pb-4">
+                <h1 className="font-manrope text-xl font-bold tracking-tight text-neutral-900 sm:text-2xl lg:text-3xl">
+                  {activeItem.moduleTitle || "Google Ads Foundation & AI Integration"}
+                </h1>
 
-            {/* Active Lesson Subtitle & Completion Actions */}
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-[4px] bg-[#FD640F]/15 px-2.5 py-0.5 font-manrope text-xs font-semibold text-[#FD640F]">
-                  {t(`badges.${activeItem.badgeLabelKey}`)}
-                </span>
-                <span className="rounded-[4px] bg-[#292522] px-2.5 py-0.5 font-manrope text-xs font-medium text-white">
-                  {activeItem.dateText}
-                </span>
-                <span className="font-manrope text-sm font-semibold text-neutral-800 sm:text-base">
-                  {activeItem.title}
-                </span>
+                {/* Active Lesson Subtitle & Completion Actions */}
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="rounded-[4px] bg-[#FD640F]/15 px-2.5 py-0.5 font-manrope text-xs font-semibold text-[#FD640F]">
+                      {t(`badges.${activeItem.badgeLabelKey}`)}
+                    </span>
+                    <span className="rounded-[4px] bg-[#292522] px-2.5 py-0.5 font-manrope text-xs font-medium text-white">
+                      {activeItem.dateText}
+                    </span>
+                    <span className="font-manrope text-sm font-semibold text-neutral-800 sm:text-base">
+                      {activeItem.title}
+                    </span>
+                  </div>
+
+                  {/* Mark Complete Button */}
+                  <button
+                    type="button"
+                    onClick={toggleComplete}
+                    className={cn(
+                      "inline-flex cursor-pointer items-center gap-1.5 rounded-[8px] px-3.5 py-1.5 text-xs font-semibold transition-all sm:text-sm",
+                      isCompleted
+                        ? "bg-[#009E1D]/15 text-[#009E1D] hover:bg-[#009E1D]/25"
+                        : "border border-neutral-300 bg-white text-neutral-700 hover:border-neutral-400 hover:bg-neutral-50",
+                    )}
+                  >
+                    <CheckCircle2 className="size-4" />
+                    <span>{isCompleted ? tp("completed") : tp("markCompleted")}</span>
+                  </button>
+                </div>
               </div>
-
-              {/* Mark Complete Button */}
-              <button
-                type="button"
-                onClick={toggleComplete}
-                className={cn(
-                  "inline-flex cursor-pointer items-center gap-1.5 rounded-[8px] px-3.5 py-1.5 text-xs font-semibold transition-all sm:text-sm",
-                  isCompleted
-                    ? "bg-[#009E1D]/15 text-[#009E1D] hover:bg-[#009E1D]/25"
-                    : "border border-neutral-300 bg-white text-neutral-700 hover:border-neutral-400 hover:bg-neutral-50",
-                )}
-              >
-                <CheckCircle2 className="size-4" />
-                <span>{isCompleted ? tp("completed") : tp("markCompleted")}</span>
-              </button>
-            </div>
-          </div>
+            </>
+          )}
 
           {/* C. Lesson Navigation (Previous / Next controls) */}
           <div className="flex items-center justify-between gap-3">
@@ -209,8 +221,9 @@ export function StudentClassroomPlayerView({
             )}
           </div>
 
-          {/* D. Tabbed Content (Overview, Resources, Discussion, Notes) */}
-          <div className="flex flex-col gap-4 rounded-[20px] border border-neutral-200/80 bg-white p-5 shadow-xs sm:p-6">
+          {/* D. Tabbed Content (Overview, Resources, Discussion, Notes) - For Video Lessons */}
+          {activeItem.type !== "assignment" && (
+            <div className="flex flex-col gap-4 rounded-[20px] border border-neutral-200/80 bg-white p-5 shadow-xs sm:p-6">
             {/* Tabs Bar */}
             <div className="flex border-b border-neutral-200">
               <button
@@ -403,7 +416,8 @@ export function StudentClassroomPlayerView({
               </div>
             )}
           </div>
-        </div>
+        )}
+      </div>
 
         {/* ============================================================== */}
         {/* RIGHT COLUMN: Course Modules Sidebar (4 or 5 cols on lg)       */}

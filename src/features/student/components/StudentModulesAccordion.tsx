@@ -183,19 +183,28 @@ export function StudentModulesAccordion({
           </button>
         );
       case "submit":
+        if (compact) {
+          if (activeItemId === item.id) {
+            return (
+              <div className="flex items-center gap-1 rounded-full bg-[#FD640F]/15 px-2.5 py-1 font-manrope text-[11px] font-semibold text-[#FD640F] sm:text-xs">
+                <span>{t("actions.submitYourAssignment")}</span>
+                <ChevronRight className="size-3" />
+              </div>
+            );
+          }
+          return (
+            <div className="flex items-center gap-1 font-manrope text-[11px] font-semibold text-neutral-500 transition-colors group-hover/item:text-[#FD640F] sm:text-xs">
+              <span>{t("actions.submitYourAssignment")}</span>
+              <ChevronRight className="size-3" />
+            </div>
+          );
+        }
+
         return (
-          <button
-            type="button"
-            onClick={handleAction}
-            className={cn(
-              "inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-[8px] bg-[#121212] font-medium text-white transition-all hover:bg-[#FD640F] active:scale-98",
-              compact
-                ? "px-4 py-1.5 text-xs sm:text-sm"
-                : "gap-2 px-6 py-2.5 text-sm sm:text-base",
-            )}
-          >
-            <span>{t("actions.submit")}</span>
-          </button>
+          <div className="flex items-center gap-1 font-manrope text-xs font-semibold text-[#FD640F] transition-colors hover:text-[#e05508] sm:text-sm">
+            <span>{t("actions.submitYourAssignment")}</span>
+            <ChevronRight className="size-3.5" />
+          </div>
         );
       case "start_quiz":
         return (
