@@ -500,6 +500,8 @@ Before creating any component, agents must consult this catalog to match existin
   | `courses`              | `CourseDto[]`                                  | `undefined`                | Static list of courses override          |
   | `showCategories`       | `boolean`                                      | `true`                     | Toggle category tab bar visibility       |
   | `defaultCourseVariant` | `"live" \| "recorded" \| "free" \| "enrolled"` | `undefined`                | Default presentation mode for cards      |
+  | `align`                | `"center" \| "left"`                           | `"center"`                 | Header text alignment                    |
+  | `disableContainer`     | `boolean`                                      | `false`                    | Remove container padding/max-width       |
   | `paddingTop`           | `"none" \| "sm" \| "md" \| "lg" \| string`     | `"none"`                   | Section top padding (default: pt-0)      |
   | `paddingBottom`        | `"none" \| "sm" \| "md" \| "lg" \| string`     | `"lg"`                     | Section bottom padding                   |
   | `className`            | `string`                                       | `undefined`                | Custom outer styling overrides           |
@@ -507,7 +509,23 @@ Before creating any component, agents must consult this catalog to match existin
   ```tsx
   <CourseGridSection />
   ```
-- Used in: `src/app/[locale]/(marketing)/page.tsx`
+- Used in: `src/app/[locale]/(marketing)/page.tsx`, `src/app/[locale]/(dashboard)/student/dashboard/page.tsx`
+
+### StudentCoursesDashboard
+
+- Path: `src/components/dashboard/StudentCoursesDashboard.tsx`
+- Type: feature
+- Purpose: Student LMS portal courses view showing top metric summary cards, enrolled courses filterable grid with progress bars, empty state when 0 courses are enrolled, and integrated Explore Free Courses catalog.
+- LAYOUT SIGNATURE: Vertical stack (`flex flex-col gap-8`), top row with 4-card metric strip (Enrolled, In Progress, Completed, Upcoming Live with color-coded icon tiles), middle section with Section header + quick empty-state testing toggle + filter pills row (`All Courses`, `Live Online`, `Offline`, `Recorded`, `Free`) + 3-column responsive grid (`grid-cols-1 md:grid-cols-2 xl:grid-cols-3`) of `ProductCard` (variant: `"enrolled"`), dashed border empty state card (`rounded-[16px] border border-dashed border-neutral-300 bg-white/70 p-10 sm:p-14 text-center`) when 0 courses match, and bottom row with `CourseGridSection` (defaultCourseVariant: `"free"`).
+- Props / variants:
+  | Prop       | Type      | Default | Description               |
+  | :--------- | :-------- | :------ | :------------------------ |
+  | `isBangla` | `boolean` | `false` | Bangla locale toggle flag |
+- Example usage:
+  ```tsx
+  <StudentCoursesDashboard isBangla={false} />
+  ```
+- Used in: `src/app/[locale]/(dashboard)/student/dashboard/page.tsx`
 
 ### StatsSection
 

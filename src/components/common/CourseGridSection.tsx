@@ -39,6 +39,8 @@ export interface CourseGridSectionProps {
   paddingTop?: "none" | "sm" | "md" | "lg" | string;
   paddingBottom?: "none" | "sm" | "md" | "lg" | string;
   defaultCourseVariant?: "live" | "recorded" | "free" | "enrolled";
+  align?: "center" | "left";
+  disableContainer?: boolean;
   className?: string;
 }
 
@@ -132,6 +134,8 @@ export function CourseGridSection({
   paddingTop = "none",
   paddingBottom = "lg",
   defaultCourseVariant,
+  align = "center",
+  disableContainer = false,
   className,
 }: CourseGridSectionProps) {
   const tFeatured = useTranslations("featuredCourses");
@@ -166,14 +170,28 @@ export function CourseGridSection({
         className,
       )}
     >
-      <Container>
+      <Container className={cn(disableContainer && "max-w-none px-0 mx-0")}>
         {/* Section Header */}
-        <div className="mx-auto max-w-3xl text-center">
-          <h2 className="font-manrope text-2xl font-bold tracking-tight text-neutral-950 sm:text-3xl lg:text-[40px] lg:leading-[1.2]">
+        <div className={cn("max-w-3xl", align === "left" ? "text-left" : "mx-auto text-center")}>
+          <h2
+            className={cn(
+              "font-manrope font-bold tracking-tight text-neutral-950",
+              align === "left"
+                ? "text-xl sm:text-2xl"
+                : "text-2xl sm:text-3xl lg:text-[40px] lg:leading-[1.2]",
+            )}
+          >
             {resolvedTitle}
           </h2>
           {resolvedSubtitle && (
-            <p className="font-plus-jakarta-sans mx-auto mt-3 max-w-[640px] text-sm leading-relaxed text-neutral-600 sm:mt-4 sm:text-base">
+            <p
+              className={cn(
+                "font-plus-jakarta-sans text-neutral-600 leading-relaxed",
+                align === "left"
+                  ? "mt-1.5 text-xs sm:text-sm"
+                  : "mx-auto mt-3 max-w-[640px] text-sm sm:mt-4 sm:text-base",
+              )}
+            >
               {resolvedSubtitle}
             </p>
           )}
@@ -181,7 +199,7 @@ export function CourseGridSection({
 
         {/* Category Filter Pills Row with Arrow Navigation and Hidden Browser Scrollbar */}
         {showCategories && categories.length > 0 && (
-          <div className="relative mt-9 sm:mt-11">
+          <div className={cn("relative", align === "left" ? "mt-4 sm:mt-6" : "mt-9 sm:mt-11")}>
             <div className="flex items-center gap-2 sm:gap-3">
               {/* Left Arrow Button */}
               <button
@@ -264,7 +282,12 @@ export function CourseGridSection({
         )}
 
         {/* 3-Column Courses Grid */}
-        <div className="mt-8 grid grid-cols-1 gap-6 sm:mt-10 sm:grid-cols-2 sm:gap-7 lg:grid-cols-3 lg:gap-8">
+        <div
+          className={cn(
+            "grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-7 lg:grid-cols-3 lg:gap-8",
+            align === "left" ? "mt-6 sm:mt-7" : "mt-8 sm:mt-10",
+          )}
+        >
           {activeCourses.map((course) => {
             const cardVariant = course.variant ?? defaultCourseVariant ?? "live";
             const isRecorded = cardVariant === "recorded";
