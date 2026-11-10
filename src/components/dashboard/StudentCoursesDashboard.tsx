@@ -206,9 +206,9 @@ export function StudentCoursesDashboard() {
           </button>
         </div>
 
-        {/* Filter Pills Row */}
+        {/* Filter Pills Row: Horizontally scrollable on mobile (left-to-right & right-to-left) with zero visible scrollbar */}
         {!isEmpty && (
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="no-scrollbar flex items-center gap-2 overflow-x-auto flex-nowrap scroll-smooth pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
             {filters.map((filter) => {
               const isActive = activeFilter === filter.id;
               return (
@@ -217,7 +217,7 @@ export function StudentCoursesDashboard() {
                   type="button"
                   onClick={() => setActiveFilter(filter.id)}
                   className={cn(
-                    "cursor-pointer rounded-[8px] px-3.5 py-1.5 text-xs font-semibold transition-all",
+                    "cursor-pointer shrink-0 whitespace-nowrap rounded-[8px] px-3.5 py-1.5 text-xs font-semibold transition-all",
                     isActive
                       ? "bg-[#121212] text-white shadow-xs"
                       : "border border-neutral-200/90 bg-white text-neutral-600 hover:border-neutral-300 hover:text-neutral-900",
