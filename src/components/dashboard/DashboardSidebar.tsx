@@ -110,8 +110,32 @@ export function DashboardSidebar({
             {roleConfig.items.map((item) => {
               const Icon = item.icon;
 
-              // Only the exactly active path gets the active effect
-              const isActive = pathname === item.href;
+              // Check if item is active (exact match, nested subroutes, or course learning routes)
+              const isActive = (() => {
+                if (pathname === item.href) return true;
+
+                // Student "My Courses" covers course learning, watching, quiz, etc.
+                if (
+                  item.id === "my-courses" &&
+                  (pathname === "/student/dashboard" ||
+                    pathname.startsWith("/student/dashboard/learning"))
+                ) {
+                  return true;
+                }
+
+                // Subroutes of specific sections (e.g. /resources/[id]), avoiding root dashboard collisions
+                const isRootDashboard =
+                  item.href === "/student/dashboard" ||
+                  item.href === "/instructor/dashboard" ||
+                  item.href === "/affiliate/dashboard" ||
+                  item.href === "/admin/dashboard";
+
+                if (!isRootDashboard && pathname.startsWith(`${item.href}/`)) {
+                  return true;
+                }
+
+                return false;
+              })();
 
               return (
                 <Link

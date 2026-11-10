@@ -1974,7 +1974,7 @@ Before creating any component, agents must consult this catalog to match existin
 - Path: `src/components/dashboard/DashboardSidebar.tsx`
 - Type: layout
 - Purpose: Primary application dashboard sidebar with dark background (#1A1A1A), active item styling with #292522 fill and 4px #FD640F left border, role-driven navigation config object, bottom user badge, and mobile drawer support.
-- LAYOUT SIGNATURE: Fixed/sticky dark sidebar on `#1A1A1A` (`w-72 lg:w-68 xl:w-72 p-4 flex flex-col justify-between`): Top brand logo, uppercase section title (e.g. `STUDENT NAVIGATION`), active item matching exact Figma spec (`bg-[#292522] border-l-4 border-[#FD640F] rounded-[8px] px-2 py-3 text-white font-plus-jakarta-sans text-base leading-6`), inactive items (`text-neutral-400 hover:text-white hover:bg-white/5`), and bottom user profile tile with avatar initials, role badge, and Log Out button.
+- LAYOUT SIGNATURE: Fixed/sticky dark sidebar on `#1A1A1A` (`w-72 lg:w-68 xl:w-72 p-4 flex flex-col justify-between`): Top brand logo, uppercase section title (e.g. `STUDENT NAVIGATION`), active item matching exact Figma spec (`bg-[#292522] border-l-4 border-[#FD640F] rounded-[8px] px-2 py-3 text-white font-plus-jakarta-sans text-base leading-6`) supporting exact paths and nested subroutes (e.g. course learning, watching, quiz under My Courses), inactive items (`text-neutral-400 hover:text-white hover:bg-white/5 rounded-[8px]`), and bottom user profile tile with avatar initials, role badge, and Log Out button.
 - Props / variants:
   | Prop          | Type       | Default     | Description                                |
   | :------------ | :--------- | :---------- | :----------------------------------------- |
