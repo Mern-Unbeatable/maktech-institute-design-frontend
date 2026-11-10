@@ -37,7 +37,7 @@ export function DashboardSidebar({
   // Fallback demo account for presentation if not logged in
   const activeUser = user ?? {
     id: "default-user",
-    name: currentRole === "student" ? "Atik Adnan" : DEMO_ACCOUNTS[currentRole].name,
+    name: DEMO_ACCOUNTS[currentRole].name,
     email: DEMO_ACCOUNTS[currentRole].email,
     role: currentRole,
     headline: DEMO_ACCOUNTS[currentRole].headline,
