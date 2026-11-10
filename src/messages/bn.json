@@ -968,6 +968,8 @@
       "nextLesson": "পরবর্তী ক্লাস",
       "markCompleted": "সম্পন্ন হিসেবে চিহ্নিত করুন",
       "completed": "সম্পন্ন হয়েছে",
+      "nowPlaying": "এখন চলছে",
+      "playing": "চলছে",
       "courseOutline": "কোর্স মডিউলসমূহ",
       "courseOutlineDesc": "{modules}টি মডিউল • {classes}টি ক্লাস",
       "courseProgress": "{total}টির মধ্যে {completed}টি ক্লাস সম্পন্ন",

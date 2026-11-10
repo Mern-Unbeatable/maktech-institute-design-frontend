@@ -968,6 +968,8 @@
       "nextLesson": "Next Lesson",
       "markCompleted": "Mark as Completed",
       "completed": "Completed",
+      "nowPlaying": "Now Playing",
+      "playing": "Playing",
       "courseOutline": "Course Modules",
       "courseOutlineDesc": "{modules} Modules • {classes} Classes",
       "courseProgress": "{completed} of {total} lessons completed",

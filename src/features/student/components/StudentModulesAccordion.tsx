@@ -133,16 +133,30 @@ export function StudentModulesAccordion({
 
     switch (item.actionType) {
       case "recording":
+        if (compact) {
+          if (activeItemId === item.id) {
+            return (
+              <div className="flex items-center gap-1.5 rounded-full bg-[#FD640F]/15 px-2.5 py-1 text-[11px] font-semibold text-[#FD640F]">
+                <span className="relative flex size-2">
+                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#FD640F] opacity-75"></span>
+                  <span className="relative inline-flex size-2 rounded-full bg-[#FD640F]"></span>
+                </span>
+                <span>{t("player.nowPlaying")}</span>
+              </div>
+            );
+          }
+          return (
+            <div className="flex size-7 items-center justify-center rounded-full text-neutral-400 transition-colors group-hover/item:bg-[#FD640F] group-hover/item:text-white">
+              <Play className="ml-0.5 size-3 fill-current" />
+            </div>
+          );
+        }
+
         return (
           <button
             type="button"
             onClick={handleAction}
-            className={cn(
-              "inline-flex cursor-pointer items-center justify-center gap-2 rounded-[8px] bg-[#121212] font-medium text-white transition-all hover:bg-[#FD640F] active:scale-98",
-              compact
-                ? "px-3.5 py-1.5 text-xs sm:text-sm"
-                : "gap-2.5 px-5 py-2.5 text-sm sm:text-base",
-            )}
+            className="inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-[8px] bg-[#121212] px-5 py-2.5 text-sm font-medium text-white transition-all hover:bg-[#FD640F] active:scale-98 sm:text-base"
           >
             <span>{t("actions.classRecording")}</span>
             <div className="flex size-4 sm:size-5 items-center justify-center rounded-full bg-white/20">
@@ -306,10 +320,19 @@ export function StudentModulesAccordion({
                   return (
                     <div
                       key={item.id}
+                      onClick={() => {
+                        if (compact || item.actionType === "recording" || item.type === "live_class") {
+                          if (onSelectItem) {
+                            onSelectItem(item, module);
+                          }
+                        }
+                      }}
                       className={cn(
-                        "flex w-full min-w-0 flex-col justify-between gap-3 border-b border-[#DEDEDE] pb-3.5 last:border-b-0 last:pb-0 transition-colors",
-                        compact ? "gap-2.5 rounded-[12px] p-2" : "gap-4 pb-5 lg:flex-row lg:items-center",
-                        isActive && "bg-orange-500/10 ring-1 ring-[#FD640F]/40 p-2.5 rounded-[12px]",
+                        "group/item flex w-full min-w-0 border-b border-[#DEDEDE] pb-3.5 last:border-b-0 last:pb-0 transition-all",
+                        compact
+                          ? "cursor-pointer items-center justify-between gap-3 rounded-[12px] p-2.5 hover:bg-neutral-100/80 active:scale-[0.99]"
+                          : "flex-col justify-between gap-4 lg:flex-row lg:items-center",
+                        isActive && compact && "bg-orange-500/10 ring-1 ring-[#FD640F]/40 hover:bg-orange-500/15",
                       )}
                     >
                       {/* Left: Status Icon + Badges + Title */}
@@ -358,8 +381,11 @@ export function StudentModulesAccordion({
                       <div
                         className={cn(
                           "shrink-0",
-                          compact ? "self-end pt-1" : "pl-9 lg:pl-0",
+                          compact ? "flex items-center" : "pl-9 lg:pl-0",
                         )}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                        }}
                       >
                         {renderItemActions(item, module)}
                       </div>

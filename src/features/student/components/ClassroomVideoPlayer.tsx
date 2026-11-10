@@ -48,6 +48,29 @@ export function ClassroomVideoPlayer({
 
   // Auto-hide controls timeout
   const controlsTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const isInitialMount = useRef<boolean>(true);
+
+  // When selected lesson or video source changes, immediately start playing
+  useEffect(() => {
+    if (isInitialMount.current) {
+      isInitialMount.current = false;
+      return;
+    }
+
+    const video = videoRef.current;
+    if (!video) return;
+
+    video.currentTime = 0;
+    video
+      .play()
+      .then(() => {
+        setIsPlaying(true);
+        setIsPosterActive(false);
+      })
+      .catch(() => {
+        // Handled if browser restricts initial autoplay
+      });
+  }, [src, title]);
 
   const formatTime = (seconds: number) => {
     if (isNaN(seconds) || seconds < 0) return "00:00";
