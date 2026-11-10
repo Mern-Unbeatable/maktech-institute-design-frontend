@@ -1,12 +1,24 @@
-export * from "./components/AssignmentWorkspaceView";
-export * from "./components/ClassroomVideoPlayer";
-export * from "./components/CourseLearningView";
-export * from "./components/StudentClassroomPlayerView";
-export * from "./components/StudentModulesAccordion";
-export * from "./components/StudentQuizView";
-export * from "./components/StudentResourceCard";
-export * from "./components/StudentResourcesView";
+// Components
+export type { AssignmentWorkspaceViewProps } from "./components/AssignmentWorkspaceView";
+export { AssignmentWorkspaceView } from "./components/AssignmentWorkspaceView";
+export type { ClassroomVideoPlayerProps } from "./components/ClassroomVideoPlayer";
+export { ClassroomVideoPlayer } from "./components/ClassroomVideoPlayer";
+export type { CourseLearningViewProps } from "./components/CourseLearningView";
+export { CourseLearningView } from "./components/CourseLearningView";
+export type { StudentClassroomPlayerViewProps } from "./components/StudentClassroomPlayerView";
+export { StudentClassroomPlayerView } from "./components/StudentClassroomPlayerView";
+export type { StudentModulesAccordionProps } from "./components/StudentModulesAccordion";
+export { StudentModulesAccordion } from "./components/StudentModulesAccordion";
+export type { StudentQuizViewProps } from "./components/StudentQuizView";
+export { StudentQuizView } from "./components/StudentQuizView";
+export type { StudentResourceCardProps } from "./components/StudentResourceCard";
+export { StudentResourceCard } from "./components/StudentResourceCard";
+export type { StudentResourcesViewProps } from "./components/StudentResourcesView";
+export { StudentResourcesView } from "./components/StudentResourcesView";
+
+// Mocks & Types
 export * from "./mocks/studentLearningMockData";
 export * from "./mocks/studentQuizMockData";
 export * from "./mocks/studentResourcesMockData";
 export * from "./types";
+

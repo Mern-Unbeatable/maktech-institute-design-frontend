@@ -14,8 +14,7 @@ import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 
 import { DEMO_ACCOUNTS } from "@/features/auth/mocks/authMockData";
-import { StudentResourcesView } from "@/features/student";
-import { Link } from "@/i18n/navigation";
+import { Link, redirect } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { buildMetadata } from "@/lib/seo";
 
@@ -25,7 +24,6 @@ interface StudentSubpageProps {
 
 export function generateStaticParams() {
   const slugs = [
-    "resources",
     "progress",
     "certificates",
     "community",
@@ -58,11 +56,7 @@ export default async function StudentDashboardSubpage({ params }: StudentSubpage
   setRequestLocale(locale);
 
   if (slug === "resources") {
-    return (
-      <div className="w-full bg-[#F7F7F5] p-4 sm:p-6 lg:p-10">
-        <StudentResourcesView />
-      </div>
-    );
+    redirect({ href: "/student/dashboard/resources", locale });
   }
 
   const account = DEMO_ACCOUNTS.student;

@@ -67,7 +67,7 @@ export function StudentResourceCard({
   };
 
   const style = getFormatStyling(resource.format);
-  const Icon = style.icon;
+  const Icon = style?.icon ?? FileText;
 
   return (
     <div
@@ -159,3 +159,7 @@ export function StudentResourceCard({
     </div>
   );
 }
+
+export default StudentResourceCard;
+
+

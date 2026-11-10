@@ -218,3 +218,4 @@ export const MOCK_STUDENT_RESOURCES: StudentResourceDto[] = [
     previewUrl: "#",
   },
 ];
+

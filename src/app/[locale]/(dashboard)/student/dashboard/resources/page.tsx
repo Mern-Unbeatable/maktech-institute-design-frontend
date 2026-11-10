@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 
-import { StudentResourcesView } from "@/features/student";
+import { StudentResourcesView } from "@/features/student/components/StudentResourcesView";
 import { routing } from "@/i18n/routing";
 import { buildMetadata } from "@/lib/seo";
 
@@ -39,3 +39,4 @@ export default async function StudentResourcesPage({
     </div>
   );
 }
+

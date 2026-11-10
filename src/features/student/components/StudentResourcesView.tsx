@@ -305,3 +305,6 @@ export function StudentResourcesView({
     </div>
   );
 }
+
+export default StudentResourcesView;
+
