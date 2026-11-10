@@ -1087,6 +1087,22 @@
       "questionOf": "{total}টির মধ্যে {current} নম্বর প্রশ্ন",
       "correct": "সঠিক",
       "incorrect": "ভুল"
+    },
+    "resources": {
+      "heading": "লার্নিং রিসোর্স",
+      "description": "আপনার তালিকাভুক্ত কোর্সগুলোর পিডিএফ, ইমেজ, ওয়ার্কবুক ও প্রয়োজনীয় ম্যাটেরিয়াল ডাউনলোড করুন।",
+      "searchPlaceholder": "রিসোর্স খুঁজুন",
+      "courseLabel": "কোর্স",
+      "allCourses": "সকল কোর্স",
+      "fileSize": "ফাইলের আকার",
+      "uploaded": "আপলোডকৃত",
+      "view": "দেখুন",
+      "download": "ডাউনলোড",
+      "emptyTitle": "কোনো রিসোর্স পাওয়া যায়নি",
+      "emptyDescription": "অনুসন্ধান পরিবর্তন করুন বা অন্য কোনো কোর্স ফিল্টার নির্বাচন করুন।",
+      "clearFilters": "ফিল্টার মুছুন",
+      "previewModalTitle": "রিসোর্স প্রিভিউ",
+      "close": "বন্ধ করুন"
     }
   }
 }

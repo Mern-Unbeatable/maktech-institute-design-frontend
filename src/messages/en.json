@@ -1087,6 +1087,22 @@
       "questionOf": "Question {current} of {total}",
       "correct": "Correct",
       "incorrect": "Incorrect"
+    },
+    "resources": {
+      "heading": "Learning resources",
+      "description": "Access PDFs, images, workbooks, and materials from your enrolled courses.",
+      "searchPlaceholder": "Search resources",
+      "courseLabel": "COURSE",
+      "allCourses": "All Courses",
+      "fileSize": "File size",
+      "uploaded": "Uploaded",
+      "view": "View",
+      "download": "Download",
+      "emptyTitle": "No resources found",
+      "emptyDescription": "Try adjusting your search query or selecting a different course filter.",
+      "clearFilters": "Clear filters",
+      "previewModalTitle": "Resource Preview",
+      "close": "Close"
     }
   }
 }

@@ -659,6 +659,42 @@ Before creating any component, agents must consult this catalog to match existin
   ```
 - Used in: `src/features/student/components/StudentClassroomPlayerView.tsx`, `src/app/[locale]/(dashboard)/student/dashboard/learning/[slug]/quiz/page.tsx`
 
+### StudentResourceCard
+
+- Path: `src/features/student/components/StudentResourceCard.tsx`
+- Type: feature
+- Purpose: Class resource item card showing format icon (PDF, ZIP, FIG, DOC, XLS), format badge, title, course, module/lesson, file size, uploaded date, and dual View/Download action triggers matching the exact Figma specification.
+- LAYOUT SIGNATURE: Card wrapper on white (`min-h-[259px] rounded-[18px] p-[19px] outline outline-1 outline-[#E8E6E2] -outline-offset-1 flex flex-col justify-between hover:shadow-sm`): Top row with 44x44 format graphic icon box (`size-11 rounded-[11px] bg-[#FFE9E8] text-[#E4493D]` for PDF) and format pill badge (`bg-[#F1F1EF] text-[#666666]`); Middle block with title (`font-manrope text-[14px] font-semibold text-[#121212] line-clamp-2`), course tag (`font-plus-jakarta-sans text-[10px] text-[#777777]`), and module/lesson tag; Divider line (`border-t border-[#E8E6E2]`); Metadata row with File Size and Uploaded Date; Bottom action row with View button (`h-10 px-4 bg-white outline outline-1 outline-[#E8E6E2] -outline-offset-1 text-xs font-bold text-[#222222]`) and Download button (`h-10 text-xs font-bold text-[#FD640F] flex items-center gap-1.5`).
+- Props / variants:
+  | Prop         | Type                              | Default     | Description                                 |
+  | :----------- | :-------------------------------- | :---------- | :------------------------------------------ |
+  | `resource`   | `StudentResourceDto`              | Required    | Resource metadata, course, and file info    |
+  | `onView`     | `(res: StudentResourceDto) => void` | `undefined` | Callback fired when clicking View button    |
+  | `onDownload` | `(res: StudentResourceDto) => void` | `undefined` | Callback fired when clicking Download button|
+  | `className`  | `string`                          | `undefined` | Custom outer styling overrides              |
+- Example usage:
+  ```tsx
+  <StudentResourceCard resource={resource} onView={(r) => handlePreview(r)} />
+  ```
+- Used in: `src/features/student/components/StudentResourcesView.tsx`
+
+### StudentResourcesView
+
+- Path: `src/features/student/components/StudentResourcesView.tsx`
+- Type: feature
+- Purpose: Full student portal learning resources dashboard page with real-time text search, course category dropdown filtering, responsive 4-column resource cards grid, empty state fallback, and interactive document preview modal.
+- LAYOUT SIGNATURE: Container layout (`w-full flex flex-col gap-8 sm:gap-9`): Top header with Manrope title (`Learning resources`, `text-2xl sm:text-[27px] font-semibold sm:font-normal text-[#121212]`) and description; Search & filter container (`rounded-[15px] bg-white p-3.5 outline outline-1 outline-[#E8E6E2] -outline-offset-1 flex flex-col sm:flex-row items-stretch sm:items-end gap-3`) with search input and Course select dropdown; Responsive 4-column grid (`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-7 lg:gap-[30px] xl:gap-[34px]`) of `StudentResourceCard`; Interactive document preview modal and download confirmation toast.
+- Props / variants:
+  | Prop               | Type                   | Default                   | Description                           |
+  | :----------------- | :--------------------- | :------------------------ | :------------------------------------ |
+  | `initialResources` | `StudentResourceDto[]` | `MOCK_STUDENT_RESOURCES`  | Array of student learning resources   |
+  | `className`        | `string`               | `undefined`               | Custom outer styling overrides        |
+- Example usage:
+  ```tsx
+  <StudentResourcesView />
+  ```
+- Used in: `src/app/[locale]/(dashboard)/student/dashboard/resources/page.tsx`, `src/app/[locale]/(dashboard)/student/dashboard/[slug]/page.tsx`
+
 ### StatsSection
 
 - Path: `src/components/common/StatsSection.tsx`

@@ -14,6 +14,7 @@ import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 
 import { DEMO_ACCOUNTS } from "@/features/auth/mocks/authMockData";
+import { StudentResourcesView } from "@/features/student";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { buildMetadata } from "@/lib/seo";
@@ -55,6 +56,15 @@ export async function generateMetadata({ params }: StudentSubpageProps): Promise
 export default async function StudentDashboardSubpage({ params }: StudentSubpageProps) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
+
+  if (slug === "resources") {
+    return (
+      <div className="w-full bg-[#F7F7F5] p-4 sm:p-6 lg:p-10">
+        <StudentResourcesView />
+      </div>
+    );
+  }
+
   const account = DEMO_ACCOUNTS.student;
 
   const SUBPAGE_TITLES: Record<string, { title: string; subtitle: string; icon: typeof Award }> = {

@@ -94,3 +94,19 @@ export interface StudentQuizDto {
   questions: QuizQuestionDto[];
 }
 
+export type ResourceFormat = "PDF" | "ZIP" | "FIG" | "DOC" | "XLS";
+
+export interface StudentResourceDto {
+  id: string;
+  title: string;
+  courseName: string;
+  courseSlug: string;
+  moduleAndLesson: string;
+  fileSize: string;
+  uploadedDate: string;
+  format: ResourceFormat;
+  downloadUrl?: string;
+  previewUrl?: string;
+}
+
+
