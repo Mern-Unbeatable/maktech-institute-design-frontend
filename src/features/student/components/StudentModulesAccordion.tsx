@@ -227,7 +227,7 @@ export function StudentModulesAccordion({
         if (compact) {
           if (activeItemId === item.id) {
             return (
-              <div className="flex items-center gap-1.5 rounded-full bg-[#FD640F]/15 px-2.5 py-1 text-[11px] font-semibold text-[#FD640F]">
+              <div className="hidden sm:flex items-center gap-1.5 rounded-full bg-[#FD640F]/15 px-2.5 py-1 text-[11px] font-semibold text-[#FD640F]">
                 <span className="relative flex size-2">
                   <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#FD640F] opacity-75"></span>
                   <span className="relative inline-flex size-2 rounded-full bg-[#FD640F]"></span>
@@ -418,7 +418,7 @@ export function StudentModulesAccordion({
                 <div className="flex min-w-0 flex-1 flex-col">
                   <h2
                     className={cn(
-                      "font-manrope font-semibold text-[#101828] truncate",
+                      "font-manrope font-semibold text-[#101828] break-words line-clamp-2 sm:line-clamp-none",
                       compact ? "text-sm sm:text-base" : "text-base sm:text-lg",
                     )}
                   >
@@ -505,11 +505,11 @@ export function StudentModulesAccordion({
                             </span>
                           </div>
 
-                          {/* Item Title */}
+                          {/* Item Title: Always displays full title without truncation */}
                           <h3
                             className={cn(
                               "font-manrope font-semibold text-[#101828] break-words",
-                              compact ? "text-xs sm:text-sm line-clamp-2" : "text-base sm:text-lg",
+                              compact ? "text-xs sm:text-sm" : "text-base sm:text-lg",
                               isActive && "text-[#FD640F]",
                             )}
                           >
