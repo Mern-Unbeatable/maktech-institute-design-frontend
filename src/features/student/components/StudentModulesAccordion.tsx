@@ -234,7 +234,7 @@ export function StudentModulesAccordion({
   };
 
   return (
-    <div className={cn("flex flex-col gap-4 sm:gap-5", className)}>
+    <div className={cn("flex w-full min-w-0 flex-col gap-4 overflow-x-hidden sm:gap-5", className)}>
       {modules.map((module) => {
         const isExpanded = !!expandedModules[module.id];
 
@@ -243,7 +243,7 @@ export function StudentModulesAccordion({
           <div
             key={module.id}
             className={cn(
-              "flex flex-col border border-[#E6E9EE] bg-[#F3F0EC] shadow-xs transition-all",
+              "flex w-full min-w-0 flex-col overflow-hidden border border-[#E6E9EE] bg-[#F3F0EC] shadow-xs transition-all",
               compact
                 ? "gap-3.5 rounded-[16px] p-3.5 sm:p-4"
                 : "gap-5 rounded-[22px] p-5 sm:p-6",
@@ -254,11 +254,11 @@ export function StudentModulesAccordion({
               type="button"
               onClick={() => toggleModule(module.id)}
               className={cn(
-                "flex w-full cursor-pointer items-center justify-between border-b border-[#DEDEDE] text-left",
+                "flex w-full min-w-0 cursor-pointer items-center justify-between border-b border-[#DEDEDE] text-left",
                 compact ? "pb-3" : "pb-5",
               )}
             >
-              <div className="flex items-center gap-3 sm:gap-4">
+              <div className="flex min-w-0 flex-1 items-center gap-3 sm:gap-4 pr-2">
                 <div
                   className={cn(
                     "flex shrink-0 items-center justify-center rounded-[12px] bg-[#121417] font-inter font-bold text-white",
@@ -267,7 +267,7 @@ export function StudentModulesAccordion({
                 >
                   {module.number}
                 </div>
-                <div className="flex min-w-0 flex-col">
+                <div className="flex min-w-0 flex-1 flex-col">
                   <h2
                     className={cn(
                       "font-manrope font-semibold text-[#101828] truncate",
@@ -298,7 +298,7 @@ export function StudentModulesAccordion({
             </button>
 
             {/* Items List Inside Expanded Module */}
-            <div className={cn("flex flex-col", compact ? "gap-3" : "gap-5")}>
+            <div className={cn("flex w-full min-w-0 flex-col", compact ? "gap-3" : "gap-5")}>
               {module.items && module.items.length > 0 ? (
                 module.items.map((item) => {
                   const isActive = activeItemId === item.id;
@@ -307,13 +307,13 @@ export function StudentModulesAccordion({
                     <div
                       key={item.id}
                       className={cn(
-                        "flex flex-col justify-between gap-3 border-b border-[#DEDEDE] pb-3.5 last:border-b-0 last:pb-0 transition-colors",
+                        "flex w-full min-w-0 flex-col justify-between gap-3 border-b border-[#DEDEDE] pb-3.5 last:border-b-0 last:pb-0 transition-colors",
                         compact ? "gap-2.5 rounded-[12px] p-2" : "gap-4 pb-5 lg:flex-row lg:items-center",
                         isActive && "bg-orange-500/10 ring-1 ring-[#FD640F]/40 p-2.5 rounded-[12px]",
                       )}
                     >
                       {/* Left: Status Icon + Badges + Title */}
-                      <div className="flex items-start gap-2.5 sm:gap-3.5">
+                      <div className="flex min-w-0 flex-1 items-start gap-2.5 sm:gap-3.5">
                         {/* Completed Checkmark */}
                         <div
                           className={cn(
@@ -330,13 +330,13 @@ export function StudentModulesAccordion({
                         <div className="shrink-0">{renderItemIcon(item)}</div>
 
                         {/* Detail Info */}
-                        <div className="flex min-w-0 flex-1 flex-col gap-1">
+                        <div className="flex min-w-0 flex-1 flex-col gap-1 overflow-hidden">
                           {/* Badges Row */}
                           <div className="flex flex-wrap items-center gap-1.5">
-                            <span className="rounded-[4px] bg-[#FD640F]/20 px-2 py-0.5 font-manrope text-[11px] font-semibold text-neutral-900 sm:text-xs">
+                            <span className="rounded-[4px] bg-[#FD640F]/20 px-2 py-0.5 font-manrope text-[11px] font-semibold text-neutral-900 sm:text-xs shrink-0">
                               {t(`badges.${item.badgeLabelKey}`)}
                             </span>
-                            <span className="rounded-[4px] bg-[#292522] px-2 py-0.5 font-manrope text-[11px] font-medium text-white sm:text-xs">
+                            <span className="rounded-[4px] bg-[#292522] px-2 py-0.5 font-manrope text-[11px] font-medium text-white sm:text-xs shrink-0">
                               {item.dateText}
                             </span>
                           </div>
@@ -344,7 +344,7 @@ export function StudentModulesAccordion({
                           {/* Item Title */}
                           <h3
                             className={cn(
-                              "font-manrope font-semibold text-[#101828]",
+                              "font-manrope font-semibold text-[#101828] break-words",
                               compact ? "text-xs sm:text-sm line-clamp-2" : "text-base sm:text-lg",
                               isActive && "text-[#FD640F]",
                             )}
@@ -380,13 +380,13 @@ export function StudentModulesAccordion({
             type="button"
             onClick={() => toggleModule(module.id)}
             className={cn(
-              "flex w-full cursor-pointer items-center justify-between border border-[#E6E9EE] bg-[#F3F0EC] text-left shadow-xs transition-colors hover:border-neutral-300",
+              "flex w-full min-w-0 cursor-pointer items-center justify-between border border-[#E6E9EE] bg-[#F3F0EC] text-left shadow-xs transition-colors hover:border-neutral-300",
               compact
                 ? "rounded-[16px] p-3.5 sm:p-4"
                 : "rounded-[22px] p-5 sm:p-6",
             )}
           >
-            <div className="flex items-center gap-3 sm:gap-4">
+            <div className="flex min-w-0 flex-1 items-center gap-3 sm:gap-4 pr-2">
               <div
                 className={cn(
                   "flex shrink-0 items-center justify-center rounded-[12px] bg-[#F8F1E8] font-inter font-bold text-[#101828]",
@@ -395,7 +395,7 @@ export function StudentModulesAccordion({
               >
                 {module.number}
               </div>
-              <div className="flex min-w-0 flex-col">
+              <div className="flex min-w-0 flex-1 flex-col">
                 <h2
                   className={cn(
                     "font-manrope font-semibold text-[#101828] truncate",

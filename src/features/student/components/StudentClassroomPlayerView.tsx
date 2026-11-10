@@ -409,8 +409,8 @@ export function StudentClassroomPlayerView({
         {/* RIGHT COLUMN: Course Modules Sidebar (4 or 5 cols on lg)       */}
         {/* Reusing common StudentModulesAccordion component               */}
         {/* ============================================================== */}
-        <div className="flex w-full flex-col gap-4 lg:col-span-5 xl:col-span-4">
-          <div className="sticky top-6 flex flex-col gap-4 rounded-[20px] border border-neutral-200/80 bg-white p-4 shadow-xs sm:p-5">
+        <div className="flex w-full min-w-0 flex-col gap-4 lg:col-span-5 xl:col-span-4">
+          <div className="sticky top-6 flex w-full min-w-0 flex-col gap-4 overflow-hidden rounded-[20px] border border-neutral-200/80 bg-white p-4 shadow-xs sm:p-5">
             {/* Sidebar Header: Course Outline & Total Progress */}
             <div className="flex flex-col gap-1 border-b border-neutral-200/80 pb-3.5">
               <div className="flex items-center justify-between">
@@ -443,8 +443,8 @@ export function StudentClassroomPlayerView({
               </div>
             </div>
 
-            {/* Reused Common Component: StudentModulesAccordion in compact sidebar mode */}
-            <div className="max-h-[calc(100vh-14rem)] overflow-y-auto pr-1">
+            {/* Reused Common Component: StudentModulesAccordion in compact sidebar mode with zero horizontal overflow */}
+            <div className="custom-scrollbar max-h-[calc(100vh-14rem)] w-full min-w-0 overflow-y-auto overflow-x-hidden pr-1">
               <StudentModulesAccordion
                 modules={data.modules}
                 activeItemId={activeItem.id}
