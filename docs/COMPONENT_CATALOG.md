@@ -524,6 +524,23 @@ Before creating any component, agents must consult this catalog to match existin
   ```
 - Used in: `src/app/[locale]/(dashboard)/student/dashboard/page.tsx`
 
+### CourseLearningView
+
+- Path: `src/features/student/components/CourseLearningView.tsx`
+- Type: feature
+- Purpose: Student LMS classroom course outline page displaying course learning syllabus, interactive accordion modules, live class join/recording controls, assignments submission, quiz start actions, and class resources download/preview tools.
+- LAYOUT SIGNATURE: Vertical stack (`flex flex-col gap-6`), top `← Back` link returning to `/student/dashboard`, course outline summary header with Manrope H1 (`{modules} Modules, {classes} Classes`) and meta description (`{projects} Projects, {resources} resources`), followed by vertical list of interactive module accordion cards (`rounded-[22px] border border-[#E6E9EE] bg-[#F3F0EC] p-5 sm:p-6`). When expanded: dark numbered badge (`bg-[#121417] text-white`), title + meta chips, ChevronUp toggle, and divider; internal list of lesson items with green checkmarks (`bg-[#009E1D] text-white`), category-colored icon boxes (Radio, FileText, FolderGit2, Award), dual badges (Category in `#FD640F/20`, Date in `#292522`), and responsive right-side action buttons (`Class Recording`, `Join Class` in `#FD640F`, `Submit`, `Start Now`, or dual Eye + Download icons in `#D9D9D9`). When collapsed: `#F8F1E8` number tile, title, summary stats, and ChevronRight indicator.
+- Props / variants:
+  | Prop        | Type                               | Default     | Description                          |
+  | :---------- | :--------------------------------- | :---------- | :----------------------------------- |
+  | `data`      | `StudentCourseLearningDetailsDto`  | Required    | Complete course module hierarchy dto |
+  | `className` | `string`                           | `undefined` | Custom outer styling overrides       |
+- Example usage:
+  ```tsx
+  <CourseLearningView data={courseData} />
+  ```
+- Used in: `src/app/[locale]/(dashboard)/student/dashboard/learning/[slug]/page.tsx`
+
 ### StatsSection
 
 - Path: `src/components/common/StatsSection.tsx`

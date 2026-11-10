@@ -922,5 +922,37 @@
       "heading": "Explore Free Courses",
       "description": "Build a new skill with no commitment"
     }
+  },
+  "studentLearning": {
+    "back": "Back",
+    "summaryHeading": "{modules} Modules, {classes} Classes",
+    "summaryMeta": "{projects} Projects, {resources} resources",
+    "meta": {
+      "classes": "{count} classes",
+      "projects": "{count} projects",
+      "resources": "{count} resources",
+      "quiz": "{count} quiz test"
+    },
+    "badges": {
+      "liveClass": "Live Class",
+      "resources": "Resources",
+      "assignment": "Assignment",
+      "quiz": "Quiz test"
+    },
+    "actions": {
+      "classRecording": "Class Recording",
+      "joinClass": "Join Class",
+      "submit": "Submit",
+      "startNow": "Start Now",
+      "viewResource": "View Resource",
+      "downloadResource": "Download Resource"
+    },
+    "status": {
+      "completed": "Completed",
+      "upcoming": "Upcoming",
+      "recordingAvailable": "Recording Available",
+      "liveNow": "Live Now"
+    },
+    "noClasses": "No classes available for this module yet."
   }
 }

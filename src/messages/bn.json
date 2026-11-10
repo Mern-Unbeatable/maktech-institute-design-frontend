@@ -922,5 +922,37 @@
       "heading": "ফ্রি কোর্সসমূহ এক্সপ্লোর করুন",
       "description": "কোনো খরচ ছাড়াই নতুন স্কিল শিখুন"
     }
+  },
+  "studentLearning": {
+    "back": "ফিরে যান",
+    "summaryHeading": "{modules}টি মডিউল, {classes}টি ক্লাস",
+    "summaryMeta": "{projects}টি প্রজেক্ট, {resources}টি রিসোর্স",
+    "meta": {
+      "classes": "{count}টি ক্লাস",
+      "projects": "{count}টি প্রজেক্ট",
+      "resources": "{count}টি রিসোর্স",
+      "quiz": "{count}টি কুইজ টেস্ট"
+    },
+    "badges": {
+      "liveClass": "লাইভ ক্লাস",
+      "resources": "রিসোর্স",
+      "assignment": "অ্যাসাইনমেন্ট",
+      "quiz": "কুইজ টেস্ট"
+    },
+    "actions": {
+      "classRecording": "ক্লাস রেকর্ডিং",
+      "joinClass": "ক্লাসে যোগ দিন",
+      "submit": "জমা দিন",
+      "startNow": "শুরু করুন",
+      "viewResource": "রিসোর্স দেখুন",
+      "downloadResource": "ডাউনলোড করুন"
+    },
+    "status": {
+      "completed": "সম্পন্ন হয়েছে",
+      "upcoming": "আসন্ন",
+      "recordingAvailable": "রেকর্ডিং উপলব্ধ",
+      "liveNow": "লাইভ চলছে"
+    },
+    "noClasses": "এই মডিউলের জন্য এখনও কোনো ক্লাস যুক্ত করা হয়নি।"
   }
 }

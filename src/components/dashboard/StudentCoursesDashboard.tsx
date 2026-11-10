@@ -246,7 +246,7 @@ export function StudentCoursesDashboard() {
                 totalLessons={course.totalLessons}
                 progressPercent={course.progressPercent}
                 ctaText={t("myCourses.continueLearning")}
-                href={`/courses/${course.slug}`}
+                href={`/student/dashboard/learning/${course.slug}`}
               />
             ))}
           </div>
