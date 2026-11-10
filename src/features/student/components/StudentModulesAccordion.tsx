@@ -10,6 +10,7 @@ import {
   Eye,
   FileText,
   FolderGit2,
+  Lock,
   Play,
   Radio,
   Search,
@@ -27,6 +28,8 @@ import type {
 export interface StudentModulesAccordionProps {
   modules: StudentCourseModuleDto[];
   activeItemId?: string;
+  completedItemIds?: string[];
+  unlockedItemIds?: string[];
   onSelectItem?: (item: StudentLearningItemDto, module: StudentCourseModuleDto) => void;
   compact?: boolean;
   className?: string;
@@ -35,34 +38,47 @@ export interface StudentModulesAccordionProps {
 export function StudentModulesAccordion({
   modules,
   activeItemId,
+  completedItemIds,
+  unlockedItemIds,
   onSelectItem,
   compact = false,
   className,
 }: StudentModulesAccordionProps) {
   const t = useTranslations("studentLearning");
   const ts = useTranslations("studentLearning.sidebar");
+  const tp = useTranslations("studentLearning.player");
 
   const [searchQuery, setSearchQuery] = useState("");
 
-  // Track expanded state of modules (Module 01 or module containing activeItemId expanded by default)
-  const [expandedModules, setExpandedModules] = useState<Record<string, boolean>>(() => {
-    const initial: Record<string, boolean> = { "module-01": true };
+  // Single accordion: Only ONE module can be expanded at any time.
+  const [prevActiveItemId, setPrevActiveItemId] = useState(activeItemId);
+  const [expandedModuleId, setExpandedModuleId] = useState<string | null>(() => {
     if (activeItemId) {
       for (const mod of modules) {
         if (mod.items?.some((item) => item.id === activeItemId)) {
-          initial[mod.id] = true;
+          return mod.id;
+        }
+      }
+    }
+    return modules[0]?.id || "module-01";
+  });
+
+  // When active item switches, auto-expand its parent module and collapse all others
+  if (activeItemId !== prevActiveItemId) {
+    setPrevActiveItemId(activeItemId);
+    if (activeItemId) {
+      for (const mod of modules) {
+        if (mod.items?.some((item) => item.id === activeItemId)) {
+          setExpandedModuleId(mod.id);
           break;
         }
       }
     }
-    return initial;
-  });
+  }
 
   const toggleModule = (id: string) => {
-    setExpandedModules((prev) => ({
-      ...prev,
-      [id]: !prev[id],
-    }));
+    // Once a module is opened, any other open module closes
+    setExpandedModuleId((prev) => (prev === id ? null : id));
   };
 
   // Find active module for running module progress
@@ -78,8 +94,10 @@ export function StudentModulesAccordion({
 
   const activeModuleCompletedCount = useMemo(() => {
     if (!activeModule?.items) return 0;
-    return activeModule.items.filter((i) => i.completed).length;
-  }, [activeModule]);
+    return activeModule.items.filter((i) =>
+      completedItemIds ? completedItemIds.includes(i.id) : i.completed,
+    ).length;
+  }, [activeModule, completedItemIds]);
 
   const activeModuleTotalCount = activeModule?.items?.length || 1;
 
@@ -182,7 +200,22 @@ export function StudentModulesAccordion({
     }
   };
 
-  const renderItemActions = (item: StudentLearningItemDto, module: StudentCourseModuleDto) => {
+  const renderItemActions = (
+    item: StudentLearningItemDto,
+    module: StudentCourseModuleDto,
+    isUnlocked: boolean,
+  ) => {
+    if (!isUnlocked) {
+      return (
+        <div
+          title={tp("watchToUnlock")}
+          className="flex size-7 items-center justify-center rounded-full text-neutral-400"
+        >
+          <Lock className="size-3.5" />
+        </div>
+      );
+    }
+
     const handleAction = () => {
       if (onSelectItem) {
         onSelectItem(item, module);
@@ -242,7 +275,6 @@ export function StudentModulesAccordion({
         );
       case "view_instructions":
         if (compact) {
-          // Keep compact sidebar clean without button
           return null;
         }
         return (
@@ -253,7 +285,6 @@ export function StudentModulesAccordion({
         );
       case "submit":
         if (compact) {
-          // Standalone submit button is completely hidden in compact sidebar as requested by user
           return null;
         }
 
@@ -315,7 +346,7 @@ export function StudentModulesAccordion({
 
   return (
     <div className={cn("flex w-full min-w-0 flex-col gap-4 overflow-x-hidden sm:gap-5", className)}>
-      {/* Sidebar Header in Compact Classroom Mode (Matching Reference Images 2 & 3) */}
+      {/* Sidebar Header in Compact Classroom Mode */}
       {compact && (
         <div className="flex flex-col gap-3 rounded-[16px] border border-[#E6E9EE] bg-[#FAF8F5] p-3.5 sm:p-4">
           <div className="flex items-center justify-between gap-2">
@@ -352,7 +383,8 @@ export function StudentModulesAccordion({
       )}
 
       {filteredModules.map((module) => {
-        const isExpanded = !!expandedModules[module.id];
+        // Only ONE module open at any time
+        const isExpanded = expandedModuleId === module.id;
 
         return isExpanded ? (
           /* Expanded Module View */
@@ -418,17 +450,26 @@ export function StudentModulesAccordion({
               {module.items && module.items.length > 0 ? (
                 module.items.map((item) => {
                   const isActive = activeItemId === item.id;
+                  const isItemCompleted = completedItemIds
+                    ? completedItemIds.includes(item.id)
+                    : item.completed;
+                  const isItemUnlocked = unlockedItemIds
+                    ? unlockedItemIds.includes(item.id)
+                    : true;
 
                   return (
                     <div
                       key={item.id}
                       onClick={() => {
-                        if (onSelectItem) {
+                        if (isItemUnlocked && onSelectItem) {
                           onSelectItem(item, module);
                         }
                       }}
                       className={cn(
-                        "group/item flex w-full min-w-0 border-b border-[#DEDEDE] pb-3 last:border-b-0 last:pb-0 transition-all cursor-pointer",
+                        "group/item flex w-full min-w-0 border-b border-[#DEDEDE] pb-3 last:border-b-0 last:pb-0 transition-all",
+                        isItemUnlocked
+                          ? "cursor-pointer"
+                          : "cursor-not-allowed opacity-60",
                         compact
                           ? "items-center justify-between gap-3 rounded-[12px] p-2.5 hover:bg-neutral-100/90 active:scale-[0.99]"
                           : "flex-col justify-between gap-4 lg:flex-row lg:items-center",
@@ -441,7 +482,7 @@ export function StudentModulesAccordion({
                         <div
                           className={cn(
                             "mt-0.5 flex size-5 sm:size-6 shrink-0 items-center justify-center rounded-full",
-                            item.completed
+                            isItemCompleted
                               ? "bg-[#009E1D] text-white"
                               : "border border-neutral-300 bg-white text-transparent",
                           )}
@@ -477,7 +518,7 @@ export function StudentModulesAccordion({
                         </div>
                       </div>
 
-                      {/* Right: Action Indicator or Icon Set (No submit button in compact sidebar!) */}
+                      {/* Right: Action Indicator or Lock */}
                       <div
                         className={cn(
                           "shrink-0",
@@ -485,12 +526,12 @@ export function StudentModulesAccordion({
                         )}
                         onClick={(e) => {
                           e.stopPropagation();
-                          if (onSelectItem) {
+                          if (isItemUnlocked && onSelectItem) {
                             onSelectItem(item, module);
                           }
                         }}
                       >
-                        {renderItemActions(item, module)}
+                        {renderItemActions(item, module, isItemUnlocked)}
                       </div>
                     </div>
                   );

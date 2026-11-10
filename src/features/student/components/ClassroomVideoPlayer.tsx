@@ -20,6 +20,7 @@ export interface ClassroomVideoPlayerProps {
   poster?: string;
   title?: string;
   onEnded?: () => void;
+  onProgress?: (progressRatio: number) => void;
   className?: string;
 }
 
@@ -28,6 +29,7 @@ export function ClassroomVideoPlayer({
   poster = "/images/student/classroom-video-poster.jpg",
   title = "Introduction to Google Ads & Digital Advertising",
   onEnded,
+  onProgress,
   className,
 }: ClassroomVideoPlayerProps) {
   const t = useTranslations("studentLearning.player");
@@ -99,7 +101,12 @@ export function ClassroomVideoPlayer({
 
   const handleTimeUpdate = () => {
     if (videoRef.current) {
-      setCurrentTime(videoRef.current.currentTime);
+      const cur = videoRef.current.currentTime;
+      const dur = videoRef.current.duration || duration;
+      setCurrentTime(cur);
+      if (dur > 0 && onProgress) {
+        onProgress(cur / dur);
+      }
     }
   };
 
@@ -119,6 +126,9 @@ export function ClassroomVideoPlayer({
     if (videoRef.current) {
       videoRef.current.currentTime = newTime;
       setCurrentTime(newTime);
+      if (onProgress) {
+        onProgress(newProgress);
+      }
     }
   };
 

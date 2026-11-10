@@ -5,18 +5,15 @@ import {
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
-  Code,
   Download,
   FileText,
-  Italic,
-  Link2,
-  List,
+  Lock,
   Save,
   ShieldAlert,
   User,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils/cn";
@@ -45,6 +42,48 @@ export function StudentClassroomPlayerView({
   const tp = useTranslations("studentLearning.player");
   const tnotes = useTranslations("studentLearning.notesTab");
 
+  // Flatten all items for sequential unlock logic and previous/next navigation
+  const allItems = useMemo(() => {
+    const list: { item: StudentLearningItemDto; module: StudentCourseModuleDto }[] = [];
+    data.modules.forEach((mod) => {
+      mod.items?.forEach((item) => {
+        list.push({ item, module: mod });
+      });
+    });
+    return list;
+  }, [data.modules]);
+
+  // Track completed items state
+  const [completedItemIds, setCompletedItemIds] = useState<string[]>(() => {
+    const initial: string[] = [];
+    data.modules.forEach((mod) => {
+      mod.items?.forEach((i) => {
+        if (i.completed) initial.push(i.id);
+      });
+    });
+    return initial;
+  });
+
+  // Calculate unlocked items:
+  // First item is always unlocked. An item is unlocked if all previous items are completed.
+  const unlockedItemIds = useMemo(() => {
+    const unlocked: string[] = [];
+    for (let i = 0; i < allItems.length; i++) {
+      const current = allItems[i];
+      if (!current) continue;
+
+      if (i === 0) {
+        unlocked.push(current.item.id);
+      } else {
+        const prev = allItems[i - 1];
+        if (prev && completedItemIds.includes(prev.item.id)) {
+          unlocked.push(current.item.id);
+        }
+      }
+    }
+    return unlocked;
+  }, [allItems, completedItemIds]);
+
   // Find initial item or default to first item in module 1
   const defaultItem =
     data.modules[0]?.items?.find((i) => i.id === initialItemId) ||
@@ -70,21 +109,12 @@ export function StudentClassroomPlayerView({
   const [activeTab, setActiveTab] = useState<
     "notes" | "bookmarks" | "copyright" | "overview" | "resources"
   >("notes");
-  const [isCompleted, setIsCompleted] = useState<boolean>(defaultItem.completed);
 
-  // Markdown Notes State
-  const [noteMode, setNoteMode] = useState<"write" | "preview">("write");
+  // Notes state (Simple plain textarea as requested: "No need those rich text")
   const [studentNotes, setStudentNotes] = useState<string>("");
   const [notesSaved, setNotesSaved] = useState<boolean>(false);
   const [bookmarkedItems, setBookmarkedItems] = useState<string[]>([]);
-
-  // Flatten all items for previous/next navigation
-  const allItems: { item: StudentLearningItemDto; module: StudentCourseModuleDto }[] = [];
-  data.modules.forEach((mod) => {
-    mod.items?.forEach((item) => {
-      allItems.push({ item, module: mod });
-    });
-  });
+  const [showAutoCompletedToast, setShowAutoCompletedToast] = useState<boolean>(false);
 
   const currentIndex = allItems.findIndex((x) => x.item.id === activeItem.id);
   const prevLesson = currentIndex > 0 ? allItems[currentIndex - 1] : null;
@@ -92,6 +122,9 @@ export function StudentClassroomPlayerView({
     currentIndex >= 0 && currentIndex < allItems.length - 1
       ? allItems[currentIndex + 1]
       : null;
+
+  const isCurrentCompleted = completedItemIds.includes(activeItem.id);
+  const isNextLessonUnlocked = nextLesson ? unlockedItemIds.includes(nextLesson.item.id) : false;
 
   const handleSelectLesson = (item: StudentLearningItemDto, mod: StudentCourseModuleDto) => {
     setActiveItem({
@@ -104,12 +137,16 @@ export function StudentClassroomPlayerView({
         item.description ||
         "In this session, learn core foundations, step-by-step best practices, and hands-on techniques with live industry demonstration.",
     });
-    setIsCompleted(item.completed);
     setNotesSaved(false);
   };
 
-  const toggleComplete = () => {
-    setIsCompleted((prev) => !prev);
+  // Automatic completion upon reaching 80% watch progress
+  const handleVideoProgress = (progressRatio: number) => {
+    if (progressRatio >= 0.8 && !completedItemIds.includes(activeItem.id)) {
+      setCompletedItemIds((prev) => [...prev, activeItem.id]);
+      setShowAutoCompletedToast(true);
+      setTimeout(() => setShowAutoCompletedToast(false), 4000);
+    }
   };
 
   const handleSaveNotes = () => {
@@ -122,10 +159,6 @@ export function StudentClassroomPlayerView({
     setBookmarkedItems((prev) =>
       prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id],
     );
-  };
-
-  const appendMarkdown = (prefix: string, suffix: string = "") => {
-    setStudentNotes((prev) => `${prev}${prefix}Text${suffix}`);
   };
 
   const isTextOrAssignment =
@@ -161,13 +194,27 @@ export function StudentClassroomPlayerView({
         {/* ============================================================== */}
         {/* LEFT COLUMN: Media Container & Details (7 or 8 cols on lg)     */}
         {/* ============================================================== */}
-        <div className="flex flex-col gap-5 lg:col-span-7 xl:col-span-8">
+        <div className="relative flex flex-col gap-5 lg:col-span-7 xl:col-span-8">
+          {/* Automatic 80% Completed Notification Banner */}
+          {showAutoCompletedToast && (
+            <div className="animate-in fade-in slide-in-from-top-2 duration-300 flex items-center justify-between rounded-[12px] border border-emerald-500/30 bg-emerald-50 px-4 py-2.5 text-xs font-semibold text-emerald-800 shadow-sm">
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="size-4 text-emerald-600" />
+                <span>{tp("lessonCompletedToast")}</span>
+              </div>
+            </div>
+          )}
+
           {isTextOrAssignment ? (
-            /* Assignment & Text Instructions View (Matching Reference Images 2 & 3) */
+            /* Assignment & Text Instructions View */
             <AssignmentWorkspaceView
               key={activeItem.id}
               item={activeItem}
-              onSubmitted={() => setIsCompleted(true)}
+              onSubmitted={() => {
+                if (!completedItemIds.includes(activeItem.id)) {
+                  setCompletedItemIds((prev) => [...prev, activeItem.id]);
+                }
+              }}
               onNavigateBack={() => {
                 if (prevLesson) handleSelectLesson(prevLesson.item, prevLesson.module);
               }}
@@ -175,11 +222,12 @@ export function StudentClassroomPlayerView({
           ) : (
             /* Standard Video Player & Lesson Synopsis */
             <>
-              {/* Classroom Video Player */}
+              {/* Classroom Video Player with 80% auto-completion listener */}
               <ClassroomVideoPlayer
                 src={activeItem.videoUrl || "/institute-showcase.mp4"}
                 poster={activeItem.videoPoster || "/images/student/classroom-video-poster.jpg"}
                 title={activeItem.title}
+                onProgress={handleVideoProgress}
               />
 
               {/* Module Title Heading */}
@@ -188,7 +236,7 @@ export function StudentClassroomPlayerView({
                   {activeItem.moduleTitle || "Google Ads Foundation & AI Integration"}
                 </h1>
 
-                {/* Active Lesson Subtitle & Completion Actions */}
+                {/* Active Lesson Subtitle & Automatic Completion Status Badge (No Manual Button) */}
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="rounded-[4px] bg-[#FD640F]/15 px-2.5 py-0.5 font-manrope text-xs font-semibold text-[#FD640F]">
@@ -202,20 +250,13 @@ export function StudentClassroomPlayerView({
                     </span>
                   </div>
 
-                  {/* Mark Complete Button */}
-                  <button
-                    type="button"
-                    onClick={toggleComplete}
-                    className={cn(
-                      "inline-flex cursor-pointer items-center gap-1.5 rounded-[8px] px-3.5 py-1.5 text-xs font-semibold transition-all sm:text-sm",
-                      isCompleted
-                        ? "bg-[#009E1D]/15 text-[#009E1D] hover:bg-[#009E1D]/25"
-                        : "border border-neutral-300 bg-white text-neutral-700 hover:border-neutral-400 hover:bg-neutral-50",
-                    )}
-                  >
-                    <CheckCircle2 className="size-4" />
-                    <span>{isCompleted ? tp("completed") : tp("markCompleted")}</span>
-                  </button>
+                  {/* Auto-Completed Status Display (User cannot click to mark completed) */}
+                  {isCurrentCompleted && (
+                    <div className="inline-flex items-center gap-1.5 rounded-[8px] bg-[#009E1D]/15 px-3 py-1.5 font-manrope text-xs font-semibold text-[#009E1D] sm:text-sm">
+                      <CheckCircle2 className="size-4" />
+                      <span>{tp("completed")}</span>
+                    </div>
+                  )}
                 </div>
               </div>
             </>
@@ -223,11 +264,12 @@ export function StudentClassroomPlayerView({
 
           {/* C. Lesson Navigation (Previous / Next controls) */}
           <div className="flex items-center justify-between gap-3">
+            {/* Previous Lesson Button (Strictly ZERO hover effect per user request #5) */}
             {prevLesson ? (
               <button
                 type="button"
                 onClick={() => handleSelectLesson(prevLesson.item, prevLesson.module)}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-[8px] border border-neutral-200 bg-white px-4 py-2 text-xs font-medium text-neutral-700 transition-colors hover:border-neutral-300 hover:text-neutral-900 sm:text-sm"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-[8px] border border-neutral-200 bg-white px-4 py-2 font-manrope text-xs font-medium text-neutral-700 sm:text-sm"
               >
                 <ChevronLeft className="size-4" />
                 <span>{tp("prevLesson")}</span>
@@ -236,22 +278,34 @@ export function StudentClassroomPlayerView({
               <div />
             )}
 
+            {/* Next Lesson Button (Requires watching video to 80% to unlock per user request #3) */}
             {nextLesson ? (
-              <button
-                type="button"
-                onClick={() => handleSelectLesson(nextLesson.item, nextLesson.module)}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-[8px] bg-[#121212] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#FD640F] sm:text-sm"
-              >
-                <span>{tp("nextLesson")}</span>
-                <ChevronRight className="size-4" />
-              </button>
+              isNextLessonUnlocked ? (
+                <button
+                  type="button"
+                  onClick={() => handleSelectLesson(nextLesson.item, nextLesson.module)}
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-[8px] bg-[#121212] px-4 py-2 font-manrope text-xs font-medium text-white transition-colors hover:bg-[#FD640F] sm:text-sm"
+                >
+                  <span>{tp("nextLesson")}</span>
+                  <ChevronRight className="size-4" />
+                </button>
+              ) : (
+                <div
+                  title={tp("watchToUnlock")}
+                  className="inline-flex cursor-not-allowed items-center gap-1.5 rounded-[8px] border border-neutral-200 bg-neutral-100 px-4 py-2 font-manrope text-xs font-medium text-neutral-400 sm:text-sm"
+                >
+                  <Lock className="size-3.5" />
+                  <span>{tp("nextLesson")}</span>
+                  <ChevronRight className="size-4 opacity-50" />
+                </div>
+              )
             ) : (
               <div />
             )}
           </div>
 
           {/* ============================================================== */}
-          {/* D. BOTTOM TABS: Notes, Bookmarks, Copyright (Matching Image 1) */}
+          {/* D. BOTTOM TABS: Notes, Bookmarks, Copyright Warning            */}
           {/* ============================================================== */}
           <div className="flex flex-col gap-4 rounded-[20px] border border-neutral-200/80 bg-white p-5 shadow-xs sm:p-6">
             {/* Tabs Bar */}
@@ -329,104 +383,16 @@ export function StudentClassroomPlayerView({
               )}
             </div>
 
-            {/* TAB 1: Markdown Notes Editor (Matching Image 1) */}
+            {/* TAB 1: Clean Notes Area (No rich text toolbar or write/preview per user request #4) */}
             {activeTab === "notes" && (
               <div className="flex flex-col gap-3 rounded-[14px] border border-neutral-200/70 bg-[#FAF8F5] p-4 sm:p-5">
-                {/* Editor Header: Write vs Preview & Markdown Tools */}
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-200 pb-3">
-                  {/* Write / Preview Mode Switcher */}
-                  <div className="flex rounded-[8px] bg-neutral-200/70 p-0.5">
-                    <button
-                      type="button"
-                      onClick={() => setNoteMode("write")}
-                      className={cn(
-                        "rounded-[6px] px-3 py-1 font-manrope text-xs font-semibold transition-all",
-                        noteMode === "write"
-                          ? "bg-white text-neutral-900 shadow-2xs"
-                          : "text-neutral-600 hover:text-neutral-900",
-                      )}
-                    >
-                      {tnotes("write")}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setNoteMode("preview")}
-                      className={cn(
-                        "rounded-[6px] px-3 py-1 font-manrope text-xs font-semibold transition-all",
-                        noteMode === "preview"
-                          ? "bg-white text-neutral-900 shadow-2xs"
-                          : "text-neutral-600 hover:text-neutral-900",
-                      )}
-                    >
-                      {tnotes("preview")}
-                    </button>
-                  </div>
-
-                  {/* Markdown Quick Formatting Toolbar */}
-                  {noteMode === "write" && (
-                    <div className="flex items-center gap-1 text-neutral-600">
-                      <button
-                        type="button"
-                        onClick={() => appendMarkdown("**", "**")}
-                        title="Bold"
-                        className="flex size-7 items-center justify-center rounded-[6px] font-serif text-xs font-bold hover:bg-neutral-200/80"
-                      >
-                        B
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => appendMarkdown("*", "*")}
-                        title="Italic"
-                        className="flex size-7 items-center justify-center rounded-[6px] hover:bg-neutral-200/80"
-                      >
-                        <Italic className="size-3.5" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => appendMarkdown("[", "](url)")}
-                        title="Link"
-                        className="flex size-7 items-center justify-center rounded-[6px] hover:bg-neutral-200/80"
-                      >
-                        <Link2 className="size-3.5" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => appendMarkdown("`", "`")}
-                        title="Inline Code"
-                        className="flex size-7 items-center justify-center rounded-[6px] hover:bg-neutral-200/80"
-                      >
-                        <Code className="size-3.5" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => appendMarkdown("\n- ")}
-                        title="Bullet List"
-                        className="flex size-7 items-center justify-center rounded-[6px] hover:bg-neutral-200/80"
-                      >
-                        <List className="size-3.5" />
-                      </button>
-                    </div>
-                  )}
-                </div>
-
-                {/* Editor Content Area */}
-                {noteMode === "write" ? (
-                  <textarea
-                    rows={4}
-                    value={studentNotes}
-                    onChange={(e) => setStudentNotes(e.target.value)}
-                    placeholder={tnotes("placeholder")}
-                    className="font-plus-jakarta-sans w-full rounded-[10px] border border-neutral-300 bg-white p-3 text-xs leading-relaxed text-neutral-800 placeholder:text-neutral-400 focus:border-[#FD640F] focus:outline-none sm:text-sm"
-                  />
-                ) : (
-                  <div className="font-plus-jakarta-sans min-h-[96px] w-full rounded-[10px] border border-neutral-200 bg-white p-3 text-xs leading-relaxed text-neutral-700 sm:text-sm">
-                    {studentNotes.trim() ? (
-                      <p className="whitespace-pre-wrap">{studentNotes}</p>
-                    ) : (
-                      <p className="italic text-neutral-400">{tnotes("noNotesYet")}</p>
-                    )}
-                  </div>
-                )}
+                <textarea
+                  rows={5}
+                  value={studentNotes}
+                  onChange={(e) => setStudentNotes(e.target.value)}
+                  placeholder={tp("notesPlaceholder")}
+                  className="font-plus-jakarta-sans w-full rounded-[10px] border border-neutral-300 bg-white p-3.5 text-xs leading-relaxed text-neutral-800 placeholder:text-neutral-400 focus:border-[#FD640F] focus:outline-none sm:text-sm"
+                />
 
                 {/* Save Footer Bar */}
                 <div className="flex items-center justify-between pt-1">
@@ -573,19 +539,28 @@ export function StudentClassroomPlayerView({
               {/* Progress Bar */}
               <div className="mt-2 flex flex-col gap-1">
                 <div className="flex justify-between text-[11px] font-medium text-neutral-500">
-                  <span>{tp("courseProgress", { completed: 12, total: 28 })}</span>
-                  <span className="font-bold text-neutral-800">42%</span>
+                  <span>
+                    {tp("courseProgress", {
+                      completed: completedItemIds.length,
+                      total: allItems.length,
+                    })}
+                  </span>
+                  <span className="font-bold text-neutral-800">
+                    {Math.round((completedItemIds.length / allItems.length) * 100)}%
+                  </span>
                 </div>
                 <div className="h-1.5 w-full overflow-hidden rounded-full bg-neutral-100">
                   <div
-                    style={{ width: "42%" }}
-                    className="h-full rounded-full bg-[#FD640F]"
+                    style={{
+                      width: `${Math.round((completedItemIds.length / allItems.length) * 100)}%`,
+                    }}
+                    className="h-full rounded-full bg-[#FD640F] transition-all duration-300"
                   />
                 </div>
               </div>
             </div>
 
-            {/* Reused Common Component: StudentModulesAccordion in compact sidebar mode */}
+            {/* Reused Common Component: StudentModulesAccordion with single expansion & lock logic */}
             <div
               style={{
                 scrollbarWidth: "thin",
@@ -596,6 +571,8 @@ export function StudentClassroomPlayerView({
               <StudentModulesAccordion
                 modules={data.modules}
                 activeItemId={activeItem.id}
+                completedItemIds={completedItemIds}
+                unlockedItemIds={unlockedItemIds}
                 compact={true}
                 onSelectItem={(item, mod) => handleSelectLesson(item, mod)}
               />
