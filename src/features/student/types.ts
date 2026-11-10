@@ -1,8 +1,15 @@
-export type LearningItemType = "live_class" | "recording" | "resources" | "assignment" | "quiz";
+export type LearningItemType =
+  | "live_class"
+  | "recording"
+  | "resources"
+  | "text_instruction"
+  | "assignment"
+  | "quiz";
 
 export type LearningActionType =
   | "recording"
   | "resources_actions"
+  | "view_instructions"
   | "submit"
   | "join_live"
   | "start_quiz";
@@ -11,7 +18,7 @@ export interface StudentLearningItemDto {
   id: string;
   title: string;
   type: LearningItemType;
-  badgeLabelKey: "liveClass" | "resources" | "assignment" | "quiz";
+  badgeLabelKey: "liveClass" | "resources" | "textInstructions" | "assignment" | "quiz";
   dateText: string;
   completed: boolean;
   actionType: LearningActionType;
@@ -24,10 +31,21 @@ export interface StudentLearningItemDto {
   moduleTitle?: string;
   moduleNumber?: string;
   description?: string;
+  // Assignment & Text Instructions fields
+  instructionsGreeting?: string;
+  instructionsOverview?: string;
+  instructionsExpectations?: string;
+  instructionsRequirements?: string[];
+  instructionsSubmissionSteps?: string[];
   assignmentBrief?: string;
   assignmentDeliverables?: string[];
   assignmentDueDate?: string;
   assignmentPoints?: number;
+  evaluationScore?: number;
+  evaluationMaxScore?: number;
+  evaluationStatus?: "evaluated" | "pending" | "not_submitted";
+  evaluationFeedback?: string;
+  evaluationCriteriaBreakdown?: { name: string; score: number; max: number }[];
 }
 
 export interface StudentCourseModuleDto {

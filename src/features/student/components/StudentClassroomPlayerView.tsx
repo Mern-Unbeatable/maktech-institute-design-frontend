@@ -1,13 +1,18 @@
 "use client";
 
 import {
+  Bookmark,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
+  Code,
   Download,
   FileText,
-  PenTool,
-  Send,
+  Italic,
+  Link2,
+  List,
+  Save,
+  ShieldAlert,
   User,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -38,6 +43,7 @@ export function StudentClassroomPlayerView({
 }: StudentClassroomPlayerViewProps) {
   const t = useTranslations("studentLearning");
   const tp = useTranslations("studentLearning.player");
+  const tnotes = useTranslations("studentLearning.notesTab");
 
   // Find initial item or default to first item in module 1
   const defaultItem =
@@ -61,10 +67,16 @@ export function StudentClassroomPlayerView({
     };
 
   const [activeItem, setActiveItem] = useState<StudentLearningItemDto>(defaultItem);
-  const [activeTab, setActiveTab] = useState<"overview" | "resources" | "discussion" | "notes">("overview");
+  const [activeTab, setActiveTab] = useState<
+    "notes" | "bookmarks" | "copyright" | "overview" | "resources"
+  >("notes");
   const [isCompleted, setIsCompleted] = useState<boolean>(defaultItem.completed);
+
+  // Markdown Notes State
+  const [noteMode, setNoteMode] = useState<"write" | "preview">("write");
   const [studentNotes, setStudentNotes] = useState<string>("");
   const [notesSaved, setNotesSaved] = useState<boolean>(false);
+  const [bookmarkedItems, setBookmarkedItems] = useState<string[]>([]);
 
   // Flatten all items for previous/next navigation
   const allItems: { item: StudentLearningItemDto; module: StudentCourseModuleDto }[] = [];
@@ -106,6 +118,19 @@ export function StudentClassroomPlayerView({
     setTimeout(() => setNotesSaved(false), 3000);
   };
 
+  const toggleBookmark = (id: string) => {
+    setBookmarkedItems((prev) =>
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id],
+    );
+  };
+
+  const appendMarkdown = (prefix: string, suffix: string = "") => {
+    setStudentNotes((prev) => `${prev}${prefix}Text${suffix}`);
+  };
+
+  const isTextOrAssignment =
+    activeItem.type === "assignment" || activeItem.type === "text_instruction";
+
   return (
     <div className={cn("flex w-full flex-col gap-6", className)}>
       {/* 1. Top Navigation: Back to Dashboard & Breadcrumbs */}
@@ -121,7 +146,7 @@ export function StudentClassroomPlayerView({
         {/* Course Title Badge */}
         <div className="flex items-center gap-2">
           <span className="font-plus-jakarta-sans text-xs text-neutral-500">
-            {t("badges.liveClass")}
+            {t(`badges.${activeItem.badgeLabelKey}`)}
           </span>
           <span className="text-neutral-300">•</span>
           <span className="font-manrope text-xs font-semibold text-neutral-800">
@@ -131,29 +156,33 @@ export function StudentClassroomPlayerView({
       </div>
 
       {/* 2. Main 2-Column Classroom Layout */}
-      {/* Left side: Video player & details | Right side: Course modules */}
+      {/* Left side: Video player or Assignment/Text Instructions | Right side: Course modules */}
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-8">
         {/* ============================================================== */}
-        {/* LEFT COLUMN: Video Player & Lesson Content (7 or 8 cols on lg) */}
+        {/* LEFT COLUMN: Media Container & Details (7 or 8 cols on lg)     */}
         {/* ============================================================== */}
         <div className="flex flex-col gap-5 lg:col-span-7 xl:col-span-8">
-          {activeItem.type === "assignment" ? (
-            /* Assignment Workspace: Instructions, Deliverables, & Submission Form */
+          {isTextOrAssignment ? (
+            /* Assignment & Text Instructions View (Matching Reference Images 2 & 3) */
             <AssignmentWorkspaceView
+              key={activeItem.id}
               item={activeItem}
               onSubmitted={() => setIsCompleted(true)}
+              onNavigateBack={() => {
+                if (prevLesson) handleSelectLesson(prevLesson.item, prevLesson.module);
+              }}
             />
           ) : (
             /* Standard Video Player & Lesson Synopsis */
             <>
-              {/* A. Classroom Video Player */}
+              {/* Classroom Video Player */}
               <ClassroomVideoPlayer
                 src={activeItem.videoUrl || "/institute-showcase.mp4"}
                 poster={activeItem.videoPoster || "/images/student/classroom-video-poster.jpg"}
                 title={activeItem.title}
               />
 
-              {/* B. Module Title Heading (Exact text & style from User Screenshot) */}
+              {/* Module Title Heading */}
               <div className="flex flex-col gap-2 border-b border-neutral-200/80 pb-4">
                 <h1 className="font-manrope text-xl font-bold tracking-tight text-neutral-900 sm:text-2xl lg:text-3xl">
                   {activeItem.moduleTitle || "Google Ads Foundation & AI Integration"}
@@ -198,7 +227,7 @@ export function StudentClassroomPlayerView({
               <button
                 type="button"
                 onClick={() => handleSelectLesson(prevLesson.item, prevLesson.module)}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-[8px] border border-neutral-200 bg-white px-3.5 py-2 text-xs font-medium text-neutral-700 transition-colors hover:border-neutral-300 hover:text-neutral-900 sm:text-sm"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-[8px] border border-neutral-200 bg-white px-4 py-2 text-xs font-medium text-neutral-700 transition-colors hover:border-neutral-300 hover:text-neutral-900 sm:text-sm"
               >
                 <ChevronLeft className="size-4" />
                 <span>{tp("prevLesson")}</span>
@@ -221,63 +250,248 @@ export function StudentClassroomPlayerView({
             )}
           </div>
 
-          {/* D. Tabbed Content (Overview, Resources, Discussion, Notes) - For Video Lessons */}
-          {activeItem.type !== "assignment" && (
-            <div className="flex flex-col gap-4 rounded-[20px] border border-neutral-200/80 bg-white p-5 shadow-xs sm:p-6">
+          {/* ============================================================== */}
+          {/* D. BOTTOM TABS: Notes, Bookmarks, Copyright (Matching Image 1) */}
+          {/* ============================================================== */}
+          <div className="flex flex-col gap-4 rounded-[20px] border border-neutral-200/80 bg-white p-5 shadow-xs sm:p-6">
             {/* Tabs Bar */}
-            <div className="flex border-b border-neutral-200">
-              <button
-                type="button"
-                onClick={() => setActiveTab("overview")}
-                className={cn(
-                  "border-b-2 px-4 py-2.5 font-manrope text-sm font-semibold transition-colors",
-                  activeTab === "overview"
-                    ? "border-[#FD640F] text-[#FD640F]"
-                    : "border-transparent text-neutral-500 hover:text-neutral-800",
-                )}
-              >
-                {tp("tabs.overview")}
-              </button>
-              <button
-                type="button"
-                onClick={() => setActiveTab("resources")}
-                className={cn(
-                  "border-b-2 px-4 py-2.5 font-manrope text-sm font-semibold transition-colors",
-                  activeTab === "resources"
-                    ? "border-[#FD640F] text-[#FD640F]"
-                    : "border-transparent text-neutral-500 hover:text-neutral-800",
-                )}
-              >
-                {tp("tabs.resources")}
-              </button>
-              <button
-                type="button"
-                onClick={() => setActiveTab("discussion")}
-                className={cn(
-                  "border-b-2 px-4 py-2.5 font-manrope text-sm font-semibold transition-colors",
-                  activeTab === "discussion"
-                    ? "border-[#FD640F] text-[#FD640F]"
-                    : "border-transparent text-neutral-500 hover:text-neutral-800",
-                )}
-              >
-                {tp("tabs.discussion")}
-              </button>
+            <div className="flex flex-wrap items-center gap-2 border-b border-neutral-200 pb-1">
               <button
                 type="button"
                 onClick={() => setActiveTab("notes")}
                 className={cn(
-                  "border-b-2 px-4 py-2.5 font-manrope text-sm font-semibold transition-colors",
+                  "inline-flex items-center gap-2 border-b-2 px-3.5 py-2.5 font-manrope text-xs font-semibold transition-colors sm:text-sm",
                   activeTab === "notes"
                     ? "border-[#FD640F] text-[#FD640F]"
                     : "border-transparent text-neutral-500 hover:text-neutral-800",
                 )}
               >
-                {tp("tabs.notes")}
+                <span className="text-base">📝</span>
+                <span>{tnotes("notes")}</span>
               </button>
+
+              <button
+                type="button"
+                onClick={() => setActiveTab("bookmarks")}
+                className={cn(
+                  "inline-flex items-center gap-2 border-b-2 px-3.5 py-2.5 font-manrope text-xs font-semibold transition-colors sm:text-sm",
+                  activeTab === "bookmarks"
+                    ? "border-[#FD640F] text-[#FD640F]"
+                    : "border-transparent text-neutral-500 hover:text-neutral-800",
+                )}
+              >
+                <Bookmark className="size-4" />
+                <span>{tnotes("bookmarks")}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setActiveTab("copyright")}
+                className={cn(
+                  "inline-flex items-center gap-2 border-b-2 px-3.5 py-2.5 font-manrope text-xs font-semibold transition-colors sm:text-sm",
+                  activeTab === "copyright"
+                    ? "border-[#FD640F] text-[#FD640F]"
+                    : "border-transparent text-neutral-500 hover:text-neutral-800",
+                )}
+              >
+                <ShieldAlert className="size-4" />
+                <span>{tnotes("copyrightWarning")}</span>
+              </button>
+
+              {!isTextOrAssignment && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("overview")}
+                    className={cn(
+                      "inline-flex items-center gap-2 border-b-2 px-3.5 py-2.5 font-manrope text-xs font-semibold transition-colors sm:text-sm",
+                      activeTab === "overview"
+                        ? "border-[#FD640F] text-[#FD640F]"
+                        : "border-transparent text-neutral-500 hover:text-neutral-800",
+                    )}
+                  >
+                    <span>{tp("tabs.overview")}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("resources")}
+                    className={cn(
+                      "inline-flex items-center gap-2 border-b-2 px-3.5 py-2.5 font-manrope text-xs font-semibold transition-colors sm:text-sm",
+                      activeTab === "resources"
+                        ? "border-[#FD640F] text-[#FD640F]"
+                        : "border-transparent text-neutral-500 hover:text-neutral-800",
+                    )}
+                  >
+                    <span>{tp("tabs.resources")}</span>
+                  </button>
+                </>
+              )}
             </div>
 
-            {/* Tab 1: Overview */}
-            {activeTab === "overview" && (
+            {/* TAB 1: Markdown Notes Editor (Matching Image 1) */}
+            {activeTab === "notes" && (
+              <div className="flex flex-col gap-3 rounded-[14px] border border-neutral-200/70 bg-[#FAF8F5] p-4 sm:p-5">
+                {/* Editor Header: Write vs Preview & Markdown Tools */}
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-200 pb-3">
+                  {/* Write / Preview Mode Switcher */}
+                  <div className="flex rounded-[8px] bg-neutral-200/70 p-0.5">
+                    <button
+                      type="button"
+                      onClick={() => setNoteMode("write")}
+                      className={cn(
+                        "rounded-[6px] px-3 py-1 font-manrope text-xs font-semibold transition-all",
+                        noteMode === "write"
+                          ? "bg-white text-neutral-900 shadow-2xs"
+                          : "text-neutral-600 hover:text-neutral-900",
+                      )}
+                    >
+                      {tnotes("write")}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setNoteMode("preview")}
+                      className={cn(
+                        "rounded-[6px] px-3 py-1 font-manrope text-xs font-semibold transition-all",
+                        noteMode === "preview"
+                          ? "bg-white text-neutral-900 shadow-2xs"
+                          : "text-neutral-600 hover:text-neutral-900",
+                      )}
+                    >
+                      {tnotes("preview")}
+                    </button>
+                  </div>
+
+                  {/* Markdown Quick Formatting Toolbar */}
+                  {noteMode === "write" && (
+                    <div className="flex items-center gap-1 text-neutral-600">
+                      <button
+                        type="button"
+                        onClick={() => appendMarkdown("**", "**")}
+                        title="Bold"
+                        className="flex size-7 items-center justify-center rounded-[6px] font-serif text-xs font-bold hover:bg-neutral-200/80"
+                      >
+                        B
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => appendMarkdown("*", "*")}
+                        title="Italic"
+                        className="flex size-7 items-center justify-center rounded-[6px] hover:bg-neutral-200/80"
+                      >
+                        <Italic className="size-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => appendMarkdown("[", "](url)")}
+                        title="Link"
+                        className="flex size-7 items-center justify-center rounded-[6px] hover:bg-neutral-200/80"
+                      >
+                        <Link2 className="size-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => appendMarkdown("`", "`")}
+                        title="Inline Code"
+                        className="flex size-7 items-center justify-center rounded-[6px] hover:bg-neutral-200/80"
+                      >
+                        <Code className="size-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => appendMarkdown("\n- ")}
+                        title="Bullet List"
+                        className="flex size-7 items-center justify-center rounded-[6px] hover:bg-neutral-200/80"
+                      >
+                        <List className="size-3.5" />
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                {/* Editor Content Area */}
+                {noteMode === "write" ? (
+                  <textarea
+                    rows={4}
+                    value={studentNotes}
+                    onChange={(e) => setStudentNotes(e.target.value)}
+                    placeholder={tnotes("placeholder")}
+                    className="font-plus-jakarta-sans w-full rounded-[10px] border border-neutral-300 bg-white p-3 text-xs leading-relaxed text-neutral-800 placeholder:text-neutral-400 focus:border-[#FD640F] focus:outline-none sm:text-sm"
+                  />
+                ) : (
+                  <div className="font-plus-jakarta-sans min-h-[96px] w-full rounded-[10px] border border-neutral-200 bg-white p-3 text-xs leading-relaxed text-neutral-700 sm:text-sm">
+                    {studentNotes.trim() ? (
+                      <p className="whitespace-pre-wrap">{studentNotes}</p>
+                    ) : (
+                      <p className="italic text-neutral-400">{tnotes("noNotesYet")}</p>
+                    )}
+                  </div>
+                )}
+
+                {/* Save Footer Bar */}
+                <div className="flex items-center justify-between pt-1">
+                  {notesSaved ? (
+                    <span className="font-plus-jakarta-sans flex items-center gap-1.5 text-xs font-semibold text-[#009E1D]">
+                      <CheckCircle2 className="size-3.5" />
+                      <span>{tnotes("saved")}</span>
+                    </span>
+                  ) : (
+                    <div />
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={handleSaveNotes}
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-[8px] bg-[#FD640F] px-4 py-2 font-manrope text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#e05508]"
+                  >
+                    <Save className="size-3.5" />
+                    <span>{tnotes("save")}</span>
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* TAB 2: Bookmarks */}
+            {activeTab === "bookmarks" && (
+              <div className="flex flex-col gap-3 rounded-[14px] bg-[#FAF8F5] p-4 text-xs text-neutral-600 sm:text-sm">
+                <div className="flex items-center justify-between">
+                  <span className="font-manrope font-semibold text-neutral-800">
+                    {activeItem.title}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => toggleBookmark(activeItem.id)}
+                    className={cn(
+                      "inline-flex items-center gap-1 rounded-[6px] px-2.5 py-1 text-xs font-semibold transition-colors",
+                      bookmarkedItems.includes(activeItem.id)
+                        ? "bg-[#FD640F] text-white"
+                        : "border border-neutral-300 bg-white text-neutral-700 hover:bg-neutral-50",
+                    )}
+                  >
+                    <Bookmark className="size-3" />
+                    <span>
+                      {bookmarkedItems.includes(activeItem.id)
+                        ? tnotes("bookmarked")
+                        : tnotes("bookmarkThis")}
+                    </span>
+                  </button>
+                </div>
+                <p className="text-neutral-500">{tnotes("bookmarksEmpty")}</p>
+              </div>
+            )}
+
+            {/* TAB 3: Copyright Warning */}
+            {activeTab === "copyright" && (
+              <div className="flex items-start gap-3 rounded-[14px] border border-amber-500/20 bg-amber-500/5 p-4 text-xs text-neutral-700 sm:text-sm">
+                <ShieldAlert className="mt-0.5 size-5 shrink-0 text-amber-600" />
+                <p className="font-plus-jakarta-sans leading-relaxed">
+                  {tnotes("copyrightContent")}
+                </p>
+              </div>
+            )}
+
+            {/* TAB 4: Overview (for video lessons) */}
+            {activeTab === "overview" && !isTextOrAssignment && (
               <div className="flex flex-col gap-4 pt-1">
                 <div>
                   <h3 className="font-manrope text-base font-bold text-neutral-900">
@@ -289,8 +503,7 @@ export function StudentClassroomPlayerView({
                   </p>
                 </div>
 
-                {/* Lead Mentor Card */}
-                <div className="mt-2 flex items-center gap-3.5 rounded-[12px] bg-[#FAF8F5] p-3.5 border border-neutral-200/60">
+                <div className="mt-2 flex items-center gap-3.5 rounded-[12px] border border-neutral-200/60 bg-[#FAF8F5] p-3.5">
                   <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#121212] text-white">
                     <User className="size-5" />
                   </div>
@@ -306,12 +519,12 @@ export function StudentClassroomPlayerView({
               </div>
             )}
 
-            {/* Tab 2: Resources */}
-            {activeTab === "resources" && (
+            {/* TAB 5: Resources (for video lessons) */}
+            {activeTab === "resources" && !isTextOrAssignment && (
               <div className="flex flex-col gap-3 pt-1">
-                <div className="flex items-center justify-between rounded-[12px] border border-neutral-200 bg-[#FAF8F5] p-3 sm:p-4">
+                <div className="flex items-center justify-between rounded-[12px] border border-neutral-200/80 bg-[#FAF8F5] p-3.5">
                   <div className="flex items-center gap-3">
-                    <div className="flex size-9 items-center justify-center rounded-[8px] bg-amber-500/10 text-amber-700">
+                    <div className="flex size-9 items-center justify-center rounded-[8px] bg-red-500/10 text-red-600">
                       <FileText className="size-5" />
                     </div>
                     <div className="flex flex-col">
@@ -324,100 +537,15 @@ export function StudentClassroomPlayerView({
                   <button
                     type="button"
                     aria-label={t("actions.downloadResource")}
-                    className="flex size-9 cursor-pointer items-center justify-center rounded-[8px] bg-white border border-neutral-300 text-neutral-700 transition-colors hover:bg-neutral-100"
+                    className="flex size-9 cursor-pointer items-center justify-center rounded-[8px] border border-neutral-300 bg-white text-neutral-700 transition-colors hover:bg-neutral-100"
                   >
                     <Download className="size-4" />
-                  </button>
-                </div>
-
-                <div className="flex items-center justify-between rounded-[12px] border border-neutral-200 bg-[#FAF8F5] p-3 sm:p-4">
-                  <div className="flex items-center gap-3">
-                    <div className="flex size-9 items-center justify-center rounded-[8px] bg-blue-500/10 text-blue-600">
-                      <FileText className="size-5" />
-                    </div>
-                    <div className="flex flex-col">
-                      <span className="font-manrope text-sm font-semibold text-neutral-900">
-                        {tp("templateResource")}
-                      </span>
-                      <span className="text-xs text-neutral-500">{tp("templateSize")}</span>
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    aria-label={t("actions.downloadResource")}
-                    className="flex size-9 cursor-pointer items-center justify-center rounded-[8px] bg-white border border-neutral-300 text-neutral-700 transition-colors hover:bg-neutral-100"
-                  >
-                    <Download className="size-4" />
-                  </button>
-                </div>
-              </div>
-            )}
-
-            {/* Tab 3: Discussion */}
-            {activeTab === "discussion" && (
-              <div className="flex flex-col gap-4 pt-1">
-                <div className="flex flex-col gap-2">
-                  <label
-                    htmlFor="question-input"
-                    className="font-manrope text-xs font-semibold text-neutral-700"
-                  >
-                    {tp("askQuestion")}
-                  </label>
-                  <div className="flex gap-2">
-                    <input
-                      id="question-input"
-                      type="text"
-                      placeholder={tp("askPlaceholder")}
-                      className="font-plus-jakarta-sans flex-1 rounded-[8px] border border-neutral-300 px-3.5 py-2 text-sm focus:border-[#FD640F] focus:outline-none"
-                    />
-                    <button
-                      type="button"
-                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-[8px] bg-[#121212] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#FD640F]"
-                    >
-                      <Send className="size-3.5" />
-                      <span>{tp("submitQuestion")}</span>
-                    </button>
-                  </div>
-                </div>
-
-                <div className="rounded-[12px] bg-neutral-50 p-4 text-center text-xs text-neutral-500">
-                  {tp("noDiscussions")}
-                </div>
-              </div>
-            )}
-
-            {/* Tab 4: Notes */}
-            {activeTab === "notes" && (
-              <div className="flex flex-col gap-3 pt-1">
-                <textarea
-                  rows={4}
-                  value={studentNotes}
-                  onChange={(e) => setStudentNotes(e.target.value)}
-                  placeholder={tp("notesPlaceholder")}
-                  className="font-plus-jakarta-sans w-full rounded-[10px] border border-neutral-300 p-3 text-sm focus:border-[#FD640F] focus:outline-none"
-                />
-                <div className="flex items-center justify-between">
-                  {notesSaved ? (
-                    <span className="font-plus-jakarta-sans text-xs font-medium text-[#009E1D]">
-                      {tp("notesSaved")}
-                    </span>
-                  ) : (
-                    <div />
-                  )}
-                  <button
-                    type="button"
-                    onClick={handleSaveNotes}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-[8px] bg-[#FD640F] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#e05508]"
-                  >
-                    <PenTool className="size-3.5" />
-                    <span>{tp("saveNotes")}</span>
                   </button>
                 </div>
               </div>
             )}
           </div>
-        )}
-      </div>
+        </div>
 
         {/* ============================================================== */}
         {/* RIGHT COLUMN: Course Modules Sidebar (4 or 5 cols on lg)       */}
@@ -446,7 +574,7 @@ export function StudentClassroomPlayerView({
               <div className="mt-2 flex flex-col gap-1">
                 <div className="flex justify-between text-[11px] font-medium text-neutral-500">
                   <span>{tp("courseProgress", { completed: 12, total: 28 })}</span>
-                  <span className="text-neutral-800 font-bold">42%</span>
+                  <span className="font-bold text-neutral-800">42%</span>
                 </div>
                 <div className="h-1.5 w-full overflow-hidden rounded-full bg-neutral-100">
                   <div
@@ -457,7 +585,7 @@ export function StudentClassroomPlayerView({
               </div>
             </div>
 
-            {/* Reused Common Component: StudentModulesAccordion in compact sidebar mode with zero horizontal overflow */}
+            {/* Reused Common Component: StudentModulesAccordion in compact sidebar mode */}
             <div
               style={{
                 scrollbarWidth: "thin",

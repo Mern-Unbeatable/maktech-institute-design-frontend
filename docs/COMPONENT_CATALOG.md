@@ -608,17 +608,22 @@ Before creating any component, agents must consult this catalog to match existin
 
 - Path: `src/features/student/components/AssignmentWorkspaceView.tsx`
 - Type: feature
-- Purpose: Interactive assignment brief and submission workspace rendered in place of the video player when an assignment item is active. Displays project instructions, required deliverables checklist, drag-and-drop file upload, external URL input, and submission form.
-- LAYOUT SIGNATURE: Container (`rounded-[20px] border border-neutral-200/80 bg-white p-5 sm:p-7 lg:p-8 shadow-xs`), top row with FolderGit2 icon, assignment title, module tag, due date pill, and pending/submitted status badge; overview card (`bg-[#FAF8F5] p-5 sm:p-6 rounded-[16px]`) with assignment brief and deliverables checklist (`FileCheck` items); bottom form with drag-and-drop file upload zone (`border-2 border-dashed border-neutral-300 p-7 sm:p-9`), selected file info card with remove action, external project link input, instructor notes textarea, and `#FD640F` Submit Assignment button with success review confirmation banner.
+- Purpose: Comprehensive assignment workspace rendered in place of the video player, supporting both (1) formatted Text Instructions (greeting, assignment overview, requirements checklist, submission guide, and CTA button) and (2) Assignment Evaluation & Marks Card (radial glowing score ring gauge e.g. `0/30`, status headline, `[Recheck]`, `[My Submission >]`, and interactive Examiner Feedback modal).
+- LAYOUT SIGNATURE: Top dark header bar (`bg-[#111111] text-white rounded-[14px] px-4 py-3 shadow-sm`) with back navigation button, lesson title (`Text Instructions: {title}` or `{title}`), view toggle icon (`FileText`), and bookmark toggle button (`Bookmark`); dual view modes: (1) Text Instructions surface (`bg-white rounded-[20px] p-5 sm:p-8 border border-neutral-200/80 shadow-xs`) with greeting, expectation callout, criteria checklist (`FileCheck` items), step-by-step submission cards, and `#FD640F` Submit Your Assignment CTA; (2) Evaluation & Marks Card (`bg-[#141211] rounded-[20px] p-8 sm:p-16 text-center text-white relative overflow-hidden border border-neutral-800 shadow-lg`) with center glowing radial score ring (`0/30` or `100/100`), status headline, subtitle, pill action buttons (`Recheck` outline button, `My Submission >` orange/red gradient button), and `View Examiner's Feedback` modal trigger. Includes modal dialogs for Examiner Feedback & Criteria Breakdown and Assignment File Upload & Link Submission.
 - Props / variants:
-  | Prop          | Type                     | Default     | Description                                  |
-  | :------------ | :----------------------- | :---------- | :------------------------------------------- |
-  | `item`        | `StudentLearningItemDto` | Required    | Active assignment item dto with deliverables |
-  | `onSubmitted` | `() => void`             | `undefined` | Callback fired on successful submission      |
-  | `className`   | `string`                 | `undefined` | Custom outer styling overrides               |
+  | Prop             | Type                     | Default     | Description                                     |
+  | :--------------- | :----------------------- | :---------- | :---------------------------------------------- |
+  | `item`           | `StudentLearningItemDto` | Required    | Active assignment or text instruction item dto  |
+  | `onSubmitted`    | `() => void`             | `undefined` | Callback fired on successful submission         |
+  | `onNavigateBack` | `() => void`             | `undefined` | Callback fired when clicking top back button    |
+  | `className`      | `string`                 | `undefined` | Custom outer styling overrides                  |
 - Example usage:
   ```tsx
-  <AssignmentWorkspaceView item={activeAssignmentItem} onSubmitted={() => setIsCompleted(true)} />
+  <AssignmentWorkspaceView
+    item={activeAssignmentItem}
+    onSubmitted={() => setIsCompleted(true)}
+    onNavigateBack={() => handleBack()}
+  />
   ```
 - Used in: `src/features/student/components/StudentClassroomPlayerView.tsx`
 

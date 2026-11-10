@@ -2,6 +2,7 @@
 
 import {
   Award,
+  BookOpen,
   Check,
   ChevronRight,
   ChevronUp,
@@ -11,9 +12,10 @@ import {
   FolderGit2,
   Play,
   Radio,
+  Search,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 
 import { cn } from "@/lib/utils/cn";
 
@@ -38,6 +40,9 @@ export function StudentModulesAccordion({
   className,
 }: StudentModulesAccordionProps) {
   const t = useTranslations("studentLearning");
+  const ts = useTranslations("studentLearning.sidebar");
+
+  const [searchQuery, setSearchQuery] = useState("");
 
   // Track expanded state of modules (Module 01 or module containing activeItemId expanded by default)
   const [expandedModules, setExpandedModules] = useState<Record<string, boolean>>(() => {
@@ -59,6 +64,48 @@ export function StudentModulesAccordion({
       [id]: !prev[id],
     }));
   };
+
+  // Find active module for running module progress
+  const activeModule = useMemo(() => {
+    if (!activeItemId) return modules[0];
+    for (const mod of modules) {
+      if (mod.items?.some((item) => item.id === activeItemId)) {
+        return mod;
+      }
+    }
+    return modules[0];
+  }, [modules, activeItemId]);
+
+  const activeModuleCompletedCount = useMemo(() => {
+    if (!activeModule?.items) return 0;
+    return activeModule.items.filter((i) => i.completed).length;
+  }, [activeModule]);
+
+  const activeModuleTotalCount = activeModule?.items?.length || 1;
+
+  // Filter modules based on search query
+  const filteredModules: StudentCourseModuleDto[] = useMemo(() => {
+    if (!searchQuery.trim()) return modules;
+    const q = searchQuery.toLowerCase();
+    const result: StudentCourseModuleDto[] = [];
+    for (const mod of modules) {
+      const matchingItems = mod.items?.filter(
+        (item) =>
+          item.title.toLowerCase().includes(q) ||
+          t(`badges.${item.badgeLabelKey}`).toLowerCase().includes(q),
+      );
+      const matchesModuleTitle = mod.title.toLowerCase().includes(q);
+      if (matchesModuleTitle) {
+        result.push(mod);
+      } else if (matchingItems && matchingItems.length > 0) {
+        result.push({
+          ...mod,
+          items: matchingItems,
+        });
+      }
+    }
+    return result;
+  }, [modules, searchQuery, t]);
 
   const renderItemIcon = (item: StudentLearningItemDto) => {
     const sizeClasses = compact ? "size-8 sm:size-9" : "size-9 sm:size-10";
@@ -86,6 +133,17 @@ export function StudentModulesAccordion({
             )}
           >
             <FileText className={iconClasses} />
+          </div>
+        );
+      case "text_instruction":
+        return (
+          <div
+            className={cn(
+              "flex shrink-0 items-center justify-center rounded-[8px] border border-emerald-500/20 bg-emerald-500/10 text-emerald-600",
+              sizeClasses,
+            )}
+          >
+            <BookOpen className={iconClasses} />
           </div>
         );
       case "assignment":
@@ -182,22 +240,21 @@ export function StudentModulesAccordion({
             </div>
           </button>
         );
+      case "view_instructions":
+        if (compact) {
+          // Keep compact sidebar clean without button
+          return null;
+        }
+        return (
+          <div className="flex items-center gap-1 font-manrope text-xs font-semibold text-[#FD640F] transition-colors hover:text-[#e05508] sm:text-sm">
+            <span>{t("actions.viewInstructions")}</span>
+            <ChevronRight className="size-3.5" />
+          </div>
+        );
       case "submit":
         if (compact) {
-          if (activeItemId === item.id) {
-            return (
-              <div className="flex items-center gap-1 rounded-full bg-[#FD640F]/15 px-2.5 py-1 font-manrope text-[11px] font-semibold text-[#FD640F] sm:text-xs">
-                <span>{t("actions.submitYourAssignment")}</span>
-                <ChevronRight className="size-3" />
-              </div>
-            );
-          }
-          return (
-            <div className="flex items-center gap-1 font-manrope text-[11px] font-semibold text-neutral-500 transition-colors group-hover/item:text-[#FD640F] sm:text-xs">
-              <span>{t("actions.submitYourAssignment")}</span>
-              <ChevronRight className="size-3" />
-            </div>
-          );
+          // Standalone submit button is completely hidden in compact sidebar as requested by user
+          return null;
         }
 
         return (
@@ -258,7 +315,43 @@ export function StudentModulesAccordion({
 
   return (
     <div className={cn("flex w-full min-w-0 flex-col gap-4 overflow-x-hidden sm:gap-5", className)}>
-      {modules.map((module) => {
+      {/* Sidebar Header in Compact Classroom Mode (Matching Reference Images 2 & 3) */}
+      {compact && (
+        <div className="flex flex-col gap-3 rounded-[16px] border border-[#E6E9EE] bg-[#FAF8F5] p-3.5 sm:p-4">
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-manrope text-xs font-bold text-neutral-800 sm:text-sm">
+              {ts("runningModule", { number: activeModule?.number || "01" })}
+            </span>
+            <span className="font-mono text-xs font-semibold text-neutral-600">
+              {activeModuleCompletedCount}/{activeModuleTotalCount}
+            </span>
+          </div>
+
+          {/* Module Progress Bar */}
+          <div className="h-1.5 w-full overflow-hidden rounded-full bg-neutral-200">
+            <div
+              className="h-full rounded-full bg-[#10B981] transition-all duration-300"
+              style={{
+                width: `${Math.min(100, Math.round((activeModuleCompletedCount / activeModuleTotalCount) * 100))}%`,
+              }}
+            />
+          </div>
+
+          {/* Search Lesson Input */}
+          <div className="relative mt-1">
+            <Search className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-neutral-400" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder={ts("searchPlaceholder")}
+              className="font-plus-jakarta-sans w-full rounded-[10px] border border-neutral-300 bg-white py-2 pl-9 pr-3 text-xs text-neutral-800 placeholder:text-neutral-400 focus:border-[#FD640F] focus:outline-none"
+            />
+          </div>
+        </div>
+      )}
+
+      {filteredModules.map((module) => {
         const isExpanded = !!expandedModules[module.id];
 
         return isExpanded ? (
@@ -321,7 +414,7 @@ export function StudentModulesAccordion({
             </button>
 
             {/* Items List Inside Expanded Module */}
-            <div className={cn("flex w-full min-w-0 flex-col", compact ? "gap-3" : "gap-5")}>
+            <div className={cn("flex w-full min-w-0 flex-col", compact ? "gap-2.5" : "gap-5")}>
               {module.items && module.items.length > 0 ? (
                 module.items.map((item) => {
                   const isActive = activeItemId === item.id;
@@ -330,18 +423,16 @@ export function StudentModulesAccordion({
                     <div
                       key={item.id}
                       onClick={() => {
-                        if (compact || item.actionType === "recording" || item.type === "live_class") {
-                          if (onSelectItem) {
-                            onSelectItem(item, module);
-                          }
+                        if (onSelectItem) {
+                          onSelectItem(item, module);
                         }
                       }}
                       className={cn(
-                        "group/item flex w-full min-w-0 border-b border-[#DEDEDE] pb-3.5 last:border-b-0 last:pb-0 transition-all",
+                        "group/item flex w-full min-w-0 border-b border-[#DEDEDE] pb-3 last:border-b-0 last:pb-0 transition-all cursor-pointer",
                         compact
-                          ? "cursor-pointer items-center justify-between gap-3 rounded-[12px] p-2.5 hover:bg-neutral-100/80 active:scale-[0.99]"
+                          ? "items-center justify-between gap-3 rounded-[12px] p-2.5 hover:bg-neutral-100/90 active:scale-[0.99]"
                           : "flex-col justify-between gap-4 lg:flex-row lg:items-center",
-                        isActive && compact && "bg-orange-500/10 ring-1 ring-[#FD640F]/40 hover:bg-orange-500/15",
+                        isActive && compact && "bg-orange-500/10 ring-1 ring-[#FD640F]/50 hover:bg-orange-500/15",
                       )}
                     >
                       {/* Left: Status Icon + Badges + Title */}
@@ -386,7 +477,7 @@ export function StudentModulesAccordion({
                         </div>
                       </div>
 
-                      {/* Right: Action Button or Icon Set */}
+                      {/* Right: Action Indicator or Icon Set (No submit button in compact sidebar!) */}
                       <div
                         className={cn(
                           "shrink-0",
@@ -394,6 +485,9 @@ export function StudentModulesAccordion({
                         )}
                         onClick={(e) => {
                           e.stopPropagation();
+                          if (onSelectItem) {
+                            onSelectItem(item, module);
+                          }
                         }}
                       >
                         {renderItemActions(item, module)}
@@ -415,31 +509,31 @@ export function StudentModulesAccordion({
             type="button"
             onClick={() => toggleModule(module.id)}
             className={cn(
-              "flex w-full min-w-0 cursor-pointer items-center justify-between border border-[#E6E9EE] bg-[#F3F0EC] text-left shadow-xs transition-colors hover:border-neutral-300",
+              "group flex w-full min-w-0 cursor-pointer items-center justify-between border border-[#E6E9EE] bg-[#F3F0EC] shadow-2xs transition-all hover:border-neutral-300 hover:bg-[#ebe7e2] active:scale-[0.99]",
               compact
-                ? "rounded-[16px] p-3.5 sm:p-4"
-                : "rounded-[22px] p-5 sm:p-6",
+                ? "rounded-[14px] p-3 sm:p-3.5"
+                : "rounded-[18px] p-4 sm:p-5",
             )}
           >
             <div className="flex min-w-0 flex-1 items-center gap-3 sm:gap-4 pr-2">
               <div
                 className={cn(
-                  "flex shrink-0 items-center justify-center rounded-[12px] bg-[#F8F1E8] font-inter font-bold text-[#101828]",
-                  compact ? "size-9 sm:size-10 text-sm" : "size-11 sm:size-12 text-base",
+                  "flex shrink-0 items-center justify-center rounded-[10px] bg-[#FAF8F5] font-inter font-bold text-neutral-800 border border-neutral-300/60",
+                  compact ? "size-8 sm:size-9 text-xs sm:text-sm" : "size-10 sm:size-11 text-sm sm:text-base",
                 )}
               >
                 {module.number}
               </div>
-              <div className="flex min-w-0 flex-1 flex-col">
+              <div className="flex min-w-0 flex-1 flex-col text-left">
                 <h2
                   className={cn(
-                    "font-manrope font-semibold text-[#101828] truncate",
-                    compact ? "text-sm sm:text-base" : "text-base sm:text-lg",
+                    "font-manrope font-semibold text-[#101828] group-hover:text-[#FD640F] transition-colors truncate",
+                    compact ? "text-xs sm:text-sm" : "text-sm sm:text-base",
                   )}
                 >
                   {module.title}
                 </h2>
-                <div className="font-plus-jakarta-sans mt-0.5 flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs text-neutral-600">
+                <div className="font-plus-jakarta-sans mt-0.5 flex flex-wrap items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs text-neutral-600">
                   <span>{t("meta.classes", { count: module.classesCount })}</span>
                   <span>•</span>
                   <span>{t("meta.projects", { count: module.projectsCount })}</span>
@@ -449,8 +543,8 @@ export function StudentModulesAccordion({
               </div>
             </div>
 
-            <div className="flex shrink-0 items-center justify-center text-neutral-400 transition-colors hover:text-neutral-800">
-              <ChevronRight className="size-5" />
+            <div className="flex shrink-0 items-center justify-center text-neutral-400 transition-colors group-hover:text-neutral-800">
+              <ChevronRight className="size-4 sm:size-5" />
             </div>
           </button>
         );

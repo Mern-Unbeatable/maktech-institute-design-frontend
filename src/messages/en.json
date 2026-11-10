@@ -936,6 +936,7 @@
     "badges": {
       "liveClass": "Live Class",
       "resources": "Resources",
+      "textInstructions": "Text Instructions",
       "assignment": "Assignment",
       "quiz": "Quiz test"
     },
@@ -944,9 +945,63 @@
       "joinClass": "Join Class",
       "submit": "Submit",
       "submitYourAssignment": "Submit your assignment",
+      "viewInstructions": "View Instructions",
       "startNow": "Start Now",
       "viewResource": "View Resource",
       "downloadResource": "Download Resource"
+    },
+    "sidebar": {
+      "runningModule": "Running Module : {number}",
+      "searchPlaceholder": "Search Lesson",
+      "lessonsCompleted": "{completed} of {total} lessons completed"
+    },
+    "instructions": {
+      "headerTitle": "Text Instructions: {title}",
+      "greeting": "Hello Developers & Learners,",
+      "intro": "For those of you preparing for your project submission, here are the official assignment requirements. You are free to choose any creative variation for this project.",
+      "expectations": "We want each of your assignments to be unique so that you can showcase impressive, production-grade work during your job interviews. These guidelines serve as a solid foundation—you are encouraged to extend your project and add rich features. However, to pass mentor evaluation, you must satisfy all the core criteria below.",
+      "requirementsHeading": "Assignment Requirements:",
+      "submissionGuideHeading": "What You Need to Upload & How to Submit:",
+      "submitAssignmentBtn": "Submit Your Assignment",
+      "viewEvaluationBtn": "View Evaluation & Marks",
+      "deliverables": "Deliverables & Verification:"
+    },
+    "evaluation": {
+      "headerTitle": "{title}",
+      "scoreLabel": "{score}/{max}",
+      "statusDisappointed": "Very Disappointing!!!!",
+      "statusExcellent": "Outstanding Achievement!",
+      "statusPending": "Under Mentor Evaluation",
+      "statusNotSubmitted": "Not Submitted Yet",
+      "descDisappointed": "You have completed the {title} and achieve {score} Marks!",
+      "descExcellent": "Congratulations! You completed {title} with top marks ({score}/{max})!",
+      "descPending": "Your submission has been received and is currently under mentor evaluation.",
+      "descNotSubmitted": "You haven't submitted your assignment yet. Please review the text instructions and submit your work.",
+      "recheckBtn": "Recheck",
+      "mySubmissionBtn": "My Submission",
+      "submitWorkBtn": "Submit Assignment",
+      "viewFeedbackBtn": "View Examiner's Feedback",
+      "feedbackModalTitle": "Examiner's Feedback & Score Breakdown",
+      "criteriaBreakdown": "Evaluation Criteria Breakdown",
+      "mentorRemarks": "Mentor Remarks & Actionable Advice",
+      "closeModal": "Close",
+      "submissionModalTitle": "Submit Your Assignment",
+      "recheckSuccess": "Recheck request submitted to mentor team!"
+    },
+    "notesTab": {
+      "notes": "Notes",
+      "bookmarks": "Bookmarks",
+      "copyrightWarning": "Copyright Warning",
+      "write": "Write",
+      "preview": "Preview",
+      "placeholder": "Write your note here with Markdown support...",
+      "save": "Save Note",
+      "saved": "Note saved successfully!",
+      "noNotesYet": "No notes yet for this lesson. Start typing above to take notes.",
+      "copyrightContent": "All learning resources, video recordings, text instructions, and project briefs in this curriculum are proprietary and protected by copyright law under MAKTECH Institute. Unauthorized reproduction, distribution, public broadcasting, or commercial use without written permission is strictly prohibited.",
+      "bookmarksEmpty": "You haven't bookmarked any moment or resource in this lesson yet.",
+      "bookmarkThis": "Bookmark this lesson",
+      "bookmarked": "Lesson bookmarked!"
     },
     "status": {
       "completed": "Completed",

@@ -75,7 +75,35 @@ export const MOCK_STUDENT_COURSE_LEARNING: StudentCourseLearningDetailsDto = {
         },
         {
           id: "item-5",
-          title: "Project 1",
+          title: "Text Instructions: Project 1",
+          type: "text_instruction",
+          badgeLabelKey: "textInstructions",
+          dateText: "16 December, 2026",
+          completed: true,
+          actionType: "view_instructions",
+          moduleTitle: "Google Ads Foundation & AI Integration",
+          moduleNumber: "01",
+          instructionsGreeting: "Hello Developers & Learners,",
+          instructionsOverview:
+            "For those of you preparing for your project submission, here are the official assignment requirements. You are free to choose any creative variation for this project.",
+          instructionsExpectations:
+            "We want each of your assignments to be unique so that you can showcase impressive, production-grade work during your job interviews. These guidelines serve as a solid foundation—you are encouraged to extend your project and add rich features. However, to pass mentor evaluation, you must satisfy all the core criteria below.",
+          instructionsRequirements: [
+            "Comprehensive Campaign Setup & Structure with proper match types, negative keywords, and budget distribution.",
+            "Clean documentation and strategy presentation (.pdf, .docx, or Google Docs).",
+            "Live working ad campaign preview or portfolio deployment link.",
+            "High-converting copy variations (minimum 5 headlines and 3 descriptions).",
+          ],
+          instructionsSubmissionSteps: [
+            "Review and verify all requirements listed above.",
+            "Prepare your strategy file (.pdf or .xlsx) or external project link (Drive, GitHub, Figma).",
+            "Ensure any cloud link has public access enabled ('Anyone with the link can view').",
+            "Click 'Submit Your Assignment' to open the submission form, attach files, and submit.",
+          ],
+        },
+        {
+          id: "item-5-sub",
+          title: "Project 1: Submit your assignment",
           type: "assignment",
           badgeLabelKey: "assignment",
           dateText: "16 December, 2026",
@@ -85,7 +113,17 @@ export const MOCK_STUDENT_COURSE_LEARNING: StudentCourseLearningDetailsDto = {
           moduleTitle: "Google Ads Foundation & AI Integration",
           moduleNumber: "01",
           assignmentDueDate: "16 December, 2026",
-          assignmentPoints: 100,
+          assignmentPoints: 30,
+          evaluationScore: 0,
+          evaluationMaxScore: 30,
+          evaluationStatus: "evaluated",
+          evaluationFeedback:
+            "The submitted Drive link was restricted to private and could not be accessed by our grading mentor. Please update permissions to 'Anyone with the link can view' and click Recheck / Resubmit.",
+          evaluationCriteriaBreakdown: [
+            { name: "Campaign Architecture & Structure", score: 0, max: 10 },
+            { name: "Keyword Intent & Negative List", score: 0, max: 10 },
+            { name: "Ad Copywriting & Extensions", score: 0, max: 10 },
+          ],
           assignmentBrief:
             "Design and structure a real-world Google Ads Search Campaign for an e-commerce brand. You must perform intent-based keyword research, configure match types, set negative keyword lists, and write high-converting Responsive Search Ads (RSA) headlines and descriptions.",
           assignmentDeliverables: [
@@ -233,8 +271,36 @@ export const MOCK_STUDENT_COURSE_LEARNING: StudentCourseLearningDetailsDto = {
       resourcesCount: 0,
       items: [
         {
-          id: "m6-item-1",
-          title: "Capstone Project Evaluation & Certification",
+          id: "m6-item-1a",
+          title: "Text Instructions: Capstone Project",
+          type: "text_instruction",
+          badgeLabelKey: "textInstructions",
+          dateText: "15 February, 2027",
+          completed: false,
+          actionType: "view_instructions",
+          moduleTitle: "Integration & Final Exam",
+          moduleNumber: "06",
+          instructionsGreeting: "Hello Developers & Marketers,",
+          instructionsOverview:
+            "This capstone project evaluates your end-to-end digital marketing expertise. You are required to build a full-funnel digital marketing strategy including Google Search, Display, Meta Ads, Conversion Tracking via Google Tag Manager, and an Analytics performance dashboard.",
+          instructionsExpectations:
+            "Present a production-ready marketing playbook for a real or simulated business venture. Showcase clear ROI calculations, tracking architecture, and compelling creative angles.",
+          instructionsRequirements: [
+            "Comprehensive Strategy Pitch Deck (.pdf, minimum 12 slides).",
+            "GTM Container JSON export or screenshot verification of event tracking tags.",
+            "Multi-channel budget allocation matrix with projected ROAS and CAC metrics.",
+            "Loom/Video Walkthrough link (optional 3-5 min explaining your decision framework).",
+          ],
+          instructionsSubmissionSteps: [
+            "Export your pitch deck to PDF format.",
+            "Store all supporting files in Google Drive or GitHub repo.",
+            "Set access permissions to 'Anyone with the link can view'.",
+            "Submit the public link along with executive summary notes.",
+          ],
+        },
+        {
+          id: "m6-item-1b",
+          title: "Capstone Project: Submit your assignment",
           type: "assignment",
           badgeLabelKey: "assignment",
           dateText: "15 February, 2027",
@@ -245,6 +311,7 @@ export const MOCK_STUDENT_COURSE_LEARNING: StudentCourseLearningDetailsDto = {
           moduleNumber: "06",
           assignmentDueDate: "15 February, 2027",
           assignmentPoints: 200,
+          evaluationStatus: "not_submitted",
           assignmentBrief:
             "This capstone project evaluates your end-to-end digital marketing expertise. You are required to build a full-funnel digital marketing strategy including Google Search, Display, Meta Ads, Conversion Tracking via Google Tag Manager, and an Analytics performance dashboard.",
           assignmentDeliverables: [
