@@ -12,6 +12,7 @@ import {
 import { useLocale, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 
+import { Pagination } from "@/components/common/Pagination";
 import { cn } from "@/lib/utils/cn";
 
 import {
@@ -34,6 +35,8 @@ export function StudentResourcesView({
   const locale = useLocale();
   const isBangla = locale === "bn";
 
+  const ITEMS_PER_PAGE = 12;
+  const [currentPage, setCurrentPage] = useState(1);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCourse, setSelectedCourse] = useState("all");
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
@@ -63,6 +66,15 @@ export function StudentResourcesView({
     });
   }, [initialResources, selectedCourse, searchQuery]);
 
+  const totalPages = Math.ceil(filteredResources.length / ITEMS_PER_PAGE);
+  const safeCurrentPage = Math.min(currentPage, Math.max(1, totalPages));
+
+  // Paginated slice: shows at most 12 cards per page
+  const paginatedResources = useMemo(() => {
+    const startIndex = (safeCurrentPage - 1) * ITEMS_PER_PAGE;
+    return filteredResources.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+  }, [filteredResources, safeCurrentPage]);
+
   const handleDownload = (resource: StudentResourceDto) => {
     setDownloadToastResource(resource.title);
     setTimeout(() => {
@@ -73,6 +85,7 @@ export function StudentResourcesView({
   const handleClearFilters = () => {
     setSearchQuery("");
     setSelectedCourse("all");
+    setCurrentPage(1);
   };
 
   const activeCourseOption = MOCK_STUDENT_COURSES_FILTER.find(
@@ -80,13 +93,16 @@ export function StudentResourcesView({
   );
 
   return (
-    <div className={cn("flex w-full flex-col gap-8 sm:gap-9", className)}>
-      {/* 1. Header Row */}
+    <div
+      id="student-resources-catalog-top"
+      className={cn("flex w-full flex-col gap-6 sm:gap-7", className)}
+    >
+      {/* 1. Header Row (Exact match to Courses Page heading size, weight & typography) */}
       <div className="flex flex-col gap-1">
-        <h1 className="font-manrope text-2xl font-bold tracking-tight text-[#121212] sm:text-[27px] sm:font-normal sm:leading-[40.5px]">
+        <h1 className="font-manrope text-xl font-bold tracking-tight text-neutral-900 sm:text-2xl">
           {t("heading")}
         </h1>
-        <p className="font-plus-jakarta-sans text-xs font-normal leading-[18px] text-[#6F6F76] sm:text-sm">
+        <p className="font-plus-jakarta-sans mt-0.5 text-xs text-neutral-500 sm:text-sm">
           {t("description")}
         </p>
       </div>
@@ -99,14 +115,20 @@ export function StudentResourcesView({
           <input
             type="text"
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            onChange={(e) => {
+              setSearchQuery(e.target.value);
+              setCurrentPage(1);
+            }}
             placeholder={t("searchPlaceholder")}
             className="font-plus-jakarta-sans w-full bg-transparent text-sm text-[#121212] placeholder:text-neutral-400 focus:outline-none"
           />
           {searchQuery && (
             <button
               type="button"
-              onClick={() => setSearchQuery("")}
+              onClick={() => {
+                setSearchQuery("");
+                setCurrentPage(1);
+              }}
               className="text-neutral-400 hover:text-neutral-700"
               aria-label="Clear search"
             >
@@ -156,6 +178,7 @@ export function StudentResourcesView({
                         type="button"
                         onClick={() => {
                           setSelectedCourse(course.id);
+                          setCurrentPage(1);
                           setIsDropdownOpen(false);
                         }}
                         className={cn(
@@ -181,16 +204,30 @@ export function StudentResourcesView({
 
       {/* 3. Resources Cards Grid (Exact 4-column layout matching Figma & Screenshot) */}
       {filteredResources.length > 0 ? (
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 sm:gap-7 lg:gap-[30px] xl:gap-[34px]">
-          {filteredResources.map((resource) => (
-            <StudentResourceCard
-              key={resource.id}
-              resource={resource}
-              onView={(res) => setActivePreviewResource(res)}
-              onDownload={handleDownload}
-            />
-          ))}
-        </div>
+        <>
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 sm:gap-7 lg:gap-[30px] xl:gap-[34px]">
+            {paginatedResources.map((resource) => (
+              <StudentResourceCard
+                key={resource.id}
+                resource={resource}
+                onView={(res) => setActivePreviewResource(res)}
+                onDownload={handleDownload}
+              />
+            ))}
+          </div>
+
+          {/* 4. Bottom Pagination (After 12 cards, matches Figma pagination specification) */}
+          {totalPages > 1 && (
+            <div className="mt-4 flex w-full justify-center pt-2 sm:mt-6 sm:pt-4">
+              <Pagination
+                page={currentPage}
+                totalPages={totalPages}
+                scrollToId="student-resources-catalog-top"
+                onPageChange={(page) => setCurrentPage(page)}
+              />
+            </div>
+          )}
+        </>
       ) : (
         /* Empty State */
         <div className="flex w-full flex-col items-center justify-center rounded-[20px] border border-dashed border-neutral-300 bg-white p-12 text-center shadow-xs sm:p-16">

@@ -682,8 +682,8 @@ Before creating any component, agents must consult this catalog to match existin
 
 - Path: `src/features/student/components/StudentResourcesView.tsx`
 - Type: feature
-- Purpose: Full student portal learning resources dashboard page with real-time text search, course category dropdown filtering, responsive 4-column resource cards grid, empty state fallback, and interactive document preview modal.
-- LAYOUT SIGNATURE: Container layout (`w-full flex flex-col gap-8 sm:gap-9`): Top header with Manrope title (`Learning resources`, `text-2xl sm:text-[27px] font-semibold sm:font-normal text-[#121212]`) and description; Search & filter container (`rounded-[15px] bg-white p-3.5 outline outline-1 outline-[#E8E6E2] -outline-offset-1 flex flex-col sm:flex-row items-stretch sm:items-end gap-3`) with search input and Course select dropdown; Responsive 4-column grid (`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-7 lg:gap-[30px] xl:gap-[34px]`) of `StudentResourceCard`; Interactive document preview modal and download confirmation toast.
+- Purpose: Full student portal learning resources dashboard page with real-time text search, course category dropdown filtering, responsive 4-column resource cards grid, 12-item client-side pagination with common `<Pagination />`, empty state fallback, and interactive document preview modal.
+- LAYOUT SIGNATURE: Container layout (`w-full flex flex-col gap-6 sm:gap-7`): Top header with Manrope title (`font-manrope text-xl font-bold tracking-tight text-neutral-900 sm:text-2xl` matching My Courses page) and description (`font-plus-jakarta-sans mt-0.5 text-xs text-neutral-500 sm:text-sm`); Search & filter container (`rounded-[15px] bg-white p-3.5 outline outline-1 outline-[#E8E6E2] -outline-offset-1 flex flex-col sm:flex-row items-stretch sm:items-end gap-3`) with search input and Course select dropdown; Responsive 4-column grid (`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-7 lg:gap-[30px] xl:gap-[34px]`) of `StudentResourceCard`; Bottom centered `<Pagination page={currentPage} totalPages={totalPages} />` (rendered when total items > 12); Interactive document preview modal and download confirmation toast.
 - Props / variants:
   | Prop               | Type                   | Default                   | Description                           |
   | :----------------- | :--------------------- | :------------------------ | :------------------------------------ |
@@ -693,7 +693,7 @@ Before creating any component, agents must consult this catalog to match existin
   ```tsx
   <StudentResourcesView />
   ```
-- Used in: `src/app/[locale]/(dashboard)/student/dashboard/resources/page.tsx`, `src/app/[locale]/(dashboard)/student/dashboard/[slug]/page.tsx`
+- Used in: `src/app/[locale]/(dashboard)/student/dashboard/resources/page.tsx`
 
 ### StatsSection
 

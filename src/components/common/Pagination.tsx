@@ -52,8 +52,9 @@ export function Pagination({
     return null;
   }
 
-  const handlePageClick = (targetPage: number) => {
+  const handlePageClick = (e: React.MouseEvent, targetPage: number) => {
     if (onPageChange) {
+      e.preventDefault();
       onPageChange(targetPage);
     }
     if (scrollToId) {
@@ -121,7 +122,7 @@ export function Pagination({
       {page > 1 ? (
         <Link
           href={getPageHref(1)}
-          onClick={() => handlePageClick(1)}
+          onClick={(e) => handlePageClick(e, 1)}
           aria-label={t("firstPage")}
           scroll={false}
           className="flex size-8 sm:size-9 items-center justify-center rounded-[8px] border border-neutral-200/90 bg-white text-neutral-800 transition-colors hover:border-brand-action hover:text-brand-action shadow-2xs"
@@ -141,7 +142,7 @@ export function Pagination({
       {page > 1 ? (
         <Link
           href={getPageHref(page - 1)}
-          onClick={() => handlePageClick(page - 1)}
+          onClick={(e) => handlePageClick(e, page - 1)}
           aria-label={t("previousPage")}
           scroll={false}
           className="flex size-8 sm:size-9 items-center justify-center rounded-[8px] border border-neutral-200/90 bg-white text-neutral-800 transition-colors hover:border-brand-action hover:text-brand-action shadow-2xs"
@@ -176,7 +177,7 @@ export function Pagination({
           <Link
             key={item}
             href={getPageHref(item)}
-            onClick={() => handlePageClick(item)}
+            onClick={(e) => handlePageClick(e, item)}
             aria-current={isCurrent ? "page" : undefined}
             aria-label={t("pageNumber", { page: item })}
             scroll={false}
@@ -196,7 +197,7 @@ export function Pagination({
       {page < totalPages ? (
         <Link
           href={getPageHref(page + 1)}
-          onClick={() => handlePageClick(page + 1)}
+          onClick={(e) => handlePageClick(e, page + 1)}
           aria-label={t("nextPage")}
           scroll={false}
           className="flex size-8 sm:size-9 items-center justify-center rounded-[8px] border border-neutral-200/90 bg-white text-neutral-800 transition-colors hover:border-brand-action hover:text-brand-action shadow-2xs"
@@ -216,7 +217,7 @@ export function Pagination({
       {page < totalPages ? (
         <Link
           href={getPageHref(totalPages)}
-          onClick={() => handlePageClick(totalPages)}
+          onClick={(e) => handlePageClick(e, totalPages)}
           aria-label={t("lastPage")}
           scroll={false}
           className="flex size-8 sm:size-9 items-center justify-center rounded-[8px] border border-neutral-200/90 bg-white text-neutral-800 transition-colors hover:border-brand-action hover:text-brand-action shadow-2xs"
