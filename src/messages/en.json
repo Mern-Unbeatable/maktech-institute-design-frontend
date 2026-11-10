@@ -1075,6 +1075,18 @@
       "successTitle": "Assignment Submitted Successfully!",
       "successMessage": "Your assignment has been received. Your lead instructor will review your submission and provide graded evaluation within 48 hours.",
       "fileUploaded": "File selected: {name} ({size})"
+    },
+    "quiz": {
+      "title": "Quiz test 1",
+      "back": "Back",
+      "submitQuiz": "Submit Quiz",
+      "retakeQuiz": "Retake Quiz",
+      "score": "Score: {score} / {total}",
+      "passed": "Congratulations! You passed the quiz.",
+      "tryAgain": "Review the lessons and try again to improve your score.",
+      "questionOf": "Question {current} of {total}",
+      "correct": "Correct",
+      "incorrect": "Incorrect"
     }
   }
 }

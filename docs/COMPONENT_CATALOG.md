@@ -636,6 +636,29 @@ Before creating any component, agents must consult this catalog to match existin
   ```
 - Used in: `src/features/student/components/StudentClassroomPlayerView.tsx`
 
+### StudentQuizView
+
+- Path: `src/features/student/components/StudentQuizView.tsx`
+- Type: feature
+- Purpose: Interactive quiz evaluation and review interface matching the exact Figma specification and color scheme. Supports answering questions, instant evaluation of correct and incorrect selections, score summary, and retake workflow.
+- LAYOUT SIGNATURE: Top `< Back` button (`#3B3B3B`, `font-manrope text-base`). Main surface is a white card (`rounded-[12px] p-6 sm:p-10 lg:p-14 border border-neutral-200/80 shadow-xs flex flex-col gap-12`). Each question has bold number (`font-manrope text-[18px] font-bold`) and title (`font-manrope text-[17px] leading-[25.5px]`), followed by 4 option cards (`rounded-[8px] px-5 py-3.5 bg-white outline -outline-offset-1`):
+  - **Selected & Correct**: `outline-1 outline-[#34D399] shadow-xs`, dark number badge (`bg-[#111827] text-white size-8`), text `#111827`, green checkmark circle icon (`#10B981`).
+  - **Revealed Correct (Unselected by User)**: `outline-1 outline-[#E5E7EB]`, light number badge (`bg-[#F3F4F6] text-[#374151] size-8`), text `#1F2937`, light green checkmark circle icon (`#34D399`).
+  - **Selected & Incorrect**: `outline-1 outline-[#EF4444] shadow-xs`, dark number badge (`bg-[#111827] text-white size-8`), text `#111827`, red cross circle icon (`#EF4444`).
+  - **Neutral Unselected**: `outline-1 outline-[#E5E7EB]`, light number badge (`bg-[#F3F4F6] text-[#374151] size-8`), text `#1F2937`.
+  Bottom row displays score tracker (`Score: {score} / {total}`) with `Submit Quiz` (`bg-[#FD640F]`) or `Retake Quiz` (`border border-neutral-300 bg-white`).
+- Props / variants:
+  | Prop        | Type             | Default              | Description                            |
+  | :---------- | :--------------- | :------------------- | :------------------------------------- |
+  | `quiz`      | `StudentQuizDto` | `MOCK_STUDENT_QUIZ`  | Quiz metadata, questions, and options  |
+  | `onBack`    | `() => void`     | `undefined`          | Callback fired when clicking back      |
+  | `className` | `string`         | `undefined`          | Custom outer styling overrides         |
+- Example usage:
+  ```tsx
+  <StudentQuizView onBack={() => handleBack()} />
+  ```
+- Used in: `src/features/student/components/StudentClassroomPlayerView.tsx`, `src/app/[locale]/(dashboard)/student/dashboard/learning/[slug]/quiz/page.tsx`
+
 ### StatsSection
 
 - Path: `src/components/common/StatsSection.tsx`

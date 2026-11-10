@@ -69,3 +69,28 @@ export interface StudentCourseLearningDetailsDto {
   modules: StudentCourseModuleDto[];
 }
 
+export interface QuizOptionDto {
+  id: string;
+  number: number;
+  text: string;
+  isCorrect?: boolean;
+}
+
+export interface QuizQuestionDto {
+  id: string;
+  number: number;
+  question: string;
+  options: QuizOptionDto[];
+  userSelectedOptionId?: string;
+  explanation?: string;
+}
+
+export interface StudentQuizDto {
+  id: string;
+  title: string;
+  courseTitle?: string;
+  moduleTitle?: string;
+  totalQuestions: number;
+  questions: QuizQuestionDto[];
+}
+

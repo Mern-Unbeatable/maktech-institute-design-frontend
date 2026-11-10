@@ -26,6 +26,7 @@ import type {
 import { AssignmentWorkspaceView } from "./AssignmentWorkspaceView";
 import { ClassroomVideoPlayer } from "./ClassroomVideoPlayer";
 import { StudentModulesAccordion } from "./StudentModulesAccordion";
+import { StudentQuizView } from "./StudentQuizView";
 
 export interface StudentClassroomPlayerViewProps {
   data: StudentCourseLearningDetailsDto;
@@ -163,6 +164,23 @@ export function StudentClassroomPlayerView({
 
   const isTextOrAssignment =
     activeItem.type === "assignment" || activeItem.type === "text_instruction";
+
+  // Dedicated full-width Quiz page when quiz is selected ("clicking start now will open this page")
+  if (activeItem.type === "quiz") {
+    return (
+      <StudentQuizView
+        onBack={() => {
+          if (prevLesson) {
+            handleSelectLesson(prevLesson.item, prevLesson.module);
+          } else {
+            const first = allItems[0];
+            if (first) handleSelectLesson(first.item, first.module);
+          }
+        }}
+        className={className}
+      />
+    );
+  }
 
   return (
     <div className={cn("flex w-full flex-col gap-6", className)}>
