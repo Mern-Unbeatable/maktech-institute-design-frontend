@@ -444,7 +444,13 @@ export function StudentClassroomPlayerView({
             </div>
 
             {/* Reused Common Component: StudentModulesAccordion in compact sidebar mode with zero horizontal overflow */}
-            <div className="custom-scrollbar max-h-[calc(100vh-14rem)] w-full min-w-0 overflow-y-auto overflow-x-hidden pr-1">
+            <div
+              style={{
+                scrollbarWidth: "thin",
+                scrollbarColor: "rgba(0, 0, 0, 0.08) transparent",
+              }}
+              className="custom-scrollbar max-h-[calc(100vh-14rem)] w-full min-w-0 overflow-y-auto overflow-x-hidden pr-1"
+            >
               <StudentModulesAccordion
                 modules={data.modules}
                 activeItemId={activeItem.id}

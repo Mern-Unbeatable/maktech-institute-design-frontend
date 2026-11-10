@@ -292,8 +292,8 @@ export function StudentModulesAccordion({
                 </div>
               </div>
 
-              <div className="flex size-7 sm:size-8 shrink-0 items-center justify-center rounded-[8px] bg-white/70 text-neutral-600 hover:text-neutral-900">
-                <ChevronUp className="size-4" />
+              <div className="flex shrink-0 items-center justify-center text-neutral-400 transition-colors hover:text-neutral-800">
+                <ChevronUp className="size-5" />
               </div>
             </button>
 
@@ -414,8 +414,8 @@ export function StudentModulesAccordion({
               </div>
             </div>
 
-            <div className="flex size-7 sm:size-8 shrink-0 items-center justify-center rounded-[8px] bg-[#F3F4F6] text-neutral-600 transition-colors hover:text-neutral-900">
-              <ChevronRight className="size-4" />
+            <div className="flex shrink-0 items-center justify-center text-neutral-400 transition-colors hover:text-neutral-800">
+              <ChevronRight className="size-5" />
             </div>
           </button>
         );
