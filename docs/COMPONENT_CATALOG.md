@@ -517,13 +517,10 @@ Before creating any component, agents must consult this catalog to match existin
 - Type: feature
 - Purpose: Student LMS portal courses view showing top metric summary cards, enrolled courses filterable grid with progress bars, empty state when 0 courses are enrolled, and integrated Explore Free Courses catalog.
 - LAYOUT SIGNATURE: Vertical stack (`flex flex-col gap-8`), top row with 4-card metric strip (Enrolled, In Progress, Completed, Upcoming Live with color-coded icon tiles), middle section with Section header + quick empty-state testing toggle + filter pills row (`All Courses`, `Live Online`, `Offline`, `Recorded`, `Free`) + 3-column responsive grid (`grid-cols-1 md:grid-cols-2 xl:grid-cols-3`) of `ProductCard` (variant: `"enrolled"`), dashed border empty state card (`rounded-[16px] border border-dashed border-neutral-300 bg-white/70 p-10 sm:p-14 text-center`) when 0 courses match, and bottom row with `CourseGridSection` (defaultCourseVariant: `"free"`).
-- Props / variants:
-  | Prop       | Type      | Default | Description               |
-  | :--------- | :-------- | :------ | :------------------------ |
-  | `isBangla` | `boolean` | `false` | Bangla locale toggle flag |
+- Props / variants: None (automatically uses `useTranslations("studentDashboard")` based on active next-intl locale)
 - Example usage:
   ```tsx
-  <StudentCoursesDashboard isBangla={false} />
+  <StudentCoursesDashboard />
   ```
 - Used in: `src/app/[locale]/(dashboard)/student/dashboard/page.tsx`
 

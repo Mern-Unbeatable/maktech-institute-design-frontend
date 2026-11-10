@@ -8,6 +8,7 @@ import {
   Clock,
   RotateCcw,
 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 
 import { CourseGridSection } from "@/components/common/CourseGridSection";
@@ -79,11 +80,9 @@ export const DEFAULT_ENROLLED_COURSES: EnrolledCourseItem[] = [
   },
 ];
 
-interface StudentCoursesDashboardProps {
-  isBangla?: boolean;
-}
+export function StudentCoursesDashboard() {
+  const t = useTranslations("studentDashboard");
 
-export function StudentCoursesDashboard({ isBangla = false }: StudentCoursesDashboardProps) {
   const [courses, setCourses] = useState<EnrolledCourseItem[]>(DEFAULT_ENROLLED_COURSES);
   const [activeFilter, setActiveFilter] = useState<string>("all");
 
@@ -93,32 +92,28 @@ export function StudentCoursesDashboard({ isBangla = false }: StudentCoursesDash
   const metrics = [
     {
       id: "enrolled",
-      label: "Enrolled courses",
-      labelBn: "এনরোল করা কোর্স",
+      label: t("metrics.enrolled"),
       value: courses.length,
       icon: BookOpen,
       iconBg: "bg-orange-50 text-[#FD640F] border border-orange-100/60",
     },
     {
       id: "in-progress",
-      label: "In progress",
-      labelBn: "চলমান কোর্স",
+      label: t("metrics.inProgress"),
       value: courses.filter((c) => c.progressPercent < 100).length,
       icon: Clock,
       iconBg: "bg-blue-50 text-blue-600 border border-blue-100/60",
     },
     {
       id: "completed",
-      label: "Completed",
-      labelBn: "সম্পূর্ণ কোর্স",
+      label: t("metrics.completed"),
       value: courses.filter((c) => c.progressPercent === 100).length,
       icon: CheckCircle2,
       iconBg: "bg-emerald-50 text-emerald-600 border border-emerald-100/60",
     },
     {
       id: "upcoming",
-      label: "Upcoming live",
-      labelBn: "আসন্ন লাইভ ক্লাস",
+      label: t("metrics.upcomingLive"),
       value: courses.filter((c) => c.type === "live" || c.type === "offline").length,
       icon: Calendar,
       iconBg: "bg-purple-50 text-purple-600 border border-purple-100/60",
@@ -135,11 +130,11 @@ export function StudentCoursesDashboard({ isBangla = false }: StudentCoursesDash
   };
 
   const filters = [
-    { id: "all", label: `All Courses (${counts.all})`, labelBn: `সকল কোর্স (${counts.all})` },
-    { id: "live", label: `Live Online (${counts.live})`, labelBn: `লাইভ অনলাইন (${counts.live})` },
-    { id: "offline", label: `Offline (${counts.offline})`, labelBn: `অফলাইন (${counts.offline})` },
-    { id: "recorded", label: `Recorded (${counts.recorded})`, labelBn: `রেকর্ডেড (${counts.recorded})` },
-    { id: "free", label: `Free (${counts.free})`, labelBn: `ফ্রি (${counts.free})` },
+    { id: "all", label: t("filters.all", { count: counts.all }) },
+    { id: "live", label: t("filters.live", { count: counts.live }) },
+    { id: "offline", label: t("filters.offline", { count: counts.offline }) },
+    { id: "recorded", label: t("filters.recorded", { count: counts.recorded }) },
+    { id: "free", label: t("filters.free", { count: counts.free }) },
   ];
 
   // Filter courses based on active tab
@@ -169,7 +164,7 @@ export function StudentCoursesDashboard({ isBangla = false }: StudentCoursesDash
               </div>
               <div className="flex min-w-0 flex-col">
                 <span className="font-plus-jakarta-sans truncate text-xs font-medium text-neutral-500">
-                  {isBangla ? metric.labelBn : metric.label}
+                  {metric.label}
                 </span>
                 <span className="font-manrope mt-0.5 text-xl font-bold text-neutral-900 sm:text-2xl">
                   {metric.value}
@@ -186,12 +181,10 @@ export function StudentCoursesDashboard({ isBangla = false }: StudentCoursesDash
         <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h1 className="font-manrope text-xl font-bold tracking-tight text-neutral-900 sm:text-2xl">
-              {isBangla ? "আমার রেজিস্ট্রিকৃত কোর্সসমূহ" : "My enrolled courses"}
+              {t("myCourses.heading")}
             </h1>
             <p className="font-plus-jakarta-sans mt-0.5 text-xs text-neutral-500 sm:text-sm">
-              {isBangla
-                ? "যেখান থেকে শেষ করেছিলেন সেখান থেকে শুরু করুন এবং পরবর্তী লক্ষ্য অর্জন করুন।"
-                : "Continue where you left off and reach your next milestone."}
+              {t("myCourses.description")}
             </p>
           </div>
 
@@ -209,7 +202,7 @@ export function StudentCoursesDashboard({ isBangla = false }: StudentCoursesDash
             title="Toggle between having enrolled courses vs 0 courses"
           >
             <RotateCcw className="size-3" />
-            <span>{isEmpty ? "Load Demo Courses" : "Test Empty State (0 Courses)"}</span>
+            <span>{isEmpty ? t("myCourses.loadDemo") : t("myCourses.testEmpty")}</span>
           </button>
         </div>
 
@@ -230,7 +223,7 @@ export function StudentCoursesDashboard({ isBangla = false }: StudentCoursesDash
                       : "border border-neutral-200/90 bg-white text-neutral-600 hover:border-neutral-300 hover:text-neutral-900",
                   )}
                 >
-                  {isBangla ? filter.labelBn : filter.label}
+                  {filter.label}
                 </button>
               );
             })}
@@ -252,7 +245,7 @@ export function StudentCoursesDashboard({ isBangla = false }: StudentCoursesDash
                 completedLessons={course.completedLessons}
                 totalLessons={course.totalLessons}
                 progressPercent={course.progressPercent}
-                ctaText={isBangla ? "শেখা চালিয়ে যান" : "Continue learning"}
+                ctaText={t("myCourses.continueLearning")}
                 href={`/courses/${course.slug}`}
               />
             ))}
@@ -264,12 +257,10 @@ export function StudentCoursesDashboard({ isBangla = false }: StudentCoursesDash
               <BookOpen className="size-7" />
             </div>
             <h3 className="font-manrope text-lg font-bold text-neutral-900 sm:text-xl">
-              {isBangla ? "কোনো কোর্স পাওয়া যায়নি" : "No Courses Enrolled Yet"}
+              {t("emptyState.title")}
             </h3>
             <p className="font-plus-jakarta-sans mt-1.5 mb-5 max-w-md text-xs text-neutral-500 sm:text-sm">
-              {isBangla
-                ? "আপনার এই সেকশনে এখনো কোনো কোর্স নেই। নিচে ফ্রি কোর্সসমূহ এক্সপ্লোর করুন অথবা সম্পূর্ণ কোর্স ক্যাটালগ দেখুন।"
-                : "You have not enrolled in any courses in this category yet. Explore our free courses below or browse our catalog to get started."}
+              {t("emptyState.description")}
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3">
               {isEmpty && (
@@ -278,7 +269,7 @@ export function StudentCoursesDashboard({ isBangla = false }: StudentCoursesDash
                   onClick={() => setCourses(DEFAULT_ENROLLED_COURSES)}
                   className="inline-flex cursor-pointer items-center gap-2 rounded-[8px] bg-[#121212] px-5 py-2.5 text-xs font-semibold text-white transition-all hover:bg-[#FD640F] sm:text-sm"
                 >
-                  <span>{isBangla ? "ডেমো কোর্স লোড করুন" : "Load Demo Courses"}</span>
+                  <span>{t("emptyState.loadDemo")}</span>
                   <RotateCcw className="size-3.5" />
                 </button>
               )}
@@ -286,7 +277,7 @@ export function StudentCoursesDashboard({ isBangla = false }: StudentCoursesDash
                 href="/courses"
                 className="inline-flex items-center gap-2 rounded-[8px] border border-neutral-300 bg-white px-5 py-2.5 text-xs font-semibold text-neutral-800 transition-all hover:border-neutral-400 hover:bg-neutral-50 sm:text-sm"
               >
-                <span>{isBangla ? "সকল কোর্স দেখুন" : "Explore All Courses"}</span>
+                <span>{t("emptyState.browseAll")}</span>
                 <ArrowRight className="size-4 text-[#FD640F]" />
               </Link>
             </div>
@@ -298,12 +289,8 @@ export function StudentCoursesDashboard({ isBangla = false }: StudentCoursesDash
       <div className="border-t border-neutral-200/80 pt-6">
         <CourseGridSection
           id="free-courses"
-          title={isBangla ? "ফ্রি কোর্সসমূহ এক্সপ্লোর করুন" : "Explore Free Courses"}
-          subtitle={
-            isBangla
-              ? "কোনো খরচ ছাড়াই নতুন স্কিল শিখুন"
-              : "Build a new skill with no commitment"
-          }
+          title={t("freeCoursesSection.heading")}
+          subtitle={t("freeCoursesSection.description")}
           defaultCourseVariant="free"
           paddingTop="none"
           paddingBottom="none"
