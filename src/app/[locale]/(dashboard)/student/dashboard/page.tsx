@@ -4,11 +4,13 @@ import {
   Calendar,
   CheckCircle2,
   Clock,
+  Layers,
 } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { setRequestLocale } from "next-intl/server";
 
+import { DEMO_ACCOUNTS } from "@/features/auth/mocks/authMockData";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { buildMetadata } from "@/lib/seo";
@@ -125,65 +127,115 @@ const FREE_CATEGORIES = [
 export default async function StudentDashboardPage({ params }: DashboardPageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const account = DEMO_ACCOUNTS.student;
+  const isBangla = locale === "bn";
 
   return (
-    <div className="w-full bg-[#F7F7F5] p-4 sm:p-6 lg:p-8 flex flex-col gap-8">
-      {/* 1. Top Metrics Strip */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        {METRICS.map((metric) => {
-          const Icon = metric.icon;
-          return (
-            <div
-              key={metric.id}
-              className="flex items-center gap-3.5 rounded-[16px] border border-neutral-200/80 bg-white p-4 shadow-[0px_2px_8px_rgba(0,0,0,0.02)] transition-all hover:shadow-xs"
-            >
-              <div
-                className={`flex size-10 shrink-0 items-center justify-center rounded-[10px] ${metric.iconBg}`}
-              >
-                <Icon className="size-5" />
-              </div>
-              <div className="flex flex-col min-w-0">
-                <span className="font-plus-jakarta-sans text-xs text-neutral-500 font-medium truncate">
-                  {metric.label}
-                </span>
-                <span className="font-manrope text-2xl font-extrabold text-neutral-900 leading-tight">
-                  {metric.value}
-                </span>
-              </div>
+    <div className="w-full bg-[#F7F7F5] p-4 sm:p-6 lg:p-8 flex flex-col gap-6">
+      {/* Top Breadcrumb & Navigation */}
+      <div className="flex items-center justify-between border-b border-neutral-200/80 pb-4">
+        <div className="flex items-center gap-2 text-xs font-medium text-neutral-500 font-plus-jakarta-sans">
+          <Link
+            href="/student/dashboard"
+            className="hover:text-neutral-900 transition-colors flex items-center gap-1"
+          >
+            <span>{isBangla ? "শিক্ষার্থী" : "Student"}</span>
+          </Link>
+          <span>/</span>
+          <span className="text-neutral-900 font-bold capitalize">
+            {isBangla ? "আমার কোর্সসমূহ" : "My Courses"}
+          </span>
+        </div>
+
+        <Link
+          href="/courses"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-600 hover:text-brand-action transition-colors"
+        >
+          <span>{isBangla ? "সব কোর্স ব্রাউজ করুন" : "Explore All Courses"}</span>
+          <ArrowRight className="size-3.5" />
+        </Link>
+      </div>
+
+      {/* Main Student Header Card (Matching subpage layout) */}
+      <div className="rounded-[20px] border border-neutral-200/80 bg-white p-6 sm:p-8 shadow-[0px_4px_25px_rgba(0,0,0,0.03)] flex flex-col gap-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-start gap-4">
+            <div className="flex size-12 shrink-0 items-center justify-center rounded-[12px] bg-brand-action/10 text-brand-action">
+              <Layers className="size-6" />
             </div>
-          );
-        })}
+            <div>
+              <h1 className="font-manrope text-xl sm:text-2xl font-bold text-neutral-900">
+                {isBangla ? "আমার নথিভুক্ত কোর্সসমূহ" : "My Enrolled Courses"}
+              </h1>
+              <p className="font-plus-jakarta-sans text-xs sm:text-sm text-neutral-500 mt-1">
+                {isBangla
+                  ? "যেখান থেকে শেষ করেছিলেন সেখান থেকে শুরু করুন এবং পরবর্তী লক্ষ্য অর্জন করুন।"
+                  : "Continue where you left off and reach your next milestone."}
+              </p>
+            </div>
+          </div>
+
+          <div className="rounded-[10px] bg-[#FAF8F5] px-3.5 py-2 border border-neutral-200/80 text-xs font-medium text-neutral-700 shrink-0">
+            <span className="text-neutral-400 block text-[10px] uppercase font-bold">
+              {isBangla ? "শিক্ষার্থী:" : "Student:"}
+            </span>
+            <span className="font-bold text-neutral-900">{account.name}</span>
+          </div>
+        </div>
+
+        {/* Integrated Metrics Row */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 pt-5 border-t border-neutral-100">
+          {METRICS.map((metric) => {
+            const Icon = metric.icon;
+            return (
+              <div
+                key={metric.id}
+                className="flex items-center gap-3.5 rounded-[14px] border border-neutral-200/80 bg-[#FAF8F5] p-3.5 transition-all hover:bg-white hover:shadow-xs"
+              >
+                <div
+                  className={`flex size-10 shrink-0 items-center justify-center rounded-[10px] ${metric.iconBg}`}
+                >
+                  <Icon className="size-5" />
+                </div>
+                <div className="flex flex-col min-w-0">
+                  <span className="font-plus-jakarta-sans text-xs text-neutral-500 font-medium truncate">
+                    {metric.label}
+                  </span>
+                  <span className="font-manrope text-2xl font-extrabold text-neutral-900 leading-tight">
+                    {metric.value}
+                  </span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
       </div>
 
       {/* 2. My Enrolled Courses Section */}
       <div className="flex flex-col gap-4">
-        {/* Section Header */}
-        <div className="flex flex-col gap-1">
-          <h1 className="font-manrope text-xl sm:text-2xl font-bold text-neutral-900">
-            My enrolled courses
-          </h1>
-          <p className="font-plus-jakarta-sans text-xs sm:text-sm text-neutral-500">
-            Continue where you left off and reach your next milestone.
-          </p>
-        </div>
+        {/* Filter Pills and Section Header */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <h2 className="font-manrope text-lg font-bold text-neutral-900">
+            {isBangla ? "চলমান ব্যাচ ও কোর্সসমূহ" : "Active Learning Modules"}
+          </h2>
 
-        {/* Filter Pills */}
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            className="rounded-[8px] bg-neutral-900 px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs"
-          >
-            All Courses (4)
-          </button>
-          {["Live Online", "Offline", "Recorded", "Free"].map((filter) => (
+          <div className="flex flex-wrap items-center gap-2">
             <button
-              key={filter}
               type="button"
-              className="rounded-[8px] border border-neutral-200/90 bg-white px-3.5 py-1.5 text-xs font-medium text-neutral-600 hover:border-neutral-300 hover:text-neutral-900 transition-colors"
+              className="rounded-[8px] bg-neutral-900 px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs"
             >
-              {filter}
+              {isBangla ? "সব কোর্স (৪)" : "All Courses (4)"}
             </button>
-          ))}
+            {["Live Online", "Offline", "Recorded", "Free"].map((filter) => (
+              <button
+                key={filter}
+                type="button"
+                className="rounded-[8px] border border-neutral-200/90 bg-white px-3.5 py-1.5 text-xs font-medium text-neutral-600 hover:border-neutral-300 hover:text-neutral-900 transition-colors"
+              >
+                {filter}
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* Course Cards Grid */}
