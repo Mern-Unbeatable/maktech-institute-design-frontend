@@ -952,7 +952,6 @@
       "upcoming": "Upcoming",
       "recordingAvailable": "Recording Available",
       "liveNow": "Live Now"
-    },
-    "noClasses": "No classes available for this module yet."
+    }
   }
 }

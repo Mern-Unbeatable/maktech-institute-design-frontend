@@ -268,8 +268,8 @@ export function CourseLearningView({ data, className }: CourseLearningViewProps)
                     </div>
                   ))
                 ) : (
-                  <div className="py-4 text-center font-plus-jakarta-sans text-xs text-neutral-500">
-                    {t("noClasses")}
+                  <div className="py-4 text-center text-xs text-neutral-500">
+                    No classes available for this module yet.
                   </div>
                 )}
               </div>
@@ -310,3 +310,4 @@ export function CourseLearningView({ data, className }: CourseLearningViewProps)
     </div>
   );
 }
+

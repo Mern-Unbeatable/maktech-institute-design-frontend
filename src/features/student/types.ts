@@ -40,3 +40,4 @@ export interface StudentCourseLearningDetailsDto {
   resourcesCount: number;
   modules: StudentCourseModuleDto[];
 }
+

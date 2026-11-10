@@ -215,3 +215,4 @@ export const MOCK_STUDENT_COURSE_LEARNING: StudentCourseLearningDetailsDto = {
     },
   ],
 };
+
