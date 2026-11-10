@@ -326,13 +326,13 @@ export function StudentClassroomPlayerView({
           {/* D. BOTTOM TABS: Notes, Bookmarks, Copyright Warning            */}
           {/* ============================================================== */}
           <div className="flex flex-col gap-4 rounded-[20px] border border-neutral-200/80 bg-white p-5 shadow-xs sm:p-6">
-            {/* Tabs Bar */}
-            <div className="flex flex-wrap items-center gap-2 border-b border-neutral-200 pb-1">
+            {/* Tabs Bar: Horizontally scrollable on mobile (left-to-right & right-to-left) with zero visible scrollbar */}
+            <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto border-b border-neutral-200 pb-1 flex-nowrap scroll-smooth sm:gap-2">
               <button
                 type="button"
                 onClick={() => setActiveTab("notes")}
                 className={cn(
-                  "inline-flex items-center gap-2 border-b-2 px-3.5 py-2.5 font-manrope text-xs font-semibold transition-colors sm:text-sm",
+                  "inline-flex shrink-0 whitespace-nowrap items-center gap-2 border-b-2 px-3 py-2 font-manrope text-xs font-semibold transition-colors sm:px-3.5 sm:py-2.5 sm:text-sm",
                   activeTab === "notes"
                     ? "border-[#FD640F] text-[#FD640F]"
                     : "border-transparent text-neutral-500 hover:text-neutral-800",
@@ -346,7 +346,7 @@ export function StudentClassroomPlayerView({
                 type="button"
                 onClick={() => setActiveTab("bookmarks")}
                 className={cn(
-                  "inline-flex items-center gap-2 border-b-2 px-3.5 py-2.5 font-manrope text-xs font-semibold transition-colors sm:text-sm",
+                  "inline-flex shrink-0 whitespace-nowrap items-center gap-2 border-b-2 px-3 py-2 font-manrope text-xs font-semibold transition-colors sm:px-3.5 sm:py-2.5 sm:text-sm",
                   activeTab === "bookmarks"
                     ? "border-[#FD640F] text-[#FD640F]"
                     : "border-transparent text-neutral-500 hover:text-neutral-800",
@@ -360,7 +360,7 @@ export function StudentClassroomPlayerView({
                 type="button"
                 onClick={() => setActiveTab("copyright")}
                 className={cn(
-                  "inline-flex items-center gap-2 border-b-2 px-3.5 py-2.5 font-manrope text-xs font-semibold transition-colors sm:text-sm",
+                  "inline-flex shrink-0 whitespace-nowrap items-center gap-2 border-b-2 px-3 py-2 font-manrope text-xs font-semibold transition-colors sm:px-3.5 sm:py-2.5 sm:text-sm",
                   activeTab === "copyright"
                     ? "border-[#FD640F] text-[#FD640F]"
                     : "border-transparent text-neutral-500 hover:text-neutral-800",
@@ -376,7 +376,7 @@ export function StudentClassroomPlayerView({
                     type="button"
                     onClick={() => setActiveTab("overview")}
                     className={cn(
-                      "inline-flex items-center gap-2 border-b-2 px-3.5 py-2.5 font-manrope text-xs font-semibold transition-colors sm:text-sm",
+                      "inline-flex shrink-0 whitespace-nowrap items-center gap-2 border-b-2 px-3 py-2 font-manrope text-xs font-semibold transition-colors sm:px-3.5 sm:py-2.5 sm:text-sm",
                       activeTab === "overview"
                         ? "border-[#FD640F] text-[#FD640F]"
                         : "border-transparent text-neutral-500 hover:text-neutral-800",
@@ -389,7 +389,7 @@ export function StudentClassroomPlayerView({
                     type="button"
                     onClick={() => setActiveTab("resources")}
                     className={cn(
-                      "inline-flex items-center gap-2 border-b-2 px-3.5 py-2.5 font-manrope text-xs font-semibold transition-colors sm:text-sm",
+                      "inline-flex shrink-0 whitespace-nowrap items-center gap-2 border-b-2 px-3 py-2 font-manrope text-xs font-semibold transition-colors sm:px-3.5 sm:py-2.5 sm:text-sm",
                       activeTab === "resources"
                         ? "border-[#FD640F] text-[#FD640F]"
                         : "border-transparent text-neutral-500 hover:text-neutral-800",
