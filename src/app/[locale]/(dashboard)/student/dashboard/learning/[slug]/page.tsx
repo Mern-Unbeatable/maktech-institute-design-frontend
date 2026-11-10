@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 
-import { CourseLearningView, MOCK_STUDENT_COURSE_LEARNING } from "@/features/student";
+import {
+  MOCK_STUDENT_COURSE_LEARNING,
+  StudentClassroomPlayerView,
+} from "@/features/student";
 import { routing } from "@/i18n/routing";
 import { buildMetadata } from "@/lib/seo";
 
@@ -32,8 +35,8 @@ export async function generateMetadata({
     .join(" ");
 
   return buildMetadata({
-    title: `${formattedTitle} — Classroom Outline`,
-    description: `Track lessons, live classes, assignments, and resources for ${formattedTitle}.`,
+    title: `${formattedTitle} — Classroom Player`,
+    description: `Interactive classroom video player and course modules for ${formattedTitle}.`,
     pathname: `/student/dashboard/learning/${slug}`,
     locale,
   });
@@ -58,8 +61,7 @@ export default async function StudentLearningPage({
 
   return (
     <div className="w-full min-h-screen bg-[#F7F7F5] p-4 sm:p-6 lg:p-8">
-      <CourseLearningView data={courseData} />
+      <StudentClassroomPlayerView data={courseData} />
     </div>
   );
 }
-

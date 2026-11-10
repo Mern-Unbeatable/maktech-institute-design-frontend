@@ -18,6 +18,12 @@ export interface StudentLearningItemDto {
   actionLabelKey?: "classRecording" | "joinClass" | "submit" | "startNow";
   resourceViewUrl?: string;
   resourceDownloadUrl?: string;
+  videoUrl?: string;
+  videoPoster?: string;
+  duration?: string;
+  moduleTitle?: string;
+  moduleNumber?: string;
+  description?: string;
 }
 
 export interface StudentCourseModuleDto {

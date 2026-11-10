@@ -952,6 +952,46 @@
       "upcoming": "Upcoming",
       "recordingAvailable": "Recording Available",
       "liveNow": "Live Now"
+    },
+    "noClasses": "No classes available for this module yet.",
+    "player": {
+      "play": "Play",
+      "pause": "Pause",
+      "mute": "Mute",
+      "unmute": "Unmute",
+      "settings": "Settings",
+      "fullscreen": "Fullscreen",
+      "exitFullscreen": "Exit Fullscreen",
+      "playbackSpeed": "Playback Speed",
+      "normalSpeed": "Normal",
+      "prevLesson": "Previous Lesson",
+      "nextLesson": "Next Lesson",
+      "markCompleted": "Mark as Completed",
+      "completed": "Completed",
+      "courseOutline": "Course Modules",
+      "courseOutlineDesc": "{modules} Modules • {classes} Classes",
+      "courseProgress": "{completed} of {total} lessons completed",
+      "tabs": {
+        "overview": "Overview",
+        "resources": "Resources",
+        "discussion": "Discussion",
+        "notes": "Notes"
+      },
+      "aboutClass": "About this class",
+      "mentor": "Lead Instructor",
+      "notesPlaceholder": "Type your private notes here for this class...",
+      "saveNotes": "Save Notes",
+      "notesSaved": "Notes saved successfully!",
+      "askQuestion": "Ask a question to mentor",
+      "askPlaceholder": "Have a question about this lesson?",
+      "submitQuestion": "Post Question",
+      "noDiscussions": "No active discussions yet for this lesson. Be the first to ask!",
+      "modulesCountTag": "{count} Modules",
+      "marketingLab": "MakTech Digital Marketing Lab",
+      "slidesResource": "Google Ads Foundation Slides (PDF)",
+      "slidesSize": "2.4 MB • Updated Dec 2026",
+      "templateResource": "Campaign Structure Template (XLSX)",
+      "templateSize": "1.1 MB • Exercise Sheet"
     }
   }
 }

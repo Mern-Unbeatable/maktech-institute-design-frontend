@@ -952,6 +952,46 @@
       "upcoming": "আসন্ন",
       "recordingAvailable": "রেকর্ডিং উপলব্ধ",
       "liveNow": "লাইভ চলছে"
+    },
+    "noClasses": "এই মডিউলের জন্য এখনও কোনো ক্লাস যুক্ত করা হয়নি।",
+    "player": {
+      "play": "চালান",
+      "pause": "থামান",
+      "mute": "শব্দ বন্ধ করুন",
+      "unmute": "শব্দ চালু করুন",
+      "settings": "সেটিংস",
+      "fullscreen": "ফুলস্ক্রিন",
+      "exitFullscreen": "ফুলস্ক্রিন বন্ধ করুন",
+      "playbackSpeed": "প্লেব্যাকের গতি",
+      "normalSpeed": "স্বাভাবিক",
+      "prevLesson": "পূর্ববর্তী ক্লাস",
+      "nextLesson": "পরবর্তী ক্লাস",
+      "markCompleted": "সম্পন্ন হিসেবে চিহ্নিত করুন",
+      "completed": "সম্পন্ন হয়েছে",
+      "courseOutline": "কোর্স মডিউলসমূহ",
+      "courseOutlineDesc": "{modules}টি মডিউল • {classes}টি ক্লাস",
+      "courseProgress": "{total}টির মধ্যে {completed}টি ক্লাস সম্পন্ন",
+      "tabs": {
+        "overview": "বিবরণ",
+        "resources": "রিসোর্স",
+        "discussion": "আলোচনা",
+        "notes": "নোট"
+      },
+      "aboutClass": "এই ক্লাস সম্পর্কে",
+      "mentor": "প্রধান প্রশিক্ষক",
+      "notesPlaceholder": "এই ক্লাসের জন্য আপনার ব্যক্তিগত নোট লিখুন...",
+      "saveNotes": "নোট সংরক্ষণ করুন",
+      "notesSaved": "নোট সফলভাবে সংরক্ষিত হয়েছে!",
+      "askQuestion": "প্রশিক্ষককে প্রশ্ন করুন",
+      "askPlaceholder": "এই পাঠ সম্পর্কিত কোনো প্রশ্ন আছে?",
+      "submitQuestion": "প্রশ্ন জমা দিন",
+      "noDiscussions": "এই ক্লাসের জন্য এখনও কোনো আলোচনা নেই। প্রথম প্রশ্নকারী হোন!",
+      "modulesCountTag": "{count}টি মডিউল",
+      "marketingLab": "ম্যাকটেক ডিজিটাল মার্কেটিং ল্যাব",
+      "slidesResource": "গুগল অ্যাডস ফাউন্ডেশন স্লাইডস (PDF)",
+      "slidesSize": "২.৪ মেগাবাইট • আপডেট ডিসেম্বর ২০২৬",
+      "templateResource": "ক্যাম্পেইন স্ট্রাকচার টেমপ্লেট (XLSX)",
+      "templateSize": "১.১ মেগাবাইট • অনুশীলন শীট"
     }
   }
 }

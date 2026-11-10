@@ -539,7 +539,70 @@ Before creating any component, agents must consult this catalog to match existin
   ```tsx
   <CourseLearningView data={courseData} />
   ```
-- Used in: `src/app/[locale]/(dashboard)/student/dashboard/learning/[slug]/page.tsx`
+- Used in: `src/features/student/components/CourseLearningView.tsx`
+
+### StudentModulesAccordion
+
+- Path: `src/features/student/components/StudentModulesAccordion.tsx`
+- Type: common / feature
+- Purpose: Reusable curriculum modules accordion list for student learning pages, supporting both full-width and compact sidebar views, active lesson highlighting, and interactive lesson selection.
+- LAYOUT SIGNATURE: Vertical stack (`flex flex-col gap-4 sm:gap-5`), rendering interactive accordion module cards. When expanded: dark numbered badge (`bg-[#121417] text-white`), title + meta chips, ChevronUp toggle, and divider; internal list of lesson items with green checkmarks (`bg-[#009E1D] text-white`), category-colored icon boxes (Radio, FileText, FolderGit2, Award), dual badges (Category in `#FD640F/20`, Date in `#292522`), and responsive action buttons (`Class Recording`, `Join Class` in `#FD640F`, `Submit`, `Start Now`, or dual Eye + Download icons in `#D9D9D9`). Supports active lesson ring indicator and compact padding (`p-3.5 sm:p-4 rounded-[16px]`) for sidebars. When collapsed: `#F8F1E8` number tile, title, summary stats, and ChevronRight indicator.
+- Props / variants:
+  | Prop            | Type                                                                       | Default     | Description                                      |
+  | :-------------- | :------------------------------------------------------------------------- | :---------- | :----------------------------------------------- |
+  | `modules`       | `StudentCourseModuleDto[]`                                                 | Required    | Array of module definitions with items           |
+  | `activeItemId`  | `string`                                                                   | `undefined` | Optional id of currently active lesson           |
+  | `onSelectItem`  | `(item: StudentLearningItemDto, module: StudentCourseModuleDto) => void`   | `undefined` | Callback fired when an item or action is clicked |
+  | `compact`       | `boolean`                                                                  | `false`     | Sidebar mode with condensed padding and fonts    |
+  | `className`     | `string`                                                                   | `undefined` | Custom outer styling overrides                   |
+- Example usage:
+  ```tsx
+  <StudentModulesAccordion
+    modules={data.modules}
+    activeItemId={activeItem.id}
+    compact={true}
+    onSelectItem={(item, mod) => setActiveItem(item)}
+  />
+  ```
+- Used in: `src/features/student/components/CourseLearningView.tsx`, `src/features/student/components/StudentClassroomPlayerView.tsx`
+
+### ClassroomVideoPlayer
+
+- Path: `src/features/student/components/ClassroomVideoPlayer.tsx`
+- Type: feature
+- Purpose: Interactive educational HTML5 video player with customized controls overlay matching the classroom design, including play/pause, volume slider, timecode counter (`04:22 / 12:45`), brand-colored progress scrubber, playback rate selector, and fullscreen mode.
+- LAYOUT SIGNATURE: Container (`rounded-[16px] sm:rounded-[20px] overflow-hidden bg-black shadow-lg relative group aspect-video`), HTML5 video element with fallback poster overlay, center floating circular play button when paused, bottom translucent gradient overlay (`bg-gradient-to-t from-black/90 via-black/60 to-transparent`) with full-width scrub bar (interactive `#FD640F` progress line and thumb dot), and bottom controls bar containing Play/Pause, Volume2/VolumeX with slider, `MM:SS / MM:SS` timecode, settings gear popup for playback speed (0.75x to 2x), and fullscreen toggle.
+- Props / variants:
+  | Prop        | Type         | Default                                           | Description                      |
+  | :---------- | :----------- | :------------------------------------------------ | :------------------------------- |
+  | `src`       | `string`     | `"/institute-showcase.mp4"`                       | Video media URL                  |
+  | `poster`    | `string`     | `"/images/student/classroom-video-poster.jpg"`    | Video poster thumbnail image     |
+  | `title`     | `string`     | `"Introduction to Google Ads & Digital..."`       | Lesson title for accessibility   |
+  | `onEnded`   | `() => void` | `undefined`                                       | Optional callback on playback end|
+  | `className` | `string`     | `undefined`                                       | Custom outer styling classes     |
+- Example usage:
+  ```tsx
+  <ClassroomVideoPlayer src="/institute-showcase.mp4" poster="/images/student/classroom-video-poster.jpg" />
+  ```
+- Used in: `src/features/student/components/StudentClassroomPlayerView.tsx`
+
+### StudentClassroomPlayerView
+
+- Path: `src/features/student/components/StudentClassroomPlayerView.tsx`
+- Type: feature
+- Purpose: Primary 2-column classroom learning page featuring video player and lesson synopsis on the left, and reusable course modules accordion playlist on the right.
+- LAYOUT SIGNATURE: Top row with `< Back` link and course title breadcrumb; 2-column responsive grid (`grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8`): Left column (`lg:col-span-7 xl:col-span-8`) houses `ClassroomVideoPlayer`, active module and lesson title, completion toggle button (`CheckCircle2`), previous/next lesson navigation buttons, and a 4-tab card (`Overview`, `Resources`, `Discussion`, `Notes`) with Lead Mentor card and student private notepad. Right column (`lg:col-span-5 xl:col-span-4`) houses sticky sidebar with Course Modules header, `{completed} of {total} lessons completed` progress bar, and reused `StudentModulesAccordion` in compact mode with interactive lesson switching.
+- Props / variants:
+  | Prop            | Type                              | Default     | Description                             |
+  | :-------------- | :-------------------------------- | :---------- | :-------------------------------------- |
+  | `data`          | `StudentCourseLearningDetailsDto` | Required    | Course hierarchy with modules and items |
+  | `initialItemId` | `string`                          | `undefined` | Optional id of initial lesson to play   |
+  | `className`     | `string`                          | `undefined` | Custom outer styling overrides          |
+- Example usage:
+  ```tsx
+  <StudentClassroomPlayerView data={courseData} />
+  ```
+- Used in: `src/app/[locale]/(dashboard)/student/dashboard/learning/[slug]/page.tsx`, `src/app/[locale]/(dashboard)/student/dashboard/learning/[slug]/watch/page.tsx`
 
 ### StatsSection
 
