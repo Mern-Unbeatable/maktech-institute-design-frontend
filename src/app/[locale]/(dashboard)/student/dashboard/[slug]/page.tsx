@@ -65,6 +65,14 @@ export default async function StudentDashboardSubpage({ params }: StudentSubpage
     redirect({ href: "/student/dashboard/community", locale });
   }
 
+  if (slug === "chat") {
+    redirect({ href: "/student/dashboard/chat", locale });
+  }
+
+  if (slug === "ai") {
+    redirect({ href: "/student/dashboard/ai", locale });
+  }
+
   const account = DEMO_ACCOUNTS.student;
 
   const SUBPAGE_TITLES: Record<string, { title: string; subtitle: string; icon: typeof Award }> = {

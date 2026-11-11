@@ -1240,6 +1240,20 @@
       "members": "{count} members",
       "delivered": "Delivered",
       "read": "Read"
+    },
+    "makAi": {
+      "title": "Ask about your ERP data",
+      "disclaimer": "For learning purposes only. Mak AI uses your enrolled course information and available learning materials to provide helpful answers. It is an AI learning assistant and does not modify your courses, progress, test results, or account information.",
+      "newChat": "New chat",
+      "searchPlaceholder": "Search conversations",
+      "inputPlaceholder": "Ask in English or বাংলা... (Enter to send, Shift+Enter for a new line)",
+      "promptsLeft": "{count} prompts left today",
+      "youCanAskAbout": "You can ask about: ",
+      "askTopics": "Your courses, Lessons & modules, Live classes, Course progress, Tests & exams, Learning resources, Certificates, E-books, Community discussions, Study materials, and Technical support.",
+      "privacyNotice": "Your conversations are private to you and deleted automatically after the retention period.",
+      "emptyChatNotice": "Select a suggestion chip above or write any question to begin.",
+      "recentConversations": "Recent chats",
+      "noChatsFound": "No conversations found"
     }
   },
   "chat": {
@@ -1267,5 +1281,19 @@
     "members": "{count} members",
     "delivered": "Delivered",
     "read": "Read"
+  },
+  "makAi": {
+    "title": "Ask about your ERP data",
+    "disclaimer": "For learning purposes only. Mak AI uses your enrolled course information and available learning materials to provide helpful answers. It is an AI learning assistant and does not modify your courses, progress, test results, or account information.",
+    "newChat": "New chat",
+    "searchPlaceholder": "Search conversations",
+    "inputPlaceholder": "Ask in English or বাংলা... (Enter to send, Shift+Enter for a new line)",
+    "promptsLeft": "{count} prompts left today",
+    "youCanAskAbout": "You can ask about: ",
+    "askTopics": "Your courses, Lessons & modules, Live classes, Course progress, Tests & exams, Learning resources, Certificates, E-books, Community discussions, Study materials, and Technical support.",
+    "privacyNotice": "Your conversations are private to you and deleted automatically after the retention period.",
+    "emptyChatNotice": "Select a suggestion chip above or write any question to begin.",
+    "recentConversations": "Recent chats",
+    "noChatsFound": "No conversations found"
   }
 }

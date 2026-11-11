@@ -804,6 +804,23 @@ Before creating any component, agents must consult this catalog to match existin
   ```
 - Used in: `src/app/[locale]/(dashboard)/student/dashboard/chat/page.tsx`
 
+### MakAiInterface
+
+- Path: `src/components/common/MakAiInterface.tsx`
+- Type: common
+- Purpose: Intelligent 24/7 student AI assistant providing contextual academic answers, course progress summaries, upcoming live class schedules, pending module reviews, test results, and certificate eligibility insights from enrolled student ERP data.
+- LAYOUT SIGNATURE: Full-height, responsive two-card container over `#F7F7F5` (`w-full h-full flex flex-col lg:flex-row gap-4 p-2.5 sm:p-4 lg:p-6 min-h-0 overflow-hidden bg-[#F7F7F5]`). Left drawer card (`w-full lg:w-[270px] lg:shrink-0 bg-white rounded-[16px] border border-[#E8EBF1] shadow-2xs p-3.5 flex flex-col justify-between h-full min-h-0`): "New chat" button (`h-10 bg-[#FD640F] rounded-[12px] text-white font-semibold flex items-center justify-center gap-2`); "Search conversations" input (`h-[35px] bg-[#E2E2E1] rounded-[8px] flex items-center gap-2`); scrollable conversation history list with active highlight (`bg-[#FD640F]/10 text-[#FD640F] font-semibold`) and delete action; bottom retention info card (`border-t border-[#E8EBF1] pt-3 flex items-start gap-2`) with info icon and privacy notice. Right main canvas card (`flex-1 bg-white rounded-[16px] border border-[#E8EBF1] shadow-2xs p-3.5 sm:p-5 lg:p-6 flex flex-col justify-between h-full min-h-0 min-w-0 overflow-hidden`): Centered empty/welcome state with official MakTech logo (`62x65`), Manrope H2 headline ("Ask about your ERP data"), subtitle disclaimer, and 4-row prompt suggestion chips (`bg-[#171922] text-[#CFD3DC] border border-[#252834] rounded-full text-[12.5px] hover:bg-[#252834]`); active message thread with user bubbles (`bg-[#FD640F] text-white rounded-[16px] rounded-tr-[4px]`) and Mak AI assistant responses with Sparkles avatar; bottom query composer card (`bg-[#F7F7F5] border border-[#E8E6E2] rounded-[12px] p-3 sm:p-3.5`) with multiline input, daily prompt counter ("10 prompts left today"), and orange send button (`bg-[#FD640F] rounded-[8px]`).
+- Props / variants:
+  | Prop                  | Type     | Default     | Description                          |
+  | :-------------------- | :------- | :---------- | :----------------------------------- |
+  | `className`           | `string` | `undefined` | Outer styling overrides              |
+  | `initialPromptsCount` | `number` | `10`        | Daily prompt counter initialization  |
+- Example usage:
+  ```tsx
+  <MakAiInterface />
+  ```
+- Used in: `src/app/[locale]/(dashboard)/student/dashboard/ai/page.tsx`
+
 ### StatsSection
 
 - Path: `src/components/common/StatsSection.tsx`
