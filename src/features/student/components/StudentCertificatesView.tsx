@@ -15,6 +15,7 @@ import {
 import { useLocale, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 
+import { Pagination } from "@/components/common/Pagination";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils/cn";
 
@@ -38,6 +39,8 @@ export function StudentCertificatesView({
   const locale = useLocale();
   const isBangla = locale === "bn";
 
+  const ITEMS_PER_PAGE = 6;
+  const [currentPage, setCurrentPage] = useState(1);
   const [selectedCourse, setSelectedCourse] = useState("all");
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [activePreviewCertificate, setActivePreviewCertificate] =
@@ -50,6 +53,15 @@ export function StudentCertificatesView({
     if (selectedCourse === "all") return initialCertificates;
     return initialCertificates.filter((cert) => cert.courseSlug === selectedCourse);
   }, [initialCertificates, selectedCourse]);
+
+  const totalPages = Math.ceil(filteredCertificates.length / ITEMS_PER_PAGE);
+  const safeCurrentPage = Math.min(currentPage, Math.max(1, totalPages));
+
+  // Paginated slice: shows at most 6 certificate cards per page
+  const paginatedCertificates = useMemo(() => {
+    const startIndex = (safeCurrentPage - 1) * ITEMS_PER_PAGE;
+    return filteredCertificates.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+  }, [filteredCertificates, safeCurrentPage]);
 
   const handleDownload = (cert: StudentCertificateDto) => {
     setDownloadToastId(cert.certificateId);
@@ -71,7 +83,10 @@ export function StudentCertificatesView({
   );
 
   return (
-    <div className={cn("flex w-full flex-col gap-6 sm:gap-7", className)}>
+    <div
+      id="student-certificates-catalog-top"
+      className={cn("flex w-full flex-col gap-6 sm:gap-7", className)}
+    >
       {/* 1. Header Row (Consistent typography matching My Courses and Resources pages) */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-col gap-1">
@@ -119,6 +134,7 @@ export function StudentCertificatesView({
                       type="button"
                       onClick={() => {
                         setSelectedCourse(course.id);
+                        setCurrentPage(1);
                         setIsDropdownOpen(false);
                       }}
                       className={cn(
@@ -143,16 +159,30 @@ export function StudentCertificatesView({
 
       {/* 2. Certificates Grid (3-column responsive grid matching exact Figma layout) */}
       {filteredCertificates.length > 0 ? (
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3 lg:gap-6 xl:gap-[20px]">
-          {filteredCertificates.map((cert) => (
-            <StudentCertificateCard
-              key={cert.id}
-              certificate={cert}
-              onView={(c) => setActivePreviewCertificate(c)}
-              onDownload={handleDownload}
-            />
-          ))}
-        </div>
+        <>
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3 lg:gap-6 xl:gap-[20px]">
+            {paginatedCertificates.map((cert) => (
+              <StudentCertificateCard
+                key={cert.id}
+                certificate={cert}
+                onView={(c) => setActivePreviewCertificate(c)}
+                onDownload={handleDownload}
+              />
+            ))}
+          </div>
+
+          {/* Bottom Pagination (Rendered after 6 items) */}
+          {totalPages > 1 && (
+            <div className="mt-4 flex w-full justify-center pt-2 sm:mt-6 sm:pt-4">
+              <Pagination
+                page={safeCurrentPage}
+                totalPages={totalPages}
+                scrollToId="student-certificates-catalog-top"
+                onPageChange={(page) => setCurrentPage(page)}
+              />
+            </div>
+          )}
+        </>
       ) : (
         /* Empty State */
         <div className="flex w-full flex-col items-center justify-center rounded-[20px] border border-dashed border-neutral-300 bg-white p-12 text-center shadow-xs sm:p-16">
@@ -167,7 +197,10 @@ export function StudentCertificatesView({
           </p>
           <button
             type="button"
-            onClick={() => setSelectedCourse("all")}
+            onClick={() => {
+              setSelectedCourse("all");
+              setCurrentPage(1);
+            }}
             className="mt-5 inline-flex cursor-pointer items-center gap-2 rounded-[8px] bg-[#FD640F] px-4 py-2 font-manrope text-xs font-semibold text-white shadow-xs transition-all hover:bg-[#e05508] sm:text-sm"
           >
             <RotateCcw className="size-3.5" />
@@ -350,3 +383,4 @@ export function StudentCertificatesView({
 }
 
 export default StudentCertificatesView;
+

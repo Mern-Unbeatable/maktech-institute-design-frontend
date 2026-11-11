@@ -166,3 +166,4 @@ export function StudentCertificateCard({
 }
 
 export default StudentCertificateCard;
+
