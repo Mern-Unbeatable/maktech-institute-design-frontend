@@ -4,30 +4,30 @@ import { Check, Download, FileText, Heart, MessageSquare, Share2 } from "lucide-
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
+import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils/cn";
 
 import type { StudentCommunityPostDto } from "../types";
 
 export interface StudentCommunityPostCardProps {
   post: StudentCommunityPostDto;
+  isDetailView?: boolean;
   onLikeToggle?: (postId: string) => void;
-  onCommentAdd?: (postId: string, text: string) => void;
+  onCommentClick?: () => void;
   className?: string;
 }
 
 export function StudentCommunityPostCard({
   post,
+  isDetailView = false,
   onLikeToggle,
-  onCommentAdd,
+  onCommentClick,
   className,
 }: StudentCommunityPostCardProps) {
   const t = useTranslations("studentLearning.community");
 
   const [isLiked, setIsLiked] = useState<boolean>(post.isLiked ?? false);
   const [likesCount, setLikesCount] = useState<number>(post.reactionsCount);
-  const [showComments, setShowComments] = useState<boolean>(false);
-  const [commentText, setCommentText] = useState<string>("");
-  const [commentsList, setCommentsList] = useState<string[]>([]);
   const [copiedShare, setCopiedShare] = useState<boolean>(false);
   const [downloadToast, setDownloadToast] = useState<string | null>(null);
 
@@ -44,7 +44,7 @@ export function StudentCommunityPostCard({
     try {
       if (typeof window !== "undefined") {
         await navigator.clipboard.writeText(
-          `${window.location.origin}/student/dashboard/community#${post.id}`,
+          `${window.location.origin}/student/dashboard/community/${post.id}`,
         );
         setCopiedShare(true);
         setTimeout(() => setCopiedShare(false), 2500);
@@ -59,17 +59,6 @@ export function StudentCommunityPostCard({
     if (!post.attachment) return;
     setDownloadToast(post.attachment.fileName);
     setTimeout(() => setDownloadToast(null), 3000);
-  };
-
-  const handleCommentSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const trimmed = commentText.trim();
-    if (!trimmed) return;
-    setCommentsList((prev) => [...prev, trimmed]);
-    setCommentText("");
-    if (onCommentAdd) {
-      onCommentAdd(post.id, trimmed);
-    }
   };
 
   const renderBadge = () => {
@@ -102,7 +91,7 @@ export function StudentCommunityPostCard({
     );
   };
 
-  const totalComments = post.commentsCount + commentsList.length;
+  const totalComments = post.comments?.length ?? post.commentsCount;
 
   return (
     <article
@@ -177,12 +166,24 @@ export function StudentCommunityPostCard({
 
       {/* 4. Stats Row */}
       <div className="border-b border-[#F3F4F6] pb-2 pt-1 flex items-center justify-between text-xs text-[#6B7280] font-inter">
-        <span>
-          {t("reactionsAndComments", {
-            reactions: likesCount,
-            comments: totalComments,
-          })}
-        </span>
+        {isDetailView ? (
+          <span>
+            {t("reactionsAndComments", {
+              reactions: likesCount,
+              comments: totalComments,
+            })}
+          </span>
+        ) : (
+          <Link
+            href={`/student/dashboard/community/${post.id}`}
+            className="hover:text-neutral-900 transition-colors"
+          >
+            {t("reactionsAndComments", {
+              reactions: likesCount,
+              comments: totalComments,
+            })}
+          </Link>
+        )}
         <span>{t("sharesCount", { count: post.sharesCount })}</span>
       </div>
 
@@ -203,15 +204,25 @@ export function StudentCommunityPostCard({
           <span>{isLiked ? t("liked") : t("like")}</span>
         </button>
 
-        {/* Comment */}
-        <button
-          type="button"
-          onClick={() => setShowComments((prev) => !prev)}
-          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[6px] text-[#4B5563] hover:text-[#111827] hover:bg-neutral-50 transition-colors"
-        >
-          <MessageSquare className="size-4" />
-          <span>{t("comment")}</span>
-        </button>
+        {/* Comment - clicking on comments opens the comments page when in feed list */}
+        {isDetailView ? (
+          <button
+            type="button"
+            onClick={onCommentClick}
+            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[6px] text-[#4B5563] hover:text-[#111827] hover:bg-neutral-50 transition-colors"
+          >
+            <MessageSquare className="size-4" />
+            <span>{t("comment")}</span>
+          </button>
+        ) : (
+          <Link
+            href={`/student/dashboard/community/${post.id}`}
+            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[6px] text-[#4B5563] hover:text-[#111827] hover:bg-neutral-50 transition-colors"
+          >
+            <MessageSquare className="size-4" />
+            <span>{t("comment")}</span>
+          </Link>
+        )}
 
         {/* Share */}
         <button
@@ -232,38 +243,6 @@ export function StudentCommunityPostCard({
           )}
         </button>
       </div>
-
-      {/* 6. Expandable Comment Section */}
-      {showComments && (
-        <div className="mt-2 pt-3 border-t border-[#F3F4F6] flex flex-col gap-3">
-          {commentsList.map((comm, idx) => (
-            <div
-              key={idx}
-              className="bg-[#F9FAFB] rounded-[8px] p-2.5 text-xs text-[#374151] font-plus-jakarta-sans"
-            >
-              <span className="font-bold text-neutral-900 block mb-0.5">You</span>
-              {comm}
-            </div>
-          ))}
-
-          <form onSubmit={handleCommentSubmit} className="flex items-center gap-2">
-            <input
-              type="text"
-              value={commentText}
-              onChange={(e) => setCommentText(e.target.value)}
-              placeholder={t("comments.placeholder")}
-              className="flex-1 bg-[#F9FAFB] border border-[#E5E7EB] rounded-[8px] px-3 py-2 text-xs text-[#1F2937] placeholder:text-neutral-400 focus:outline-none focus:ring-1 focus:ring-[#FD640F]"
-            />
-            <button
-              type="submit"
-              disabled={!commentText.trim()}
-              className="bg-[#FD640F] hover:bg-[#ea580c] disabled:opacity-50 text-white text-xs font-semibold px-3 py-2 rounded-[8px] transition-colors"
-            >
-              {t("comments.submit")}
-            </button>
-          </form>
-        </div>
-      )}
     </article>
   );
 }

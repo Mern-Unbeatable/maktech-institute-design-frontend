@@ -134,6 +134,29 @@ export interface CommunityAttachmentDto {
   downloadUrl?: string;
 }
 
+export interface CommunityCommentReplyDto {
+  id: string;
+  authorName: string;
+  authorInitials: string;
+  authorAvatarColor?: string;
+  content: string;
+  createdAt: string;
+  likesCount?: number;
+  isLiked?: boolean;
+}
+
+export interface CommunityCommentDto {
+  id: string;
+  authorName: string;
+  authorInitials: string;
+  authorAvatarColor?: string;
+  content: string;
+  createdAt: string;
+  likesCount?: number;
+  isLiked?: boolean;
+  replies?: CommunityCommentReplyDto[];
+}
+
 export interface StudentCommunityPostDto {
   id: string;
   authorName: string;
@@ -149,6 +172,7 @@ export interface StudentCommunityPostDto {
   commentsCount: number;
   sharesCount: number;
   isLiked?: boolean;
+  comments?: CommunityCommentDto[];
 }
 
 

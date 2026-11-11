@@ -13,6 +13,8 @@ export type { StudentClassroomPlayerViewProps } from "./components/StudentClassr
 export { StudentClassroomPlayerView } from "./components/StudentClassroomPlayerView";
 export type { StudentCommunityPostCardProps } from "./components/StudentCommunityPostCard";
 export { StudentCommunityPostCard } from "./components/StudentCommunityPostCard";
+export type { StudentCommunityPostDetailViewProps } from "./components/StudentCommunityPostDetailView";
+export { StudentCommunityPostDetailView } from "./components/StudentCommunityPostDetailView";
 export type { StudentCommunityViewProps } from "./components/StudentCommunityView";
 export { StudentCommunityView } from "./components/StudentCommunityView";
 export type { StudentModulesAccordionProps } from "./components/StudentModulesAccordion";

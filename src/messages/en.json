@@ -1181,7 +1181,19 @@
       "comments": {
         "placeholder": "Write a reply...",
         "submit": "Reply"
-      }
+      },
+      "back": "Back",
+      "backToCommunity": "Back to Community",
+      "commentsHeading": "Comments ({count})",
+      "addCommentPlaceholder": "Add a professional comment...",
+      "commentSubmit": "Comment",
+      "reply": "Reply",
+      "replyPlaceholder": "Write a reply to {name}...",
+      "viewReply": "View {count} reply",
+      "viewReplies": "View {count} replies",
+      "hideReplies": "Hide replies",
+      "postNotFound": "Post not found",
+      "postNotFoundDesc": "The requested community discussion post could not be found or has been moved."
     }
   }
 }

@@ -766,6 +766,23 @@ Before creating any component, agents must consult this catalog to match existin
   ```
 - Used in: `src/app/[locale]/(dashboard)/student/dashboard/community/page.tsx`
 
+### StudentCommunityPostDetailView
+
+- Path: `src/features/student/components/StudentCommunityPostDetailView.tsx`
+- Type: feature
+- Purpose: Full post detail and comments discussion thread view opened upon clicking "Comment" or discussion metrics.
+- LAYOUT SIGNATURE: Container layout (`w-full flex flex-col gap-4 sm:gap-6`): Top `< Back` link navigating to `/student/dashboard/community`; Full `StudentCommunityPostCard` in detail mode (`isDetailView`); Comments section card (`bg-white rounded-[12px] p-5 sm:p-6 border border-[#E5E7EB] shadow-[0px_1px_2px_rgba(0,0,0,0.05)] flex flex-col gap-6`): Section title (`Comments (N)` in `font-inter font-semibold text-base text-[#111827]`); Comment composer with current user avatar pill (`size-10 bg-[#EFF6FF] text-[#1E3A8A]`), textarea (`min-h-[96px] border border-[#D1D5DB] rounded-[8px] p-3 text-sm font-inter`), and right-aligned orange submit button (`bg-[#FD640F] hover:bg-[#ea580c] text-white font-semibold text-sm rounded-[6px] px-4 py-2`); Chronological comments feed with author avatar circle (`size-10 rounded-full`), speech bubble with rounded corners (`bg-[#F4F5F7] rounded-tr-[16px] rounded-br-[16px] rounded-bl-[16px] p-4`, author name in `font-manrope text-sm font-bold text-[#111827]`, body in `font-plus-jakarta-sans text-sm text-[#1F2937] leading-[1.625]`); Engagement action bar below bubble (time, `Like` toggle with counter, `Reply` toggle, and `View 1 reply` / `Hide replies` blue link); Collapsible nested reply bubbles.
+- Props / variants:
+  | Prop        | Type                       | Default     | Description                   |
+  | :---------- | :------------------------- | :---------- | :---------------------------- |
+  | `post`      | `StudentCommunityPostDto`  | required    | Post data model with comments |
+  | `className` | `string`                   | `undefined` | Custom outer styling overrides|
+- Example usage:
+  ```tsx
+  <StudentCommunityPostDetailView post={post} />
+  ```
+- Used in: `src/app/[locale]/(dashboard)/student/dashboard/community/[id]/page.tsx`
+
 ### StatsSection
 
 - Path: `src/components/common/StatsSection.tsx`

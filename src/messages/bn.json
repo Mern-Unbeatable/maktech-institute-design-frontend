@@ -1181,7 +1181,19 @@
       "comments": {
         "placeholder": "একটি উত্তর লিখুন...",
         "submit": "উত্তর দিন"
-      }
+      },
+      "back": "ফিরে যান",
+      "backToCommunity": "কমিউনিটিতে ফিরে যান",
+      "commentsHeading": "মন্তব্যসমূহ ({count})",
+      "addCommentPlaceholder": "একটি প্রাসঙ্গিক মন্তব্য লিখুন...",
+      "commentSubmit": "মন্তব্য করুন",
+      "reply": "উত্তর দিন",
+      "replyPlaceholder": "{name}-এর উত্তরে লিখুন...",
+      "viewReply": "{count}টি উত্তর দেখুন",
+      "viewReplies": "{count}টি উত্তর দেখুন",
+      "hideReplies": "উত্তর লুকান",
+      "postNotFound": "পোস্টটি পাওয়া যায়নি",
+      "postNotFoundDesc": "অনুরোধকৃত কমিউনিটি পোস্টটি পাওয়া যায়নি বা সরানো হয়েছে।"
     }
   }
 }
