@@ -76,6 +76,16 @@ export function StudentCommunityPostCard({
   const [isEdited, setIsEdited] = useState<boolean>(false);
 
   const editFileInputRef = useRef<HTMLInputElement>(null);
+  const textareaRef = useRef<HTMLTextAreaElement | null>(null);
+
+  const textareaCallbackRef = (node: HTMLTextAreaElement | null) => {
+    textareaRef.current = node;
+    if (node) {
+      node.style.height = "auto";
+      node.style.height = `${Math.max(100, node.scrollHeight)}px`;
+      node.scrollTop = 0;
+    }
+  };
 
   const isEditable = post.isCurrentUser ?? true;
 
@@ -111,14 +121,14 @@ export function StudentCommunityPostCard({
 
   const handleStartEdit = () => {
     setEditContent(displayContent);
-    setEditType(displayType);
+    setEditType(displayType === "update" ? "post" : displayType);
     setEditAttachment(displayAttachment);
     setIsEditing(true);
   };
 
   const handleCancelEdit = () => {
     setEditContent(displayContent);
-    setEditType(displayType);
+    setEditType(displayType === "update" ? "post" : displayType);
     setEditAttachment(displayAttachment);
     setIsEditing(false);
   };
@@ -267,7 +277,7 @@ export function StudentCommunityPostCard({
       {/* 2. Post Content or Full In-place Editor */}
       {isEditing ? (
         <form onSubmit={handleSaveEdit} className="pt-1 flex flex-col gap-3">
-          {/* Post Type Selector Switcher */}
+          {/* Post Type Selector Switcher (Students can only post or ask questions) */}
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-[11px] font-medium text-neutral-500 font-inter">
               {t("selectPostType")}:
@@ -298,29 +308,20 @@ export function StudentCommunityPostCard({
               >
                 {t("postTypes.question")}
               </button>
-
-              <button
-                type="button"
-                onClick={() => setEditType("update")}
-                className={cn(
-                  "px-2.5 py-1 rounded-[4px] text-[11px] font-bold font-plus-jakarta-sans uppercase tracking-[0.5px] transition-all cursor-pointer",
-                  editType === "update"
-                    ? "bg-[#121212] text-white shadow-xs"
-                    : "bg-[#F3F4F6] text-[#4B5563] hover:bg-neutral-200",
-                )}
-              >
-                {t("postTypes.update")}
-              </button>
             </div>
           </div>
 
-          {/* Text Area */}
+          {/* Text Area (Auto-expanding with min-height so all text content is 100% visible) */}
           <textarea
+            ref={textareaCallbackRef}
             value={editContent}
-            onChange={(e) => setEditContent(e.target.value)}
-            rows={3}
+            onChange={(e) => {
+              setEditContent(e.target.value);
+              e.target.style.height = "auto";
+              e.target.style.height = `${Math.max(100, e.target.scrollHeight)}px`;
+            }}
             autoFocus
-            className="w-full bg-[#F9FAFB] border border-[#FD640F] rounded-[8px] p-2.5 sm:p-3 text-xs sm:text-sm text-[#1F2937] font-plus-jakarta-sans focus:outline-none focus:ring-1 focus:ring-[#FD640F] resize-y"
+            className="w-full min-h-[100px] overflow-hidden bg-[#F9FAFB] border border-[#FD640F] rounded-[8px] p-2.5 sm:p-3 text-xs sm:text-sm text-[#1F2937] font-plus-jakarta-sans leading-[1.625] focus:outline-none focus:ring-1 focus:ring-[#FD640F] resize-none"
           />
 
           {/* Hidden File Input for Attachment editing/uploading */}
