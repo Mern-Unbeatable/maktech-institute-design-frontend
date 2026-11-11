@@ -1,6 +1,15 @@
 "use client";
 
-import { Check, Download, FileText, Heart, ImageIcon, MessageSquare, Share2 } from "lucide-react";
+import {
+  Check,
+  Download,
+  FileText,
+  Heart,
+  ImageIcon,
+  MessageSquare,
+  Pencil,
+  Share2,
+} from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
@@ -14,6 +23,7 @@ export interface StudentCommunityPostCardProps {
   isDetailView?: boolean;
   onLikeToggle?: (postId: string) => void;
   onCommentClick?: () => void;
+  onEdit?: (postId: string, newContent: string) => void;
   className?: string;
 }
 
@@ -22,6 +32,7 @@ export function StudentCommunityPostCard({
   isDetailView = false,
   onLikeToggle,
   onCommentClick,
+  onEdit,
   className,
 }: StudentCommunityPostCardProps) {
   const t = useTranslations("studentLearning.community");
@@ -30,6 +41,14 @@ export function StudentCommunityPostCard({
   const [likesCount, setLikesCount] = useState<number>(post.reactionsCount);
   const [copiedShare, setCopiedShare] = useState<boolean>(false);
   const [downloadToast, setDownloadToast] = useState<string | null>(null);
+
+  // Edit State
+  const [isEditing, setIsEditing] = useState<boolean>(false);
+  const [currentContent, setCurrentContent] = useState<string>(post.content);
+  const [editContent, setEditContent] = useState<string>(post.content);
+  const [isEdited, setIsEdited] = useState<boolean>(false);
+
+  const isEditable = post.isCurrentUser ?? true;
 
   const handleLikeClick = () => {
     const nextState = !isLiked;
@@ -59,6 +78,18 @@ export function StudentCommunityPostCard({
     if (!post.attachment) return;
     setDownloadToast(post.attachment.fileName);
     setTimeout(() => setDownloadToast(null), 3000);
+  };
+
+  const handleSaveEdit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = editContent.trim();
+    if (!trimmed) return;
+    setCurrentContent(trimmed);
+    setIsEdited(true);
+    setIsEditing(false);
+    if (onEdit) {
+      onEdit(post.id, trimmed);
+    }
   };
 
   const renderBadge = () => {
@@ -108,31 +139,86 @@ export function StudentCommunityPostCard({
         </div>
       )}
 
-      {/* 1. Author Row: Avatar + Name + Type Pill */}
-      <div className="flex items-center gap-3">
-        <div
-          className={cn(
-            "size-9 sm:size-10 rounded-full flex items-center justify-center font-bold text-sm sm:text-base shrink-0 select-none",
-            post.authorAvatarColor ?? "bg-[#DBEAFE] text-[#1E40AF]",
-          )}
-        >
-          {post.authorInitials}
+      {/* 1. Author Row: Avatar + Name + Type Pill + Edit Action */}
+      <div className="flex items-center justify-between gap-3">
+        <div className="flex items-center gap-3 min-w-0">
+          <div
+            className={cn(
+              "size-9 sm:size-10 rounded-full flex items-center justify-center font-bold text-sm sm:text-base shrink-0 select-none",
+              post.authorAvatarColor ?? "bg-[#DBEAFE] text-[#1E40AF]",
+            )}
+          >
+            {post.authorInitials}
+          </div>
+
+          <div className="flex flex-col items-start gap-1 min-w-0">
+            <div className="flex items-center gap-1.5 min-w-0">
+              <span className="font-manrope text-sm font-bold text-[#111827] leading-tight truncate">
+                {post.authorName}
+              </span>
+              {isEdited && (
+                <span className="text-[11px] text-neutral-400 font-normal italic shrink-0">
+                  ({t("edited")})
+                </span>
+              )}
+            </div>
+            {renderBadge()}
+          </div>
         </div>
 
-        <div className="flex flex-col items-start gap-1">
-          <span className="font-manrope text-sm font-bold text-[#111827] leading-tight">
-            {post.authorName}
-          </span>
-          {renderBadge()}
-        </div>
+        {/* Edit Button for posts */}
+        {isEditable && !isEditing && (
+          <button
+            type="button"
+            onClick={() => {
+              setEditContent(currentContent);
+              setIsEditing(true);
+            }}
+            title={t("editPost")}
+            className="p-1.5 rounded-full text-neutral-400 hover:text-neutral-700 hover:bg-neutral-100 transition-colors cursor-pointer shrink-0"
+          >
+            <Pencil className="size-3.5" />
+          </button>
+        )}
       </div>
 
-      {/* 2. Post Body Paragraph */}
-      <div className="pt-0.5">
-        <p className="font-plus-jakarta-sans text-xs sm:text-sm text-[#1F2937] leading-[1.625] break-words">
-          {post.content}
-        </p>
-      </div>
+      {/* 2. Post Body Paragraph or In-place Editor */}
+      {isEditing ? (
+        <form onSubmit={handleSaveEdit} className="pt-1 flex flex-col gap-2">
+          <textarea
+            value={editContent}
+            onChange={(e) => setEditContent(e.target.value)}
+            rows={3}
+            autoFocus
+            className="w-full bg-[#F9FAFB] border border-[#FD640F] rounded-[8px] p-2.5 sm:p-3 text-xs sm:text-sm text-[#1F2937] font-plus-jakarta-sans focus:outline-none focus:ring-1 focus:ring-[#FD640F] resize-y"
+          />
+          <div className="flex items-center justify-end gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setEditContent(currentContent);
+                setIsEditing(false);
+              }}
+              className="px-3 py-1.5 rounded-[6px] text-xs font-medium text-neutral-600 hover:bg-neutral-100 transition-colors cursor-pointer"
+            >
+              {t("cancel")}
+            </button>
+            <button
+              type="submit"
+              disabled={!editContent.trim()}
+              className="bg-[#FD640F] hover:bg-[#ea580c] disabled:opacity-50 text-white font-medium text-xs rounded-[6px] px-3.5 py-1.5 shadow-xs transition-colors cursor-pointer"
+            >
+              {t("save")}
+            </button>
+          </div>
+        </form>
+      ) : (
+        <div className="pt-0.5">
+          <p className="font-plus-jakarta-sans text-xs sm:text-sm text-[#1F2937] leading-[1.625] break-words whitespace-pre-wrap">
+            {currentContent}
+          </p>
+        </div>
+      )}
 
       {/* 3. Attachment Box (Figma design specs with mobile responsiveness) */}
       {post.attachment && (

@@ -1196,7 +1196,11 @@
       "postNotFoundDesc": "অনুরোধকৃত কমিউনিটি পোস্টটি পাওয়া যায়নি বা সরানো হয়েছে।",
       "attachFile": "ফাইল যুক্ত করুন (ছবি বা পিডিএফ)",
       "removeAttachment": "ফাইল সরান",
-      "writeMessageAlert": "প্রথমে কিছু লিখুন"
+      "writeMessageAlert": "প্রথমে কিছু লিখুন",
+      "editPost": "পোস্ট সম্পাদনা করুন",
+      "save": "সংরক্ষণ করুন",
+      "edited": "সম্পাদিত",
+      "postUpdatedToast": "পোস্ট সফলভাবে আপডেট করা হয়েছে!"
     }
   }
 }

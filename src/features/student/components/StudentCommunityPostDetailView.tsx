@@ -38,6 +38,7 @@ export function StudentCommunityPostDetailView({
     return (currentUser.name || "EM").slice(0, 2).toUpperCase();
   }, [currentUser.name]);
 
+  const [postContent, setPostContent] = useState<string>(post.content);
   const [comments, setComments] = useState<CommunityCommentDto[]>(post.comments ?? []);
   const [newCommentText, setNewCommentText] = useState<string>("");
   const [replyingToCommentId, setReplyingToCommentId] = useState<string | null>(null);
@@ -140,10 +141,12 @@ export function StudentCommunityPostDetailView({
       <StudentCommunityPostCard
         post={{
           ...post,
+          content: postContent,
           commentsCount: comments.length,
           comments,
         }}
         isDetailView
+        onEdit={(_id, newContent) => setPostContent(newContent)}
         onCommentClick={() => commentInputRef.current?.focus()}
       />
 

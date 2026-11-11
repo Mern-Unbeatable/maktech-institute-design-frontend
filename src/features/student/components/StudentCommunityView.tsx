@@ -148,6 +148,12 @@ export function StudentCommunityView({ className }: StudentCommunityViewProps) {
     }
   };
 
+  const handleEditPost = (postId: string, newContent: string) => {
+    setPosts((prev) =>
+      prev.map((p) => (p.id === postId ? { ...p, content: newContent } : p)),
+    );
+  };
+
   return (
     <div className={cn("w-full max-w-full flex flex-col gap-4 sm:gap-6", className)}>
       {/* 1. Header Row (Matching exact dashboard typography standard) */}
@@ -274,16 +280,16 @@ export function StudentCommunityView({ className }: StudentCommunityViewProps) {
           </div>
         )}
 
-        {/* Bottom Actions Row */}
-        <div className="pt-0.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5 sm:gap-3">
+        {/* Bottom Actions Row: Create Post & Ask a Question */}
+        <div className="pt-0.5 flex items-center justify-between">
+          <div className="flex items-center gap-2 sm:gap-4">
             {/* Create Post Button (creates as POST) */}
             <button
               type="button"
               onClick={() => handleCreatePost("post")}
-              className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-[6px] text-[#4B5563] hover:text-neutral-900 hover:bg-neutral-50 transition-colors text-xs sm:text-sm font-inter font-medium cursor-pointer"
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[6px] text-[#4B5563] hover:text-neutral-900 hover:bg-neutral-50 transition-colors text-xs sm:text-sm font-inter font-medium cursor-pointer"
             >
-              <PenSquare className="size-3.5 sm:size-4 text-[#FD640F]" />
+              <PenSquare className="size-4 text-[#FD640F]" />
               <span>{t("createPostAction")}</span>
             </button>
 
@@ -291,27 +297,12 @@ export function StudentCommunityView({ className }: StudentCommunityViewProps) {
             <button
               type="button"
               onClick={() => handleCreatePost("question")}
-              className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-[6px] text-[#4B5563] hover:text-neutral-900 hover:bg-neutral-50 transition-colors text-xs sm:text-sm font-inter font-medium cursor-pointer"
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[6px] text-[#4B5563] hover:text-neutral-900 hover:bg-neutral-50 transition-colors text-xs sm:text-sm font-inter font-medium cursor-pointer"
             >
-              <HelpCircle className="size-3.5 sm:size-4 text-[#F97316]" />
+              <HelpCircle className="size-4 text-[#F97316]" />
               <span>{t("askQuestionAction")}</span>
             </button>
           </div>
-
-          {/* Upload Shortcut Button on right */}
-          <button
-            type="button"
-            onClick={() => fileInputRef.current?.click()}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[6px] text-xs font-medium text-neutral-500 hover:text-neutral-800 hover:bg-neutral-50 transition-colors cursor-pointer"
-          >
-            <Paperclip className="size-3.5 text-neutral-400" />
-            <span className="hidden sm:inline">
-              {attachedFile ? attachedFile.name.slice(0, 16) + "..." : t("attachFile")}
-            </span>
-            <span className="sm:hidden">
-              {attachedFile ? "1 File" : t("download")}
-            </span>
-          </button>
         </div>
       </div>
 
@@ -386,7 +377,11 @@ export function StudentCommunityView({ className }: StudentCommunityViewProps) {
       <div className="flex flex-col gap-3.5 sm:gap-4">
         {filteredPosts.length > 0 ? (
           filteredPosts.map((post) => (
-            <StudentCommunityPostCard key={post.id} post={post} />
+            <StudentCommunityPostCard
+              key={post.id}
+              post={post}
+              onEdit={handleEditPost}
+            />
           ))
         ) : (
           <div className="w-full bg-white rounded-[12px] p-6 sm:p-8 border border-neutral-200 text-center flex flex-col items-center justify-center gap-3">
