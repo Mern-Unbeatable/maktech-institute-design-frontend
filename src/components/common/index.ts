@@ -1,5 +1,6 @@
 export * from "./BrandLogo";
 export * from "./CatalogHero";
+export * from "./ChatInterface";
 export * from "./ContactDirectCard";
 export * from "./ContactForm";
 export * from "./Container";

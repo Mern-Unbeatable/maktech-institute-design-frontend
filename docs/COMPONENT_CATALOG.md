@@ -785,6 +785,25 @@ Before creating any component, agents must consult this catalog to match existin
   ```
 - Used in: `src/app/[locale]/(dashboard)/student/dashboard/community/[id]/page.tsx`
 
+### ChatInterface
+
+- Path: `src/components/common/ChatInterface.tsx`
+- Type: common
+- Purpose: Universal interactive two-pane chat and messaging interface for direct mentor/peer communication and study group discussions with category filtering, search, online status, attachment upload, and responsive mobile pane toggling.
+- LAYOUT SIGNATURE: Two-pane container (`w-full h-[calc(100vh-140px)] min-h-[600px] max-h-[850px] bg-white rounded-[16px] border border-[#E2E8F0] shadow-[0px_1px_3px_rgba(0,0,0,0.05)] overflow-hidden flex flex-col md:flex-row`). Left sidebar (`w-full md:w-[320px] lg:w-[340px] shrink-0 border-r border-[#E2E8F0] bg-white flex flex-col h-full`): Top controls with category dropdown (`Web Development`, `Digital Marketing`, etc.) and circular plus button; search bar (`h-[42px] border border-[#E8E6E2] rounded-[11px]`); segmented switcher tabs (`💬 Messages` and `👥 Groups` in `bg-[#F3F4F6] rounded-[12px]`); scrollable conversations list with circular avatars (`size-11`), online green status dots (`#63A92E`), names, timestamps, preview text, unread badges (`#D81B70`), and light blue active highlight (`#EBF5FF`). Right thread pane (`flex-1 flex flex-col bg-[#F8FAFC] h-full`): Header with active contact avatar, name, subtitle/role, online badge, and mobile back button; scrollable message list with incoming white speech bubbles (`bg-white shadow-[0px_1px_2px_rgba(0,0,0,0.06)] rounded-tl-[16px] rounded-tr-[16px] rounded-br-[16px] rounded-bl-[4px]`) and outgoing orange bubbles (`bg-[#FD640F] rounded-tl-[16px] rounded-tr-[16px] rounded-br-[4px] rounded-bl-[16px] text-white`); Bottom composer bar with paperclip attachment button, pill input field (`bg-[#F4F6F9] rounded-full`), and circular send button (`size-[40px] rounded-full`).
+- Props / variants:
+  | Prop              | Type                   | Default             | Description                                    |
+  | :---------------- | :--------------------- | :------------------ | :--------------------------------------------- |
+  | `className`       | `string`               | `undefined`         | Outer styling overrides                        |
+  | `initialCategory` | `ChatCategory`         | `"Web Development"` | Initial active category filter                 |
+  | `currentUser`     | `object`               | `{ name: "Sophie" }`| Current active user session details            |
+  | `onSendMessage`   | `(id, text) => void`   | `undefined`         | Callback fired on dispatching message          |
+- Example usage:
+  ```tsx
+  <ChatInterface initialCategory="Web Development" />
+  ```
+- Used in: `src/app/[locale]/(dashboard)/student/dashboard/chat/page.tsx`
+
 ### StatsSection
 
 - Path: `src/components/common/StatsSection.tsx`
