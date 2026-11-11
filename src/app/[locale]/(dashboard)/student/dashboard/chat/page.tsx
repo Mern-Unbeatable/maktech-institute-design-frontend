@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+import { NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 
 import { ChatInterface } from "@/components/common/ChatInterface";
 import { routing } from "@/i18n/routing";
 import { buildMetadata } from "@/lib/seo";
+import bnMessages from "@/messages/bn.json";
+import enMessages from "@/messages/en.json";
 
 interface StudentChatPageProps {
   params: Promise<{ locale: string }>;
@@ -33,10 +36,14 @@ export default async function StudentChatPage({
   const { locale } = await params;
   setRequestLocale(locale);
 
+  const messages = locale === "bn" ? bnMessages : enMessages;
+
   return (
-    <div className="w-full h-[calc(100dvh-4rem)] lg:h-screen flex flex-col p-0 m-0 overflow-hidden">
-      <ChatInterface />
-    </div>
+    <NextIntlClientProvider locale={locale} messages={messages}>
+      <div className="w-full h-[calc(100dvh-4rem)] lg:h-[100dvh] flex flex-col p-0 m-0 overflow-hidden">
+        <ChatInterface />
+      </div>
+    </NextIntlClientProvider>
   );
 }
 

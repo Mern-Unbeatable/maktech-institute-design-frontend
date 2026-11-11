@@ -1214,6 +1214,32 @@
       "replyDeletedToast": "উত্তরটি সফলভাবে মুছে ফেলা হয়েছে",
       "ownerModerationBadge": "পোস্টের মালিক",
       "pressEnterToPost": "পোস্ট করতে Enter চাপুন"
+    },
+    "chat": {
+      "title": "বার্তা ও আলোচনা",
+      "subtitle": "প্রশিক্ষক, মেন্টর এবং সহপাঠীদের সাথে সরাসরি যোগাযোগ করুন।",
+      "searchPlaceholder": "ব্যক্তি বা গ্রুপ খুঁজুন",
+      "messagesTab": "💬 মেসেজ",
+      "groupsTab": "👥 গ্রুপ",
+      "categories": {
+        "all": "সকল ক্যাটাগরি",
+        "webDev": "ওয়েব ডেভেলপমেন্ট",
+        "digitalMarketing": "ডিজিটাল মার্কেটিং",
+        "graphicDesign": "গ্রাফিক ডিজাইন ও ইউআই/ইউএক্স",
+        "seoAds": "এসইও এবং গুগল অ্যাডস"
+      },
+      "inputPlaceholder": "একটি বার্তা লিখুন...",
+      "send": "পাঠান",
+      "attach": "ফাইল সংযুক্ত করুন",
+      "backToChats": "চ্যাটে ফিরে যান",
+      "online": "অনলাইন",
+      "offline": "অফলাইন",
+      "newChat": "নতুন কথোপকথন",
+      "emptyMessages": "এখনও কোনো বার্তা নেই। কথোপকথন শুরু করতে একটি বার্তা পাঠান!",
+      "noChatsFound": "অনুসন্ধানের সাথে মেলে এমন কোনো কথোপকথন পাওয়া যায়নি।",
+      "members": "{count} জন সদস্য",
+      "delivered": "পৌঁছেছে",
+      "read": "পড়া হয়েছে"
     }
   },
   "chat": {

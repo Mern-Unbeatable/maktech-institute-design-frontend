@@ -1214,6 +1214,32 @@
       "replyDeletedToast": "Reply deleted successfully",
       "ownerModerationBadge": "Post Owner",
       "pressEnterToPost": "Press Enter to post"
+    },
+    "chat": {
+      "title": "Messages & Discussions",
+      "subtitle": "Connect directly with instructors, mentors, and batch peers.",
+      "searchPlaceholder": "Search people or groups",
+      "messagesTab": "💬 Messages",
+      "groupsTab": "👥 Groups",
+      "categories": {
+        "all": "All Categories",
+        "webDev": "Web Development",
+        "digitalMarketing": "Digital Marketing",
+        "graphicDesign": "Graphic Design & UI/UX",
+        "seoAds": "SEO & Google Ads"
+      },
+      "inputPlaceholder": "Write a message...",
+      "send": "Send",
+      "attach": "Attach file",
+      "backToChats": "Back to Chats",
+      "online": "Online",
+      "offline": "Offline",
+      "newChat": "New conversation",
+      "emptyMessages": "No messages yet. Send a message to start the conversation!",
+      "noChatsFound": "No conversations found matching your search.",
+      "members": "{count} members",
+      "delivered": "Delivered",
+      "read": "Read"
     }
   },
   "chat": {

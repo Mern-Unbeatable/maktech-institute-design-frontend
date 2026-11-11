@@ -38,6 +38,26 @@ export interface ChatInterfaceProps {
   onSendMessage?: (conversationId: string, text: string) => void;
 }
 
+const FALLBACK_CHAT_STRINGS: Record<string, string> = {
+  title: "Messages & Discussions",
+  subtitle: "Connect directly with instructors, mentors, and batch peers.",
+  searchPlaceholder: "Search people or groups",
+  messagesTab: "💬 Messages",
+  groupsTab: "👥 Groups",
+  inputPlaceholder: "Write a message...",
+  send: "Send",
+  attach: "Attach file",
+  backToChats: "Back to Chats",
+  online: "Online",
+  offline: "Offline",
+  newChat: "New conversation",
+  emptyMessages: "No messages yet. Send a message to start the conversation!",
+  noChatsFound: "No conversations found matching your search.",
+  members: "{count} members",
+  delivered: "Delivered",
+  read: "Read",
+};
+
 export function ChatInterface({
   className,
   initialCategory = "Web Development",
@@ -48,7 +68,28 @@ export function ChatInterface({
   },
   onSendMessage,
 }: ChatInterfaceProps) {
-  const t = useTranslations("chat");
+  // Safe translation resolver that gracefully falls back if namespace is absent during hot-reload
+  const tRoot = useTranslations();
+  const t = (key: string, values?: Record<string, string | number>): string => {
+    try {
+      if (tRoot.has(`chat.${key}`)) {
+        return tRoot(`chat.${key}`, values);
+      }
+      if (tRoot.has(`studentLearning.chat.${key}`)) {
+        return tRoot(`studentLearning.chat.${key}`, values);
+      }
+    } catch {
+      // Fall through to fallback
+    }
+
+    let fallback = FALLBACK_CHAT_STRINGS[key] ?? key;
+    if (values) {
+      Object.entries(values).forEach(([k, v]) => {
+        fallback = fallback.replace(`{${k}}`, String(v));
+      });
+    }
+    return fallback;
+  };
 
   // State
   const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory);
