@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, Heart, Send } from "lucide-react";
+import { ArrowLeft, CornerDownRight, Heart, Send } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useMemo, useRef, useState } from "react";
 
@@ -150,142 +150,166 @@ export function StudentCommunityPostDetailView({
         onCommentClick={() => commentInputRef.current?.focus()}
       />
 
-      {/* 3. Comments Section Card (Figma fidelity with full responsiveness) */}
+      {/* 3. Comments Section Card (Optimized for full responsive breathing room) */}
       <section
         id="comments-section"
         aria-label="Community comments"
-        className="w-full bg-white rounded-[12px] p-4 sm:p-6 border border-[#E5E7EB] shadow-[0px_1px_2px_rgba(0,0,0,0.05)] flex flex-col gap-5 sm:gap-6"
+        className="w-full bg-white rounded-[12px] p-3.5 sm:p-6 border border-[#E5E7EB] shadow-[0px_1px_2px_rgba(0,0,0,0.05)] flex flex-col gap-5 sm:gap-6"
       >
         {/* Comments Count Heading */}
-        <div>
+        <div className="border-b border-[#F3F4F6] pb-3">
           <h2 className="font-inter font-semibold text-sm sm:text-base text-[#111827]">
             {t("commentsHeading", { count: comments.length })}
           </h2>
         </div>
 
-        {/* Add Comment Box */}
-        <div className="flex items-start gap-2.5 sm:gap-4">
-          <div className="size-8 sm:size-10 rounded-full bg-[#EFF6FF] text-[#1E3A8A] font-medium text-xs sm:text-sm flex items-center justify-center shrink-0 select-none">
-            {userInitials}
+        {/* Add Comment Box: Clean responsive layout with full-width textarea */}
+        <form onSubmit={handleAddComment} className="flex flex-col gap-2.5">
+          <div className="flex items-center gap-2">
+            <div className="size-7 sm:size-8 rounded-full bg-[#EFF6FF] text-[#1E3A8A] font-bold text-xs flex items-center justify-center shrink-0 select-none">
+              {userInitials}
+            </div>
+            <span className="font-manrope text-xs sm:text-sm font-semibold text-neutral-800">
+              {currentUser.name}
+            </span>
           </div>
 
-          <form onSubmit={handleAddComment} className="flex-1 flex flex-col gap-2.5 sm:gap-3 min-w-0">
-            <label htmlFor="post-comment-input" className="sr-only">
-              {t("addCommentPlaceholder")}
-            </label>
-            <textarea
-              id="post-comment-input"
-              ref={commentInputRef}
-              rows={3}
-              value={newCommentText}
-              onChange={(e) => setNewCommentText(e.target.value)}
-              placeholder={t("addCommentPlaceholder")}
-              className="w-full bg-white border border-[#D1D5DB] rounded-[8px] p-2.5 sm:p-3 text-xs sm:text-sm text-[#1F2937] placeholder:text-[#6B7280] font-inter focus:outline-none focus:border-[#FD640F] focus:ring-1 focus:ring-[#FD640F] shadow-2xs resize-y min-h-[75px] sm:min-h-[96px]"
-            />
+          <label htmlFor="post-comment-input" className="sr-only">
+            {t("addCommentPlaceholder")}
+          </label>
+          <textarea
+            id="post-comment-input"
+            ref={commentInputRef}
+            rows={3}
+            value={newCommentText}
+            onChange={(e) => setNewCommentText(e.target.value)}
+            placeholder={t("addCommentPlaceholder")}
+            className="w-full bg-[#F9FAFB] sm:bg-white border border-[#D1D5DB] rounded-[8px] p-3 text-xs sm:text-sm text-[#1F2937] placeholder:text-[#6B7280] font-inter focus:outline-none focus:border-[#FD640F] focus:ring-1 focus:ring-[#FD640F] shadow-2xs resize-y min-h-[80px]"
+          />
 
-            <div className="flex justify-end">
-              <button
-                type="submit"
-                disabled={!newCommentText.trim()}
-                className="bg-[#FD640F] hover:bg-[#ea580c] disabled:opacity-50 text-white font-semibold text-xs sm:text-sm rounded-[6px] px-3.5 py-1.5 sm:px-4 sm:py-2 flex items-center gap-1.5 shadow-xs transition-colors cursor-pointer"
-              >
-                <Send className="size-3.5" />
-                <span>{t("commentSubmit")}</span>
-              </button>
-            </div>
-          </form>
-        </div>
+          <div className="flex justify-end">
+            <button
+              type="submit"
+              disabled={!newCommentText.trim()}
+              className="bg-[#FD640F] hover:bg-[#ea580c] disabled:opacity-50 text-white font-semibold text-xs sm:text-sm rounded-[6px] px-4 py-2 flex items-center gap-1.5 shadow-xs transition-colors cursor-pointer"
+            >
+              <Send className="size-3.5" />
+              <span>{t("commentSubmit")}</span>
+            </button>
+          </div>
+        </form>
 
         {/* Comments List */}
-        <div className="flex flex-col gap-5 sm:gap-6 pt-1">
+        <div className="flex flex-col gap-5 pt-1">
           {comments.map((comment) => {
             const hasReplies = (comment.replies?.length ?? 0) > 0;
             const areRepliesOpen = expandedReplies[comment.id] ?? false;
 
             return (
-              <div key={comment.id} className="flex items-start gap-2.5 sm:gap-4">
-                {/* Author Avatar */}
-                <div
-                  className={cn(
-                    "size-8 sm:size-10 rounded-full font-medium text-xs sm:text-sm flex items-center justify-center shrink-0 select-none",
-                    comment.authorAvatarColor ?? "bg-[#FFEDD5] text-[#9A3412]",
-                  )}
-                >
-                  {comment.authorInitials}
-                </div>
-
-                {/* Comment Content + Actions */}
-                <div className="flex-1 flex flex-col gap-1.5 min-w-0">
-                  {/* Bubble */}
-                  <div className="bg-[#F4F5F7] rounded-tr-[16px] rounded-br-[16px] rounded-bl-[16px] p-3 sm:p-4 flex flex-col gap-1 sm:gap-1.5">
-                    <span className="font-manrope text-xs sm:text-sm font-bold text-[#111827]">
+              <div
+                key={comment.id}
+                className="flex flex-col gap-2 border-b border-[#F3F4F6] pb-4 last:border-b-0 last:pb-0"
+              >
+                {/* Comment Author Header: Avatar + Name + Timestamp */}
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <div
+                      className={cn(
+                        "size-7 sm:size-8 rounded-full font-bold text-xs flex items-center justify-center shrink-0 select-none",
+                        comment.authorAvatarColor ?? "bg-[#FFEDD5] text-[#9A3412]",
+                      )}
+                    >
+                      {comment.authorInitials}
+                    </div>
+                    <span className="font-manrope text-xs sm:text-sm font-bold text-[#111827] truncate">
                       {comment.authorName}
                     </span>
-                    <p className="font-plus-jakarta-sans text-xs sm:text-sm text-[#1F2937] leading-[1.625] whitespace-pre-wrap break-words">
-                      {comment.content}
-                    </p>
                   </div>
 
-                  {/* Actions Row */}
-                  <div className="px-1 sm:px-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] sm:text-xs font-medium font-inter text-[#6B7280]">
-                    <span>{comment.createdAt}</span>
+                  <span className="text-[11px] text-[#6B7280] font-inter shrink-0">
+                    {comment.createdAt}
+                  </span>
+                </div>
 
+                {/* Comment Speech Bubble: Full width for natural reading */}
+                <div className="bg-[#F4F5F7] rounded-[12px] p-3 sm:p-4">
+                  <p className="font-plus-jakarta-sans text-xs sm:text-sm text-[#1F2937] leading-[1.625] whitespace-pre-wrap break-words">
+                    {comment.content}
+                  </p>
+                </div>
+
+                {/* Actions Row */}
+                <div className="px-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-medium font-inter text-[#6B7280]">
+                  <button
+                    type="button"
+                    onClick={() => handleToggleCommentLike(comment.id)}
+                    className={cn(
+                      "hover:text-[#FD640F] transition-colors flex items-center gap-1 cursor-pointer",
+                      comment.isLiked ? "text-[#FD640F] font-semibold" : "",
+                    )}
+                  >
+                    <Heart className={cn("size-3", comment.isLiked ? "fill-[#FD640F]" : "")} />
+                    <span>{t("like")}</span>
+                    {(comment.likesCount ?? 0) > 0 && (
+                      <span>({comment.likesCount})</span>
+                    )}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setReplyingToCommentId((prev) =>
+                        prev === comment.id ? null : comment.id,
+                      )
+                    }
+                    className="hover:text-neutral-900 transition-colors cursor-pointer"
+                  >
+                    {t("reply")}
+                  </button>
+
+                  {hasReplies && (
                     <button
                       type="button"
-                      onClick={() => handleToggleCommentLike(comment.id)}
-                      className={cn(
-                        "hover:text-[#FD640F] transition-colors flex items-center gap-1 cursor-pointer",
-                        comment.isLiked ? "text-[#FD640F] font-semibold" : "",
-                      )}
+                      onClick={() => handleToggleReplies(comment.id)}
+                      className="text-[#2563EB] hover:underline transition-all cursor-pointer whitespace-nowrap"
                     >
-                      <Heart className={cn("size-3", comment.isLiked ? "fill-[#FD640F]" : "")} />
-                      <span>{t("like")}</span>
-                      {(comment.likesCount ?? 0) > 0 && (
-                        <span>({comment.likesCount})</span>
-                      )}
+                      {areRepliesOpen
+                        ? t("hideReplies")
+                        : (comment.replies?.length ?? 0) === 1
+                          ? t("viewReply", { count: 1 })
+                          : t("viewReplies", { count: comment.replies?.length ?? 0 })}
                     </button>
+                  )}
+                </div>
 
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setReplyingToCommentId((prev) =>
-                          prev === comment.id ? null : comment.id,
-                        )
-                      }
-                      className="hover:text-neutral-900 transition-colors cursor-pointer"
-                    >
-                      {t("reply")}
-                    </button>
+                {/* Inline Reply Form: Stacks cleanly without horizontal overflow */}
+                {replyingToCommentId === comment.id && (
+                  <form
+                    onSubmit={(e) => handleAddReply(comment.id, e)}
+                    className="mt-1 flex flex-col gap-2 w-full bg-[#F9FAFB] p-2.5 rounded-[8px] border border-[#E5E7EB]"
+                  >
+                    <div className="flex items-center gap-1.5 text-xs text-neutral-500 font-medium">
+                      <CornerDownRight className="size-3 text-[#FD640F]" />
+                      <span>{t("replyPlaceholder", { name: comment.authorName })}</span>
+                    </div>
 
-                    {hasReplies && (
+                    <input
+                      type="text"
+                      autoFocus
+                      value={replyText}
+                      onChange={(e) => setReplyText(e.target.value)}
+                      placeholder="Write your response..."
+                      className="w-full bg-white border border-[#D1D5DB] rounded-[6px] px-3 py-2 text-xs text-[#1F2937] placeholder:text-[#6B7280] font-inter focus:outline-none focus:border-[#FD640F]"
+                    />
+
+                    <div className="flex items-center justify-end gap-2">
                       <button
                         type="button"
-                        onClick={() => handleToggleReplies(comment.id)}
-                        className="text-[#2563EB] hover:underline transition-all cursor-pointer"
+                        onClick={() => setReplyingToCommentId(null)}
+                        className="text-neutral-500 hover:text-neutral-800 text-xs px-2.5 py-1.5 rounded-[6px] cursor-pointer"
                       >
-                        {areRepliesOpen
-                          ? t("hideReplies")
-                          : (comment.replies?.length ?? 0) === 1
-                            ? t("viewReply", { count: 1 })
-                            : t("viewReplies", { count: comment.replies?.length ?? 0 })}
+                        {t("cancel")}
                       </button>
-                    )}
-                  </div>
-
-                  {/* Inline Reply Form */}
-                  {replyingToCommentId === comment.id && (
-                    <form
-                      onSubmit={(e) => handleAddReply(comment.id, e)}
-                      className="mt-2 pl-1 sm:pl-2 flex items-center gap-2"
-                    >
-                      <input
-                        type="text"
-                        autoFocus
-                        value={replyText}
-                        onChange={(e) => setReplyText(e.target.value)}
-                        placeholder={t("replyPlaceholder", { name: comment.authorName })}
-                        className="flex-1 bg-white border border-[#D1D5DB] rounded-[6px] px-2.5 py-1.5 text-xs text-[#1F2937] placeholder:text-[#6B7280] font-inter focus:outline-none focus:border-[#FD640F]"
-                      />
                       <button
                         type="submit"
                         disabled={!replyText.trim()}
@@ -293,53 +317,53 @@ export function StudentCommunityPostDetailView({
                       >
                         {t("reply")}
                       </button>
-                      <button
-                        type="button"
-                        onClick={() => setReplyingToCommentId(null)}
-                        className="text-neutral-400 hover:text-neutral-700 text-xs px-1.5 cursor-pointer"
-                      >
-                        {t("cancel")}
-                      </button>
-                    </form>
-                  )}
-
-                  {/* Nested Replies */}
-                  {hasReplies && areRepliesOpen && (
-                    <div className="mt-2.5 sm:mt-3 pl-2 sm:pl-4 border-l-2 border-[#E5E7EB] flex flex-col gap-2.5 sm:gap-3">
-                      {comment.replies?.map((rep) => (
-                        <div key={rep.id} className="flex items-start gap-2 sm:gap-3">
-                          <div
-                            className={cn(
-                              "size-7 sm:size-8 rounded-full font-medium text-[10px] sm:text-xs flex items-center justify-center shrink-0 select-none",
-                              rep.authorAvatarColor ?? "bg-[#DBEAFE] text-[#1E40AF]",
-                            )}
-                          >
-                            {rep.authorInitials}
-                          </div>
-                          <div className="flex-1 flex flex-col gap-1 min-w-0">
-                            <div className="bg-[#F4F5F7] rounded-[10px] sm:rounded-[12px] p-2.5 sm:p-3 flex flex-col gap-0.5 sm:gap-1">
-                              <span className="font-manrope text-xs font-bold text-[#111827]">
-                                {rep.authorName}
-                              </span>
-                              <p className="font-plus-jakarta-sans text-xs text-[#1F2937] leading-relaxed break-words">
-                                {rep.content}
-                              </p>
-                            </div>
-                            <div className="px-1 sm:px-2 flex items-center gap-3 text-[11px] font-medium font-inter text-[#6B7280]">
-                              <span>{rep.createdAt}</span>
-                              <button
-                                type="button"
-                                className="hover:text-[#FD640F] transition-colors cursor-pointer"
-                              >
-                                {t("like")}
-                              </button>
-                            </div>
-                          </div>
-                        </div>
-                      ))}
                     </div>
-                  )}
-                </div>
+                  </form>
+                )}
+
+                {/* Nested Replies: Clean tree with full text width */}
+                {hasReplies && areRepliesOpen && (
+                  <div className="mt-2 pl-3 sm:pl-4 border-l-2 border-[#E5E7EB] flex flex-col gap-3">
+                    {comment.replies?.map((rep) => (
+                      <div key={rep.id} className="flex flex-col gap-1.5 w-full">
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-2 min-w-0">
+                            <div
+                              className={cn(
+                                "size-6 rounded-full font-bold text-[10px] flex items-center justify-center shrink-0 select-none",
+                                rep.authorAvatarColor ?? "bg-[#DBEAFE] text-[#1E40AF]",
+                              )}
+                            >
+                              {rep.authorInitials}
+                            </div>
+                            <span className="font-manrope text-xs font-bold text-[#111827] truncate">
+                              {rep.authorName}
+                            </span>
+                          </div>
+
+                          <span className="text-[11px] text-[#6B7280] font-inter shrink-0">
+                            {rep.createdAt}
+                          </span>
+                        </div>
+
+                        <div className="bg-[#F4F5F7] rounded-[10px] p-2.5 sm:p-3 w-full">
+                          <p className="font-plus-jakarta-sans text-xs text-[#1F2937] leading-relaxed break-words whitespace-pre-wrap">
+                            {rep.content}
+                          </p>
+                        </div>
+
+                        <div className="px-1 flex items-center gap-3 text-[11px] text-[#6B7280]">
+                          <button
+                            type="button"
+                            className="hover:text-[#FD640F] transition-colors cursor-pointer"
+                          >
+                            {t("like")}
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             );
           })}
