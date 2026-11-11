@@ -3,6 +3,7 @@
 import {
   ArrowLeft,
   ChevronDown,
+  MessageSquare,
   Paperclip,
   Plus,
   Search,
@@ -42,8 +43,8 @@ const FALLBACK_CHAT_STRINGS: Record<string, string> = {
   title: "Messages & Discussions",
   subtitle: "Connect directly with instructors, mentors, and batch peers.",
   searchPlaceholder: "Search people or groups",
-  messagesTab: "💬 Messages",
-  groupsTab: "👥 Groups",
+  messagesTab: "Messages",
+  groupsTab: "Groups",
   inputPlaceholder: "Write a message...",
   send: "Send",
   attach: "Attach file",
@@ -315,13 +316,14 @@ export function ChatInterface({
               aria-selected={activeTab === "messages"}
               onClick={() => setActiveTab("messages")}
               className={cn(
-                "flex-1 py-1.5 rounded-[8px] text-xs sm:text-sm font-inter font-medium text-center transition-all cursor-pointer",
+                "flex-1 py-1.5 rounded-[8px] text-xs sm:text-sm font-inter font-medium flex items-center justify-center gap-1.5 transition-all cursor-pointer",
                 activeTab === "messages"
                   ? "bg-white shadow-[0px_1px_3px_rgba(0,0,0,0.08)] text-[#0574BC]"
                   : "text-[#64748B] hover:text-[#1A2240]",
               )}
             >
-              {t("messagesTab")}
+              <MessageSquare className="size-4 shrink-0" />
+              <span>{t("messagesTab")}</span>
             </button>
 
             <button
@@ -330,13 +332,14 @@ export function ChatInterface({
               aria-selected={activeTab === "groups"}
               onClick={() => setActiveTab("groups")}
               className={cn(
-                "flex-1 py-1.5 rounded-[8px] text-xs sm:text-sm font-inter font-medium text-center transition-all cursor-pointer",
+                "flex-1 py-1.5 rounded-[8px] text-xs sm:text-sm font-inter font-medium flex items-center justify-center gap-1.5 transition-all cursor-pointer",
                 activeTab === "groups"
                   ? "bg-white shadow-[0px_1px_3px_rgba(0,0,0,0.08)] text-[#0574BC]"
                   : "text-[#64748B] hover:text-[#1A2240]",
               )}
             >
-              {t("groupsTab")}
+              <Users className="size-4 shrink-0" />
+              <span>{t("groupsTab")}</span>
             </button>
           </div>
         </div>
