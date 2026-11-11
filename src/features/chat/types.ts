@@ -50,3 +50,4 @@ export type ChatCategory =
   | "SEO & Google Ads";
 
 export type ChatTabType = "messages" | "groups";
+

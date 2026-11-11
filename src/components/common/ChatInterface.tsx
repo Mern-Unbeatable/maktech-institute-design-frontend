@@ -199,7 +199,7 @@ export function ChatInterface({
   return (
     <div
       className={cn(
-        "w-full h-[calc(100vh-140px)] min-h-[600px] max-h-[850px] bg-white rounded-[16px] border border-[#E2E8F0] shadow-[0px_1px_3px_rgba(0,0,0,0.05)] overflow-hidden flex flex-col md:flex-row",
+        "w-full h-full min-h-0 flex-1 bg-white overflow-hidden flex flex-col md:flex-row",
         className,
       )}
     >
@@ -569,3 +569,4 @@ export function ChatInterface({
 }
 
 export default ChatInterface;
+

@@ -34,8 +34,9 @@ export default async function StudentChatPage({
   setRequestLocale(locale);
 
   return (
-    <div className="w-full max-w-full bg-[#F7F7F5] px-2.5 py-3 sm:p-6 lg:p-8 overflow-x-hidden">
+    <div className="w-full h-[calc(100dvh-4rem)] lg:h-screen flex flex-col p-0 m-0 overflow-hidden">
       <ChatInterface />
     </div>
   );
 }
+
