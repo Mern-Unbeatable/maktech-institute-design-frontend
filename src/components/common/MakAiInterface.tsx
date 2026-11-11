@@ -246,55 +246,60 @@ export function MakAiInterface({
   return (
     <div
       className={cn(
-        "w-full h-full flex flex-col lg:flex-row gap-4 p-2.5 sm:p-4 lg:p-6 min-h-0 overflow-hidden select-none bg-[#F7F7F5]",
+        "w-full h-full flex flex-col lg:flex-row gap-4 p-2 sm:p-4 lg:p-6 min-h-0 overflow-hidden select-none bg-[#F7F7F5] relative",
         className,
       )}
     >
       {/* =========================================================================
-          MOBILE TOP TOGGLE BAR (Visible on < lg screens)
+          MOBILE BACKDROP OVERLAY (< lg)
       ========================================================================== */}
-      <div className="flex items-center justify-between lg:hidden bg-white p-2.5 rounded-[12px] border border-[#E8EBF1] shadow-2xs shrink-0">
-        <button
-          type="button"
-          onClick={() => setIsMobileDrawerOpen(!isMobileDrawerOpen)}
-          className="flex items-center gap-2 px-3 py-1.5 bg-[#F3F4F6] text-[#121212] hover:bg-[#E5E7EB] rounded-[8px] text-xs font-manrope font-semibold transition-colors cursor-pointer"
-        >
-          <History className="size-4 text-[#FD640F]" />
-          <span>{t("recentConversations")}</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={handleNewChat}
-          className="flex items-center gap-1.5 px-3 py-1.5 bg-[#FD640F] text-white hover:bg-[#ea580c] rounded-[8px] text-xs font-manrope font-semibold transition-colors cursor-pointer shadow-2xs"
-        >
-          <Plus className="size-3.5" />
-          <span>{t("newChat")}</span>
-        </button>
-      </div>
+      {isMobileDrawerOpen && (
+        <div
+          role="button"
+          tabIndex={0}
+          aria-label="Close conversation drawer overlay"
+          onClick={() => setIsMobileDrawerOpen(false)}
+          onKeyDown={(e) => {
+            if (e.key === "Escape" || e.key === "Enter") setIsMobileDrawerOpen(false);
+          }}
+          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs transition-opacity lg:hidden"
+        />
+      )}
 
       {/* =========================================================================
-          LEFT PANEL: History / Conversations Drawer (width: 270px, height: 100%)
+          LEFT PANEL: History / Conversations Drawer
+          - Desktop (lg+): Static 270px width card in flex flow
+          - Mobile/Tablet (< lg): Off-canvas slide-in drawer with full height
       ========================================================================== */}
       <aside
         aria-label="Mak AI conversation history"
         className={cn(
-          "w-full lg:w-[270px] lg:shrink-0 bg-white rounded-[16px] border border-[#E8EBF1] shadow-2xs p-3.5 flex flex-col justify-between h-full min-h-0",
-          isMobileDrawerOpen ? "fixed inset-x-4 top-20 bottom-6 z-40 flex lg:static lg:inset-auto" : "hidden lg:flex",
+          "bg-white flex flex-col justify-between transition-transform duration-300 ease-in-out",
+          // Mobile & Tablet styling (< lg)
+          "fixed inset-y-0 left-0 z-50 w-[300px] sm:w-[320px] max-w-[85vw] h-full shadow-2xl p-4",
+          // Desktop styling (lg+)
+          "lg:static lg:inset-auto lg:z-auto lg:w-[270px] lg:shrink-0 lg:rounded-[16px] lg:border lg:border-[#E8EBF1] lg:shadow-2xs lg:p-3.5 lg:h-full lg:min-h-0",
+          isMobileDrawerOpen
+            ? "translate-x-0"
+            : "-translate-x-full lg:translate-x-0",
         )}
       >
         <div className="flex flex-col gap-3 min-h-0 flex-1">
-          {/* Mobile Close Button (only visible when floating on mobile) */}
-          <div className="flex items-center justify-between lg:hidden pb-1 border-b border-neutral-100">
-            <span className="font-manrope text-xs font-bold text-neutral-800">
-              {t("recentConversations")}
-            </span>
+          {/* Mobile Close Button Header (< lg) */}
+          <div className="flex items-center justify-between pb-2 border-b border-neutral-100 lg:hidden shrink-0">
+            <div className="flex items-center gap-2">
+              <History className="size-4 text-[#FD640F]" />
+              <span className="font-manrope text-sm font-bold text-neutral-800">
+                {t("recentConversations")}
+              </span>
+            </div>
             <button
               type="button"
               onClick={() => setIsMobileDrawerOpen(false)}
-              className="p-1 rounded-md text-neutral-400 hover:text-neutral-700 hover:bg-neutral-100"
+              className="p-1.5 rounded-lg text-neutral-400 hover:text-neutral-700 hover:bg-neutral-100 transition-colors"
+              aria-label="Close drawer"
             >
-              <X className="size-4" />
+              <X className="size-5" />
             </button>
           </div>
 
@@ -369,7 +374,7 @@ export function MakAiInterface({
         </div>
 
         {/* Bottom Info Card & Retention Notice */}
-        <div className="border-t border-[#E8EBF1] pt-3 px-1 flex items-start gap-2 shrink-0">
+        <div className="border-t border-[#E8EBF1] pt-3 px-1 pb-1 flex items-start gap-2 shrink-0">
           <Info className="size-3.5 text-[#868C9C] shrink-0 mt-0.5" />
           <div className="flex-1 flex flex-col">
             <p className="text-[12px] leading-5 text-[#8F96A8] font-manrope">
@@ -390,6 +395,26 @@ export function MakAiInterface({
         aria-label="Mak AI chat conversation"
         className="flex-1 bg-white rounded-[16px] border border-[#E8EBF1] shadow-2xs p-3.5 sm:p-5 lg:p-6 flex flex-col justify-between h-full min-h-0 min-w-0 overflow-hidden"
       >
+        {/* Mobile Sub-Header Bar (Visible on < lg screens) */}
+        <div className="flex items-center justify-between pb-3 mb-1 border-b border-neutral-100 lg:hidden shrink-0">
+          <button
+            type="button"
+            onClick={() => setIsMobileDrawerOpen(true)}
+            className="flex items-center gap-1.5 px-3 py-1.5 bg-[#F3F4F6] text-[#121212] hover:bg-[#E5E7EB] rounded-[8px] text-xs font-manrope font-semibold transition-colors cursor-pointer"
+          >
+            <History className="size-4 text-[#FD640F]" />
+            <span>{t("recentConversations")}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={handleNewChat}
+            className="flex items-center gap-1 px-3 py-1.5 bg-[#FD640F] text-white hover:bg-[#ea580c] rounded-[8px] text-xs font-manrope font-semibold transition-colors cursor-pointer shadow-2xs"
+          >
+            <Plus className="size-3.5" />
+            <span>{t("newChat")}</span>
+          </button>
+        </div>
         {/* State A: Empty / Welcome State with Prompt Suggestion Chips */}
         {activeMessages.length === 0 ? (
           <div className="flex-1 flex flex-col items-center justify-center p-2 sm:p-4 overflow-y-auto max-w-3xl mx-auto w-full text-center min-h-0">
@@ -408,50 +433,50 @@ export function MakAiInterface({
               {t("disclaimer")}
             </p>
 
-            {/* Suggestion Chips (Figma exact 4-row layout) */}
-            <div className="flex flex-col items-center gap-2.5 w-full max-w-2xl px-2">
+            {/* Suggestion Chips (Figma exact 4-row layout on desktop, responsive wrapping on mobile) */}
+            <div className="flex flex-col items-center gap-2 sm:gap-2.5 w-full max-w-2xl px-1 sm:px-2">
               {/* Row 1: Course progress */}
               <div className="flex justify-center w-full">
                 <button
                   type="button"
                   onClick={() => handleSendMessage(t("suggestions.progress"))}
-                  className="px-4 py-2 bg-[#171922] text-[#CFD3DC] hover:bg-[#252834] hover:text-white border border-[#252834] rounded-full text-xs sm:text-[12.5px] font-manrope font-normal leading-[1.4] transition-all cursor-pointer shadow-2xs text-center max-w-full truncate sm:whitespace-normal active:scale-[0.99]"
+                  className="w-full sm:w-auto px-4 py-2 bg-[#171922] text-[#CFD3DC] hover:bg-[#252834] hover:text-white border border-[#252834] rounded-[14px] sm:rounded-full text-xs sm:text-[12.5px] font-manrope font-normal leading-[1.4] transition-all cursor-pointer shadow-2xs text-center break-words active:scale-[0.99]"
                 >
                   {t("suggestions.progress")}
                 </button>
               </div>
 
               {/* Row 2: Live class & Pending modules */}
-              <div className="flex flex-wrap justify-center items-center gap-2 w-full">
+              <div className="flex flex-col sm:flex-row flex-wrap justify-center items-stretch sm:items-center gap-2 w-full">
                 <button
                   type="button"
                   onClick={() => handleSendMessage(t("suggestions.liveClass"))}
-                  className="px-4 py-2 bg-[#171922] text-[#CFD3DC] hover:bg-[#252834] hover:text-white border border-[#252834] rounded-full text-xs sm:text-[12.5px] font-manrope font-normal leading-[1.4] transition-all cursor-pointer shadow-2xs text-center max-w-full truncate sm:whitespace-normal active:scale-[0.99]"
+                  className="w-full sm:w-auto px-4 py-2 bg-[#171922] text-[#CFD3DC] hover:bg-[#252834] hover:text-white border border-[#252834] rounded-[14px] sm:rounded-full text-xs sm:text-[12.5px] font-manrope font-normal leading-[1.4] transition-all cursor-pointer shadow-2xs text-center break-words active:scale-[0.99]"
                 >
                   {t("suggestions.liveClass")}
                 </button>
                 <button
                   type="button"
                   onClick={() => handleSendMessage(t("suggestions.pendingModules"))}
-                  className="px-4 py-2 bg-[#171922] text-[#CFD3DC] hover:bg-[#252834] hover:text-white border border-[#252834] rounded-full text-xs sm:text-[12.5px] font-manrope font-normal leading-[1.4] transition-all cursor-pointer shadow-2xs text-center max-w-full truncate sm:whitespace-normal active:scale-[0.99]"
+                  className="w-full sm:w-auto px-4 py-2 bg-[#171922] text-[#CFD3DC] hover:bg-[#252834] hover:text-white border border-[#252834] rounded-[14px] sm:rounded-full text-xs sm:text-[12.5px] font-manrope font-normal leading-[1.4] transition-all cursor-pointer shadow-2xs text-center break-words active:scale-[0.99]"
                 >
                   {t("suggestions.pendingModules")}
                 </button>
               </div>
 
               {/* Row 3: Test result & Certificates */}
-              <div className="flex flex-wrap justify-center items-center gap-2 w-full">
+              <div className="flex flex-col sm:flex-row flex-wrap justify-center items-stretch sm:items-center gap-2 w-full">
                 <button
                   type="button"
                   onClick={() => handleSendMessage(t("suggestions.testResult"))}
-                  className="px-4 py-2 bg-[#171922] text-[#CFD3DC] hover:bg-[#252834] hover:text-white border border-[#252834] rounded-full text-xs sm:text-[12.5px] font-manrope font-normal leading-[1.4] transition-all cursor-pointer shadow-2xs text-center max-w-full truncate sm:whitespace-normal active:scale-[0.99]"
+                  className="w-full sm:w-auto px-4 py-2 bg-[#171922] text-[#CFD3DC] hover:bg-[#252834] hover:text-white border border-[#252834] rounded-[14px] sm:rounded-full text-xs sm:text-[12.5px] font-manrope font-normal leading-[1.4] transition-all cursor-pointer shadow-2xs text-center break-words active:scale-[0.99]"
                 >
                   {t("suggestions.testResult")}
                 </button>
                 <button
                   type="button"
                   onClick={() => handleSendMessage(t("suggestions.certificates"))}
-                  className="px-4 py-2 bg-[#171922] text-[#CFD3DC] hover:bg-[#252834] hover:text-white border border-[#252834] rounded-full text-xs sm:text-[12.5px] font-manrope font-normal leading-[1.4] transition-all cursor-pointer shadow-2xs text-center max-w-full truncate sm:whitespace-normal active:scale-[0.99]"
+                  className="w-full sm:w-auto px-4 py-2 bg-[#171922] text-[#CFD3DC] hover:bg-[#252834] hover:text-white border border-[#252834] rounded-[14px] sm:rounded-full text-xs sm:text-[12.5px] font-manrope font-normal leading-[1.4] transition-all cursor-pointer shadow-2xs text-center break-words active:scale-[0.99]"
                 >
                   {t("suggestions.certificates")}
                 </button>
@@ -462,7 +487,7 @@ export function MakAiInterface({
                 <button
                   type="button"
                   onClick={() => handleSendMessage(t("suggestions.upcomingExams"))}
-                  className="px-4 py-2 bg-[#171922] text-[#CFD3DC] hover:bg-[#252834] hover:text-white border border-[#252834] rounded-full text-xs sm:text-[12.5px] font-manrope font-normal leading-[1.4] transition-all cursor-pointer shadow-2xs text-center max-w-full truncate sm:whitespace-normal active:scale-[0.99]"
+                  className="w-full sm:w-auto px-4 py-2 bg-[#171922] text-[#CFD3DC] hover:bg-[#252834] hover:text-white border border-[#252834] rounded-[14px] sm:rounded-full text-xs sm:text-[12.5px] font-manrope font-normal leading-[1.4] transition-all cursor-pointer shadow-2xs text-center break-words active:scale-[0.99]"
                 >
                   {t("suggestions.upcomingExams")}
                 </button>
