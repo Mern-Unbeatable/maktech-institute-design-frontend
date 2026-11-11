@@ -735,20 +735,22 @@ Before creating any component, agents must consult this catalog to match existin
 
 - Path: `src/features/student/components/StudentCommunityPostCard.tsx`
 - Type: feature
-- Purpose: Interactive community post card representing peer and mentor questions, general posts, and official announcements with attachment download preview, metrics count, and action triggers.
-- LAYOUT SIGNATURE: Container card (`bg-white rounded-[12px] p-4 sm:p-5 border border-[#E5E7EB] shadow-[0px_1px_2px_rgba(0,0,0,0.05)] flex flex-col gap-3.5`): Top author row with circular avatar pill (`size-10 rounded-full bg-[#DBEAFE] text-[#1E40AF] font-bold text-base`), author name (`font-manrope text-sm font-bold text-[#111827]`), and uppercase type badge (`QUESTION` in orange `#FFEDD5/#C2410C`, `POST` in light gray `#DDDDDD/#222222`, `UPDATE` in dark `#121212/white`); Post body text (`font-plus-jakarta-sans text-sm text-[#1F2937] leading-[1.625]`); Attachment box when present (`bg-[#F9FAFB] rounded-[8px] p-3 border border-[#E5E7EB]`, blue document icon, title, format/size/page meta, and outline download button); Engagement stats row (`border-b border-[#F3F4F6] pb-2 text-xs text-[#6B7280]`, reactions, comments, shares); Bottom actions row (`Like` with live counter and orange active state, `Comment` with inline collapsible reply composer, `Share` with clipboard copy toast).
+- Purpose: Interactive community post card representing peer and mentor questions, general posts, and official announcements with full in-place editing (post type switcher, content, and image/PDF attachment add/replace/remove), attachment download preview, metrics count, and action triggers.
+- LAYOUT SIGNATURE: Container card (`bg-white rounded-[12px] p-3.5 sm:p-5 border border-[#E5E7EB] shadow-[0px_1px_2px_rgba(0,0,0,0.05)] flex flex-col gap-3 sm:gap-3.5`): Top author row with circular avatar pill (`size-9 sm:size-10 rounded-full bg-[#DBEAFE] text-[#1E40AF] font-bold text-sm sm:text-base`), author name (`font-manrope text-sm font-bold text-[#111827]`), optional `(edited)` indicator, uppercase type badge (`QUESTION` in orange `#FFEDD5/#C2410C`, `POST` in light gray `#DDDDDD/#222222`, `UPDATE` in dark `#121212/white`), and edit pencil button for post author. In view mode: post body text (`font-plus-jakarta-sans text-xs sm:text-sm text-[#1F2937] leading-[1.625]`); attachment box when present (`bg-[#F9FAFB] rounded-[8px] p-2.5 sm:p-3 border border-[#E5E7EB]`, blue document or violet image icon, title, format/size/page meta, and outline download button). In full edit mode: post type pills switcher (`POST`, `QUESTION`, `UPDATE`), textarea for content, attachment editor with file replace/remove and upload for images or PDFs, and Cancel / Save action buttons. Engagement stats row (`border-b border-[#F3F4F6] pb-2 text-[11px] sm:text-xs text-[#6B7280]`, reactions, comments, shares); Bottom actions row (`Like` with live counter and orange active state, `Comment` navigating to detail view or focusing composer, `Share` with clipboard copy toast).
 - Props / variants:
-  | Prop           | Type                         | Default     | Description                          |
-  | :------------- | :--------------------------- | :---------- | :----------------------------------- |
-  | `post`         | `StudentCommunityPostDto`    | required    | Post data model                      |
-  | `onLikeToggle` | `(postId: string) => void`   | `undefined` | Callback fired when like is toggled  |
-  | `onCommentAdd` | `(postId: string, text: string) => void` | `undefined` | Callback fired on comment submission |
-  | `className`    | `string`                     | `undefined` | Custom outer styling overrides       |
+  | Prop             | Type                                                     | Default     | Description                                           |
+  | :--------------- | :------------------------------------------------------- | :---------- | :---------------------------------------------------- |
+  | `post`           | `StudentCommunityPostDto`                                | required    | Post data model                                       |
+  | `isDetailView`   | `boolean`                                                | `false`     | Whether rendered on dedicated detail page             |
+  | `onLikeToggle`   | `(postId: string) => void`                               | `undefined` | Callback fired when like is toggled                   |
+  | `onCommentClick` | `() => void`                                             | `undefined` | Callback fired when comment button is clicked         |
+  | `onEdit`         | `(postId: string, data: UpdatedCommunityPostData) => void` | `undefined` | Callback fired on full post edit (type, text, file) |
+  | `className`      | `string`                                                 | `undefined` | Custom outer styling overrides                        |
 - Example usage:
   ```tsx
-  <StudentCommunityPostCard post={post} />
+  <StudentCommunityPostCard post={post} onEdit={handleEditPost} />
   ```
-- Used in: `src/features/student/components/StudentCommunityView.tsx`
+- Used in: `src/features/student/components/StudentCommunityView.tsx`, `src/features/student/components/StudentCommunityPostDetailView.tsx`
 
 ### StudentCommunityView
 

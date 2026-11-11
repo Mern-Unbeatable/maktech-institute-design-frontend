@@ -7,23 +7,35 @@ import {
   Heart,
   ImageIcon,
   MessageSquare,
+  Paperclip,
   Pencil,
   Share2,
+  X,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils/cn";
 
-import type { StudentCommunityPostDto } from "../types";
+import type {
+  CommunityAttachmentDto,
+  CommunityPostType,
+  StudentCommunityPostDto,
+} from "../types";
+
+export interface UpdatedCommunityPostData {
+  content: string;
+  postType: CommunityPostType;
+  attachment?: CommunityAttachmentDto;
+}
 
 export interface StudentCommunityPostCardProps {
   post: StudentCommunityPostDto;
   isDetailView?: boolean;
   onLikeToggle?: (postId: string) => void;
   onCommentClick?: () => void;
-  onEdit?: (postId: string, newContent: string) => void;
+  onEdit?: (postId: string, data: UpdatedCommunityPostData) => void;
   className?: string;
 }
 
@@ -42,11 +54,28 @@ export function StudentCommunityPostCard({
   const [copiedShare, setCopiedShare] = useState<boolean>(false);
   const [downloadToast, setDownloadToast] = useState<string | null>(null);
 
-  // Edit State
+  // Local override state for edits (ensures immediate feedback and standalone resilience)
+  const [localOverride, setLocalOverride] = useState<{
+    content: string;
+    postType: CommunityPostType;
+    attachment?: CommunityAttachmentDto;
+  } | null>(null);
+
+  const displayContent = localOverride?.content ?? post.content;
+  const displayType = localOverride?.postType ?? post.postType;
+  const displayAttachment =
+    localOverride !== null ? localOverride.attachment : post.attachment;
+
+  // In-place full post editor states
   const [isEditing, setIsEditing] = useState<boolean>(false);
-  const [currentContent, setCurrentContent] = useState<string>(post.content);
-  const [editContent, setEditContent] = useState<string>(post.content);
+  const [editContent, setEditContent] = useState<string>(displayContent);
+  const [editType, setEditType] = useState<CommunityPostType>(displayType);
+  const [editAttachment, setEditAttachment] = useState<
+    CommunityAttachmentDto | undefined
+  >(displayAttachment);
   const [isEdited, setIsEdited] = useState<boolean>(false);
+
+  const editFileInputRef = useRef<HTMLInputElement>(null);
 
   const isEditable = post.isCurrentUser ?? true;
 
@@ -75,25 +104,81 @@ export function StudentCommunityPostCard({
   };
 
   const handleDownloadAttachment = () => {
-    if (!post.attachment) return;
-    setDownloadToast(post.attachment.fileName);
+    if (!displayAttachment) return;
+    setDownloadToast(displayAttachment.fileName);
     setTimeout(() => setDownloadToast(null), 3000);
+  };
+
+  const handleStartEdit = () => {
+    setEditContent(displayContent);
+    setEditType(displayType);
+    setEditAttachment(displayAttachment);
+    setIsEditing(true);
+  };
+
+  const handleCancelEdit = () => {
+    setEditContent(displayContent);
+    setEditType(displayType);
+    setEditAttachment(displayAttachment);
+    setIsEditing(false);
+  };
+
+  const handleEditFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    const isImg = file.type.startsWith("image/");
+    const ext = file.name.split(".").pop()?.toUpperCase() || (isImg ? "IMG" : "PDF");
+    const newDto: CommunityAttachmentDto = {
+      fileName: file.name,
+      fileSize:
+        file.size > 1024 * 1024
+          ? `${(file.size / (1024 * 1024)).toFixed(1)} MB`
+          : `${(file.size / 1024).toFixed(0)} KB`,
+      filePages: isImg ? "Image Preview" : "PDF Document",
+      fileType: ext,
+      downloadUrl: URL.createObjectURL(file),
+    };
+
+    setEditAttachment(newDto);
+    if (editFileInputRef.current) {
+      editFileInputRef.current.value = "";
+    }
+  };
+
+  const handleRemoveEditAttachment = () => {
+    setEditAttachment(undefined);
+    if (editFileInputRef.current) {
+      editFileInputRef.current.value = "";
+    }
   };
 
   const handleSaveEdit = (e: React.FormEvent) => {
     e.preventDefault();
     const trimmed = editContent.trim();
-    if (!trimmed) return;
-    setCurrentContent(trimmed);
+    if (!trimmed && !editAttachment) return;
+
+    const finalContent = trimmed || (editAttachment ? editAttachment.fileName : "");
+
+    setLocalOverride({
+      content: finalContent,
+      postType: editType,
+      attachment: editAttachment,
+    });
     setIsEdited(true);
     setIsEditing(false);
+
     if (onEdit) {
-      onEdit(post.id, trimmed);
+      onEdit(post.id, {
+        content: finalContent,
+        postType: editType,
+        attachment: editAttachment,
+      });
     }
   };
 
-  const renderBadge = () => {
-    if (post.postType === "question") {
+  const renderBadge = (type: CommunityPostType) => {
+    if (type === "question") {
       return (
         <div className="bg-[#FFEDD5] px-1.5 py-0.5 rounded-[4px] inline-flex items-center">
           <span className="text-[#C2410C] text-[10px] font-bold font-plus-jakarta-sans uppercase tracking-[0.5px] leading-tight">
@@ -103,7 +188,7 @@ export function StudentCommunityPostCard({
       );
     }
 
-    if (post.postType === "update") {
+    if (type === "update") {
       return (
         <div className="bg-[#121212] px-1.5 py-0.5 rounded-[4px] inline-flex items-center">
           <span className="text-white text-[10px] font-bold font-plus-jakarta-sans uppercase tracking-[0.5px] leading-tight">
@@ -162,7 +247,7 @@ export function StudentCommunityPostCard({
                 </span>
               )}
             </div>
-            {renderBadge()}
+            {renderBadge(displayType)}
           </div>
         </div>
 
@@ -170,10 +255,7 @@ export function StudentCommunityPostCard({
         {isEditable && !isEditing && (
           <button
             type="button"
-            onClick={() => {
-              setEditContent(currentContent);
-              setIsEditing(true);
-            }}
+            onClick={handleStartEdit}
             title={t("editPost")}
             className="p-1.5 rounded-full text-neutral-400 hover:text-neutral-700 hover:bg-neutral-100 transition-colors cursor-pointer shrink-0"
           >
@@ -182,9 +264,57 @@ export function StudentCommunityPostCard({
         )}
       </div>
 
-      {/* 2. Post Body Paragraph or In-place Editor */}
+      {/* 2. Post Content or Full In-place Editor */}
       {isEditing ? (
-        <form onSubmit={handleSaveEdit} className="pt-1 flex flex-col gap-2">
+        <form onSubmit={handleSaveEdit} className="pt-1 flex flex-col gap-3">
+          {/* Post Type Selector Switcher */}
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-[11px] font-medium text-neutral-500 font-inter">
+              {t("selectPostType")}:
+            </span>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setEditType("post")}
+                className={cn(
+                  "px-2.5 py-1 rounded-[4px] text-[11px] font-bold font-plus-jakarta-sans uppercase tracking-[0.5px] transition-all cursor-pointer",
+                  editType === "post"
+                    ? "bg-[#222222] text-white shadow-xs"
+                    : "bg-[#F3F4F6] text-[#4B5563] hover:bg-neutral-200",
+                )}
+              >
+                {t("postTypes.post")}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setEditType("question")}
+                className={cn(
+                  "px-2.5 py-1 rounded-[4px] text-[11px] font-bold font-plus-jakarta-sans uppercase tracking-[0.5px] transition-all cursor-pointer",
+                  editType === "question"
+                    ? "bg-[#FFEDD5] text-[#C2410C] ring-1 ring-[#FDBA74] shadow-xs"
+                    : "bg-[#F3F4F6] text-[#4B5563] hover:bg-neutral-200",
+                )}
+              >
+                {t("postTypes.question")}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setEditType("update")}
+                className={cn(
+                  "px-2.5 py-1 rounded-[4px] text-[11px] font-bold font-plus-jakarta-sans uppercase tracking-[0.5px] transition-all cursor-pointer",
+                  editType === "update"
+                    ? "bg-[#121212] text-white shadow-xs"
+                    : "bg-[#F3F4F6] text-[#4B5563] hover:bg-neutral-200",
+                )}
+              >
+                {t("postTypes.update")}
+              </button>
+            </div>
+          </div>
+
+          {/* Text Area */}
           <textarea
             value={editContent}
             onChange={(e) => setEditContent(e.target.value)}
@@ -192,20 +322,81 @@ export function StudentCommunityPostCard({
             autoFocus
             className="w-full bg-[#F9FAFB] border border-[#FD640F] rounded-[8px] p-2.5 sm:p-3 text-xs sm:text-sm text-[#1F2937] font-plus-jakarta-sans focus:outline-none focus:ring-1 focus:ring-[#FD640F] resize-y"
           />
-          <div className="flex items-center justify-end gap-2">
+
+          {/* Hidden File Input for Attachment editing/uploading */}
+          <input
+            ref={editFileInputRef}
+            type="file"
+            accept="image/*,application/pdf"
+            className="hidden"
+            onChange={handleEditFileChange}
+          />
+
+          {/* Attachment Box Editor */}
+          {editAttachment ? (
+            <div className="w-full bg-[#F9FAFB] rounded-[8px] p-2.5 sm:p-3 border border-[#E5E7EB] flex items-center justify-between gap-2.5">
+              <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                <div className="size-8 sm:size-9 bg-white rounded-[4px] border border-[#E5E7EB] flex items-center justify-center shrink-0">
+                  {["PNG", "JPG", "JPEG", "WEBP", "GIF"].includes(
+                    editAttachment.fileType.toUpperCase(),
+                  ) ? (
+                    <ImageIcon className="size-4 sm:size-4.5 text-[#8B5CF6]" />
+                  ) : (
+                    <FileText className="size-4 sm:size-4.5 text-[#3B82F6]" />
+                  )}
+                </div>
+
+                <div className="flex flex-col min-w-0 flex-1">
+                  <span className="font-inter text-xs sm:text-sm font-medium text-[#111827] truncate">
+                    {editAttachment.fileName}
+                  </span>
+                  <span className="font-inter text-[11px] text-[#6B7280] whitespace-nowrap">
+                    {editAttachment.fileType} · {editAttachment.fileSize}
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => editFileInputRef.current?.click()}
+                  className="px-2.5 py-1 text-xs font-medium text-neutral-600 bg-white border border-neutral-200 hover:bg-neutral-50 rounded-[4px] transition-colors cursor-pointer"
+                >
+                  {t("changeAttachment")}
+                </button>
+                <button
+                  type="button"
+                  onClick={handleRemoveEditAttachment}
+                  title={t("removeAttachment")}
+                  className="p-1 text-neutral-400 hover:text-red-600 hover:bg-red-50 rounded-[4px] transition-colors cursor-pointer"
+                >
+                  <X className="size-4" />
+                </button>
+              </div>
+            </div>
+          ) : (
             <button
               type="button"
-              onClick={() => {
-                setEditContent(currentContent);
-                setIsEditing(false);
-              }}
+              onClick={() => editFileInputRef.current?.click()}
+              className="w-full border border-dashed border-[#D1D5DB] rounded-[8px] p-2.5 sm:p-3 text-xs text-neutral-600 hover:text-neutral-900 hover:border-neutral-400 hover:bg-neutral-50/50 flex items-center justify-center gap-2 transition-colors cursor-pointer"
+            >
+              <Paperclip className="size-3.5 text-neutral-500" />
+              <span>{t("attachFile")}</span>
+            </button>
+          )}
+
+          {/* Form Actions */}
+          <div className="flex items-center justify-end gap-2 pt-0.5">
+            <button
+              type="button"
+              onClick={handleCancelEdit}
               className="px-3 py-1.5 rounded-[6px] text-xs font-medium text-neutral-600 hover:bg-neutral-100 transition-colors cursor-pointer"
             >
               {t("cancel")}
             </button>
             <button
               type="submit"
-              disabled={!editContent.trim()}
+              disabled={!editContent.trim() && !editAttachment}
               className="bg-[#FD640F] hover:bg-[#ea580c] disabled:opacity-50 text-white font-medium text-xs rounded-[6px] px-3.5 py-1.5 shadow-xs transition-colors cursor-pointer"
             >
               {t("save")}
@@ -215,18 +406,18 @@ export function StudentCommunityPostCard({
       ) : (
         <div className="pt-0.5">
           <p className="font-plus-jakarta-sans text-xs sm:text-sm text-[#1F2937] leading-[1.625] break-words whitespace-pre-wrap">
-            {currentContent}
+            {displayContent}
           </p>
         </div>
       )}
 
-      {/* 3. Attachment Box (Figma design specs with mobile responsiveness) */}
-      {post.attachment && (
+      {/* 3. Attachment Box (when not in edit mode) */}
+      {!isEditing && displayAttachment && (
         <div className="w-full bg-[#F9FAFB] rounded-[8px] p-2.5 sm:p-3 border border-[#E5E7EB] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
             <div className="size-9 sm:size-10 bg-white rounded-[4px] border border-[#E5E7EB] flex items-center justify-center shrink-0">
               {["PNG", "JPG", "JPEG", "WEBP", "GIF"].includes(
-                post.attachment.fileType.toUpperCase(),
+                displayAttachment.fileType.toUpperCase(),
               ) ? (
                 <ImageIcon className="size-4.5 sm:size-5 text-[#8B5CF6]" />
               ) : (
@@ -236,11 +427,11 @@ export function StudentCommunityPostCard({
 
             <div className="flex flex-col min-w-0 flex-1">
               <span className="font-inter text-xs sm:text-sm font-medium text-[#111827] truncate">
-                {post.attachment.fileName}
+                {displayAttachment.fileName}
               </span>
               <span className="font-inter text-[11px] sm:text-xs text-[#6B7280] whitespace-nowrap">
-                {post.attachment.fileType} · {post.attachment.fileSize}
-                {post.attachment.filePages ? ` · ${post.attachment.filePages}` : ""}
+                {displayAttachment.fileType} · {displayAttachment.fileSize}
+                {displayAttachment.filePages ? ` · ${displayAttachment.filePages}` : ""}
               </span>
             </div>
           </div>

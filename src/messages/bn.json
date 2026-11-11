@@ -1196,11 +1196,24 @@
       "postNotFoundDesc": "অনুরোধকৃত কমিউনিটি পোস্টটি পাওয়া যায়নি বা সরানো হয়েছে।",
       "attachFile": "ফাইল যুক্ত করুন (ছবি বা পিডিএফ)",
       "removeAttachment": "ফাইল সরান",
+      "changeAttachment": "ফাইল পরিবর্তন করুন",
+      "selectPostType": "পোস্টের ধরন",
       "writeMessageAlert": "প্রথমে কিছু লিখুন",
       "editPost": "পোস্ট সম্পাদনা করুন",
       "save": "সংরক্ষণ করুন",
       "edited": "সম্পাদিত",
-      "postUpdatedToast": "পোস্ট সফলভাবে আপডেট করা হয়েছে!"
+      "postUpdatedToast": "পোস্ট সফলভাবে আপডেট করা হয়েছে!",
+      "deleteComment": "মুছুন",
+      "deleteCommentConfirm": "আপনি কি এই মন্তব্যটি মুছে ফেলতে নিশ্চিত?",
+      "commentDeletedToast": "মন্তব্যটি সফলভাবে মুছে ফেলা হয়েছে",
+      "writeAComment": "একটি মন্তব্য লিখুন...",
+      "writeAReply": "উত্তর লিখুন...",
+      "postAuthorBadge": "লেখক",
+      "deleteReply": "মুছুন",
+      "deleteReplyConfirm": "আপনি কি এই উত্তরটি মুছে ফেলতে নিশ্চিত?",
+      "replyDeletedToast": "উত্তরটি সফলভাবে মুছে ফেলা হয়েছে",
+      "ownerModerationBadge": "পোস্টের মালিক",
+      "pressEnterToPost": "পোস্ট করতে Enter চাপুন"
     }
   }
 }

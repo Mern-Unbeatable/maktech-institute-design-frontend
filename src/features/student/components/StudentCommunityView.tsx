@@ -26,7 +26,10 @@ import type {
   CommunityPostType,
   StudentCommunityPostDto,
 } from "../types";
-import { StudentCommunityPostCard } from "./StudentCommunityPostCard";
+import {
+  StudentCommunityPostCard,
+  type UpdatedCommunityPostData,
+} from "./StudentCommunityPostCard";
 
 type FilterTabKey = "all" | "myPost" | "myQuestions" | "updates";
 
@@ -148,9 +151,18 @@ export function StudentCommunityView({ className }: StudentCommunityViewProps) {
     }
   };
 
-  const handleEditPost = (postId: string, newContent: string) => {
+  const handleEditPost = (postId: string, data: UpdatedCommunityPostData) => {
     setPosts((prev) =>
-      prev.map((p) => (p.id === postId ? { ...p, content: newContent } : p)),
+      prev.map((p) =>
+        p.id === postId
+          ? {
+              ...p,
+              content: data.content,
+              postType: data.postType,
+              attachment: data.attachment,
+            }
+          : p,
+      ),
     );
   };
 

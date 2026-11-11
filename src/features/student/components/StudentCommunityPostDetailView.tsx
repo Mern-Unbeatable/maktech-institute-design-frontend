@@ -14,7 +14,10 @@ import type {
   CommunityCommentReplyDto,
   StudentCommunityPostDto,
 } from "../types";
-import { StudentCommunityPostCard } from "./StudentCommunityPostCard";
+import {
+  StudentCommunityPostCard,
+  type UpdatedCommunityPostData,
+} from "./StudentCommunityPostCard";
 
 export interface StudentCommunityPostDetailViewProps {
   post: StudentCommunityPostDto;
@@ -38,7 +41,7 @@ export function StudentCommunityPostDetailView({
     return (currentUser.name || "EM").slice(0, 2).toUpperCase();
   }, [currentUser.name]);
 
-  const [postContent, setPostContent] = useState<string>(post.content);
+  const [currentPost, setCurrentPost] = useState<StudentCommunityPostDto>(post);
   const [comments, setComments] = useState<CommunityCommentDto[]>(post.comments ?? []);
   const [newCommentText, setNewCommentText] = useState<string>("");
   const [replyingToCommentId, setReplyingToCommentId] = useState<string | null>(null);
@@ -140,13 +143,19 @@ export function StudentCommunityPostDetailView({
       {/* 2. Main Post Card */}
       <StudentCommunityPostCard
         post={{
-          ...post,
-          content: postContent,
+          ...currentPost,
           commentsCount: comments.length,
           comments,
         }}
         isDetailView
-        onEdit={(_id, newContent) => setPostContent(newContent)}
+        onEdit={(_id, data: UpdatedCommunityPostData) => {
+          setCurrentPost((prev) => ({
+            ...prev,
+            content: data.content,
+            postType: data.postType,
+            attachment: data.attachment,
+          }));
+        }}
         onCommentClick={() => commentInputRef.current?.focus()}
       />
 
