@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Download, FileText, Heart, MessageSquare, Share2 } from "lucide-react";
+import { Check, Download, FileText, Heart, ImageIcon, MessageSquare, Share2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
@@ -139,7 +139,13 @@ export function StudentCommunityPostCard({
         <div className="w-full bg-[#F9FAFB] rounded-[8px] p-3 border border-[#E5E7EB] flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <div className="size-10 bg-white rounded-[4px] border border-[#E5E7EB] flex items-center justify-center shrink-0 text-[#3B82F6]">
-              <FileText className="size-5" />
+              {["PNG", "JPG", "JPEG", "WEBP", "GIF"].includes(
+                post.attachment.fileType.toUpperCase(),
+              ) ? (
+                <ImageIcon className="size-5 text-[#8B5CF6]" />
+              ) : (
+                <FileText className="size-5 text-[#3B82F6]" />
+              )}
             </div>
 
             <div className="flex flex-col min-w-0">

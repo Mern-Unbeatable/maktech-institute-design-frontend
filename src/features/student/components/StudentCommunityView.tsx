@@ -1,8 +1,17 @@
 "use client";
 
-import { ChevronDown, HelpCircle, MessageSquarePlus, PenSquare, Sparkles, X } from "lucide-react";
+import {
+  ChevronDown,
+  FileText,
+  HelpCircle,
+  ImageIcon,
+  MessageSquarePlus,
+  Paperclip,
+  PenSquare,
+  X,
+} from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 
 import { useAuth } from "@/features/auth/context/AuthContext";
 import { DEMO_ACCOUNTS } from "@/features/auth/mocks/authMockData";
@@ -12,7 +21,11 @@ import {
   COMMUNITY_CATEGORIES,
   STUDENT_COMMUNITY_POSTS,
 } from "../mocks/studentCommunityMockData";
-import type { CommunityPostType, StudentCommunityPostDto } from "../types";
+import type {
+  CommunityAttachmentDto,
+  CommunityPostType,
+  StudentCommunityPostDto,
+} from "../types";
 import { StudentCommunityPostCard } from "./StudentCommunityPostCard";
 
 type FilterTabKey = "all" | "myPost" | "myQuestions" | "updates";
@@ -38,11 +51,13 @@ export function StudentCommunityView({ className }: StudentCommunityViewProps) {
   const [activeTab, setActiveTab] = useState<FilterTabKey>("all");
   const [posts, setPosts] = useState<StudentCommunityPostDto[]>(STUDENT_COMMUNITY_POSTS);
 
-  // Modal Composer State
-  const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
-  const [modalType, setModalType] = useState<CommunityPostType>("post");
-  const [newContent, setNewContent] = useState<string>("");
-  const [newTopic, setNewTopic] = useState<string>("");
+  // In-place Composer State (No modal)
+  const [postText, setPostText] = useState<string>("");
+  const [attachedFile, setAttachedFile] = useState<File | null>(null);
+  const [inputError, setInputError] = useState<boolean>(false);
+
+  const textInputRef = useRef<HTMLInputElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const filteredPosts = useMemo(() => {
     return posts.filter((post) => {
@@ -67,40 +82,70 @@ export function StudentCommunityView({ className }: StudentCommunityViewProps) {
     });
   }, [posts, selectedCategory, activeTab]);
 
-  const handleOpenComposer = (type: CommunityPostType) => {
-    setModalType(type);
-    setIsModalOpen(true);
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      setAttachedFile(file);
+      setInputError(false);
+    }
   };
 
-  const handlePublishPost = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!newContent.trim()) return;
+  const handleCreatePost = (type: CommunityPostType) => {
+    const trimmed = postText.trim();
+    if (!trimmed && !attachedFile) {
+      setInputError(true);
+      textInputRef.current?.focus();
+      return;
+    }
 
-    const fullContent = newTopic.trim()
-      ? `${newTopic.trim()}\n\n${newContent.trim()}`
-      : newContent.trim();
+    let attachmentDto: CommunityAttachmentDto | undefined = undefined;
+    if (attachedFile) {
+      const isImg = attachedFile.type.startsWith("image/");
+      const ext = attachedFile.name.split(".").pop()?.toUpperCase() || (isImg ? "IMG" : "PDF");
+      attachmentDto = {
+        fileName: attachedFile.name,
+        fileSize:
+          attachedFile.size > 1024 * 1024
+            ? `${(attachedFile.size / (1024 * 1024)).toFixed(1)} MB`
+            : `${(attachedFile.size / 1024).toFixed(0)} KB`,
+        filePages: isImg ? "Image Preview" : "PDF Document",
+        fileType: ext,
+        downloadUrl: URL.createObjectURL(attachedFile),
+      };
+    }
 
     const newPost: StudentCommunityPostDto = {
       id: `post-created-${Date.now()}`,
       authorName: currentUser.name,
       authorInitials: userInitials,
       authorAvatarColor: "bg-[#DBEAFE] text-[#1E40AF]",
-      postType: modalType,
+      postType: type,
       category: selectedCategory,
-      content: fullContent,
+      content: trimmed || (attachedFile ? attachedFile.name : ""),
       createdAt: "Just now",
       isCurrentUser: true,
+      attachment: attachmentDto,
       reactionsCount: 0,
       commentsCount: 0,
       sharesCount: 0,
       isLiked: false,
+      comments: [],
     };
 
     setPosts((prev) => [newPost, ...prev]);
-    setNewContent("");
-    setNewTopic("");
-    setIsModalOpen(false);
-    setActiveTab("all");
+    setPostText("");
+    setAttachedFile(null);
+    setInputError(false);
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
+
+    // Switch tab if current tab hides the new post
+    if (type === "question" && activeTab === "myPost") {
+      setActiveTab("all");
+    } else if (type === "post" && activeTab === "myQuestions") {
+      setActiveTab("all");
+    }
   };
 
   return (
@@ -139,41 +184,133 @@ export function StudentCommunityView({ className }: StudentCommunityViewProps) {
         </div>
       </div>
 
-      {/* 2. Create Post Card (Figma anatomy) */}
-      <div className="w-full bg-white rounded-[12px] p-4 border border-[#E5E7EB] shadow-[0px_1px_2px_rgba(0,0,0,0.05)] flex flex-col gap-4">
-        {/* Top: Avatar + Rounded Input Surface */}
+      {/* 2. In-Place Create Post Card (Direct typing, file upload, no modal) */}
+      <div className="w-full bg-white rounded-[12px] p-4 border border-[#E5E7EB] shadow-[0px_1px_2px_rgba(0,0,0,0.05)] flex flex-col gap-3.5">
+        {/* Hidden File Input for PDF and Images */}
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept="image/*,application/pdf"
+          onChange={handleFileChange}
+          className="hidden"
+          id="community-file-uploader"
+        />
+
+        {/* Top: Avatar + Direct Text Input Surface */}
         <div className="flex items-center gap-3">
           <div className="size-10 rounded-full bg-[#DBEAFE] text-[#1E40AF] font-bold text-base flex items-center justify-center shrink-0 select-none">
             {userInitials}
           </div>
 
-          <button
-            type="button"
-            onClick={() => handleOpenComposer("post")}
-            className="flex-1 bg-[#F9FAFB] rounded-full px-4 py-2.5 border border-[#E5E7EB] text-left text-sm text-[#6B7280] font-inter hover:bg-neutral-100 hover:text-neutral-900 transition-colors cursor-pointer flex items-center"
-          >
-            <span>{t("createPostPlaceholder")}</span>
-          </button>
+          <div className="relative flex-1 flex items-center">
+            <input
+              ref={textInputRef}
+              type="text"
+              value={postText}
+              onChange={(e) => {
+                setPostText(e.target.value);
+                if (inputError) setInputError(false);
+              }}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                  handleCreatePost("post");
+                }
+              }}
+              placeholder={t("createPostPlaceholder")}
+              className={cn(
+                "w-full bg-[#F9FAFB] rounded-full pl-4 pr-11 py-2.5 border text-sm text-[#1F2937] placeholder:text-[#6B7280] font-inter focus:outline-none transition-all",
+                inputError
+                  ? "border-red-400 focus:ring-1 focus:ring-red-400 bg-red-50/20"
+                  : "border-[#E5E7EB] focus:border-[#FD640F] focus:ring-1 focus:ring-[#FD640F]",
+              )}
+            />
+
+            {/* Quick Upload Icon inside input */}
+            <button
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              title={t("attachFile")}
+              className="absolute right-2.5 p-1.5 rounded-full text-neutral-400 hover:text-[#FD640F] hover:bg-neutral-200/60 transition-colors cursor-pointer"
+            >
+              <Paperclip className="size-4" />
+            </button>
+          </div>
         </div>
 
-        {/* Bottom Actions Row */}
-        <div className="pt-1 flex items-center justify-between sm:justify-start sm:gap-6">
-          <button
-            type="button"
-            onClick={() => handleOpenComposer("post")}
-            className="inline-flex items-center gap-2 px-3 py-2 rounded-[6px] text-[#4B5563] hover:text-neutral-900 hover:bg-neutral-50 transition-colors text-sm font-inter font-medium"
-          >
-            <PenSquare className="size-4 text-[#FD640F]" />
-            <span>{t("createPostAction")}</span>
-          </button>
+        {/* Attached File Preview Badge (if file is selected) */}
+        {attachedFile && (
+          <div className="ml-13 mr-1 bg-[#F9FAFB] border border-[#E5E7EB] rounded-[8px] p-2.5 flex items-center justify-between gap-3 text-xs">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="size-8 rounded-[4px] bg-white border border-[#E5E7EB] flex items-center justify-center shrink-0">
+                {attachedFile.type.startsWith("image/") ? (
+                  <ImageIcon className="size-4 text-[#8B5CF6]" />
+                ) : (
+                  <FileText className="size-4 text-[#3B82F6]" />
+                )}
+              </div>
+              <div className="flex flex-col min-w-0">
+                <span className="font-medium text-neutral-900 truncate">
+                  {attachedFile.name}
+                </span>
+                <span className="text-[11px] text-neutral-500">
+                  {attachedFile.type.startsWith("image/") ? "Image" : "PDF"} ·{" "}
+                  {(attachedFile.size / 1024).toFixed(0)} KB
+                </span>
+              </div>
+            </div>
 
+            <button
+              type="button"
+              onClick={() => {
+                setAttachedFile(null);
+                if (fileInputRef.current) fileInputRef.current.value = "";
+              }}
+              title={t("removeAttachment")}
+              className="p-1 rounded-md text-neutral-400 hover:text-red-500 hover:bg-neutral-200 transition-colors cursor-pointer"
+            >
+              <X className="size-4" />
+            </button>
+          </div>
+        )}
+
+        {/* Bottom Actions Row */}
+        <div className="pt-0.5 flex items-center justify-between">
+          <div className="flex items-center gap-2 sm:gap-4">
+            {/* Create Post Button (creates as POST) */}
+            <button
+              type="button"
+              onClick={() => handleCreatePost("post")}
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[6px] text-[#4B5563] hover:text-neutral-900 hover:bg-neutral-50 transition-colors text-sm font-inter font-medium cursor-pointer"
+            >
+              <PenSquare className="size-4 text-[#FD640F]" />
+              <span>{t("createPostAction")}</span>
+            </button>
+
+            {/* Ask a Question Button (creates as QUESTION) */}
+            <button
+              type="button"
+              onClick={() => handleCreatePost("question")}
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[6px] text-[#4B5563] hover:text-neutral-900 hover:bg-neutral-50 transition-colors text-sm font-inter font-medium cursor-pointer"
+            >
+              <HelpCircle className="size-4 text-[#F97316]" />
+              <span>{t("askQuestionAction")}</span>
+            </button>
+          </div>
+
+          {/* Upload Shortcut Button on right */}
           <button
             type="button"
-            onClick={() => handleOpenComposer("question")}
-            className="inline-flex items-center gap-2 px-3 py-2 rounded-[6px] text-[#4B5563] hover:text-neutral-900 hover:bg-neutral-50 transition-colors text-sm font-inter font-medium"
+            onClick={() => fileInputRef.current?.click()}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] text-xs font-medium text-neutral-500 hover:text-neutral-800 hover:bg-neutral-50 transition-colors cursor-pointer"
           >
-            <HelpCircle className="size-4 text-[#F97316]" />
-            <span>{t("askQuestionAction")}</span>
+            <Paperclip className="size-3.5 text-neutral-400" />
+            <span className="hidden sm:inline">
+              {attachedFile ? attachedFile.name.slice(0, 18) + "..." : t("attachFile")}
+            </span>
+            <span className="sm:hidden">
+              {attachedFile ? "1 File" : t("download")}
+            </span>
           </button>
         </div>
       </div>
@@ -190,7 +327,7 @@ export function StudentCommunityView({ className }: StudentCommunityViewProps) {
           aria-selected={activeTab === "all"}
           onClick={() => setActiveTab("all")}
           className={cn(
-            "rounded-full px-4 py-1.5 text-sm font-medium transition-all shrink-0",
+            "rounded-full px-4 py-1.5 text-sm font-medium transition-all shrink-0 cursor-pointer",
             activeTab === "all"
               ? "bg-[#FD640F] text-white shadow-xs"
               : "bg-white border border-[#D1D5DB] text-[#374151] hover:bg-neutral-50",
@@ -205,7 +342,7 @@ export function StudentCommunityView({ className }: StudentCommunityViewProps) {
           aria-selected={activeTab === "myPost"}
           onClick={() => setActiveTab("myPost")}
           className={cn(
-            "rounded-full px-4 py-1.5 text-sm font-medium transition-all shrink-0",
+            "rounded-full px-4 py-1.5 text-sm font-medium transition-all shrink-0 cursor-pointer",
             activeTab === "myPost"
               ? "bg-[#FD640F] text-white shadow-xs"
               : "bg-white border border-[#D1D5DB] text-[#374151] hover:bg-neutral-50",
@@ -220,7 +357,7 @@ export function StudentCommunityView({ className }: StudentCommunityViewProps) {
           aria-selected={activeTab === "myQuestions"}
           onClick={() => setActiveTab("myQuestions")}
           className={cn(
-            "rounded-full px-4 py-1.5 text-sm font-medium transition-all shrink-0",
+            "rounded-full px-4 py-1.5 text-sm font-medium transition-all shrink-0 cursor-pointer",
             activeTab === "myQuestions"
               ? "bg-[#FD640F] text-white shadow-xs"
               : "bg-white border border-[#D1D5DB] text-[#374151] hover:bg-neutral-50",
@@ -235,7 +372,7 @@ export function StudentCommunityView({ className }: StudentCommunityViewProps) {
           aria-selected={activeTab === "updates"}
           onClick={() => setActiveTab("updates")}
           className={cn(
-            "rounded-full px-4 py-1.5 text-sm font-medium transition-all shrink-0",
+            "rounded-full px-4 py-1.5 text-sm font-medium transition-all shrink-0 cursor-pointer",
             activeTab === "updates"
               ? "bg-[#FD640F] text-white shadow-xs"
               : "bg-white border border-[#D1D5DB] text-[#374151] hover:bg-neutral-50",
@@ -267,145 +404,14 @@ export function StudentCommunityView({ className }: StudentCommunityViewProps) {
               onClick={() => {
                 setActiveTab("all");
               }}
-              className="mt-1 bg-white border border-neutral-300 rounded-[8px] px-3.5 py-1.5 text-xs font-semibold text-neutral-700 hover:bg-neutral-50 transition-colors"
+              className="mt-1 bg-white border border-neutral-300 rounded-[8px] px-3.5 py-1.5 text-xs font-semibold text-neutral-700 hover:bg-neutral-50 transition-colors cursor-pointer"
             >
               {t("filters.all")}
             </button>
           </div>
         )}
       </div>
-
-      {/* 5. Interactive Post Composer Modal */}
-      {isModalOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4"
-        >
-          <div className="w-full max-w-lg bg-white rounded-[16px] shadow-2xl border border-neutral-200 overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-200">
-            {/* Modal Header */}
-            <div className="px-5 py-4 border-b border-neutral-100 flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Sparkles className="size-4 text-[#FD640F]" />
-                <h3 className="font-manrope text-base font-bold text-neutral-900">
-                  {modalType === "question" ? t("askModalTitle") : t("createModalTitle")}
-                </h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setIsModalOpen(false)}
-                className="rounded-md p-1 text-neutral-400 hover:bg-neutral-100 hover:text-neutral-700 transition-colors"
-              >
-                <X className="size-4" />
-              </button>
-            </div>
-
-            {/* Modal Form */}
-            <form onSubmit={handlePublishPost} className="p-5 flex flex-col gap-4">
-              {/* Type Switcher */}
-              <div className="flex items-center gap-2 bg-[#F9FAFB] p-1 rounded-[8px] border border-neutral-200/80">
-                <button
-                  type="button"
-                  onClick={() => setModalType("post")}
-                  className={cn(
-                    "flex-1 py-1.5 rounded-[6px] text-xs font-semibold transition-all",
-                    modalType === "post"
-                      ? "bg-white text-neutral-900 shadow-xs"
-                      : "text-neutral-500 hover:text-neutral-800",
-                  )}
-                >
-                  {t("createPostAction")}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setModalType("question")}
-                  className={cn(
-                    "flex-1 py-1.5 rounded-[6px] text-xs font-semibold transition-all",
-                    modalType === "question"
-                      ? "bg-white text-neutral-900 shadow-xs"
-                      : "text-neutral-500 hover:text-neutral-800",
-                  )}
-                >
-                  {t("askQuestionAction")}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setModalType("update")}
-                  className={cn(
-                    "flex-1 py-1.5 rounded-[6px] text-xs font-semibold transition-all",
-                    modalType === "update"
-                      ? "bg-white text-neutral-900 shadow-xs"
-                      : "text-neutral-500 hover:text-neutral-800",
-                  )}
-                >
-                  {t("filters.updates")}
-                </button>
-              </div>
-
-              {/* Title / Topic */}
-              <div>
-                <label
-                  htmlFor="composer-topic"
-                  className="block text-xs font-semibold text-neutral-700 mb-1"
-                >
-                  {t("postTitleLabel")}
-                </label>
-                <input
-                  id="composer-topic"
-                  type="text"
-                  value={newTopic}
-                  onChange={(e) => setNewTopic(e.target.value)}
-                  placeholder="e.g. Next.js 16 SSR state optimization"
-                  className="w-full bg-[#F9FAFB] border border-[#E5E7EB] rounded-[8px] px-3 py-2 text-xs text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-[#FD640F]"
-                />
-              </div>
-
-              {/* Body */}
-              <div>
-                <label
-                  htmlFor="composer-content"
-                  className="block text-xs font-semibold text-neutral-700 mb-1"
-                >
-                  {t("postContentLabel")}
-                </label>
-                <textarea
-                  id="composer-content"
-                  required
-                  rows={4}
-                  value={newContent}
-                  onChange={(e) => setNewContent(e.target.value)}
-                  placeholder={
-                    modalType === "question"
-                      ? t("questionContentPlaceholder")
-                      : t("postContentPlaceholder")
-                  }
-                  className="w-full bg-[#F9FAFB] border border-[#E5E7EB] rounded-[8px] p-3 text-xs text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-[#FD640F] resize-none"
-                />
-              </div>
-
-              {/* Modal Actions */}
-              <div className="pt-2 flex items-center justify-end gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 rounded-[8px] text-xs font-semibold text-neutral-600 hover:bg-neutral-100 transition-colors"
-                >
-                  {t("cancel")}
-                </button>
-                <button
-                  type="submit"
-                  disabled={!newContent.trim()}
-                  className="bg-[#FD640F] hover:bg-[#ea580c] disabled:opacity-50 text-white px-4 py-2 rounded-[8px] text-xs font-semibold shadow-xs transition-colors"
-                >
-                  {t("publish")}
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
 export default StudentCommunityView;
-

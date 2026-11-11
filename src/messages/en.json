@@ -1193,7 +1193,10 @@
       "viewReplies": "View {count} replies",
       "hideReplies": "Hide replies",
       "postNotFound": "Post not found",
-      "postNotFoundDesc": "The requested community discussion post could not be found or has been moved."
+      "postNotFoundDesc": "The requested community discussion post could not be found or has been moved.",
+      "attachFile": "Attach file (Image or PDF)",
+      "removeAttachment": "Remove file",
+      "writeMessageAlert": "Please write a message first"
     }
   }
 }

@@ -1193,7 +1193,10 @@
       "viewReplies": "{count}টি উত্তর দেখুন",
       "hideReplies": "উত্তর লুকান",
       "postNotFound": "পোস্টটি পাওয়া যায়নি",
-      "postNotFoundDesc": "অনুরোধকৃত কমিউনিটি পোস্টটি পাওয়া যায়নি বা সরানো হয়েছে।"
+      "postNotFoundDesc": "অনুরোধকৃত কমিউনিটি পোস্টটি পাওয়া যায়নি বা সরানো হয়েছে।",
+      "attachFile": "ফাইল যুক্ত করুন (ছবি বা পিডিএফ)",
+      "removeAttachment": "ফাইল সরান",
+      "writeMessageAlert": "প্রথমে কিছু লিখুন"
     }
   }
 }
