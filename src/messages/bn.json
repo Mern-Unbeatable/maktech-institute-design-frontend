@@ -1103,6 +1103,33 @@
       "clearFilters": "ফিল্টার মুছুন",
       "previewModalTitle": "রিসোর্স প্রিভিউ",
       "close": "বন্ধ করুন"
+    },
+    "certificates": {
+      "heading": "আমার সার্টিফিকেট",
+      "description": "আপনার অর্জন উদযাপন করুন এবং যাচাইকৃত সনদ শেয়ার করুন।",
+      "courseLabel": "কোর্স",
+      "allCourses": "সকল কোর্স",
+      "searchPlaceholder": "সার্টিফিকেট খুঁজুন",
+      "verified": "ভেরিফায়েড",
+      "issuedTo": "{name}-কে প্রদানকৃত · {date}",
+      "certificateId": "সার্টিফিকেট আইডি: {id}",
+      "viewCertificate": "সার্টিফিকেট দেখুন",
+      "download": "সার্টিফিকেট ডাউনলোড",
+      "copyId": "আইডি কপি করুন",
+      "copied": "কপি হয়েছে!",
+      "verifyOnline": "অফিসিয়াল রেজিস্ট্রি ভেরিফাই করুন",
+      "downloadPdf": "পিডিএফ ডাউনলোড",
+      "emptyTitle": "কোনো সার্টিফিকেট পাওয়া যায়নি",
+      "emptyDescription": "নির্বাচিত কোর্সে এখনও কোনো সার্টিফিকেট নেই। সার্টিফিকেট অর্জন করতে কোর্সের সব লেসন ও প্রজেক্ট সম্পন্ন করুন।",
+      "clearFilter": "সকল সার্টিফিকেট দেখুন",
+      "academyName": "ম্যাকলার্ন একাডেমি",
+      "completionTitle": "সার্টিফিকেট অব কমপ্লিশন",
+      "proudlyPresented": "এই সনদপত্রটি সগৌরবে প্রদান করা হলো",
+      "successfullyCompleting": "সফলতার সাথে সম্পন্ন করার জন্য",
+      "leadInstructor": "প্রধান প্রশিক্ষক",
+      "dateIssued": "প্রদানের তারিখ",
+      "downloadToast": "সার্টিফিকেট {id} ডাউনলোড হচ্ছে...",
+      "close": "বন্ধ করুন"
     }
   }
 }

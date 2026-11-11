@@ -109,4 +109,20 @@ export interface StudentResourceDto {
   previewUrl?: string;
 }
 
+export interface StudentCertificateDto {
+  id: string;
+  certificateId: string;
+  courseTitle: string;
+  courseSlug: string;
+  studentName: string;
+  issueDate: string;
+  issueDateShort: string;
+  leadInstructor: string;
+  instructorRole?: string;
+  status: "verified" | "pending";
+  credentialUrl?: string;
+  pdfDownloadUrl?: string;
+}
+
+
 

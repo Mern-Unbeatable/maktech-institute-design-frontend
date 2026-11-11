@@ -695,6 +695,42 @@ Before creating any component, agents must consult this catalog to match existin
   ```
 - Used in: `src/app/[locale]/(dashboard)/student/dashboard/resources/page.tsx`
 
+### StudentCertificateCard
+
+- Path: `src/features/student/components/StudentCertificateCard.tsx`
+- Type: feature
+- Purpose: Exact 469x489px Figma-designed certificate credential card with dark frame, gold-bordered authentic diploma canvas, recipient and instructor meta, verified status pill, and View/Download actions.
+- LAYOUT SIGNATURE: Card shell (`w-full flex flex-col justify-between overflow-hidden rounded-[18px] bg-white shadow-2xs outline outline-1 outline-[#E8E6E2] -outline-offset-1`): Top dark frame (`bg-[#181818] p-3.5 sm:p-[15px]`) holding inner diploma canvas (`radial-gradient` cream surface with `outline-4 outline-[#D7A34B]`, orange ribbon emblem, Serif title, recipient name, course title, signatures, and accreditation seal); Bottom metadata section (`p-4 sm:p-[18px]`) with `#E7F7F0` Verified badge, course name, issued-to string, certificate ID, and action row ("View certificate" orange CTA + outline Download button).
+- Props / variants:
+  | Prop          | Type                    | Default     | Description                          |
+  | :------------ | :---------------------- | :---------- | :----------------------------------- |
+  | `certificate` | `StudentCertificateDto` | `required`  | Certificate credential data object   |
+  | `onView`      | `(cert) => void`        | `undefined` | Callback invoked when viewing cert   |
+  | `onDownload`  | `(cert) => void`        | `undefined` | Callback invoked when downloading    |
+  | `className`   | `string`                | `undefined` | Custom outer styling classes         |
+- Example usage:
+  ```tsx
+  <StudentCertificateCard certificate={cert} onView={handleView} />
+  ```
+- Used in: `src/features/student/components/StudentCertificatesView.tsx`
+
+### StudentCertificatesView
+
+- Path: `src/features/student/components/StudentCertificatesView.tsx`
+- Type: feature
+- Purpose: Full student portal certificates dashboard page with consistent dashboard header typography, course category dropdown filtering, responsive 3-column certificate cards grid matching Figma, full-screen interactive preview modal, copy ID, and download notifications.
+- LAYOUT SIGNATURE: Container layout (`w-full flex flex-col gap-6 sm:gap-7`): Header row with Manrope title (`font-manrope text-xl font-bold tracking-tight text-neutral-900 sm:text-2xl`) and description (`font-plus-jakarta-sans mt-0.5 text-xs text-neutral-500 sm:text-sm`); Right-aligned 240px Course dropdown filter (`All Courses`); Responsive 3-column grid (`grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 lg:gap-6 xl:gap-[20px]`) of `StudentCertificateCard`; Empty state fallback; Full-screen interactive modal with high-res diploma canvas, ID copy button, and link to official registry.
+- Props / variants:
+  | Prop                  | Type                      | Default                      | Description                         |
+  | :-------------------- | :------------------------ | :--------------------------- | :---------------------------------- |
+  | `initialCertificates` | `StudentCertificateDto[]` | `MOCK_STUDENT_CERTIFICATES`  | Initial certificates list           |
+  | `className`           | `string`                  | `undefined`                  | Custom outer styling classes        |
+- Example usage:
+  ```tsx
+  <StudentCertificatesView />
+  ```
+- Used in: `src/app/[locale]/(dashboard)/student/dashboard/certificates/page.tsx`
+
 ### StatsSection
 
 - Path: `src/components/common/StatsSection.tsx`

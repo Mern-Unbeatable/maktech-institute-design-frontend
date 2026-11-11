@@ -1103,6 +1103,33 @@
       "clearFilters": "Clear filters",
       "previewModalTitle": "Resource Preview",
       "close": "Close"
+    },
+    "certificates": {
+      "heading": "My certificates",
+      "description": "Celebrate your achievements and share verified credentials.",
+      "courseLabel": "COURSE",
+      "allCourses": "All Courses",
+      "searchPlaceholder": "Search certificates",
+      "verified": "Verified",
+      "issuedTo": "Issued to {name} · {date}",
+      "certificateId": "Certificate ID: {id}",
+      "viewCertificate": "View certificate",
+      "download": "Download certificate",
+      "copyId": "Copy ID",
+      "copied": "Copied!",
+      "verifyOnline": "Verify on Official Registry",
+      "downloadPdf": "Download PDF",
+      "emptyTitle": "No certificates found",
+      "emptyDescription": "No certificates found matching your selection. Complete all lessons and capstone project to earn your verified credential.",
+      "clearFilter": "Show All Certificates",
+      "academyName": "MAKLEARN ACADEMY",
+      "completionTitle": "Certificate of Completion",
+      "proudlyPresented": "This certificate is proudly presented to",
+      "successfullyCompleting": "for successfully completing",
+      "leadInstructor": "Lead Instructor",
+      "dateIssued": "Date issued",
+      "downloadToast": "Downloading certificate {id}...",
+      "close": "Close"
     }
   }
 }

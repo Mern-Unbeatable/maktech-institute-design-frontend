@@ -5,6 +5,10 @@ export type { ClassroomVideoPlayerProps } from "./components/ClassroomVideoPlaye
 export { ClassroomVideoPlayer } from "./components/ClassroomVideoPlayer";
 export type { CourseLearningViewProps } from "./components/CourseLearningView";
 export { CourseLearningView } from "./components/CourseLearningView";
+export type { StudentCertificateCardProps } from "./components/StudentCertificateCard";
+export { StudentCertificateCard } from "./components/StudentCertificateCard";
+export type { StudentCertificatesViewProps } from "./components/StudentCertificatesView";
+export { StudentCertificatesView } from "./components/StudentCertificatesView";
 export type { StudentClassroomPlayerViewProps } from "./components/StudentClassroomPlayerView";
 export { StudentClassroomPlayerView } from "./components/StudentClassroomPlayerView";
 export type { StudentModulesAccordionProps } from "./components/StudentModulesAccordion";
@@ -17,6 +21,7 @@ export type { StudentResourcesViewProps } from "./components/StudentResourcesVie
 export { StudentResourcesView } from "./components/StudentResourcesView";
 
 // Mocks & Types
+export * from "./mocks/studentCertificatesMockData";
 export * from "./mocks/studentLearningMockData";
 export * from "./mocks/studentQuizMockData";
 export * from "./mocks/studentResourcesMockData";
