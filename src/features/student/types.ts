@@ -124,5 +124,33 @@ export interface StudentCertificateDto {
   pdfDownloadUrl?: string;
 }
 
+export type CommunityPostType = "question" | "post" | "update";
+
+export interface CommunityAttachmentDto {
+  fileName: string;
+  fileSize: string;
+  filePages?: string;
+  fileType: string;
+  downloadUrl?: string;
+}
+
+export interface StudentCommunityPostDto {
+  id: string;
+  authorName: string;
+  authorInitials: string;
+  authorAvatarColor?: string;
+  postType: CommunityPostType;
+  category: string;
+  content: string;
+  createdAt: string;
+  isCurrentUser?: boolean;
+  attachment?: CommunityAttachmentDto;
+  reactionsCount: number;
+  commentsCount: number;
+  sharesCount: number;
+  isLiked?: boolean;
+}
+
+
 
 

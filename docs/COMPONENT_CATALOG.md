@@ -731,6 +731,41 @@ Before creating any component, agents must consult this catalog to match existin
   ```
 - Used in: `src/app/[locale]/(dashboard)/student/dashboard/certificates/page.tsx`
 
+### StudentCommunityPostCard
+
+- Path: `src/features/student/components/StudentCommunityPostCard.tsx`
+- Type: feature
+- Purpose: Interactive community post card representing peer and mentor questions, general posts, and official announcements with attachment download preview, metrics count, and action triggers.
+- LAYOUT SIGNATURE: Container card (`bg-white rounded-[12px] p-4 sm:p-5 border border-[#E5E7EB] shadow-[0px_1px_2px_rgba(0,0,0,0.05)] flex flex-col gap-3.5`): Top author row with circular avatar pill (`size-10 rounded-full bg-[#DBEAFE] text-[#1E40AF] font-bold text-base`), author name (`font-manrope text-sm font-bold text-[#111827]`), and uppercase type badge (`QUESTION` in orange `#FFEDD5/#C2410C`, `POST` in light gray `#DDDDDD/#222222`, `UPDATE` in dark `#121212/white`); Post body text (`font-plus-jakarta-sans text-sm text-[#1F2937] leading-[1.625]`); Attachment box when present (`bg-[#F9FAFB] rounded-[8px] p-3 border border-[#E5E7EB]`, blue document icon, title, format/size/page meta, and outline download button); Engagement stats row (`border-b border-[#F3F4F6] pb-2 text-xs text-[#6B7280]`, reactions, comments, shares); Bottom actions row (`Like` with live counter and orange active state, `Comment` with inline collapsible reply composer, `Share` with clipboard copy toast).
+- Props / variants:
+  | Prop           | Type                         | Default     | Description                          |
+  | :------------- | :--------------------------- | :---------- | :----------------------------------- |
+  | `post`         | `StudentCommunityPostDto`    | required    | Post data model                      |
+  | `onLikeToggle` | `(postId: string) => void`   | `undefined` | Callback fired when like is toggled  |
+  | `onCommentAdd` | `(postId: string, text: string) => void` | `undefined` | Callback fired on comment submission |
+  | `className`    | `string`                     | `undefined` | Custom outer styling overrides       |
+- Example usage:
+  ```tsx
+  <StudentCommunityPostCard post={post} />
+  ```
+- Used in: `src/features/student/components/StudentCommunityView.tsx`
+
+### StudentCommunityView
+
+- Path: `src/features/student/components/StudentCommunityView.tsx`
+- Type: feature
+- Purpose: Complete interactive community feed view for the Student Portal with standardized typography, category filtering, post/question composer trigger, mobile-scrollable filter pills, and dynamic post list.
+- LAYOUT SIGNATURE: Full-width container (`w-full flex flex-col gap-5 sm:gap-6`): Top header row with Manrope title (`font-manrope text-xl font-bold tracking-tight text-neutral-900 sm:text-2xl`), description (`font-plus-jakarta-sans mt-0.5 text-xs text-neutral-500 sm:text-sm`), and right-aligned category select dropdown (`min-w-[190px] bg-white rounded-[10px] border border-[#E8E6E2]`); Create post card (`bg-white rounded-[12px] p-4 border border-[#E5E7EB] shadow-xs`, avatar circle, rounded input surface trigger, "Create Post" and "Ask a Question" action buttons); Horizontal filter pill tabs without scrollbars on mobile (`overflow-x-auto scrollbar-none flex gap-2 pb-1`: `All`, `My Post`, `My Questions`, `Updates`); Vertical stack of `StudentCommunityPostCard` items; Empty state fallback; Interactive accessible post/question creation modal with topic input, message textarea, type tabs, and publish button.
+- Props / variants:
+  | Prop        | Type     | Default     | Description                   |
+  | :---------- | :------- | :---------- | :---------------------------- |
+  | `className` | `string` | `undefined` | Custom outer styling classes  |
+- Example usage:
+  ```tsx
+  <StudentCommunityView />
+  ```
+- Used in: `src/app/[locale]/(dashboard)/student/dashboard/community/page.tsx`
+
 ### StatsSection
 
 - Path: `src/components/common/StatsSection.tsx`

@@ -1130,6 +1130,58 @@
       "dateIssued": "Date issued",
       "downloadToast": "Downloading certificate {id}...",
       "close": "Close"
+    },
+    "community": {
+      "heading": "Web Development Community",
+      "headingCategory": "{category} Community",
+      "description": "Learn together, ask better questions, and stay connected with your category.",
+      "categoryLabel": "Community Category",
+      "categories": {
+        "webDev": "Web Development",
+        "digitalMarketing": "Digital Marketing",
+        "graphicDesign": "Graphic Design & UI/UX",
+        "seoAds": "SEO & Google Ads"
+      },
+      "createPostPlaceholder": "Share an update with the laboratory community...",
+      "createPostAction": "Create Post",
+      "askQuestionAction": "Ask a Question",
+      "filters": {
+        "all": "All",
+        "myPost": "My Post",
+        "myQuestions": "My Questions",
+        "updates": "Updates"
+      },
+      "postTypes": {
+        "question": "QUESTION",
+        "post": "POST",
+        "update": "UPDATE"
+      },
+      "download": "Download",
+      "reactionsCount": "{count} reactions",
+      "commentsCount": "{count} comments",
+      "reactionsAndComments": "{reactions} reactions · {comments} comments",
+      "sharesCount": "{count} shares",
+      "like": "Like",
+      "liked": "Liked",
+      "comment": "Comment",
+      "share": "Share",
+      "sharedToast": "Link copied to clipboard!",
+      "downloadToast": "Downloading {fileName}...",
+      "emptyTitle": "No community posts yet",
+      "emptyDescription": "There are no posts matching this filter. Be the first to share an update or ask a question!",
+      "createModalTitle": "Create Community Post",
+      "askModalTitle": "Ask a Question",
+      "postTitleLabel": "Topic or Title (Optional)",
+      "postContentLabel": "Your Message",
+      "postContentPlaceholder": "Write what you want to share with the community...",
+      "questionContentPlaceholder": "What is your question? Provide details or errors so peers and mentors can help...",
+      "categorySelectLabel": "Category",
+      "cancel": "Cancel",
+      "publish": "Publish",
+      "comments": {
+        "placeholder": "Write a reply...",
+        "submit": "Reply"
+      }
     }
   }
 }

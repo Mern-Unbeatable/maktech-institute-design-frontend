@@ -25,7 +25,6 @@ interface StudentSubpageProps {
 export function generateStaticParams() {
   const slugs = [
     "progress",
-    "community",
     "chat",
     "ai",
     "ebooks",
@@ -60,6 +59,10 @@ export default async function StudentDashboardSubpage({ params }: StudentSubpage
 
   if (slug === "certificates") {
     redirect({ href: "/student/dashboard/certificates", locale });
+  }
+
+  if (slug === "community") {
+    redirect({ href: "/student/dashboard/community", locale });
   }
 
   const account = DEMO_ACCOUNTS.student;

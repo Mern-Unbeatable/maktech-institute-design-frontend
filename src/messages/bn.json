@@ -1130,6 +1130,58 @@
       "dateIssued": "প্রদানের তারিখ",
       "downloadToast": "সার্টিফিকেট {id} ডাউনলোড হচ্ছে...",
       "close": "বন্ধ করুন"
+    },
+    "community": {
+      "heading": "ওয়েব ডেভেলপমেন্ট কমিউনিটি",
+      "headingCategory": "{category} কমিউনিটি",
+      "description": "একসাথে শিখুন, গঠনমূলক প্রশ্ন করুন এবং আপনার ব্যাচ ও ক্যাটাগরির সাথে যুক্ত থাকুন।",
+      "categoryLabel": "কমিউনিটি ক্যাটাগরি",
+      "categories": {
+        "webDev": "ওয়েব ডেভেলপমেন্ট",
+        "digitalMarketing": "ডিজিটাল মার্কেটিং",
+        "graphicDesign": "গ্রাফিক ডিজাইন ও ইউআই/ইউএক্স",
+        "seoAds": "এসইও এবং গুগল অ্যাডস"
+      },
+      "createPostPlaceholder": "কমিউনিটির সাথে কোনো আপডেট শেয়ার করুন...",
+      "createPostAction": "পোস্ট তৈরি করুন",
+      "askQuestionAction": "প্রশ্ন করুন",
+      "filters": {
+        "all": "সকল",
+        "myPost": "আমার পোস্ট",
+        "myQuestions": "আমার প্রশ্নসমূহ",
+        "updates": "আপডেটসমূহ"
+      },
+      "postTypes": {
+        "question": "প্রশ্ন",
+        "post": "পোস্ট",
+        "update": "আপডেট"
+      },
+      "download": "ডাউনলোড",
+      "reactionsCount": "{count}টি রিঅ্যাকশন",
+      "commentsCount": "{count}টি মন্তব্য",
+      "reactionsAndComments": "{reactions} রিঅ্যাকশন · {comments} মন্তব্য",
+      "sharesCount": "{count}টি শেয়ার",
+      "like": "লাইক",
+      "liked": "লাইক করা হয়েছে",
+      "comment": "মন্তব্য",
+      "share": "শেয়ার",
+      "sharedToast": "লিঙ্ক ক্লিপবোর্ডে কপি হয়েছে!",
+      "downloadToast": "{fileName} ডাউনলোড হচ্ছে...",
+      "emptyTitle": "কোনো পোস্ট পাওয়া যায়নি",
+      "emptyDescription": "এই ফিল্টারে কোনো পোস্ট নেই। প্রথম শিক্ষার্থী হিসেবে একটি পোস্ট বা প্রশ্ন করুন!",
+      "createModalTitle": "কমিউনিটি পোস্ট লিখুন",
+      "askModalTitle": "একটি প্রশ্ন করুন",
+      "postTitleLabel": "বিষয় (ঐচ্ছিক)",
+      "postContentLabel": "আপনার বার্তা",
+      "postContentPlaceholder": "কমিউনিটির সাথে কী শেয়ার করতে চান লিখুন...",
+      "questionContentPlaceholder": "আপনার প্রশ্ন কী? বিস্তারিত লিখুন যাতে সহপাঠী ও মেন্টররা সাহায্য করতে পারেন...",
+      "categorySelectLabel": "ক্যাটাগরি",
+      "cancel": "বাতিল",
+      "publish": "প্রকাশ করুন",
+      "comments": {
+        "placeholder": "একটি উত্তর লিখুন...",
+        "submit": "উত্তর দিন"
+      }
     }
   }
 }
