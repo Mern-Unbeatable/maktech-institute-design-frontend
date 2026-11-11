@@ -49,7 +49,7 @@ export default async function StudentCommunityPostDetailPage({
   }
 
   return (
-    <div className="w-full bg-[#F7F7F5] p-4 sm:p-6 lg:p-10">
+    <div className="w-full max-w-full bg-[#F7F7F5] px-3.5 py-4 sm:p-6 lg:p-10 overflow-x-hidden">
       <StudentCommunityPostDetailView post={post} />
     </div>
   );

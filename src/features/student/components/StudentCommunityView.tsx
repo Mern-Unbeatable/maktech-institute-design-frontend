@@ -149,9 +149,9 @@ export function StudentCommunityView({ className }: StudentCommunityViewProps) {
   };
 
   return (
-    <div className={cn("w-full flex flex-col gap-5 sm:gap-6", className)}>
+    <div className={cn("w-full max-w-full flex flex-col gap-4 sm:gap-6", className)}>
       {/* 1. Header Row (Matching exact dashboard typography standard) */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
         <div>
           <h1 className="font-manrope text-xl font-bold tracking-tight text-neutral-900 sm:text-2xl">
             {t("heading")}
@@ -162,16 +162,16 @@ export function StudentCommunityView({ className }: StudentCommunityViewProps) {
         </div>
 
         {/* Category Dropdown Pill */}
-        <div className="relative inline-flex items-center self-start md:self-auto shrink-0">
+        <div className="relative inline-flex items-center w-full md:w-auto shrink-0">
           <label htmlFor="community-category-select" className="sr-only">
             {t("categoryLabel")}
           </label>
-          <div className="relative min-w-[190px]">
+          <div className="relative w-full md:min-w-[190px]">
             <select
               id="community-category-select"
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value)}
-              className="w-full appearance-none bg-white rounded-[10px] border border-[#E8E6E2] pl-3.5 pr-8 py-2.5 text-sm font-normal text-[#121212] font-plus-jakarta-sans shadow-2xs focus:border-[#FD640F] focus:outline-none focus:ring-1 focus:ring-[#FD640F] transition-all cursor-pointer"
+              className="w-full appearance-none bg-white rounded-[10px] border border-[#E8E6E2] pl-3.5 pr-8 py-2.5 text-xs sm:text-sm font-normal text-[#121212] font-plus-jakarta-sans shadow-2xs focus:border-[#FD640F] focus:outline-none focus:ring-1 focus:ring-[#FD640F] transition-all cursor-pointer"
             >
               {COMMUNITY_CATEGORIES.map((cat) => (
                 <option key={cat.id} value={cat.id}>
@@ -185,7 +185,7 @@ export function StudentCommunityView({ className }: StudentCommunityViewProps) {
       </div>
 
       {/* 2. In-Place Create Post Card (Direct typing, file upload, no modal) */}
-      <div className="w-full bg-white rounded-[12px] p-4 border border-[#E5E7EB] shadow-[0px_1px_2px_rgba(0,0,0,0.05)] flex flex-col gap-3.5">
+      <div className="w-full bg-white rounded-[12px] p-3.5 sm:p-4 border border-[#E5E7EB] shadow-[0px_1px_2px_rgba(0,0,0,0.05)] flex flex-col gap-3 sm:gap-3.5">
         {/* Hidden File Input for PDF and Images */}
         <input
           ref={fileInputRef}
@@ -197,12 +197,12 @@ export function StudentCommunityView({ className }: StudentCommunityViewProps) {
         />
 
         {/* Top: Avatar + Direct Text Input Surface */}
-        <div className="flex items-center gap-3">
-          <div className="size-10 rounded-full bg-[#DBEAFE] text-[#1E40AF] font-bold text-base flex items-center justify-center shrink-0 select-none">
+        <div className="flex items-center gap-2.5 sm:gap-3">
+          <div className="size-9 sm:size-10 rounded-full bg-[#DBEAFE] text-[#1E40AF] font-bold text-sm sm:text-base flex items-center justify-center shrink-0 select-none">
             {userInitials}
           </div>
 
-          <div className="relative flex-1 flex items-center">
+          <div className="relative flex-1 flex items-center min-w-0">
             <input
               ref={textInputRef}
               type="text"
@@ -219,7 +219,7 @@ export function StudentCommunityView({ className }: StudentCommunityViewProps) {
               }}
               placeholder={t("createPostPlaceholder")}
               className={cn(
-                "w-full bg-[#F9FAFB] rounded-full pl-4 pr-11 py-2.5 border text-sm text-[#1F2937] placeholder:text-[#6B7280] font-inter focus:outline-none transition-all",
+                "w-full bg-[#F9FAFB] rounded-full pl-3.5 sm:pl-4 pr-10 py-2 sm:py-2.5 border text-xs sm:text-sm text-[#1F2937] placeholder:text-[#6B7280] font-inter focus:outline-none transition-all truncate",
                 inputError
                   ? "border-red-400 focus:ring-1 focus:ring-red-400 bg-red-50/20"
                   : "border-[#E5E7EB] focus:border-[#FD640F] focus:ring-1 focus:ring-[#FD640F]",
@@ -231,7 +231,7 @@ export function StudentCommunityView({ className }: StudentCommunityViewProps) {
               type="button"
               onClick={() => fileInputRef.current?.click()}
               title={t("attachFile")}
-              className="absolute right-2.5 p-1.5 rounded-full text-neutral-400 hover:text-[#FD640F] hover:bg-neutral-200/60 transition-colors cursor-pointer"
+              className="absolute right-2 p-1.5 rounded-full text-neutral-400 hover:text-[#FD640F] hover:bg-neutral-200/60 transition-colors cursor-pointer"
             >
               <Paperclip className="size-4" />
             </button>
@@ -240,20 +240,20 @@ export function StudentCommunityView({ className }: StudentCommunityViewProps) {
 
         {/* Attached File Preview Badge (if file is selected) */}
         {attachedFile && (
-          <div className="ml-13 mr-1 bg-[#F9FAFB] border border-[#E5E7EB] rounded-[8px] p-2.5 flex items-center justify-between gap-3 text-xs">
-            <div className="flex items-center gap-2.5 min-w-0">
-              <div className="size-8 rounded-[4px] bg-white border border-[#E5E7EB] flex items-center justify-center shrink-0">
+          <div className="bg-[#F9FAFB] border border-[#E5E7EB] rounded-[8px] p-2 sm:p-2.5 flex items-center justify-between gap-2.5 text-xs">
+            <div className="flex items-center gap-2 min-w-0 flex-1">
+              <div className="size-7 sm:size-8 rounded-[4px] bg-white border border-[#E5E7EB] flex items-center justify-center shrink-0">
                 {attachedFile.type.startsWith("image/") ? (
-                  <ImageIcon className="size-4 text-[#8B5CF6]" />
+                  <ImageIcon className="size-3.5 sm:size-4 text-[#8B5CF6]" />
                 ) : (
-                  <FileText className="size-4 text-[#3B82F6]" />
+                  <FileText className="size-3.5 sm:size-4 text-[#3B82F6]" />
                 )}
               </div>
-              <div className="flex flex-col min-w-0">
+              <div className="flex flex-col min-w-0 flex-1">
                 <span className="font-medium text-neutral-900 truncate">
                   {attachedFile.name}
                 </span>
-                <span className="text-[11px] text-neutral-500">
+                <span className="text-[11px] text-neutral-500 whitespace-nowrap">
                   {attachedFile.type.startsWith("image/") ? "Image" : "PDF"} ·{" "}
                   {(attachedFile.size / 1024).toFixed(0)} KB
                 </span>
@@ -275,15 +275,15 @@ export function StudentCommunityView({ className }: StudentCommunityViewProps) {
         )}
 
         {/* Bottom Actions Row */}
-        <div className="pt-0.5 flex items-center justify-between">
-          <div className="flex items-center gap-2 sm:gap-4">
+        <div className="pt-0.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-3">
             {/* Create Post Button (creates as POST) */}
             <button
               type="button"
               onClick={() => handleCreatePost("post")}
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[6px] text-[#4B5563] hover:text-neutral-900 hover:bg-neutral-50 transition-colors text-sm font-inter font-medium cursor-pointer"
+              className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-[6px] text-[#4B5563] hover:text-neutral-900 hover:bg-neutral-50 transition-colors text-xs sm:text-sm font-inter font-medium cursor-pointer"
             >
-              <PenSquare className="size-4 text-[#FD640F]" />
+              <PenSquare className="size-3.5 sm:size-4 text-[#FD640F]" />
               <span>{t("createPostAction")}</span>
             </button>
 
@@ -291,9 +291,9 @@ export function StudentCommunityView({ className }: StudentCommunityViewProps) {
             <button
               type="button"
               onClick={() => handleCreatePost("question")}
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[6px] text-[#4B5563] hover:text-neutral-900 hover:bg-neutral-50 transition-colors text-sm font-inter font-medium cursor-pointer"
+              className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-[6px] text-[#4B5563] hover:text-neutral-900 hover:bg-neutral-50 transition-colors text-xs sm:text-sm font-inter font-medium cursor-pointer"
             >
-              <HelpCircle className="size-4 text-[#F97316]" />
+              <HelpCircle className="size-3.5 sm:size-4 text-[#F97316]" />
               <span>{t("askQuestionAction")}</span>
             </button>
           </div>
@@ -302,11 +302,11 @@ export function StudentCommunityView({ className }: StudentCommunityViewProps) {
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] text-xs font-medium text-neutral-500 hover:text-neutral-800 hover:bg-neutral-50 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[6px] text-xs font-medium text-neutral-500 hover:text-neutral-800 hover:bg-neutral-50 transition-colors cursor-pointer"
           >
             <Paperclip className="size-3.5 text-neutral-400" />
             <span className="hidden sm:inline">
-              {attachedFile ? attachedFile.name.slice(0, 18) + "..." : t("attachFile")}
+              {attachedFile ? attachedFile.name.slice(0, 16) + "..." : t("attachFile")}
             </span>
             <span className="sm:hidden">
               {attachedFile ? "1 File" : t("download")}
@@ -319,7 +319,7 @@ export function StudentCommunityView({ className }: StudentCommunityViewProps) {
       <div
         role="tablist"
         aria-label="Community post filters"
-        className="w-full overflow-x-auto scrollbar-none flex items-center gap-2 pb-1 select-none"
+        className="w-full max-w-full overflow-x-auto scrollbar-none flex items-center gap-2 pb-1 pt-0.5 select-none -mx-1 px-1"
       >
         <button
           type="button"
@@ -327,7 +327,7 @@ export function StudentCommunityView({ className }: StudentCommunityViewProps) {
           aria-selected={activeTab === "all"}
           onClick={() => setActiveTab("all")}
           className={cn(
-            "rounded-full px-4 py-1.5 text-sm font-medium transition-all shrink-0 cursor-pointer",
+            "rounded-full px-3.5 sm:px-4 py-1.5 text-xs sm:text-sm font-medium transition-all shrink-0 cursor-pointer",
             activeTab === "all"
               ? "bg-[#FD640F] text-white shadow-xs"
               : "bg-white border border-[#D1D5DB] text-[#374151] hover:bg-neutral-50",
@@ -342,7 +342,7 @@ export function StudentCommunityView({ className }: StudentCommunityViewProps) {
           aria-selected={activeTab === "myPost"}
           onClick={() => setActiveTab("myPost")}
           className={cn(
-            "rounded-full px-4 py-1.5 text-sm font-medium transition-all shrink-0 cursor-pointer",
+            "rounded-full px-3.5 sm:px-4 py-1.5 text-xs sm:text-sm font-medium transition-all shrink-0 cursor-pointer",
             activeTab === "myPost"
               ? "bg-[#FD640F] text-white shadow-xs"
               : "bg-white border border-[#D1D5DB] text-[#374151] hover:bg-neutral-50",
@@ -357,7 +357,7 @@ export function StudentCommunityView({ className }: StudentCommunityViewProps) {
           aria-selected={activeTab === "myQuestions"}
           onClick={() => setActiveTab("myQuestions")}
           className={cn(
-            "rounded-full px-4 py-1.5 text-sm font-medium transition-all shrink-0 cursor-pointer",
+            "rounded-full px-3.5 sm:px-4 py-1.5 text-xs sm:text-sm font-medium transition-all shrink-0 cursor-pointer",
             activeTab === "myQuestions"
               ? "bg-[#FD640F] text-white shadow-xs"
               : "bg-white border border-[#D1D5DB] text-[#374151] hover:bg-neutral-50",
@@ -372,7 +372,7 @@ export function StudentCommunityView({ className }: StudentCommunityViewProps) {
           aria-selected={activeTab === "updates"}
           onClick={() => setActiveTab("updates")}
           className={cn(
-            "rounded-full px-4 py-1.5 text-sm font-medium transition-all shrink-0 cursor-pointer",
+            "rounded-full px-3.5 sm:px-4 py-1.5 text-xs sm:text-sm font-medium transition-all shrink-0 cursor-pointer",
             activeTab === "updates"
               ? "bg-[#FD640F] text-white shadow-xs"
               : "bg-white border border-[#D1D5DB] text-[#374151] hover:bg-neutral-50",
@@ -383,17 +383,17 @@ export function StudentCommunityView({ className }: StudentCommunityViewProps) {
       </div>
 
       {/* 4. Community Posts Feed */}
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-3.5 sm:gap-4">
         {filteredPosts.length > 0 ? (
           filteredPosts.map((post) => (
             <StudentCommunityPostCard key={post.id} post={post} />
           ))
         ) : (
-          <div className="w-full bg-white rounded-[12px] p-8 border border-neutral-200 text-center flex flex-col items-center justify-center gap-3">
+          <div className="w-full bg-white rounded-[12px] p-6 sm:p-8 border border-neutral-200 text-center flex flex-col items-center justify-center gap-3">
             <div className="size-12 rounded-full bg-orange-50 text-brand-action flex items-center justify-center">
               <MessageSquarePlus className="size-6" />
             </div>
-            <h3 className="font-manrope text-base font-bold text-neutral-800">
+            <h3 className="font-manrope text-sm sm:text-base font-bold text-neutral-800">
               {t("emptyTitle")}
             </h3>
             <p className="font-plus-jakarta-sans text-xs text-neutral-500 max-w-md">
