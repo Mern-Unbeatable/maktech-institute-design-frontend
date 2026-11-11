@@ -1246,14 +1246,23 @@
       "disclaimer": "For learning purposes only. Mak AI uses your enrolled course information and available learning materials to provide helpful answers. It is an AI learning assistant and does not modify your courses, progress, test results, or account information.",
       "newChat": "New chat",
       "searchPlaceholder": "Search conversations",
-      "inputPlaceholder": "Ask in English or বাংলা... (Enter to send, Shift+Enter for a new line)",
+      "inputPlaceholder": "Ask anything about your courses... (Enter to send, Shift+Enter for a new line)",
       "promptsLeft": "{count} prompts left today",
       "youCanAskAbout": "You can ask about: ",
       "askTopics": "Your courses, Lessons & modules, Live classes, Course progress, Tests & exams, Learning resources, Certificates, E-books, Community discussions, Study materials, and Technical support.",
       "privacyNotice": "Your conversations are private to you and deleted automatically after the retention period.",
       "emptyChatNotice": "Select a suggestion chip above or write any question to begin.",
       "recentConversations": "Recent chats",
-      "noChatsFound": "No conversations found"
+      "noChatsFound": "No conversations found",
+      "analyzing": "Mak AI is analyzing your records...",
+      "suggestions": {
+        "progress": "Give me a summary of my course progress this month.",
+        "liveClass": "Which live classes do I have this week?",
+        "pendingModules": "Which modules do I still have left to complete?",
+        "testResult": "How was my latest test result?",
+        "certificates": "Which courses am I eligible to receive a certificate for?",
+        "upcomingExams": "When are my upcoming exams?"
+      }
     }
   },
   "chat": {
@@ -1287,13 +1296,22 @@
     "disclaimer": "For learning purposes only. Mak AI uses your enrolled course information and available learning materials to provide helpful answers. It is an AI learning assistant and does not modify your courses, progress, test results, or account information.",
     "newChat": "New chat",
     "searchPlaceholder": "Search conversations",
-    "inputPlaceholder": "Ask in English or বাংলা... (Enter to send, Shift+Enter for a new line)",
+    "inputPlaceholder": "Ask anything about your courses... (Enter to send, Shift+Enter for a new line)",
     "promptsLeft": "{count} prompts left today",
     "youCanAskAbout": "You can ask about: ",
     "askTopics": "Your courses, Lessons & modules, Live classes, Course progress, Tests & exams, Learning resources, Certificates, E-books, Community discussions, Study materials, and Technical support.",
     "privacyNotice": "Your conversations are private to you and deleted automatically after the retention period.",
     "emptyChatNotice": "Select a suggestion chip above or write any question to begin.",
     "recentConversations": "Recent chats",
-    "noChatsFound": "No conversations found"
+    "noChatsFound": "No conversations found",
+    "analyzing": "Mak AI is analyzing your records...",
+    "suggestions": {
+      "progress": "Give me a summary of my course progress this month.",
+      "liveClass": "Which live classes do I have this week?",
+      "pendingModules": "Which modules do I still have left to complete?",
+      "testResult": "How was my latest test result?",
+      "certificates": "Which courses am I eligible to receive a certificate for?",
+      "upcomingExams": "When are my upcoming exams?"
+    }
   }
 }

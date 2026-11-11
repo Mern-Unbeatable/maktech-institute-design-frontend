@@ -44,3 +44,4 @@ export default async function StudentAiPage({ params }: StudentAiPageProps) {
     </NextIntlClientProvider>
   );
 }
+

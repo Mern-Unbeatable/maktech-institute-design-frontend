@@ -10,12 +10,11 @@ import {
   Trash2,
   X,
 } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { BrandLogo } from "@/components/common/BrandLogo";
 import {
-  DEFAULT_AI_PROMPT_SUGGESTIONS,
   MOCK_AI_CONVERSATIONS,
   MOCK_AI_RESPONSES,
 } from "@/features/ai/mocks/aiMockData";
@@ -27,13 +26,13 @@ export interface MakAiInterfaceProps {
   initialPromptsCount?: number;
 }
 
-const FALLBACK_MAK_AI_STRINGS: Record<string, string> = {
+const FALLBACK_MAK_AI_STRINGS_EN: Record<string, string> = {
   title: "Ask about your ERP data",
   disclaimer:
     "For learning purposes only. Mak AI uses your enrolled course information and available learning materials to provide helpful answers. It is an AI learning assistant and does not modify your courses, progress, test results, or account information.",
   newChat: "New chat",
   searchPlaceholder: "Search conversations",
-  inputPlaceholder: "Ask in English or বাংলা... (Enter to send, Shift+Enter for a new line)",
+  inputPlaceholder: "Ask anything about your courses... (Enter to send, Shift+Enter for a new line)",
   promptsLeft: "{count} prompts left today",
   youCanAskAbout: "You can ask about: ",
   askTopics:
@@ -43,12 +42,48 @@ const FALLBACK_MAK_AI_STRINGS: Record<string, string> = {
   emptyChatNotice: "Select a suggestion chip above or write any question to begin.",
   recentConversations: "Recent chats",
   noChatsFound: "No conversations found",
+  analyzing: "Mak AI is analyzing your records...",
+  "suggestions.progress": "Give me a summary of my course progress this month.",
+  "suggestions.liveClass": "Which live classes do I have this week?",
+  "suggestions.pendingModules": "Which modules do I still have left to complete?",
+  "suggestions.testResult": "How was my latest test result?",
+  "suggestions.certificates": "Which courses am I eligible to receive a certificate for?",
+  "suggestions.upcomingExams": "When are my upcoming exams?",
+};
+
+const FALLBACK_MAK_AI_STRINGS_BN: Record<string, string> = {
+  title: "আপনার একাডেমিক ডাটা সম্পর্কে জানুন",
+  disclaimer:
+    "শুধুমাত্র শিক্ষার উদ্দেশ্যে। ম্যাক এআই আপনার এনরোল করা কোর্সের তথ্য ও অধ্যয়ন উপকরণ ব্যবহার করে তথ্যভিত্তিক সহায়তা প্রদান করে। এটি একটি এআই লার্নিং অ্যাসিস্ট্যান্ট এবং এটি আপনার কোর্স, অগ্রগতি, পরীক্ষার ফলাফল বা অ্যাকাউন্ট পরিবর্তন করে না।",
+  newChat: "নতুন চ্যাট",
+  searchPlaceholder: "কথোপকথন খুঁজুন",
+  inputPlaceholder: "আপনার কোর্স সম্পর্কে যেকোনো প্রশ্ন করুন... (পাঠাতে Enter, নতুন লাইনের জন্য Shift+Enter)",
+  promptsLeft: "আজকের জন্য {count}টি প্রম্পট বাকি আছে",
+  youCanAskAbout: "আপনি যা জানতে পারেন: ",
+  askTopics:
+    "আপনার কোর্স, পাঠ ও মডিউল, লাইভ ক্লাস, কোর্সের অগ্রগতি, পরীক্ষা ও মূল্যায়ন, রিসোর্স, সার্টিফিকেট, ই-বুক, কমিউনিটি আলোচনা এবং টেকনিক্যাল সাপোর্ট।",
+  privacyNotice:
+    "আপনার কথোপকথন সম্পূর্ণ ব্যক্তিগত এবং নির্দিষ্ট সময় পর স্বয়ংক্রিয়ভাবে মুছে ফেলা হয়।",
+  emptyChatNotice: "কথোপকথন শুরু করতে উপরের যে কোনো প্রম্পট বাটনে ক্লিক করুন অথবা প্রশ্ন লিখুন।",
+  recentConversations: "সাম্প্রতিক চ্যাট",
+  noChatsFound: "কোনো কথোপকথন পাওয়া যায়নি",
+  analyzing: "ম্যাক এআই আপনার তথ্য পর্যালোচনা করছে...",
+  "suggestions.progress": "এই মাসে আমার course progress-এর সংক্ষিপ্ত চিত্র দাও।",
+  "suggestions.liveClass": "এই সপ্তাহে আমার কোন কোন live class আছে?",
+  "suggestions.pendingModules": "আমার কোন কোন module এখনো complete করা বাকি?",
+  "suggestions.testResult": "আমার সর্বশেষ test result কেমন হয়েছে?",
+  "suggestions.certificates": "কোন কোন course-এর certificate পাওয়ার যোগ্য হয়েছি?",
+  "suggestions.upcomingExams": "আমার upcoming exams কবে?",
 };
 
 export function MakAiInterface({
   className,
   initialPromptsCount = 10,
 }: MakAiInterfaceProps) {
+  const locale = useLocale();
+  const isBangla = locale === "bn";
+  const fallbackDict = isBangla ? FALLBACK_MAK_AI_STRINGS_BN : FALLBACK_MAK_AI_STRINGS_EN;
+
   // Safe translation helper
   const tRoot = useTranslations();
   const t = (key: string, values?: Record<string, string | number>): string => {
@@ -63,7 +98,7 @@ export function MakAiInterface({
       // Fall through to fallback
     }
 
-    let fallback = FALLBACK_MAK_AI_STRINGS[key] ?? key;
+    let fallback = fallbackDict[key] ?? key;
     if (values) {
       Object.entries(values).forEach(([k, v]) => {
         fallback = fallback.replace(`{${k}}`, String(v));
@@ -156,7 +191,9 @@ export function MakAiInterface({
     // Contextual answer lookup
     const botAnswer =
       MOCK_AI_RESPONSES[query] ??
-      `Mak AI Academic Response for: "${query}"\n\nBased on your MakTech learner profile, your enrolled courses, syllabus roadmaps, and submissions are actively synchronized. You can review full project rubrics and class recordings in your Student Dashboard.`;
+      (isBangla
+        ? `ম্যাক এআই একাডেমিক উত্তর: "${query}"\n\nআপনার শিক্ষার্থী প্রোফাইল অনুযায়ী আপনার কোর্স, সিলেবাস এবং লাইভ ক্লাসের তথ্য সক্রিয় রয়েছে। বিস্তারিত তথ্য আপনার স্টুডেন্ট ড্যাশবোর্ডে দেখতে পারেন।`
+        : `Mak AI Academic Response for: "${query}"\n\nBased on your MakTech learner profile, your enrolled courses, syllabus roadmaps, and submissions are actively synchronized. You can review full project rubrics and class recordings in your Student Dashboard.`);
 
     // Simulate realistic AI thought and stream
     setTimeout(() => {
@@ -309,7 +346,7 @@ export function MakAiInterface({
                     )}
                   >
                     <span className="text-[13px] font-manrope truncate leading-snug flex-1 pr-2">
-                      {conv.title}
+                      {isBangla ? (conv.titleBn ?? conv.title) : conv.title}
                     </span>
 
                     <button
@@ -377,10 +414,10 @@ export function MakAiInterface({
               <div className="flex justify-center w-full">
                 <button
                   type="button"
-                  onClick={() => handleSendMessage(DEFAULT_AI_PROMPT_SUGGESTIONS[0]?.prompt)}
+                  onClick={() => handleSendMessage(t("suggestions.progress"))}
                   className="px-4 py-2 bg-[#171922] text-[#CFD3DC] hover:bg-[#252834] hover:text-white border border-[#252834] rounded-full text-xs sm:text-[12.5px] font-manrope font-normal leading-[1.4] transition-all cursor-pointer shadow-2xs text-center max-w-full truncate sm:whitespace-normal active:scale-[0.99]"
                 >
-                  {DEFAULT_AI_PROMPT_SUGGESTIONS[0]?.prompt}
+                  {t("suggestions.progress")}
                 </button>
               </div>
 
@@ -388,17 +425,17 @@ export function MakAiInterface({
               <div className="flex flex-wrap justify-center items-center gap-2 w-full">
                 <button
                   type="button"
-                  onClick={() => handleSendMessage(DEFAULT_AI_PROMPT_SUGGESTIONS[1]?.prompt)}
+                  onClick={() => handleSendMessage(t("suggestions.liveClass"))}
                   className="px-4 py-2 bg-[#171922] text-[#CFD3DC] hover:bg-[#252834] hover:text-white border border-[#252834] rounded-full text-xs sm:text-[12.5px] font-manrope font-normal leading-[1.4] transition-all cursor-pointer shadow-2xs text-center max-w-full truncate sm:whitespace-normal active:scale-[0.99]"
                 >
-                  {DEFAULT_AI_PROMPT_SUGGESTIONS[1]?.prompt}
+                  {t("suggestions.liveClass")}
                 </button>
                 <button
                   type="button"
-                  onClick={() => handleSendMessage(DEFAULT_AI_PROMPT_SUGGESTIONS[2]?.prompt)}
+                  onClick={() => handleSendMessage(t("suggestions.pendingModules"))}
                   className="px-4 py-2 bg-[#171922] text-[#CFD3DC] hover:bg-[#252834] hover:text-white border border-[#252834] rounded-full text-xs sm:text-[12.5px] font-manrope font-normal leading-[1.4] transition-all cursor-pointer shadow-2xs text-center max-w-full truncate sm:whitespace-normal active:scale-[0.99]"
                 >
-                  {DEFAULT_AI_PROMPT_SUGGESTIONS[2]?.prompt}
+                  {t("suggestions.pendingModules")}
                 </button>
               </div>
 
@@ -406,17 +443,17 @@ export function MakAiInterface({
               <div className="flex flex-wrap justify-center items-center gap-2 w-full">
                 <button
                   type="button"
-                  onClick={() => handleSendMessage(DEFAULT_AI_PROMPT_SUGGESTIONS[3]?.prompt)}
+                  onClick={() => handleSendMessage(t("suggestions.testResult"))}
                   className="px-4 py-2 bg-[#171922] text-[#CFD3DC] hover:bg-[#252834] hover:text-white border border-[#252834] rounded-full text-xs sm:text-[12.5px] font-manrope font-normal leading-[1.4] transition-all cursor-pointer shadow-2xs text-center max-w-full truncate sm:whitespace-normal active:scale-[0.99]"
                 >
-                  {DEFAULT_AI_PROMPT_SUGGESTIONS[3]?.prompt}
+                  {t("suggestions.testResult")}
                 </button>
                 <button
                   type="button"
-                  onClick={() => handleSendMessage(DEFAULT_AI_PROMPT_SUGGESTIONS[4]?.prompt)}
+                  onClick={() => handleSendMessage(t("suggestions.certificates"))}
                   className="px-4 py-2 bg-[#171922] text-[#CFD3DC] hover:bg-[#252834] hover:text-white border border-[#252834] rounded-full text-xs sm:text-[12.5px] font-manrope font-normal leading-[1.4] transition-all cursor-pointer shadow-2xs text-center max-w-full truncate sm:whitespace-normal active:scale-[0.99]"
                 >
-                  {DEFAULT_AI_PROMPT_SUGGESTIONS[4]?.prompt}
+                  {t("suggestions.certificates")}
                 </button>
               </div>
 
@@ -424,10 +461,10 @@ export function MakAiInterface({
               <div className="flex justify-center w-full">
                 <button
                   type="button"
-                  onClick={() => handleSendMessage(DEFAULT_AI_PROMPT_SUGGESTIONS[5]?.prompt)}
+                  onClick={() => handleSendMessage(t("suggestions.upcomingExams"))}
                   className="px-4 py-2 bg-[#171922] text-[#CFD3DC] hover:bg-[#252834] hover:text-white border border-[#252834] rounded-full text-xs sm:text-[12.5px] font-manrope font-normal leading-[1.4] transition-all cursor-pointer shadow-2xs text-center max-w-full truncate sm:whitespace-normal active:scale-[0.99]"
                 >
-                  {DEFAULT_AI_PROMPT_SUGGESTIONS[5]?.prompt}
+                  {t("suggestions.upcomingExams")}
                 </button>
               </div>
             </div>
@@ -469,7 +506,7 @@ export function MakAiInterface({
             {isTyping && (
               <div className="flex items-center gap-2 text-xs text-neutral-400 font-manrope pl-1">
                 <Sparkles className="size-3.5 text-[#FD640F] animate-spin" />
-                <span>Mak AI is analyzing your records...</span>
+                <span>{t("analyzing")}</span>
               </div>
             )}
             <div ref={messagesEndRef} />

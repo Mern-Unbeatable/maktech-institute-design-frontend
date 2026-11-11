@@ -64,22 +64,22 @@ export const MOCK_AI_CONVERSATIONS: AiConversationDto[] = [
   },
   {
     id: "ai-conv-2",
-    title: "এই মাসে sales status অনুযায়ী আ...",
+    title: "Monthly affiliate commissions & sales status...",
     titleBn: "এই মাসে sales status অনুযায়ী আ...",
     updatedAt: "Yesterday, 4:45 PM",
-    preview: "অ্যাফিলিয়েট আর্নিং ও লিড সংক্রান্ত রিপোর্ট পর্যালোচনা...",
+    preview: "Checking affiliate earnings and lead conversion report...",
     messages: [
       {
         id: "msg-2-1",
         role: "user",
-        content: "এই মাসে sales status অনুযায়ী আমার এফিলিয়েট কমিশন কত?",
+        content: "What is my affiliate sales commission status for this month?",
         timestamp: "4:43 PM",
       },
       {
         id: "msg-2-2",
         role: "assistant",
         content:
-          "📊 **চলতি মাসে আপনার এফিলিয়েট পরিসংখ্যান:**\n\n• **মোট রেফারেল ক্লিকের সংখ্যা**: ৪২০ টি\n• **সফল ভর্তি**: ১২ জন\n• **অর্জিত কমিশন**: ৳১৮,৬০০\n• **পেআউট স্ট্যাটাস**: অনুমোদিত (১৫ তারিখে ব্যাংকে জমা হবে)।",
+          "📊 **Your Monthly Affiliate Performance:**\n\n• **Total Referral Clicks**: 420\n• **Confirmed Admissions**: 12 learners\n• **Earned Commission**: ৳18,600\n• **Payout Status**: Approved (transfers on the 15th).",
         timestamp: "4:45 PM",
       },
     ],
@@ -134,3 +134,4 @@ export const MOCK_AI_RESPONSES: Record<string, string> = {
   "When are my upcoming exams?":
     "📝 **Upcoming Examinations & Assessments:**\n\n• **Mid-Term Practical Assessment**: November 20, 2026 at 7:00 PM\n• **Final Capstone Defense**: December 5, 2026 at 3:00 PM\n\nStudy guides, rubric criteria, and sample tests are available under your Resources tab.",
 };
+

@@ -21,3 +21,4 @@ export interface AiPromptSuggestionDto {
   promptEn?: string;
   category: "progress" | "liveClass" | "pendingModules" | "testResult" | "certificates" | "upcomingExams";
 }
+
