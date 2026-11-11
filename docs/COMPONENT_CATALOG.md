@@ -1332,20 +1332,57 @@ Before creating any component, agents must consult this catalog to match existin
 
 - Path: `src/features/products/components/EBookCard.tsx`
 - Type: feature
-- Purpose: E-Book product card matching Figma Store catalog specification.
-- LAYOUT SIGNATURE: Vertical card (`rounded-[14px] bg-[#F2F0ED] p-3 sm:p-3.5 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:shadow-md`): Top aspect-[4/3] book cover image with rounded-[10px]; content section with orange `#FD640F` uppercase category label, bold 15px Plus Jakarta Sans title, author metadata ("by Nadia Rahman"), and bottom price row with bold active price in ৳ and struck-through original price.
+- Purpose: E-Book product card matching Figma Store catalog specification, with extensions for student portal learning views.
+- LAYOUT SIGNATURE: Vertical card (`rounded-[14px] bg-[#F2F0ED] p-3 sm:p-3.5 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:shadow-md`): Top aspect-[4/3] book cover image with rounded-[10px]; content section with orange `#FD640F` uppercase category label, bold 15px Plus Jakarta Sans title, author metadata ("by Nadia Rahman"), and conditional bottom section: either bold active price in ৳ and struck-through original price, or full-width brand orange `#FD640F` "View" button (`Eye` icon + text) with active reader modal callback.
 - Props / variants:
-  | Prop        | Type         | Default     | Description                    |
-  | :---------- | :----------- | :---------- | :----------------------------- |
-  | `product`   | `ProductDto` | required    | E-book data object             |
-  | `locale`    | `string`     | required    | Current active locale          |
-  | `className` | `string`     | `undefined` | Custom outer styling overrides |
-- Slots / composition: Book cover Next.js Image, category label, title, author, pricing.
+  | Prop              | Type                     | Default     | Description                                           |
+  | :---------------- | :----------------------- | :---------- | :---------------------------------------------------- |
+  | `product`         | `ProductDto`             | required    | E-book data object                                    |
+  | `locale`          | `string`                 | required    | Current active locale                                 |
+  | `className`       | `string`                 | `undefined` | Custom outer styling overrides                        |
+  | `hidePrice`       | `boolean`                | `false`     | When true, conceals the price row                     |
+  | `showViewButton`  | `boolean`                | `false`     | When true, displays primary orange "View" button      |
+  | `viewButtonLabel` | `string`                 | `undefined` | Custom label for view button (defaults to View/পড়ুন) |
+  | `viewHref`        | `string`                 | `undefined` | Optional direct navigation URL override               |
+  | `onView`          | `(p: ProductDto) => void`| `undefined` | Interactive click handler to open reader/preview modal|
+- Slots / composition: Book cover Next.js Image, category label, title, author, pricing or view action button.
 - Example usage:
   ```tsx
+  // Store Catalog (with price)
   <EBookCard product={book} locale="en" />
+
+  // Student Dashboard (price hidden, view button active)
+  <EBookCard
+    product={book}
+    locale="en"
+    hidePrice={true}
+    showViewButton={true}
+    onView={(book) => handleOpenModal(book)}
+  />
   ```
-- Used in: `src/app/[locale]/(marketing)/store/page.tsx`
+- Used in: `src/app/[locale]/(marketing)/store/page.tsx`, `src/features/student/components/StudentEBooksView.tsx`
+
+### StudentEBooksView
+
+- Path: `src/features/student/components/StudentEBooksView.tsx`
+- Type: feature
+- Purpose: Student portal e-books and reference material library with search, category filtering, reading preview modal, and PDF download feedback.
+- LAYOUT SIGNATURE: Dedicated full-bleed dashboard catalog (`flex flex-col gap-6 sm:gap-7`):
+  1. Top header row with "Full Student Access" badge (`bg-[#FFF2EA] text-[#FD640F]`), bold Manrope h1, and explanatory subtitle.
+  2. Search & filter container (`rounded-[16px] bg-white p-3.5 sm:p-4 outline outline-1 outline-[#E8E6E2] shadow-2xs`): Live search input with clear button, dynamic count label, and horizontal-scrolling category pills.
+  3. Responsive 4-column e-book grid (`grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6`) rendering `<EBookCard hidePrice={true} showViewButton={true} />`.
+  4. Interactive Book Detail & Reader Modal (`max-w-2xl bg-white rounded-[20px] shadow-2xl`) featuring Overview tab (large cover, book specs, description, table of contents/highlights) and in-modal Reader Mode tab (page flip navigation, chapter excerpt viewer, download button).
+- Props / variants:
+  | Prop             | Type           | Default        | Description                               |
+  | :--------------- | :------------- | :------------- | :---------------------------------------- |
+  | `initialBooks`   | `ProductDto[]` | `mockProducts` | Initial book list to filter and display   |
+  | `className`      | `string`       | `undefined`    | Custom outer wrapper CSS classes          |
+- Slots / composition: Page header, search input, category pills, book grid, empty state, reader modal, download toast.
+- Example usage:
+  ```tsx
+  <StudentEBooksView />
+  ```
+- Used in: `src/app/[locale]/(dashboard)/student/dashboard/ebooks/page.tsx`
 
 ### Pagination
 

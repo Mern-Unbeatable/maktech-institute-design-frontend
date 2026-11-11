@@ -9,6 +9,8 @@ export type { StudentCertificateCardProps } from "./components/StudentCertificat
 export { StudentCertificateCard } from "./components/StudentCertificateCard";
 export type { StudentCertificatesViewProps } from "./components/StudentCertificatesView";
 export { StudentCertificatesView } from "./components/StudentCertificatesView";
+export type { StudentEBooksViewProps } from "./components/StudentEBooksView";
+export { StudentEBooksView } from "./components/StudentEBooksView";
 export type { StudentClassroomPlayerViewProps } from "./components/StudentClassroomPlayerView";
 export { StudentClassroomPlayerView } from "./components/StudentClassroomPlayerView";
 export type { StudentCommunityPostCardProps } from "./components/StudentCommunityPostCard";
