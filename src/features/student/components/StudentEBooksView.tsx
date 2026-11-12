@@ -5,7 +5,6 @@ import {
   ArrowRight,
   BookOpen,
   CheckCircle2,
-  Download,
   RotateCcw,
   Search,
   Sparkles,
@@ -38,7 +37,6 @@ export function StudentEBooksView({
   const [activeReadingBook, setActiveReadingBook] = useState<ProductDto | null>(null);
   const [activePageNum, setActivePageNum] = useState(1);
   const [zoomLevel, setZoomLevel] = useState(100);
-  const [downloadToast, setDownloadToast] = useState<string | null>(null);
 
   const TOTAL_PDF_PAGES = 4;
 
@@ -66,30 +64,6 @@ export function StudentEBooksView({
       );
     });
   }, [initialBooks, searchQuery]);
-
-  // Handle download PDF
-  const handleDownload = useCallback((book: ProductDto) => {
-    const bookTitle = book.title[locale] ?? book.title["en"] ?? "E-Book";
-    setDownloadToast(bookTitle);
-
-    // Create a simple downloadable text-based PDF representation
-    const element = document.createElement("a");
-    const file = new Blob(
-      [
-        `MAKTECH INSTITUTE — COURSE E-BOOK\n\nTitle: ${bookTitle}\nAuthor: ${book.author}\nCategory: ${book.category}\n\nDescription:\n${book.description[locale] ?? book.description["en"] ?? ""}\n\nIncluded with active student enrollment.`,
-      ],
-      { type: "text/plain" },
-    );
-    element.href = URL.createObjectURL(file);
-    element.download = `${book.slug || "maktech-ebook"}.txt`;
-    document.body.appendChild(element);
-    element.click();
-    document.body.removeChild(element);
-
-    setTimeout(() => {
-      setDownloadToast(null);
-    }, 3800);
-  }, [locale]);
 
   // Directly open PDF Reader (no intermediate modal)
   const handleOpenPdf = (book: ProductDto) => {
@@ -124,16 +98,6 @@ export function StudentEBooksView({
 
   return (
     <div className={cn("flex w-full flex-col gap-6 sm:gap-7", className)}>
-      {/* Toast Notification */}
-      {downloadToast && (
-        <div className="fixed top-6 right-6 z-50 flex items-center gap-3 rounded-[12px] bg-neutral-900 px-4 py-3 text-white shadow-xl animate-in fade-in slide-in-from-top-3">
-          <CheckCircle2 className="size-5 text-emerald-400 shrink-0" />
-          <div className="text-xs sm:text-sm font-medium">
-            {t("downloadToast", { title: downloadToast })}
-          </div>
-        </div>
-      )}
-
       {/* 1. Page Header */}
       <div className="flex flex-col gap-1">
         <div className="flex items-center gap-2">
@@ -308,24 +272,16 @@ export function StudentEBooksView({
               </div>
             </div>
 
-            {/* Right: Download & Close */}
+            {/* Right: Close */}
             <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
               <button
                 type="button"
-                onClick={() => handleDownload(activeReadingBook)}
-                className="inline-flex items-center gap-1.5 rounded-[8px] bg-[#FD640F] hover:bg-[#ea580c] px-3 py-1.5 text-xs font-semibold text-white shadow-xs transition-colors cursor-pointer"
-              >
-                <Download className="size-3.5" />
-                <span className="hidden sm:inline">{t("downloadPdf")}</span>
-              </button>
-
-              <button
-                type="button"
                 onClick={handleClosePdf}
-                className="rounded-[8px] p-1.5 text-neutral-400 hover:bg-neutral-700 hover:text-white transition-colors cursor-pointer"
+                className="flex items-center gap-1.5 rounded-[8px] bg-neutral-700/60 hover:bg-neutral-600 px-2.5 py-1.5 text-xs font-semibold text-neutral-200 hover:text-white transition-colors cursor-pointer"
                 aria-label={t("close")}
               >
-                <X className="size-5" />
+                <X className="size-4" />
+                <span className="hidden sm:inline">{t("close")}</span>
               </button>
             </div>
           </header>

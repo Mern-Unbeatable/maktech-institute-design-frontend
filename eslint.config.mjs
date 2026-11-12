@@ -4,9 +4,6 @@ import nextTs from "eslint-config-next/typescript";
 import simpleImportSort from "eslint-plugin-simple-import-sort";
 import tseslint from "typescript-eslint";
 import { createRequire } from 'module';
-import { createRequire } from 'module';
-
-const require = createRequire(import.meta.url);
 
 var require = createRequire(import.meta.url);
 var module = { exports: {} };

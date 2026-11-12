@@ -1366,18 +1366,18 @@ Before creating any component, agents must consult this catalog to match existin
 
 - Path: `src/features/student/components/StudentEBooksView.tsx`
 - Type: feature
-- Purpose: Student portal e-books and reference material library with search, category filtering, reading preview modal, and PDF download feedback.
+- Purpose: Student portal e-books and reference material library with search, real-time filtering, and direct in-browser PDF reader viewer (view and read only, no downloads).
 - LAYOUT SIGNATURE: Dedicated full-bleed dashboard catalog (`flex flex-col gap-6 sm:gap-7`):
   1. Top header row with "Full Student Access" badge (`bg-[#FFF2EA] text-[#FD640F]`), bold Manrope h1, and explanatory subtitle.
   2. Clean search container (`rounded-[14px] bg-white p-3 sm:p-3.5 outline outline-1 outline-[#E8E6E2] shadow-2xs`): Live search input with clear button and dynamic showing count label.
   3. Responsive 4-column e-book grid (`grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6`) rendering `<EBookCard hidePrice={true} showViewButton={true} />`.
-  4. Direct Full-Featured PDF Viewer Canvas: Clicking "View" directly opens the document reader overlay (`bg-[#383A3F]` with authentic PDF viewer topbar: book title, page switcher, zoom in/out, download button, and close). The reader presents authentic white paper sheets (`bg-white shadow-2xl`) with textbook chapters, code blocks, checklists, and page footer indicators without any intermediate modal dialog.
+  4. Direct Full-Featured PDF Viewer Canvas: Clicking "View" directly opens the document reader overlay (`bg-[#383A3F]` with authentic PDF viewer topbar: book title, page switcher, zoom in/out, and close button). The reader presents authentic white paper sheets (`bg-white shadow-2xl`) with textbook chapters, code blocks, checklists, and page footer indicators without any downloading or intermediate dialogs.
 - Props / variants:
   | Prop             | Type           | Default        | Description                               |
   | :--------------- | :------------- | :------------- | :---------------------------------------- |
   | `initialBooks`   | `ProductDto[]` | `mockProducts` | Initial book list to filter and display   |
   | `className`      | `string`       | `undefined`    | Custom outer wrapper CSS classes          |
-- Slots / composition: Page header, search input, book grid, empty state, full-screen PDF document viewer, download toast.
+- Slots / composition: Page header, search input, book grid, empty state, full-screen PDF document viewer.
 - Example usage:
   ```tsx
   <StudentEBooksView />
