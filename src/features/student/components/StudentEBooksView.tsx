@@ -5,6 +5,7 @@ import {
   ArrowRight,
   BookOpen,
   CheckCircle2,
+  Lock,
   RotateCcw,
   Search,
   Sparkles,
@@ -78,7 +79,7 @@ export function StudentEBooksView({
     setActivePageNum(1);
   }, []);
 
-  // Keyboard navigation for PDF reader (Left/Right arrows, Escape)
+  // Keyboard navigation & security protection (Prevents Ctrl+P / Cmd+P print/save)
   useEffect(() => {
     if (!activeReadingBook) return;
 
@@ -89,6 +90,12 @@ export function StudentEBooksView({
         setActivePageNum((prev) => Math.min(TOTAL_PDF_PAGES, prev + 1));
       } else if (e.key === "ArrowLeft") {
         setActivePageNum((prev) => Math.max(1, prev - 1));
+      } else if (
+        (e.ctrlKey || e.metaKey) &&
+        (e.key.toLowerCase() === "p" || e.key.toLowerCase() === "s")
+      ) {
+        // Prevent Print to PDF or Save Page shortcuts
+        e.preventDefault();
       }
     };
 
@@ -187,14 +194,14 @@ export function StudentEBooksView({
         </div>
       )}
 
-      {/* 4. Full-Featured Dedicated PDF Document Viewer (No intermediate overview modal) */}
+      {/* 4. Full-Featured Dedicated PDF Document Viewer (Strictly View-Only, No Download Button) */}
       {activeReadingBook && (
         <div
           className="fixed inset-0 z-50 flex flex-col bg-[#383A3F] text-white animate-in fade-in"
           role="dialog"
           aria-modal="true"
         >
-          {/* Top PDF Reader Toolbar (Standard Chrome/Acrobat PDF Viewer Bar) */}
+          {/* Top PDF Reader Toolbar */}
           <header className="flex h-14 shrink-0 items-center justify-between border-b border-neutral-700/80 bg-[#2A2B2E] px-3 sm:px-5">
             {/* Left: Back & Document Title */}
             <div className="flex items-center gap-2 sm:gap-3 min-w-0">
@@ -211,6 +218,12 @@ export function StudentEBooksView({
 
               <span className="shrink-0 rounded bg-red-600/30 px-1.5 py-0.5 text-[10px] font-bold text-red-300 uppercase tracking-wider">
                 PDF
+              </span>
+
+              {/* View-Only Protection Badge */}
+              <span className="hidden md:inline-flex items-center gap-1 rounded bg-neutral-700/80 px-2 py-0.5 text-[10px] font-medium text-neutral-300">
+                <Lock className="size-3 text-[#FD640F]" />
+                <span>{locale === "bn" ? "শুধুমাত্র পড়ার জন্য" : "View-Only"}</span>
               </span>
 
               <h2 className="truncate font-manrope text-xs sm:text-sm font-semibold text-neutral-100 max-w-[180px] sm:max-w-md">
@@ -272,22 +285,24 @@ export function StudentEBooksView({
               </div>
             </div>
 
-            {/* Right: Close */}
+            {/* Right: Only Close Button (Download button completely removed) */}
             <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
               <button
                 type="button"
                 onClick={handleClosePdf}
-                className="flex items-center gap-1.5 rounded-[8px] bg-neutral-700/60 hover:bg-neutral-600 px-2.5 py-1.5 text-xs font-semibold text-neutral-200 hover:text-white transition-colors cursor-pointer"
+                className="rounded-[8px] p-1.5 text-neutral-400 hover:bg-neutral-700 hover:text-white transition-colors cursor-pointer"
                 aria-label={t("close")}
               >
-                <X className="size-4" />
-                <span className="hidden sm:inline">{t("close")}</span>
+                <X className="size-5" />
               </button>
             </div>
           </header>
 
-          {/* PDF Viewer Body: Realistic Scrollable Document Canvas */}
-          <main className="flex-1 overflow-y-auto p-4 sm:p-8 flex justify-center items-start">
+          {/* PDF Viewer Body: Realistic Scrollable Document Canvas with DRM / Anti-Copy Protection */}
+          <main
+            className="flex-1 overflow-y-auto p-4 sm:p-8 flex justify-center items-start select-none"
+            onContextMenu={(e) => e.preventDefault()}
+          >
             <div
               style={{ transform: `scale(${zoomLevel / 100})`, transformOrigin: "top center" }}
               className="w-full max-w-3xl transition-transform duration-200"
