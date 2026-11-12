@@ -128,3 +128,4 @@ export const MOCK_STUDENT_NOTIFICATIONS: StudentNotificationDto[] = [
     actionHref: "/student/dashboard/community",
   },
 ];
+

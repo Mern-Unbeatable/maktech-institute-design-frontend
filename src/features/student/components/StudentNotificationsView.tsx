@@ -14,6 +14,7 @@ import {
 import { useLocale, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 
+import { Pagination } from "@/components/common/Pagination";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils/cn";
 
@@ -37,6 +38,18 @@ export function StudentNotificationsView({
     initialNotifications,
   );
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  const ITEMS_PER_PAGE = 7;
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const totalPages = Math.ceil(notifications.length / ITEMS_PER_PAGE);
+  const safeCurrentPage = Math.min(currentPage, Math.max(1, totalPages));
+
+  // Paginated slice: displays at most 6 notifications per page
+  const paginatedNotifications = useMemo(() => {
+    const startIndex = (safeCurrentPage - 1) * ITEMS_PER_PAGE;
+    return notifications.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+  }, [notifications, safeCurrentPage]);
 
   const hasUnread = useMemo(
     () => notifications.some((item) => !item.isRead),
@@ -84,7 +97,10 @@ export function StudentNotificationsView({
   };
 
   return (
-    <div className={cn("flex w-full flex-col gap-6 sm:gap-7 font-plus-jakarta-sans relative", className)}>
+    <div
+      id="student-notifications-catalog-top"
+      className={cn("flex w-full flex-col gap-6 sm:gap-7 font-plus-jakarta-sans relative", className)}
+    >
       {/* Toast Notification */}
       {toastMessage && (
         <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 rounded-xl bg-neutral-900 px-4 py-2.5 text-xs sm:text-sm font-medium text-white shadow-xl animate-in fade-in slide-in-from-bottom-2">
@@ -133,7 +149,7 @@ export function StudentNotificationsView({
           </div>
         ) : (
           <div className="flex flex-col divide-y divide-[#E8E6E2]/80">
-            {notifications.map((item, idx) => (
+            {paginatedNotifications.map((item, idx) => (
               <div
                 key={`notif-${item.id}-${idx}`}
                 className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 py-4 first:pt-1 last:pb-1 transition-colors"
@@ -199,8 +215,21 @@ export function StudentNotificationsView({
           </div>
         )}
       </div>
+
+      {/* 3. Universal Pagination Component (Shows after 6 items) */}
+      {totalPages > 1 && (
+        <div className="mt-2 flex w-full justify-center pt-2 sm:mt-4 sm:pt-2">
+          <Pagination
+            page={safeCurrentPage}
+            totalPages={totalPages}
+            scrollToId="student-notifications-catalog-top"
+            onPageChange={(page) => setCurrentPage(page)}
+          />
+        </div>
+      )}
     </div>
   );
 }
 
 export default StudentNotificationsView;
+
