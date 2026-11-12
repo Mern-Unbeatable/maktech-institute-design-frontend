@@ -269,3 +269,4 @@ export const MOCK_STUDENT_PROGRESS_DATA: Record<
     ],
   },
 };
+

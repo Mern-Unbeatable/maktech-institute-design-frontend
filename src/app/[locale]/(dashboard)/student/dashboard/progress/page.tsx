@@ -45,9 +45,10 @@ export default async function StudentProgressPage({
 
   return (
     <NextIntlClientProvider locale={locale} messages={messages}>
-      <div className="w-full bg-[#F7F7F5] p-3.5 py-4 sm:p-6 lg:p-10">
+      <div className="w-full bg-[#F7F7F5] p-4 sm:p-6 lg:p-10">
         <StudentProgressView />
       </div>
     </NextIntlClientProvider>
   );
 }
+

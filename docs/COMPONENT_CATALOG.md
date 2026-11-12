@@ -1390,12 +1390,12 @@ Before creating any component, agents must consult this catalog to match existin
 - Path: `src/features/student/components/StudentProgressView.tsx`
 - Type: feature
 - Purpose: Student portal learning progress, metrics overview, curriculum completion indicators, and cohort leaderboard matching Figma specification.
-- LAYOUT SIGNATURE: Dedicated full-bleed dashboard view (`flex flex-col gap-7 sm:gap-8`):
-  1. Header row: Manrope 27px heading, Plus Jakarta Sans subtitle, and interactive "All Courses" dropdown button (`w-[240px] h-[42px] rounded-[10px] bg-white outline outline-1 outline-[#E8E6E2]`).
+- LAYOUT SIGNATURE: Dedicated full-bleed dashboard view (`flex flex-col gap-6 sm:gap-7`):
+  1. Header row: Manrope 20px/24px bold heading (`font-manrope text-xl sm:text-2xl font-bold tracking-tight text-neutral-900`), Plus Jakarta Sans subtitle (`font-plus-jakarta-sans mt-0.5 text-xs text-neutral-500 sm:text-sm`), and interactive "All Courses" dropdown button (`w-[180px] sm:w-[240px] h-[42px] rounded-[10px] bg-white outline outline-1 outline-[#E8E6E2]`).
   2. Metrics Section (2 asymmetric cards):
-     - Left card (Average score, 4-cols): White container with `rounded-[32px]`, large 72px bold green score `87% /100%`, and soft blue pill callout `bg-[#EDF4FF]` with white circle star icon and "Top 5% of your cohort" text.
-     - Right card (Curriculum completion, 8-cols): White container with `rounded-[32px]`, top scorer encouragement banner ("Awesome! You are one of the top scorers. Maintain your position like a lion. You are the king of the forest."), horizontal divider, and 4 stat tiles (Completed lessons: 67 in gray, Remaining lessons: 29 in green, Test completed: 08 in red, Time spent: 6m 42s in gray).
-  3. Leaderboard Card: White container with `rounded-[18px]`, outline `#E8E6E2`, header ("Leaderboard • You’re in the top 15% this weekly."), and 5 ranked student rows with circular avatars, completed course counters, and test performance percentages. Row #3 highlights the active student ("Ayesha Rahman", 88%) with `bg-[#FFF1E8]`, border `#FFD6BD`, and an orange `"You"` badge.
+     - Left card (Average score, 4-cols): White container with `rounded-[24px] sm:rounded-[28px]`, outline `#E8E6E2`, bold green score `87% /100%`, and soft blue pill callout `bg-[#EDF4FF]` with white circle star icon and "Top 5% of your cohort" text.
+     - Right card (Curriculum completion, 8-cols): White container with `rounded-[24px] sm:rounded-[28px]`, outline `#E8E6E2`, top scorer encouragement banner ("Awesome! You are one of the top scorers. Maintain your position like a lion. You are the king of the forest."), horizontal divider, and 4 stat tiles (Completed lessons: 67 in neutral-900, Remaining lessons: 29 in green, Test completed: 08 in red, Time spent: 6m 42s in neutral-900).
+  3. Leaderboard Card: White container with `rounded-[20px]`, outline `#E8E6E2`, header ("Leaderboard • You’re in the top 15% this weekly."), and 5 ranked student rows with circular avatars, completed course counters, and test performance percentages. Row #3 highlights the active student ("Ayesha Rahman", 88%) with `bg-[#FFF1E8]`, border `#FFD6BD`, and an orange `"You"` badge.
 - Props / variants:
   | Prop                  | Type                                              | Default                     | Description                                    |
   | :-------------------- | :------------------------------------------------ | :-------------------------- | :--------------------------------------------- |

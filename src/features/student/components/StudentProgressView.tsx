@@ -62,24 +62,24 @@ export function StudentProgressView({
   }, [selectedCourse]);
 
   return (
-    <div className={cn("flex w-full flex-col gap-7 sm:gap-8 font-plus-jakarta-sans", className)}>
-      {/* 1. Header Row & Course Selector */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex flex-col gap-0.5">
-          <h1 className="font-manrope text-2xl sm:text-[27px] font-medium text-[#121212] tracking-tight">
+    <div className={cn("flex w-full flex-col gap-6 sm:gap-7 font-plus-jakarta-sans", className)}>
+      {/* 1. Header Row & Course Selector (Exact match to Courses, Resources, and Certificates typography) */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-1">
+          <h1 className="font-manrope text-xl font-bold tracking-tight text-neutral-900 sm:text-2xl">
             {t("heading")}
           </h1>
-          <p className="font-plus-jakarta-sans text-xs text-[#6F6F76] sm:text-sm">
+          <p className="font-plus-jakarta-sans mt-0.5 text-xs text-neutral-500 sm:text-sm">
             {t("subtitle")}
           </p>
         </div>
 
-        {/* Course Filter Dropdown matching Figma layout */}
+        {/* Course Filter Dropdown matching Figma layout & dashboard standards */}
         <div className="relative">
           <button
             type="button"
             onClick={() => setIsDropdownOpen((prev) => !prev)}
-            className="flex h-[42px] w-full min-w-[200px] sm:w-[240px] items-center justify-between rounded-[10px] bg-white px-3.5 text-sm font-normal text-[#121212] outline outline-1 outline-[#E8E6E2] -outline-offset-1 transition-colors hover:border-neutral-300 cursor-pointer shadow-2xs"
+            className="inline-flex h-[42px] w-full min-w-[180px] cursor-pointer items-center justify-between rounded-[10px] bg-white px-3 font-plus-jakarta-sans text-sm font-normal text-[#121212] outline outline-1 outline-[#E8E6E2] -outline-offset-1 transition-colors hover:border-neutral-300 sm:w-[240px]"
           >
             <span className="truncate">
               {isBangla && activeCourseOption?.labelBn
@@ -88,7 +88,7 @@ export function StudentProgressView({
             </span>
             <ChevronDown
               className={cn(
-                "size-4 shrink-0 text-neutral-600 transition-transform duration-200",
+                "size-4 shrink-0 text-neutral-500 transition-transform duration-200",
                 isDropdownOpen && "rotate-180",
               )}
             />
@@ -136,85 +136,85 @@ export function StudentProgressView({
 
       {/* 2. Top Metrics Section: Average Score Card + Curriculum Completion Card */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
-        {/* Left: Average Score Card (Figma: 546.67px, p-32, r-32) */}
-        <div className="lg:col-span-5 xl:col-span-4 flex flex-col justify-between rounded-[28px] sm:rounded-[32px] bg-white p-6 sm:p-8 outline outline-1 outline-black/10 shadow-2xs">
+        {/* Left: Average Score Card */}
+        <div className="lg:col-span-5 xl:col-span-4 flex flex-col justify-between rounded-[24px] sm:rounded-[28px] bg-white p-5 sm:p-7 outline outline-1 outline-[#E8E6E2] -outline-offset-1 shadow-2xs">
           <div className="flex flex-col">
-            <span className="text-base font-medium text-[#494455]">
+            <span className="font-manrope text-sm sm:text-base font-bold text-neutral-900">
               {t("averageScore")}
             </span>
 
-            <div className="flex items-baseline my-5 sm:my-7">
-              <span className="font-manrope text-6xl sm:text-7xl font-bold tracking-tight text-[#078845] leading-none">
+            <div className="flex items-baseline my-4 sm:my-6">
+              <span className="font-manrope text-5xl sm:text-6xl font-bold tracking-tight text-[#078845] leading-none">
                 {activeMetrics.averageScorePercentage}%
               </span>
-              <span className="text-base font-medium text-[#7B7486] ml-2">
+              <span className="font-plus-jakarta-sans text-sm sm:text-base font-medium text-neutral-500 ml-2">
                 {t("outOf100")}
               </span>
             </div>
           </div>
 
-          {/* Top 5% Cohort Callout (Figma: #EDF4FF, r-16) */}
-          <div className="flex items-center gap-3 rounded-2xl bg-[#EDF4FF] p-3.5 sm:p-4">
-            <div className="flex size-9 sm:size-10 shrink-0 items-center justify-center rounded-full bg-white shadow-2xs text-[#078845]">
-              <Star className="size-4 sm:size-5 fill-[#078845]" />
+          {/* Top 5% Cohort Callout */}
+          <div className="flex items-center gap-3 rounded-xl bg-[#EDF4FF] p-3 sm:p-3.5">
+            <div className="flex size-8 sm:size-9 shrink-0 items-center justify-center rounded-full bg-white shadow-2xs text-[#078845]">
+              <Star className="size-4 fill-[#078845]" />
             </div>
-            <p className="text-xs sm:text-sm font-medium text-[#091D2D] leading-snug">
+            <p className="font-plus-jakarta-sans text-xs sm:text-sm font-semibold text-neutral-900 leading-snug">
               {t("topCohort")}
             </p>
           </div>
         </div>
 
-        {/* Right: Curriculum Completion Card (Figma: 981px, p-32, r-32) */}
-        <div className="lg:col-span-7 xl:col-span-8 flex flex-col justify-between rounded-[28px] sm:rounded-[32px] bg-white p-6 sm:p-8 outline outline-1 outline-black/10 shadow-2xs">
+        {/* Right: Curriculum Completion Card */}
+        <div className="lg:col-span-7 xl:col-span-8 flex flex-col justify-between rounded-[24px] sm:rounded-[28px] bg-white p-5 sm:p-7 outline outline-1 outline-[#E8E6E2] -outline-offset-1 shadow-2xs">
           <div>
-            <h2 className="font-manrope text-xl sm:text-2xl font-semibold text-[#091D2D] tracking-tight">
+            <h2 className="font-manrope text-lg sm:text-xl font-bold text-neutral-900 tracking-tight">
               {t("topScorerTitle")}
             </h2>
-            <p className="text-sm sm:text-base text-[#494455] mt-1.5 leading-relaxed">
+            <p className="font-plus-jakarta-sans text-xs sm:text-sm text-neutral-600 mt-1 leading-relaxed">
               {t("topScorerSubtitle")}
             </p>
           </div>
 
-          <div className="w-full h-px bg-[#C7C7C7]/60 my-5 sm:my-6" />
+          <div className="w-full h-px bg-[#E8E6E2] my-4 sm:my-5" />
 
-          {/* 4 Stat Boxes (Figma: Completed, Remaining, Test completed, Time spent) */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+          {/* 4 Stat Boxes (Completed, Remaining, Test completed, Time spent) */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-3.5">
             {/* 1. Completed Lessons */}
-            <div className="flex flex-col justify-between rounded-2xl bg-[#F9FAFB] p-3.5 sm:p-4">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#9CA3AF]">
+            <div className="flex flex-col justify-between rounded-xl bg-[#F9FAFB] p-3 sm:p-3.5">
+              <span className="font-plus-jakarta-sans text-[10px] font-bold uppercase tracking-wider text-neutral-400">
                 {t("completedLessons")}
               </span>
-              <span className="font-manrope text-2xl font-bold text-[#1C1B1F] mt-1">
+              <span className="font-manrope text-xl sm:text-2xl font-bold text-neutral-900 mt-1">
                 {String(activeMetrics.completedLessonsCount).padStart(2, "0")}
               </span>
             </div>
 
             {/* 2. Remaining Lessons */}
-            <div className="flex flex-col justify-between rounded-2xl bg-[#F0FDF4] p-3.5 sm:p-4">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#00A74B]">
+            <div className="flex flex-col justify-between rounded-xl bg-[#F0FDF4] p-3 sm:p-3.5">
+              <span className="font-plus-jakarta-sans text-[10px] font-bold uppercase tracking-wider text-[#00A74B]">
                 {t("remainingLessons")}
               </span>
-              <span className="font-manrope text-2xl font-bold text-[#00A74B] mt-1">
+              <span className="font-manrope text-xl sm:text-2xl font-bold text-[#00A74B] mt-1">
                 {String(activeMetrics.remainingLessonsCount).padStart(2, "0")}
               </span>
             </div>
 
             {/* 3. Test Completed */}
-            <div className="flex flex-col justify-between rounded-2xl bg-[#FEF2F2] p-3.5 sm:p-4">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#B3261E]">
+            <div className="flex flex-col justify-between rounded-xl bg-[#FEF2F2] p-3 sm:p-3.5">
+              <span className="font-plus-jakarta-sans text-[10px] font-bold uppercase tracking-wider text-[#B3261E]">
                 {t("testCompleted")}
               </span>
-              <span className="font-manrope text-2xl font-bold text-[#B3261E] mt-1">
+              <span className="font-manrope text-xl sm:text-2xl font-bold text-[#B3261E] mt-1">
                 {String(activeMetrics.testsCompletedCount).padStart(2, "0")}
               </span>
             </div>
 
             {/* 4. Time Spent */}
-            <div className="flex flex-col justify-between rounded-2xl bg-[#F9FAFB] p-3.5 sm:p-4">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#9CA3AF]">
+            <div className="flex flex-col justify-between rounded-xl bg-[#F9FAFB] p-3 sm:p-3.5">
+              <span className="font-plus-jakarta-sans text-[10px] font-bold uppercase tracking-wider text-neutral-400">
                 {t("timeSpent")}
               </span>
-              <span className="font-manrope text-2xl font-bold text-[#1C1B1F] mt-1">
+              <span className="font-manrope text-xl sm:text-2xl font-bold text-neutral-900 mt-1">
                 {isBangla ? activeMetrics.timeSpentTextBn : activeMetrics.timeSpentText}
               </span>
             </div>
@@ -222,14 +222,14 @@ export function StudentProgressView({
         </div>
       </div>
 
-      {/* 3. Leaderboard Section (Figma: r-18, outline-1 #E8E6E2) */}
-      <div className="flex flex-col rounded-[18px] bg-white p-5 sm:p-7 outline outline-1 outline-[#E8E6E2] -outline-offset-1 shadow-2xs">
+      {/* 3. Leaderboard Section */}
+      <div className="flex flex-col rounded-[20px] bg-white p-5 sm:p-7 outline outline-1 outline-[#E8E6E2] -outline-offset-1 shadow-2xs">
         {/* Leaderboard Header */}
         <div className="flex flex-col gap-0.5 pb-4">
-          <h3 className="font-manrope text-base sm:text-lg font-bold text-[#121212]">
+          <h3 className="font-manrope text-base sm:text-lg font-bold text-neutral-900">
             {t("leaderboard")}
           </h3>
-          <p className="font-plus-jakarta-sans text-xs text-[#6F6F76]">
+          <p className="font-plus-jakarta-sans text-xs text-neutral-500 mt-0.5">
             {t("leaderboardSubtitle")}
           </p>
         </div>
@@ -243,7 +243,7 @@ export function StudentProgressView({
               <div
                 key={student.rank}
                 className={cn(
-                  "flex items-center justify-between py-3.5 px-3 sm:px-4 rounded-[10px] transition-colors",
+                  "flex items-center justify-between py-3 px-3 sm:px-4 rounded-[10px] transition-colors",
                   student.isCurrentUser
                     ? "bg-[#FFF1E8] border border-[#FFD6BD] my-1"
                     : "hover:bg-neutral-50/60",
@@ -252,7 +252,7 @@ export function StudentProgressView({
                 {/* Left: Rank, Avatar, Student Name & Courses */}
                 <div className="flex items-center gap-3 sm:gap-4 min-w-0">
                   {/* Rank */}
-                  <span className="font-manrope text-xs sm:text-sm font-bold text-[#121212] w-6 sm:w-8 shrink-0">
+                  <span className="font-manrope text-xs sm:text-sm font-bold text-neutral-900 w-6 sm:w-8 shrink-0">
                     #{student.rank}
                   </span>
 
@@ -269,10 +269,10 @@ export function StudentProgressView({
 
                   {/* Name & Completed count */}
                   <div className="flex flex-col min-w-0">
-                    <span className="truncate text-xs sm:text-[13px] font-bold text-[#121212]">
+                    <span className="truncate font-plus-jakarta-sans text-xs sm:text-sm font-bold text-neutral-900">
                       {studentName}
                     </span>
-                    <span className="text-[10px] sm:text-xs text-[#999999] font-normal">
+                    <span className="font-plus-jakarta-sans text-[11px] sm:text-xs text-neutral-500 font-normal">
                       {t("coursesCompleted", {
                         count: student.completedCoursesCount,
                       })}
@@ -283,16 +283,16 @@ export function StudentProgressView({
                 {/* Right: Score Performance & Optional 'You' badge */}
                 <div className="flex items-center gap-2 sm:gap-3 shrink-0">
                   <div className="flex flex-col items-end">
-                    <span className="font-plus-jakarta-sans text-xs sm:text-[13px] font-bold text-[#121212]">
+                    <span className="font-manrope text-xs sm:text-sm font-bold text-neutral-900">
                       {student.testPerformancePercentage}%
                     </span>
-                    <span className="text-[10px] sm:text-xs text-[#999999] font-normal">
+                    <span className="font-plus-jakarta-sans text-[10px] sm:text-xs text-neutral-500 font-normal">
                       {t("testPerformance")}
                     </span>
                   </div>
 
                   {student.isCurrentUser && (
-                    <span className="rounded-[6px] bg-[#FFF1E8] border border-[#FFD6BD] px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wide text-[#A64008]">
+                    <span className="rounded-[6px] bg-[#FFF1E8] border border-[#FFD6BD] px-2 py-0.5 font-plus-jakarta-sans text-[10px] font-bold text-[#A64008] uppercase tracking-wide">
                       {t("youBadge")}
                     </span>
                   )}
