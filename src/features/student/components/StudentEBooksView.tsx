@@ -139,7 +139,7 @@ export function StudentEBooksView({
       {/* 2. Clean Search Bar (Without category pills down to the search) */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 rounded-[14px] bg-white p-3 sm:p-3.5 outline outline-1 outline-[#E8E6E2] -outline-offset-1 shadow-2xs">
         {/* Search Input */}
-        <div className="flex h-[42px] min-w-0 flex-1 items-center gap-2 rounded-[10px] bg-white px-3 outline outline-1 outline-[#E8E6E2] -outline-offset-1 transition-all focus-within:outline-[#FD640F]">
+        <div className="flex h-[42px] w-full min-w-0 shrink-0 items-center gap-2 rounded-[10px] bg-white px-3 outline outline-1 outline-[#E8E6E2] -outline-offset-1 transition-all focus-within:outline-[#FD640F] sm:flex-1">
           <Search className="size-4 shrink-0 text-neutral-400" />
           <input
             type="text"
