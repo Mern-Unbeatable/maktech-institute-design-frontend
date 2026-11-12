@@ -1431,6 +1431,29 @@ Before creating any component, agents must consult this catalog to match existin
   ```
 - Used in: `src/app/[locale]/(dashboard)/student/dashboard/notifications/page.tsx`
 
+### StudentProfileView
+
+- Path: `src/features/student/components/StudentProfileView.tsx`
+- Type: feature
+- Purpose: Student account and profile management screen matching Figma specification, featuring a 2-card top layout for Personal Information and Security Settings, plus a full-width Session Logout callout banner.
+- LAYOUT SIGNATURE: Full-bleed dashboard view (`flex flex-col gap-5 sm:gap-6`):
+  1. Top Asymmetric 2-Card Grid (`grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6 items-stretch`):
+     - Left Card (Personal information): White container with `rounded-[18px] sm:rounded-[20px]`, outline `#E8E6E2`, 4 input fields (Full name, Email address, Phone number, read-only Registration date in `#F4F4F2`), and an orange "Save changes" button (`bg-[#FD640F]`, `rounded-[10px]`).
+     - Right Card (Security settings): White container with `rounded-[18px] sm:rounded-[20px]`, outline `#E8E6E2`, top-right orange `ShieldCheck` icon, 3 password fields with eye toggle buttons (Current password, New password, Confirm new password), error validation alert, and an orange "Change password" button (`bg-[#FD640F]`, `rounded-[10px]`).
+  2. Bottom Danger Zone Callout: Full-width banner with soft pink background (`bg-[#FFF8F7]`), light red outline (`outline-[#F1C5C1]`), title ("Log out of your account"), subtitle ("End your current session on this device."), and an outline "Log out" button with `LogOut` icon.
+- Props / variants:
+  | Prop             | Type                | Default                | Description                      |
+  | :--------------- | :------------------ | :--------------------- | :------------------------------- |
+  | `initialProfile` | `StudentProfileDto` | `MOCK_STUDENT_PROFILE` | Default student profile details  |
+  | `className`      | `string`            | `undefined`            | Custom outer wrapper CSS classes |
+- Slots / composition: Personal information form, security password form, password visibility toggles, logout banner, floating feedback toasts.
+- Example usage:
+  ```tsx
+  <StudentProfileView />
+  ```
+- Used in: `src/app/[locale]/(dashboard)/student/dashboard/profile/page.tsx`
+
+
 
 ### Pagination
 

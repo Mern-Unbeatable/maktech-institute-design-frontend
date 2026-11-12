@@ -23,6 +23,8 @@ export type { StudentModulesAccordionProps } from "./components/StudentModulesAc
 export { StudentModulesAccordion } from "./components/StudentModulesAccordion";
 export type { StudentNotificationsViewProps } from "./components/StudentNotificationsView";
 export { StudentNotificationsView } from "./components/StudentNotificationsView";
+export type { StudentProfileViewProps } from "./components/StudentProfileView";
+export { StudentProfileView } from "./components/StudentProfileView";
 export type { StudentProgressViewProps } from "./components/StudentProgressView";
 export { StudentProgressView } from "./components/StudentProgressView";
 export type { StudentQuizViewProps } from "./components/StudentQuizView";
@@ -37,6 +39,7 @@ export * from "./mocks/studentCertificatesMockData";
 export * from "./mocks/studentCommunityMockData";
 export * from "./mocks/studentLearningMockData";
 export * from "./mocks/studentNotificationsMockData";
+export * from "./mocks/studentProfileMockData";
 export * from "./mocks/studentProgressMockData";
 export * from "./mocks/studentQuizMockData";
 export * from "./mocks/studentResourcesMockData";

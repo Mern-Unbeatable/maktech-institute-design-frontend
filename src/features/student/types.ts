@@ -197,6 +197,15 @@ export interface StudentNotificationDto {
   actionHref: string;
 }
 
+export interface StudentProfileDto {
+  fullName: string;
+  email: string;
+  phoneNumber: string;
+  registrationDate: string;
+  registrationDateBn: string;
+}
+
+
 
 
 

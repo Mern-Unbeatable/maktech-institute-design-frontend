@@ -1461,5 +1461,41 @@
       "tests_exams": "Tests & Exams",
       "community": "Community"
     }
+  },
+  "profile": {
+    "metaTitle": "Profile & Account Settings — Student Portal",
+    "metaDescription": "Manage your personal contact details, security credentials, and session settings.",
+    "heading": "Profile Settings",
+    "subtitle": "Manage your personal contact details, security credentials, and session settings.",
+    "personalInfo": {
+      "title": "Personal information",
+      "subtitle": "Update your contact details and public profile.",
+      "fullName": "Full name",
+      "email": "Email address",
+      "phone": "Phone number",
+      "registrationDate": "Registration date",
+      "saveChanges": "Save changes",
+      "savedToast": "Personal details saved successfully."
+    },
+    "security": {
+      "title": "Security settings",
+      "subtitle": "Choose a strong password you don’t use elsewhere.",
+      "currentPassword": "Current password",
+      "currentPasswordPlaceholder": "Enter current password",
+      "newPassword": "New password",
+      "newPasswordPlaceholder": "At least 8 characters",
+      "confirmPassword": "Confirm new password",
+      "confirmPasswordPlaceholder": "Repeat new password",
+      "changePassword": "Change password",
+      "passwordChangedToast": "Password updated successfully.",
+      "passwordMismatchError": "New passwords do not match.",
+      "passwordTooShortError": "Password must be at least 8 characters.",
+      "currentPasswordRequiredError": "Please enter your current password."
+    },
+    "logoutSection": {
+      "title": "Log out of your account",
+      "subtitle": "End your current session on this device.",
+      "logoutButton": "Log out"
+    }
   }
 }
