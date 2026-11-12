@@ -7,3 +7,4 @@ export const MOCK_STUDENT_PROFILE: StudentProfileDto = {
   registrationDate: "October 08, 2025",
   registrationDateBn: "৮ অক্টোবর, ২০২৫",
 };
+
