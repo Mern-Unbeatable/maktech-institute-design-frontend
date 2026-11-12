@@ -1297,6 +1297,27 @@
       "published": "প্রকাশিত: {date}",
       "author": "লেখক: {author}",
       "category": "ক্যাটাগরি: {category}"
+    },
+    "progress": {
+      "metaTitle": "লার্নিং প্রোগ্রেস ও অ্যানালিটিক্স — স্টুডেন্ট পোর্টাল",
+      "metaDescription": "আপনার কোর্সের অগ্রগতি, উপস্থিতি এবং মূল্যায়ন ফলাফলের স্পষ্ট চিত্র।",
+      "heading": "লার্নিং প্রোগ্রেস",
+      "subtitle": "আপনার কোর্সের অগ্রগতি, উপস্থিতি এবং মূল্যায়ন ফলাফলের স্পষ্ট চিত্র।",
+      "allCourses": "সকল কোর্স",
+      "averageScore": "গড় স্কোর",
+      "outOf100": "/১০০%",
+      "topCohort": "আপনার ব্যাচের শীর্ষ ৫%-এর মধ্যে",
+      "topScorerTitle": "দুর্দান্ত! আপনি শীর্ষ স্কোরারদের একজন।",
+      "topScorerSubtitle": "সিংহের মতো নিজের অবস্থান ধরে রাখুন। আপনিই এই বনের রাজা।",
+      "completedLessons": "সম্পন্ন পাঠ",
+      "remainingLessons": "বাকি পাঠ",
+      "testCompleted": "সম্পন্ন পরীক্ষা",
+      "timeSpent": "ব্যয়িত সময়",
+      "leaderboard": "লিডারবোর্ড",
+      "leaderboardSubtitle": "এই সপ্তাহে আপনি শীর্ষ ১৫%-এর মধ্যে রয়েছেন।",
+      "coursesCompleted": "{count}টি কোর্স সম্পন্ন",
+      "testPerformance": "পরীক্ষার পারফরম্যান্স",
+      "youBadge": "আপনি"
     }
   },
   "chat": {
@@ -1381,5 +1402,26 @@
     "published": "প্রকাশিত: {date}",
     "author": "লেখক: {author}",
     "category": "ক্যাটাগরি: {category}"
+  },
+  "progress": {
+    "metaTitle": "লার্নিং প্রোগ্রেস ও অ্যানালিটিক্স — স্টুডেন্ট পোর্টাল",
+    "metaDescription": "আপনার কোর্সের অগ্রগতি, উপস্থিতি এবং মূল্যায়ন ফলাফলের স্পষ্ট চিত্র।",
+    "heading": "লার্নিং প্রোগ্রেস",
+    "subtitle": "আপনার কোর্সের অগ্রগতি, উপস্থিতি এবং মূল্যায়ন ফলাফলের স্পষ্ট চিত্র।",
+    "allCourses": "সকল কোর্স",
+    "averageScore": "গড় স্কোর",
+    "outOf100": "/১০০%",
+    "topCohort": "আপনার ব্যাচের শীর্ষ ৫%-এর মধ্যে",
+    "topScorerTitle": "দুর্দান্ত! আপনি শীর্ষ স্কোরারদের একজন।",
+    "topScorerSubtitle": "সিংহের মতো নিজের অবস্থান ধরে রাখুন। আপনিই এই বনের রাজা।",
+    "completedLessons": "সম্পন্ন পাঠ",
+    "remainingLessons": "বাকি পাঠ",
+    "testCompleted": "সম্পন্ন পরীক্ষা",
+    "timeSpent": "ব্যয়িত সময়",
+    "leaderboard": "লিডারবোর্ড",
+    "leaderboardSubtitle": "এই সপ্তাহে আপনি শীর্ষ ১৫%-এর মধ্যে রয়েছেন।",
+    "coursesCompleted": "{count}টি কোর্স সম্পন্ন",
+    "testPerformance": "পরীক্ষার পারফরম্যান্স",
+    "youBadge": "আপনি"
   }
 }

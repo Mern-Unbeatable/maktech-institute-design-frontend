@@ -77,6 +77,10 @@ export default async function StudentDashboardSubpage({ params }: StudentSubpage
     redirect({ href: "/student/dashboard/ebooks", locale });
   }
 
+  if (slug === "progress") {
+    redirect({ href: "/student/dashboard/progress", locale });
+  }
+
   const account = DEMO_ACCOUNTS.student;
 
   const SUBPAGE_TITLES: Record<string, { title: string; subtitle: string; icon: typeof Award }> = {

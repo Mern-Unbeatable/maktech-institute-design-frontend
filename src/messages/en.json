@@ -1297,6 +1297,27 @@
       "published": "Published: {date}",
       "author": "Author: {author}",
       "category": "Category: {category}"
+    },
+    "progress": {
+      "metaTitle": "Learning Progress & Analytics — Student Portal",
+      "metaDescription": "A clear view of your momentum, attendance, and assessment performance across all enrolled courses.",
+      "heading": "Learning Progress",
+      "subtitle": "A clear view of your momentum, attendance, and assessment performance.",
+      "allCourses": "All Courses",
+      "averageScore": "Average Score",
+      "outOf100": "/100%",
+      "topCohort": "Top 5% of your cohort",
+      "topScorerTitle": "Awesome! You are one of the top scorers.",
+      "topScorerSubtitle": "Maintain your position like a lion. You are the king of the forest.",
+      "completedLessons": "Completed lessons",
+      "remainingLessons": "Remaining lessons",
+      "testCompleted": "Test completed",
+      "timeSpent": "TIME SPENT",
+      "leaderboard": "Leaderboard",
+      "leaderboardSubtitle": "You’re in the top 15% this weekly.",
+      "coursesCompleted": "{count} courses completed",
+      "testPerformance": "test performance",
+      "youBadge": "You"
     }
   },
   "chat": {
@@ -1381,5 +1402,26 @@
     "published": "Published: {date}",
     "author": "Author: {author}",
     "category": "Category: {category}"
+  },
+  "progress": {
+    "metaTitle": "Learning Progress & Analytics — Student Portal",
+    "metaDescription": "A clear view of your momentum, attendance, and assessment performance across all enrolled courses.",
+    "heading": "Learning Progress",
+    "subtitle": "A clear view of your momentum, attendance, and assessment performance.",
+    "allCourses": "All Courses",
+    "averageScore": "Average Score",
+    "outOf100": "/100%",
+    "topCohort": "Top 5% of your cohort",
+    "topScorerTitle": "Awesome! You are one of the top scorers.",
+    "topScorerSubtitle": "Maintain your position like a lion. You are the king of the forest.",
+    "completedLessons": "Completed lessons",
+    "remainingLessons": "Remaining lessons",
+    "testCompleted": "Test completed",
+    "timeSpent": "TIME SPENT",
+    "leaderboard": "Leaderboard",
+    "leaderboardSubtitle": "You’re in the top 15% this weekly.",
+    "coursesCompleted": "{count} courses completed",
+    "testPerformance": "test performance",
+    "youBadge": "You"
   }
 }
