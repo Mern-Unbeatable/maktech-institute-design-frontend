@@ -107,10 +107,10 @@ export function StudentResourcesView({
         </p>
       </div>
 
-      {/* 2. Search & Course Filter Container */}
-      <div className="flex w-full flex-col items-stretch gap-3 rounded-[15px] bg-white p-3.5 outline outline-1 outline-[#E8E6E2] -outline-offset-1 sm:flex-row sm:items-end sm:gap-2.5">
+      {/* 2. Clean Search & Course Filter Controls (Responsive: stacked on mobile, single row on desktop) */}
+      <div className="flex w-full flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-3">
         {/* Search Input Field */}
-        <div className="flex h-[42px] min-w-0 flex-1 items-center gap-2 rounded-[11px] bg-white px-3 outline outline-1 outline-[#E8E6E2] -outline-offset-1 transition-all focus-within:outline-[#FD640F]">
+        <div className="flex h-[44px] min-w-0 flex-1 items-center gap-2.5 rounded-[12px] bg-white px-3.5 outline outline-1 outline-[#E8E6E2] -outline-offset-1 shadow-2xs transition-all focus-within:outline-[#FD640F] focus-within:outline-2">
           <Search className="size-4 shrink-0 text-neutral-400" />
           <input
             type="text"
@@ -129,7 +129,7 @@ export function StudentResourcesView({
                 setSearchQuery("");
                 setCurrentPage(1);
               }}
-              className="text-neutral-400 hover:text-neutral-700"
+              className="p-1 text-neutral-400 hover:text-neutral-700 cursor-pointer"
               aria-label="Clear search"
             >
               <X className="size-4" />
@@ -138,69 +138,84 @@ export function StudentResourcesView({
         </div>
 
         {/* Course Filter Dropdown */}
-        <div className="relative flex flex-col gap-1">
-          <span className="font-plus-jakarta-sans px-1 text-[8px] font-extrabold uppercase tracking-wider text-[#888888]">
-            {t("courseLabel")}
-          </span>
+        <div className="relative">
+          <button
+            type="button"
+            onClick={() => setIsDropdownOpen((prev) => !prev)}
+            className="inline-flex h-[44px] w-full min-w-[200px] cursor-pointer items-center justify-between rounded-[12px] bg-white px-3.5 font-plus-jakarta-sans text-sm font-normal text-[#121212] outline outline-1 outline-[#E8E6E2] -outline-offset-1 shadow-2xs transition-colors hover:border-neutral-300 sm:w-[240px]"
+          >
+            <span className="truncate">
+              {isBangla && activeCourseOption?.labelBn
+                ? activeCourseOption.labelBn
+                : activeCourseOption?.label || t("allCourses")}
+            </span>
+            <ChevronDown
+              className={cn(
+                "size-4 shrink-0 text-neutral-500 transition-transform duration-200",
+                isDropdownOpen && "rotate-180",
+              )}
+            />
+          </button>
 
-          <div className="relative">
-            <button
-              type="button"
-              onClick={() => setIsDropdownOpen((prev) => !prev)}
-              className="inline-flex h-[42px] w-full min-w-[200px] cursor-pointer items-center justify-between rounded-[10px] bg-white px-3 font-plus-jakarta-sans text-sm font-normal text-[#121212] outline outline-1 outline-[#E8E6E2] -outline-offset-1 transition-colors hover:border-neutral-300 sm:w-[240px]"
-            >
-              <span className="truncate">
-                {isBangla && activeCourseOption?.labelBn
-                  ? activeCourseOption.labelBn
-                  : activeCourseOption?.label || t("allCourses")}
-              </span>
-              <ChevronDown
-                className={cn(
-                  "size-4 shrink-0 text-neutral-500 transition-transform duration-200",
-                  isDropdownOpen && "rotate-180",
-                )}
+          {/* Dropdown Menu */}
+          {isDropdownOpen && (
+            <>
+              <div
+                className="fixed inset-0 z-30"
+                onClick={() => setIsDropdownOpen(false)}
               />
-            </button>
-
-            {/* Dropdown Menu */}
-            {isDropdownOpen && (
-              <>
-                <div
-                  className="fixed inset-0 z-30"
-                  onClick={() => setIsDropdownOpen(false)}
-                />
-                <div className="absolute right-0 top-full z-40 mt-1.5 w-full rounded-[12px] border border-neutral-200 bg-white py-1.5 shadow-lg">
-                  {MOCK_STUDENT_COURSES_FILTER.map((course) => {
-                    const isSelected = selectedCourse === course.id;
-                    return (
-                      <button
-                        key={course.id}
-                        type="button"
-                        onClick={() => {
-                          setSelectedCourse(course.id);
-                          setCurrentPage(1);
-                          setIsDropdownOpen(false);
-                        }}
-                        className={cn(
-                          "flex w-full cursor-pointer items-center justify-between px-3.5 py-2 text-left font-plus-jakarta-sans text-xs transition-colors hover:bg-neutral-50 sm:text-sm",
-                          isSelected
-                            ? "bg-[#FD640F]/10 font-bold text-[#FD640F]"
-                            : "text-[#121212]",
-                        )}
-                      >
-                        <span className="truncate">
-                          {isBangla && course.labelBn ? course.labelBn : course.label}
-                        </span>
-                        {isSelected && <CheckCircle2 className="size-4 shrink-0" />}
-                      </button>
-                    );
-                  })}
-                </div>
-              </>
-            )}
-          </div>
+              <div className="absolute right-0 top-full z-40 mt-1.5 w-full sm:w-[260px] rounded-[12px] border border-neutral-200 bg-white py-1.5 shadow-xl animate-in fade-in slide-in-from-top-1">
+                {MOCK_STUDENT_COURSES_FILTER.map((course) => {
+                  const isSelected = selectedCourse === course.id;
+                  return (
+                    <button
+                      key={course.id}
+                      type="button"
+                      onClick={() => {
+                        setSelectedCourse(course.id);
+                        setCurrentPage(1);
+                        setIsDropdownOpen(false);
+                      }}
+                      className={cn(
+                        "flex w-full cursor-pointer items-center justify-between px-3.5 py-2.5 text-left font-plus-jakarta-sans text-xs transition-colors hover:bg-neutral-50 sm:text-sm",
+                        isSelected
+                          ? "bg-[#FFF2EA] font-bold text-[#FD640F]"
+                          : "text-[#121212]",
+                      )}
+                    >
+                      <span className="truncate">
+                        {isBangla && course.labelBn ? course.labelBn : course.label}
+                      </span>
+                      {isSelected && (
+                        <CheckCircle2 className="size-4 shrink-0 text-[#FD640F]" />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            </>
+          )}
         </div>
       </div>
+
+      {/* Active Filter Clear Helper Strip */}
+      {(searchQuery || selectedCourse !== "all") && (
+        <div className="flex items-center justify-between px-1 text-xs text-neutral-500 font-plus-jakarta-sans">
+          <span>
+            {isBangla
+              ? `${filteredResources.length}টি রিসোর্স পাওয়া গেছে`
+              : `Showing ${filteredResources.length} resources`}
+          </span>
+          <button
+            type="button"
+            onClick={handleClearFilters}
+            className="inline-flex items-center gap-1 font-semibold text-[#FD640F] hover:underline cursor-pointer"
+          >
+            <RotateCcw className="size-3" />
+            <span>{t("clearFilters")}</span>
+          </button>
+        </div>
+      )}
 
       {/* 3. Resources Cards Grid (Exact 4-column layout matching Figma & Screenshot) */}
       {filteredResources.length > 0 ? (
@@ -220,7 +235,7 @@ export function StudentResourcesView({
           {totalPages > 1 && (
             <div className="mt-4 flex w-full justify-center pt-2 sm:mt-6 sm:pt-4">
               <Pagination
-                page={currentPage}
+                page={safeCurrentPage}
                 totalPages={totalPages}
                 scrollToId="student-resources-catalog-top"
                 onPageChange={(page) => setCurrentPage(page)}
