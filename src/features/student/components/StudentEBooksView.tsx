@@ -17,6 +17,7 @@ import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
+import { Pagination } from "@/components/common/Pagination";
 import { EBookCard } from "@/features/products/components/EBookCard";
 import { mockProducts } from "@/features/products/mocks/productData";
 import type { ProductDto } from "@/features/products/types";
@@ -34,6 +35,8 @@ export function StudentEBooksView({
   const t = useTranslations("ebooks");
   const locale = useLocale();
 
+  const ITEMS_PER_PAGE = 12;
+  const [currentPage, setCurrentPage] = useState(1);
   const [searchQuery, setSearchQuery] = useState("");
   const [activeReadingBook, setActiveReadingBook] = useState<ProductDto | null>(null);
   const [activePageNum, setActivePageNum] = useState(1);
@@ -65,6 +68,15 @@ export function StudentEBooksView({
       );
     });
   }, [initialBooks, searchQuery]);
+
+  const totalPages = Math.ceil(filteredBooks.length / ITEMS_PER_PAGE);
+  const safeCurrentPage = Math.min(currentPage, Math.max(1, totalPages));
+
+  // Paginated slice: displays at most 12 cards per page
+  const paginatedBooks = useMemo(() => {
+    const startIndex = (safeCurrentPage - 1) * ITEMS_PER_PAGE;
+    return filteredBooks.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+  }, [filteredBooks, safeCurrentPage]);
 
   // Directly open PDF Reader (no intermediate modal)
   const handleOpenPdf = (book: ProductDto) => {
@@ -104,7 +116,10 @@ export function StudentEBooksView({
   }, [activeReadingBook, handleClosePdf]);
 
   return (
-    <div className={cn("flex w-full flex-col gap-6 sm:gap-7", className)}>
+    <div
+      id="student-ebooks-catalog-top"
+      className={cn("flex w-full flex-col gap-6 sm:gap-7", className)}
+    >
       {/* 1. Page Header */}
       <div className="flex flex-col gap-1">
         <div className="flex items-center gap-2">
@@ -129,14 +144,20 @@ export function StudentEBooksView({
           <input
             type="text"
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            onChange={(e) => {
+              setSearchQuery(e.target.value);
+              setCurrentPage(1);
+            }}
             placeholder={t("searchPlaceholder")}
             className="font-plus-jakarta-sans w-full bg-transparent text-sm text-[#121212] placeholder:text-neutral-400 focus:outline-none"
           />
           {searchQuery && (
             <button
               type="button"
-              onClick={() => setSearchQuery("")}
+              onClick={() => {
+                setSearchQuery("");
+                setCurrentPage(1);
+              }}
               className="text-neutral-400 hover:text-neutral-700 cursor-pointer"
               aria-label="Clear search"
             >
@@ -156,21 +177,35 @@ export function StudentEBooksView({
         </div>
       </div>
 
-      {/* 3. E-Books Grid */}
+      {/* 3. E-Books Grid & Pagination */}
       {filteredBooks.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
-          {filteredBooks.map((book) => (
-            <EBookCard
-              key={book.id}
-              product={book}
-              locale={locale}
-              hidePrice={true}
-              showViewButton={true}
-              viewButtonLabel={t("view")}
-              onView={handleOpenPdf}
-            />
-          ))}
-        </div>
+        <>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
+            {paginatedBooks.map((book) => (
+              <EBookCard
+                key={book.id}
+                product={book}
+                locale={locale}
+                hidePrice={true}
+                showViewButton={true}
+                viewButtonLabel={t("view")}
+                onView={handleOpenPdf}
+              />
+            ))}
+          </div>
+
+          {/* Bottom Pagination (After 12 books, matches Figma pagination specification) */}
+          {totalPages > 1 && (
+            <div className="mt-4 flex w-full justify-center pt-2 sm:mt-6 sm:pt-4">
+              <Pagination
+                page={safeCurrentPage}
+                totalPages={totalPages}
+                scrollToId="student-ebooks-catalog-top"
+                onPageChange={(page) => setCurrentPage(page)}
+              />
+            </div>
+          )}
+        </>
       ) : (
         /* Empty State */
         <div className="flex flex-col items-center justify-center rounded-[18px] border border-dashed border-neutral-300 bg-white p-10 text-center sm:p-14">
@@ -185,7 +220,10 @@ export function StudentEBooksView({
           </p>
           <button
             type="button"
-            onClick={() => setSearchQuery("")}
+            onClick={() => {
+              setSearchQuery("");
+              setCurrentPage(1);
+            }}
             className="mt-5 inline-flex items-center gap-2 rounded-[10px] bg-[#FD640F] px-4 py-2 text-xs sm:text-sm font-semibold text-white shadow-xs hover:bg-[#ea580c] transition-colors cursor-pointer"
           >
             <RotateCcw className="size-4" />

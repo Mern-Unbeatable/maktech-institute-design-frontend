@@ -1370,14 +1370,15 @@ Before creating any component, agents must consult this catalog to match existin
 - LAYOUT SIGNATURE: Dedicated full-bleed dashboard catalog (`flex flex-col gap-6 sm:gap-7`):
   1. Top header row with "Full Student Access" badge (`bg-[#FFF2EA] text-[#FD640F]`), bold Manrope h1, and explanatory subtitle.
   2. Clean search container (`rounded-[14px] bg-white p-3 sm:p-3.5 outline outline-1 outline-[#E8E6E2] shadow-2xs`): Live search input with clear button and dynamic showing count label.
-  3. Responsive 4-column e-book grid (`grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6`) rendering `<EBookCard hidePrice={true} showViewButton={true} />`.
-  4. Direct Full-Featured PDF Viewer Canvas (Strictly View-Only): Clicking "View" directly opens the document reader overlay (`bg-[#383A3F]` with authentic PDF viewer topbar: book title, page switcher, zoom in/out, view-only protection badge, and close button). All download options are completely eliminated, with `select-none`, disabled context-menu, and `Ctrl+P`/`Cmd+P` shortcut intercepts protecting curriculum content.
+  3. Responsive 4-column e-book grid (`grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6`) rendering `<EBookCard hidePrice={true} showViewButton={true} />` paginated to 12 items per page.
+  4. Bottom Universal Pagination: When total items exceed 12, renders `<Pagination>` bar with smooth scroll up to `#student-ebooks-catalog-top`.
+  5. Direct Full-Featured PDF Viewer Canvas (Strictly View-Only): Clicking "View" directly opens the document reader overlay (`bg-[#383A3F]` with authentic PDF viewer topbar: book title, page switcher, zoom in/out, view-only protection badge, and close button). All download options are completely eliminated, with `select-none`, disabled context-menu, and `Ctrl+P`/`Cmd+P` shortcut intercepts protecting curriculum content.
 - Props / variants:
   | Prop             | Type           | Default        | Description                               |
   | :--------------- | :------------- | :------------- | :---------------------------------------- |
   | `initialBooks`   | `ProductDto[]` | `mockProducts` | Initial book list to filter and display   |
   | `className`      | `string`       | `undefined`    | Custom outer wrapper CSS classes          |
-- Slots / composition: Page header, search input, book grid, empty state, full-screen PDF document viewer.
+- Slots / composition: Page header, search input, book grid, pagination bar, empty state, full-screen PDF document viewer.
 - Example usage:
   ```tsx
   <StudentEBooksView />
@@ -1404,7 +1405,7 @@ Before creating any component, agents must consult this catalog to match existin
   ```tsx
   <Pagination page={1} totalPages={10} scrollToId="store-catalog-top" />
   ```
-- Used in: `src/app/[locale]/(marketing)/courses/page.tsx`, `src/app/[locale]/(marketing)/store/page.tsx`
+- Used in: `src/app/[locale]/(marketing)/courses/page.tsx`, `src/app/[locale]/(marketing)/store/page.tsx`, `src/features/student/components/StudentResourcesView.tsx`, `src/features/student/components/StudentEBooksView.tsx`
 
 ### BookDetailsHero
 
