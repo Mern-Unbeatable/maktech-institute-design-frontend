@@ -39,7 +39,7 @@ export function StudentNotificationsView({
   );
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
-  const ITEMS_PER_PAGE = 7;
+  const ITEMS_PER_PAGE = 6;
   const [currentPage, setCurrentPage] = useState(1);
 
   const totalPages = Math.ceil(notifications.length / ITEMS_PER_PAGE);
