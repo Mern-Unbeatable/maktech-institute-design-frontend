@@ -176,8 +176,41 @@ export function DashboardSidebar({
           </nav>
         </div>
 
-        {/* 3. Bottom: User Profile Card & Logout Button (ALWAYS PINNED TO BOTTOM) */}
+        {/* 3. Bottom: Language Switcher + User Profile Card & Logout Button (ALWAYS PINNED TO BOTTOM) */}
         <div className="shrink-0 mt-auto border-t border-neutral-800/90 p-4 pt-3 flex flex-col gap-2.5 bg-[#1A1A1A]">
+          {/* Language Switcher */}
+          <div className="flex items-center justify-between gap-2 rounded-[8px] bg-neutral-900/60 px-3 py-2 border border-neutral-800">
+            <span className="font-plus-jakarta-sans text-[11px] font-semibold uppercase tracking-wider text-neutral-500">
+              {locale === "bn" ? "ভাষা" : "Language"}
+            </span>
+            <div className="flex items-center gap-0.5 rounded-[6px] bg-neutral-800 p-0.5">
+              <button
+                type="button"
+                onClick={() => router.replace(pathname, { locale: "en" })}
+                className={cn(
+                  "rounded-[5px] px-2.5 py-1 font-plus-jakarta-sans text-xs font-bold transition-colors",
+                  locale === "en"
+                    ? "bg-[#FD640F] text-white"
+                    : "text-neutral-400 hover:text-white",
+                )}
+              >
+                EN
+              </button>
+              <button
+                type="button"
+                onClick={() => router.replace(pathname, { locale: "bn" })}
+                className={cn(
+                  "rounded-[5px] px-2.5 py-1 font-plus-jakarta-sans text-xs font-bold transition-colors",
+                  locale === "bn"
+                    ? "bg-[#FD640F] text-white"
+                    : "text-neutral-400 hover:text-white",
+                )}
+              >
+                বাং
+              </button>
+            </div>
+          </div>
+
           {/* User Profile Tile */}
           <div className="flex items-center gap-3 rounded-[12px] bg-neutral-900/80 p-2.5 border border-neutral-800">
             {/* Avatar Pill */}
