@@ -107,11 +107,11 @@ export function StudentResourcesView({
         </p>
       </div>
 
-      {/* 2. Clean Search & Course Filter Controls (Responsive: stacked on mobile, single row on desktop) */}
-      <div className="flex w-full flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-3">
+      {/* 2. Spacious Search & Course Filter Controls (Responsive: stacked on mobile, single row on desktop) */}
+      <div className="flex w-full flex-col gap-3 sm:flex-row sm:items-center sm:gap-3.5 pt-1.5 sm:pt-2">
         {/* Search Input Field */}
-        <div className="flex h-[44px] min-w-0 flex-1 items-center gap-2.5 rounded-[12px] bg-white px-3.5 outline outline-1 outline-[#E8E6E2] -outline-offset-1 shadow-2xs transition-all focus-within:outline-[#FD640F] focus-within:outline-2">
-          <Search className="size-4 shrink-0 text-neutral-400" />
+        <div className="flex h-[52px] min-w-0 flex-1 items-center gap-3.5 rounded-[14px] bg-white px-4.5 border border-[#E8E6E2] shadow-xs transition-all focus-within:border-[#FD640F] focus-within:ring-2 focus-within:ring-[#FD640F]/15">
+          <Search className="size-5 shrink-0 text-neutral-400" />
           <input
             type="text"
             value={searchQuery}
@@ -120,7 +120,7 @@ export function StudentResourcesView({
               setCurrentPage(1);
             }}
             placeholder={t("searchPlaceholder")}
-            className="font-plus-jakarta-sans w-full bg-transparent text-sm text-[#121212] placeholder:text-neutral-400 focus:outline-none"
+            className="font-plus-jakarta-sans w-full bg-transparent text-[15px] text-[#121212] placeholder:text-neutral-400 placeholder:text-[15px] focus:outline-none"
           />
           {searchQuery && (
             <button
@@ -129,7 +129,7 @@ export function StudentResourcesView({
                 setSearchQuery("");
                 setCurrentPage(1);
               }}
-              className="p-1 text-neutral-400 hover:text-neutral-700 cursor-pointer"
+              className="p-1.5 -mr-1 rounded-full text-neutral-400 hover:text-neutral-700 hover:bg-neutral-100 transition-colors cursor-pointer"
               aria-label="Clear search"
             >
               <X className="size-4" />
@@ -142,7 +142,7 @@ export function StudentResourcesView({
           <button
             type="button"
             onClick={() => setIsDropdownOpen((prev) => !prev)}
-            className="inline-flex h-[44px] w-full min-w-[200px] cursor-pointer items-center justify-between rounded-[12px] bg-white px-3.5 font-plus-jakarta-sans text-sm font-normal text-[#121212] outline outline-1 outline-[#E8E6E2] -outline-offset-1 shadow-2xs transition-colors hover:border-neutral-300 sm:w-[240px]"
+            className="inline-flex h-[52px] w-full min-w-[200px] cursor-pointer items-center justify-between rounded-[14px] bg-white px-4.5 font-plus-jakarta-sans text-[15px] font-normal text-[#121212] border border-[#E8E6E2] shadow-xs transition-colors hover:border-neutral-300 sm:w-[240px]"
           >
             <span className="truncate">
               {isBangla && activeCourseOption?.labelBn
@@ -151,7 +151,7 @@ export function StudentResourcesView({
             </span>
             <ChevronDown
               className={cn(
-                "size-4 shrink-0 text-neutral-500 transition-transform duration-200",
+                "size-4.5 shrink-0 text-neutral-500 transition-transform duration-200",
                 isDropdownOpen && "rotate-180",
               )}
             />
@@ -164,7 +164,7 @@ export function StudentResourcesView({
                 className="fixed inset-0 z-30"
                 onClick={() => setIsDropdownOpen(false)}
               />
-              <div className="absolute right-0 top-full z-40 mt-1.5 w-full sm:w-[260px] rounded-[12px] border border-neutral-200 bg-white py-1.5 shadow-xl animate-in fade-in slide-in-from-top-1">
+              <div className="absolute right-0 top-full z-40 mt-1.5 w-full sm:w-[260px] rounded-[14px] border border-neutral-200 bg-white py-1.5 shadow-xl animate-in fade-in slide-in-from-top-1">
                 {MOCK_STUDENT_COURSES_FILTER.map((course) => {
                   const isSelected = selectedCourse === course.id;
                   return (
@@ -177,7 +177,7 @@ export function StudentResourcesView({
                         setIsDropdownOpen(false);
                       }}
                       className={cn(
-                        "flex w-full cursor-pointer items-center justify-between px-3.5 py-2.5 text-left font-plus-jakarta-sans text-xs transition-colors hover:bg-neutral-50 sm:text-sm",
+                        "flex w-full cursor-pointer items-center justify-between px-4 py-2.5 text-left font-plus-jakarta-sans text-xs transition-colors hover:bg-neutral-50 sm:text-sm",
                         isSelected
                           ? "bg-[#FFF2EA] font-bold text-[#FD640F]"
                           : "text-[#121212]",
