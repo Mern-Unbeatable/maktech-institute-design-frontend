@@ -236,12 +236,12 @@ export function StudentProgressView({
 
         {/* Leaderboard Rows */}
         <div className="flex flex-col divide-y divide-[#E8E6E2]/80">
-          {activeMetrics.leaderboard.map((student) => {
+          {activeMetrics.leaderboard.map((student, idx) => {
             const studentName = isBangla ? student.nameBn : student.name;
 
             return (
               <div
-                key={student.rank}
+                key={`leaderboard-${student.rank}-${idx}`}
                 className={cn(
                   "flex items-center justify-between py-3 px-3 sm:px-4 rounded-[10px] transition-colors",
                   student.isCurrentUser

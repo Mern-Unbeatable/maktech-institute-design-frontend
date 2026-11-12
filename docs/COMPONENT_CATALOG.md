@@ -1408,6 +1408,29 @@ Before creating any component, agents must consult this catalog to match existin
   ```
 - Used in: `src/app/[locale]/(dashboard)/student/dashboard/progress/page.tsx`
 
+### StudentNotificationsView
+
+- Path: `src/features/student/components/StudentNotificationsView.tsx`
+- Type: feature
+- Purpose: Student portal notification center featuring category-tinted icons, category pill badges, unread dot indicators, contextual CTA navigation links, interactive "Mark all as read" button, individual item deletion, and toast confirmations matching Figma specifications.
+- LAYOUT SIGNATURE: Dedicated full-bleed dashboard notification view (`flex flex-col gap-6 sm:gap-7`):
+  1. Header row: Manrope 20px/24px bold heading (`font-manrope text-xl sm:text-2xl font-bold tracking-tight text-neutral-900`), Plus Jakarta Sans subtitle (`font-plus-jakarta-sans mt-0.5 text-xs text-neutral-500 sm:text-sm`), and "Mark all as read" button (`h-[38px] rounded-[10px] bg-white border border-[#E8E6E2] text-xs font-bold text-neutral-800`).
+  2. Notifications list card: White container with `rounded-[20px] sm:rounded-[24px]`, outline `#E8E6E2`, padding, containing rows divided by `#E8E6E2/80`.
+  3. Row layout: Left side contains an orange-tinted icon box (`size-10 rounded-xl bg-[#FFF4ED] text-[#FD640F]`), uppercase category pill (`bg-[#F4F4F5] text-[#666666] text-[9px] font-extrabold`), message with active unread orange dot indicator (`size-2 rounded-full bg-[#FD640F]`), and timestamp (`text-[10px] sm:text-xs text-[#999999]`). Right side contains an outline action button ("Open course", "Watch now", "View resource", "Take test", "View reply") and a delete trash button.
+  4. Empty state: Friendly `BellOff` illustration when all notifications are cleared.
+- Props / variants:
+  | Prop                   | Type                       | Default                       | Description                           |
+  | :--------------------- | :------------------------- | :---------------------------- | :------------------------------------ |
+  | `initialNotifications` | `StudentNotificationDto[]` | `MOCK_STUDENT_NOTIFICATIONS`  | Seed notifications array              |
+  | `className`            | `string`                   | `undefined`                   | Custom outer wrapper CSS classes      |
+- Slots / composition: Header row, Mark all as read button, list container, notification rows, action links, trash action, empty state.
+- Example usage:
+  ```tsx
+  <StudentNotificationsView />
+  ```
+- Used in: `src/app/[locale]/(dashboard)/student/dashboard/notifications/page.tsx`
+
+
 ### Pagination
 
 - Path: `src/components/common/Pagination.tsx`

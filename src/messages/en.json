@@ -1318,6 +1318,25 @@
       "coursesCompleted": "{count} courses completed",
       "testPerformance": "test performance",
       "youBadge": "You"
+    },
+    "notifications": {
+      "metaTitle": "Notifications — Student Portal",
+      "metaDescription": "Stay current with classes, resources, tests, and your learning community.",
+      "heading": "Notifications",
+      "subtitle": "Stay current with classes, resources, tests, and your learning community.",
+      "markAllAsRead": "Mark all as read",
+      "allMarkedReadToast": "All notifications marked as read",
+      "emptyTitle": "No notifications yet",
+      "emptyDescription": "You're all caught up! Check back later for updates on your classes, resources, and community.",
+      "deleteNotification": "Delete notification",
+      "deletedToast": "Notification removed",
+      "categories": {
+        "live_classes": "Live Classes",
+        "recorded_videos": "Recorded Videos",
+        "resources": "Resources",
+        "tests_exams": "Tests & Exams",
+        "community": "Community"
+      }
     }
   },
   "chat": {
@@ -1423,5 +1442,24 @@
     "coursesCompleted": "{count} courses completed",
     "testPerformance": "test performance",
     "youBadge": "You"
+  },
+  "notifications": {
+    "metaTitle": "Notifications — Student Portal",
+    "metaDescription": "Stay current with classes, resources, tests, and your learning community.",
+    "heading": "Notifications",
+    "subtitle": "Stay current with classes, resources, tests, and your learning community.",
+    "markAllAsRead": "Mark all as read",
+    "allMarkedReadToast": "All notifications marked as read",
+    "emptyTitle": "No notifications yet",
+    "emptyDescription": "You're all caught up! Check back later for updates on your classes, resources, and community.",
+    "deleteNotification": "Delete notification",
+    "deletedToast": "Notification removed",
+    "categories": {
+      "live_classes": "Live Classes",
+      "recorded_videos": "Recorded Videos",
+      "resources": "Resources",
+      "tests_exams": "Tests & Exams",
+      "community": "Community"
+    }
   }
 }

@@ -175,6 +175,29 @@ export interface StudentCommunityPostDto {
   comments?: CommunityCommentDto[];
 }
 
+export type StudentNotificationCategory =
+  | "live_classes"
+  | "recorded_videos"
+  | "resources"
+  | "tests_exams"
+  | "community";
+
+export interface StudentNotificationDto {
+  id: string;
+  category: StudentNotificationCategory;
+  categoryLabel: string;
+  categoryLabelBn: string;
+  message: string;
+  messageBn: string;
+  timestamp: string;
+  timestampBn: string;
+  isRead: boolean;
+  actionLabel: string;
+  actionLabelBn: string;
+  actionHref: string;
+}
+
+
 
 
 
