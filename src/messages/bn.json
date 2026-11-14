@@ -1597,5 +1597,33 @@
       "resourceFormats": "PDF, DOCX, PPTX, XLSX, ZIP",
       "maxSize": "সর্বোচ্চ ২ জিবি"
     }
+  },
+  "instructorQuiz": {
+    "metaTitle": "ফাইনাল কুইজ তৈরি করুন — প্রশিক্ষক পোর্টাল",
+    "metaDescription": "শিক্ষার্থীদের মূল্যায়ন ও স্বয়ংক্রিয় ফলাফল গণনার জন্য বহুনির্বাচনী ফাইনাল কুইজ তৈরি করুন।",
+    "back": "ফিরে যান",
+    "heading": "ফাইনাল কুইজ তৈরি করুন",
+    "subtitle": "শিক্ষার্থীদের মূল্যায়ন করতে বহুনির্বাচনী কুইজ তৈরি করুন। প্রশ্ন যোগ করুন, সঠিক উত্তর নির্বাচন করুন এবং সিস্টেমকে স্বয়ংক্রিয়ভাবে নম্বর হিসাব করতে দিন।",
+    "cardHeader": "কুইজ প্রশ্নাবলী",
+    "questionProgress": "প্রশ্ন {current} / {total}",
+    "quizTitleLabel": "কুইজ শিরোনাম",
+    "quizTitlePlaceholder": "এখানে কুইজের শিরোনাম লিখুন",
+    "totalMarkLabel": "মোট নম্বর",
+    "totalMarkPlaceholder": "মোট নম্বর লিখুন",
+    "passingScoreLabel": "পাসিং স্কোর",
+    "passingScorePlaceholder": "পাসিং স্কোর লিখুন",
+    "timeLimitLabel": "সময় সীমা",
+    "timeLimitPlaceholder": "সময় সীমা লিখুন",
+    "questionNumber": "প্রশ্ন {number}",
+    "markBadge": "{mark} নম্বর",
+    "questionPlaceholder": "এখানে আপনার প্রশ্ন লিখুন...",
+    "answerOptionsHeader": "উত্তরের অপশনসমূহ",
+    "optionPlaceholder": "অপশন {letter} লিখুন...",
+    "radioHelpText": "সঠিক উত্তরের পাশের রেডিও বোতামটি নির্বাচন করুন।",
+    "addQuestionBtn": "আরেকটি প্রশ্ন যোগ করুন",
+    "removeQuestionBtn": "মুছে ফেলুন",
+    "saveQuizBtn": "কুইজ সংরক্ষণ ও প্রকাশ করুন",
+    "quizSavedToast": "কুইজ সফলভাবে তৈরি হয়েছে!",
+    "missingFieldsToast": "অনুগ্রহ করে সকল তথ্য ও প্রশ্ন পূরণ করুন।"
   }
 }

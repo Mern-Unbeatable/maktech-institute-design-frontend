@@ -2335,6 +2335,31 @@ Before creating any component, agents must consult this catalog to match existin
 - Slots / composition: Lucide icons, Link from `@/i18n/navigation`.
 - Used in: `src/app/[locale]/(dashboard)/instructor/dashboard/courses/[slug]/page.tsx`
 
+### InstructorCreateQuizView
+
+- Path: `src/features/instructor/components/InstructorCreateQuizView.tsx`
+- Type: feature
+- Purpose: Dedicated Instructor Create Final Quiz authoring page allowing instructors to configure quiz parameters (title, total marks, passing score, time limit), add multiple-choice questions, specify answer choices (A, B, C, D) with radio selection for the correct answer, and add additional questions dynamically.
+- LAYOUT SIGNATURE: Container layout on `#F7F7F5` (`flex flex-col gap-6 sm:gap-7 font-plus-jakarta-sans`):
+  1. Top Navigation: Back button (`font-manrope text-sm sm:text-base font-normal text-[#3B3B3B] hover:text-black`) linking back to `/instructor/dashboard/courses/${slug}`.
+  2. Page Header: Bold heading (`font-manrope text-2xl sm:text-3xl lg:text-[36px] font-semibold text-[rgba(0,0,0,0.90)] leading-tight sm:leading-[54px]`) + subtitle (`font-manrope text-sm sm:text-base lg:text-[20px] font-normal text-[rgba(59,59,59,0.90)] leading-relaxed lg:leading-[30px] max-w-4xl`).
+  3. Main Builder Card (`bg-[#FAFAFA] rounded-[12px] shadow-xs outline outline-1 outline-[#F3F4F6] p-6 sm:p-8 lg:p-10 flex flex-col gap-6 sm:gap-7`):
+     - Card Header: `Quiz Questions` title (`font-manrope text-xl sm:text-2xl lg:text-[28px] font-bold text-[#111827]`) + pill badge (`Question 1 of 1`, `bg-[#F3F4F6]/80 text-[#374151] rounded-full`) + divider line.
+     - 4 Configuration Inputs Grid (`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5`): `Quiz Title`, `Total Mark`, `Passing Score`, `Time Limit` each with label (`#2D3036`) and input container (`bg-[#F7F7F5] h-[49px] rounded-[12px] border-2 border-[rgba(0,31,61,0.20)] text-[#101828] placeholder:text-[#5B5B5B]`).
+     - Questions List: Question number header (e.g. `Question 01`), mark pill badge (`bg-[#D1FAE5] text-[#047857] 1 Mark`), question text input box (`bg-[#F7F7F5] border border-[#E5E7EB] rounded-[8px] p-4`), and Answer Options section.
+     - Answer Options: Options A, B, C, D with amber radio button indicator (`bg-[#D97706]` when selected, white with border when unselected), letter badge (`bg-[#F3F4F6] text-[#374151] w-[36px] h-[48px] rounded-[8px]`), text input field (`bg-[#F7F7F5] border border-[#E5E7EB] rounded-[8px] px-4 py-3 sm:py-3.5`), and guidance caption (`#6B7280`).
+     - Add Another Question CTA: Full-width pill button (`bg-[#121212] hover:bg-black text-white font-manrope font-semibold rounded-full py-3.5 px-4 outline outline-1 outline-white/20`).
+     - Save & Publish Button: Action button (`bg-[#FD640F] hover:bg-[#E05305] text-white font-manrope font-semibold rounded-[10px] px-6 py-3`).
+- Props / variants:
+  | Prop          | Type                          | Default                      | Description                     |
+  | :------------ | :---------------------------- | :--------------------------- | :------------------------------ |
+  | `initialData` | `InstructorCreateQuizDataDto` | `MOCK_INSTRUCTOR_QUIZ_DATA`  | Initial quiz parameters & questions |
+  | `courseSlug`  | `string`                      | `undefined`                  | Associated course slug          |
+  | `className`   | `string`                      | `undefined`                  | Custom styling overrides        |
+- Slots / composition: Lucide icons (`ChevronLeft`, `Plus`, `Trash2`, `CheckCircle2`), Link from `@/i18n/navigation`.
+- Used in: `src/app/[locale]/(dashboard)/instructor/dashboard/courses/[slug]/quiz/page.tsx`, `src/app/[locale]/(dashboard)/instructor/dashboard/exams/page.tsx`
+
+
 
 
 

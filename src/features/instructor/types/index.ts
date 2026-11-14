@@ -187,4 +187,34 @@ export interface InstructorCourseModulesPageDataDto {
   modules: InstructorCourseModuleDto[];
 }
 
+// ----------------------------------------------------
+// Instructor Create Final Quiz DTOs
+// ----------------------------------------------------
+
+export interface QuizOptionDto {
+  id: string; // "A" | "B" | "C" | "D"
+  letter: string;
+  text: string;
+}
+
+export interface QuizQuestionDto {
+  id: string;
+  questionNumber: number;
+  mark: number;
+  questionText: string;
+  options: QuizOptionDto[];
+  correctOptionId: string; // e.g. "A"
+}
+
+export interface InstructorCreateQuizDataDto {
+  courseSlug?: string;
+  courseTitle?: string;
+  quizTitle: string;
+  totalMark: string;
+  passingScore: string;
+  timeLimit: string;
+  questions: QuizQuestionDto[];
+}
+
+
 

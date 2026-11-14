@@ -1597,5 +1597,33 @@
       "resourceFormats": "PDF, DOCX, PPTX, XLSX, ZIP",
       "maxSize": "Max 2GB"
     }
+  },
+  "instructorQuiz": {
+    "metaTitle": "Create Final Quiz — Instructor Portal",
+    "metaDescription": "Create multiple-choice final quiz to assess students' understanding and automatically calculate scores.",
+    "back": "Back",
+    "heading": "Create Final Quiz",
+    "subtitle": "Create a multiple-choice quiz to assess your students' understanding. Add questions, set correct answers, and let the system automatically calculate scores.",
+    "cardHeader": "Quiz Questions",
+    "questionProgress": "Question {current} of {total}",
+    "quizTitleLabel": "Quiz Title",
+    "quizTitlePlaceholder": "Write quiz tittle here",
+    "totalMarkLabel": "Total Mark",
+    "totalMarkPlaceholder": "Write total documents",
+    "passingScoreLabel": "Passing Score",
+    "passingScorePlaceholder": "Write passing score",
+    "timeLimitLabel": "Time Limit",
+    "timeLimitPlaceholder": "Write time limit",
+    "questionNumber": "Question {number}",
+    "markBadge": "{mark} Mark",
+    "questionPlaceholder": "Enter your question here...",
+    "answerOptionsHeader": "Answer Options",
+    "optionPlaceholder": "Enter option {letter}...",
+    "radioHelpText": "Select the radio button beside the correct answer.",
+    "addQuestionBtn": "Add Another Question",
+    "removeQuestionBtn": "Remove",
+    "saveQuizBtn": "Save & Publish Quiz",
+    "quizSavedToast": "Quiz created successfully!",
+    "missingFieldsToast": "Please fill in all quiz details and questions."
   }
 }
