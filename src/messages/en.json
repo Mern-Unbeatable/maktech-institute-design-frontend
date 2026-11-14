@@ -1550,5 +1550,41 @@
     "filterOffline": "Offline",
     "viewDetails": "View Details",
     "noCoursesFound": "No courses found matching this filter."
+  },
+  "instructorCourseModules": {
+    "metaTitle": "Course Curriculum & Modules — Instructor Portal",
+    "metaDescription": "Manage course modules, upload lecture recordings, live session links, and student assignments.",
+    "back": "Back",
+    "summaryHeading": "{modules} Modules, {classes} Classes",
+    "summaryMeta": "{projects} Projects, {resources} resources",
+    "classesCount": "{count, plural, =1 {1 class} other {# classes}}",
+    "projectsCount": "{count, plural, =1 {1 project} other {# projects}}",
+    "resourcesCount": "{count, plural, =1 {1 resource} other {# resources}}",
+    "quizCount": "{count, plural, =1 {1 quiz test} other {# quiz tests}}",
+    "uploadRecord": "Upload Record",
+    "shareLink": "Share Link",
+    "upload": "Upload",
+    "completed": "Completed",
+    "modal": {
+      "uploadTitle": "Upload Content",
+      "uploadRecordingTitle": "Upload Class Recording",
+      "uploadResourceTitle": "Upload Learning Resource",
+      "uploadAssignmentTitle": "Upload Project / Assignment",
+      "uploadQuizTitle": "Upload Quiz Material",
+      "meetingLinkTitle": "Share Live Session Link",
+      "meetingUrlLabel": "Live Meeting Link",
+      "meetingUrlPlaceholder": "https://meet.google.com/xyz-abcd-efg",
+      "copyLink": "Copy Link",
+      "copied": "Copied!",
+      "linkCopiedToast": "Meeting link copied to clipboard!",
+      "linkUpdatedToast": "Meeting link updated successfully!",
+      "chooseFile": "Choose File",
+      "dropzone": "Click or drag file here to upload (MP4, MOV, PDF, ZIP up to 2GB)",
+      "notesLabel": "Instructor Notes (Optional)",
+      "notesPlaceholder": "Add instructions or notes for students...",
+      "submitUpload": "Upload Now",
+      "cancel": "Cancel",
+      "uploadSuccessToast": "Content uploaded successfully!"
+    }
   }
 }

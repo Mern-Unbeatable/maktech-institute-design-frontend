@@ -2311,6 +2311,30 @@ Before creating any component, agents must consult this catalog to match existin
 - Slots / composition: Reuses `ProductCard` (`variant="enrolled"`).
 - Used in: `src/app/[locale]/(dashboard)/instructor/dashboard/courses/page.tsx`
 
+### InstructorCourseModulesView
+
+- Path: `src/features/instructor/components/InstructorCourseModulesView.tsx`
+- Type: feature
+- Purpose: Dedicated Instructor course modules & curriculum management view allowing instructors to review modules, upload live lecture recordings, share/copy live meeting links, and upload class resources, assignments, and quizzes.
+- LAYOUT SIGNATURE: Container layout on `#F7F7F5` (`flex flex-col gap-6 sm:gap-7 font-plus-jakarta-sans`):
+  1. Top Navigation: Back button (`font-manrope text-sm font-medium text-neutral-700 hover:text-[#FD640F]`) linking back to `/instructor/dashboard/courses`.
+  2. Summary Header: Bold title (`font-manrope text-2xl sm:text-3xl font-bold tracking-tight text-neutral-900`) showing modules and classes count + subtitle with projects and resources count.
+  3. Modules Stack (Accordion Cards): Single-expanded module accordion matching Figma frame:
+     - Expanded Card (`bg-[#F3F0EC] border border-[#E6E9EE] rounded-[20px] sm:rounded-[22px] p-4 sm:p-6 shadow-xs`): Header with dark number box (`bg-[#121417] size-11 sm:size-12 rounded-[12px] text-white font-bold`), module title, class/project/resource/quiz meta, and ChevronUp toggle. Inside: list of items separated by `#DEDEDE` dividers.
+     - Item Row: Green checkmark badge (`bg-[#009E1D] size-5 sm:size-6 rounded-full`), content type graphic icon (red `LIVE` camera badge, document icon, folder icon, medal icon), badges row (peach type pill, dark date pill, green completed pill), item title (`font-manrope font-semibold text-sm sm:text-base text-[#101828]`), and right-aligned black action CTA button (`Upload Record`, `Share Link`, `Upload`).
+     - Collapsed Card (`bg-[#F3F0EC] border border-[#E6E9EE] rounded-[16px] sm:rounded-[18px] p-3.5 sm:p-5 shadow-2xs`): Light cream number box (`bg-[#FAF8F5] size-10 sm:size-11 rounded-[10px]`), module title, summary meta, and ChevronRight.
+  4. Interactive Modals:
+     - Upload Modal: File dropzone, notes input, and upload confirmation.
+     - Share Link Modal: Meeting link input with 1-click clipboard copy and update action.
+- Props / variants:
+  | Prop          | Type                                  | Default                          | Description                       |
+  | :------------ | :------------------------------------ | :------------------------------- | :-------------------------------- |
+  | `initialData` | `InstructorCourseModulesPageDataDto`  | `MOCK_INSTRUCTOR_COURSE_MODULES` | Full course modules data object   |
+  | `className`   | `string`                              | `undefined`                      | Custom styling overrides          |
+- Slots / composition: Lucide icons, Link from `@/i18n/navigation`.
+- Used in: `src/app/[locale]/(dashboard)/instructor/dashboard/courses/[slug]/page.tsx`
+
+
 
 
 

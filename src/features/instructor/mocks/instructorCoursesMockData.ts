@@ -15,7 +15,7 @@ export const INSTRUCTOR_MY_COURSES_MOCK_DATA: InstructorAssignedCourseDto[] = [
     completedLessons: 12,
     totalLessons: 28,
     progressPercent: 86,
-    href: "/instructor/dashboard/courses",
+    href: "/instructor/dashboard/courses/complete-digital-marketing-masterclass-b25",
   },
   {
     id: "course-2",
@@ -31,7 +31,7 @@ export const INSTRUCTOR_MY_COURSES_MOCK_DATA: InstructorAssignedCourseDto[] = [
     completedLessons: 12,
     totalLessons: 28,
     progressPercent: 86,
-    href: "/instructor/dashboard/courses",
+    href: "/instructor/dashboard/courses/seo-google-ads-batch-25",
   },
   {
     id: "course-3",
@@ -47,7 +47,7 @@ export const INSTRUCTOR_MY_COURSES_MOCK_DATA: InstructorAssignedCourseDto[] = [
     completedLessons: 12,
     totalLessons: 28,
     progressPercent: 86,
-    href: "/instructor/dashboard/courses",
+    href: "/instructor/dashboard/courses/seo-google-ads-batch-27",
   },
   {
     id: "course-4",
@@ -63,7 +63,7 @@ export const INSTRUCTOR_MY_COURSES_MOCK_DATA: InstructorAssignedCourseDto[] = [
     completedLessons: 12,
     totalLessons: 28,
     progressPercent: 86,
-    href: "/instructor/dashboard/courses",
+    href: "/instructor/dashboard/courses/complete-digital-marketing-masterclass-b26",
   },
   {
     id: "course-5",
@@ -79,7 +79,7 @@ export const INSTRUCTOR_MY_COURSES_MOCK_DATA: InstructorAssignedCourseDto[] = [
     completedLessons: 12,
     totalLessons: 28,
     progressPercent: 86,
-    href: "/instructor/dashboard/courses",
+    href: "/instructor/dashboard/courses/seo-google-ads-batch-28",
   },
   {
     id: "course-6",
@@ -95,7 +95,7 @@ export const INSTRUCTOR_MY_COURSES_MOCK_DATA: InstructorAssignedCourseDto[] = [
     completedLessons: 12,
     totalLessons: 28,
     progressPercent: 86,
-    href: "/instructor/dashboard/courses",
+    href: "/instructor/dashboard/courses/seo-google-ads-batch-29",
   },
   {
     id: "course-7",
@@ -111,7 +111,7 @@ export const INSTRUCTOR_MY_COURSES_MOCK_DATA: InstructorAssignedCourseDto[] = [
     completedLessons: 12,
     totalLessons: 28,
     progressPercent: 86,
-    href: "/instructor/dashboard/courses",
+    href: "/instructor/dashboard/courses/complete-digital-marketing-masterclass-b30",
   },
   {
     id: "course-8",
@@ -127,7 +127,7 @@ export const INSTRUCTOR_MY_COURSES_MOCK_DATA: InstructorAssignedCourseDto[] = [
     completedLessons: 12,
     totalLessons: 28,
     progressPercent: 86,
-    href: "/instructor/dashboard/courses",
+    href: "/instructor/dashboard/courses/seo-google-ads-batch-31",
   },
   {
     id: "course-9",
@@ -143,6 +143,6 @@ export const INSTRUCTOR_MY_COURSES_MOCK_DATA: InstructorAssignedCourseDto[] = [
     completedLessons: 12,
     totalLessons: 28,
     progressPercent: 86,
-    href: "/instructor/dashboard/courses",
+    href: "/instructor/dashboard/courses/seo-google-ads-batch-32",
   },
 ];

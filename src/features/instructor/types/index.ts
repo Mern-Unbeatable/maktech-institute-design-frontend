@@ -134,4 +134,57 @@ export interface InstructorDashboardOverviewDto {
   performance: InstructorCoursePerformanceDto[];
 }
 
+// ----------------------------------------------------
+// Instructor Course Modules / Curriculum DTOs
+// ----------------------------------------------------
+
+export type InstructorModuleItemType =
+  | "live_class"
+  | "resources"
+  | "assignment"
+  | "quiz";
+
+export type InstructorModuleItemAction =
+  | "upload_record"
+  | "share_link"
+  | "upload";
+
+export interface InstructorModuleItemDto {
+  id: string;
+  title: string;
+  titleBn?: string;
+  type: InstructorModuleItemType;
+  badgeLabel: string;
+  badgeLabelBn?: string;
+  dateText: string;
+  dateTextBn?: string;
+  completed?: boolean;
+  actionType: InstructorModuleItemAction;
+  meetingUrl?: string;
+  resourceFileUrl?: string;
+}
+
+export interface InstructorCourseModuleDto {
+  id: string;
+  number: string;
+  title: string;
+  titleBn?: string;
+  classesCount: number;
+  projectsCount: number;
+  resourcesCount: number;
+  quizCount?: number;
+  items?: InstructorModuleItemDto[];
+}
+
+export interface InstructorCourseModulesPageDataDto {
+  courseSlug: string;
+  courseTitle: string;
+  courseTitleBn?: string;
+  modulesCount: number;
+  classesCount: number;
+  projectsCount: number;
+  resourcesCount: number;
+  modules: InstructorCourseModuleDto[];
+}
+
 
