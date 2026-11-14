@@ -41,7 +41,7 @@ export default async function InstructorExamsPage({
 
   return (
     <NextIntlClientProvider locale={locale} messages={messages}>
-      <div className="w-full min-h-screen bg-[#F7F7F5] p-4 sm:p-6 lg:p-8 xl:p-10">
+      <div className="w-full min-h-screen bg-[#F7F7F5] p-4 sm:p-6 lg:p-8">
         <InstructorCreateQuizView initialData={MOCK_INSTRUCTOR_QUIZ_DATA} />
       </div>
     </NextIntlClientProvider>

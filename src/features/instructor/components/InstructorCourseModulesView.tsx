@@ -209,13 +209,13 @@ export function InstructorCourseModulesView({
 
       {/* 2. Course Module Summary Header */}
       <div className="flex flex-col gap-1">
-        <h1 className="font-manrope text-2xl font-bold tracking-tight text-neutral-900 sm:text-3xl">
+        <h1 className="font-manrope text-xl font-bold tracking-tight text-neutral-900 sm:text-2xl">
           {t("summaryHeading", {
             modules: formatNumber(data.modulesCount),
             classes: formatNumber(data.classesCount),
           })}
         </h1>
-        <p className="font-plus-jakarta-sans text-sm sm:text-base text-neutral-600 mt-0.5">
+        <p className="font-plus-jakarta-sans mt-0.5 text-xs text-neutral-500 sm:text-sm">
           {t("summaryMeta", {
             projects: formatNumber(data.projectsCount),
             resources: formatNumber(data.resourcesCount),

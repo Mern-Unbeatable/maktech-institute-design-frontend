@@ -184,12 +184,12 @@ export function InstructorCreateQuizView({
         </Link>
       </div>
 
-      {/* 2. Page Header */}
-      <div className="flex flex-col gap-2">
-        <h1 className="font-manrope text-2xl sm:text-3xl lg:text-[36px] font-semibold text-[rgba(0,0,0,0.90)] leading-tight sm:leading-[54px]">
+      {/* 2. Page Header (Consistent typography matching all dashboard pages) */}
+      <div className="flex flex-col gap-1">
+        <h1 className="font-manrope text-xl font-bold tracking-tight text-neutral-900 sm:text-2xl">
           {t("heading")}
         </h1>
-        <p className="font-manrope text-sm sm:text-base lg:text-[20px] font-normal text-[rgba(59,59,59,0.90)] leading-relaxed lg:leading-[30px] max-w-4xl">
+        <p className="font-plus-jakarta-sans mt-0.5 text-xs text-neutral-500 sm:text-sm">
           {t("subtitle")}
         </p>
       </div>
@@ -201,7 +201,7 @@ export function InstructorCreateQuizView({
       >
         {/* Card Header */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[rgba(196,196,196,0.60)] pb-4 sm:pb-5">
-          <h2 className="font-manrope text-xl sm:text-2xl lg:text-[28px] font-bold text-[#111827] leading-tight lg:leading-[44.8px]">
+          <h2 className="font-manrope text-base sm:text-lg font-bold text-[#111827]">
             {t("cardHeader")}
           </h2>
           <div className="flex items-center rounded-full bg-[rgba(243,244,246,0.80)] px-3.5 py-1 outline outline-1 outline-[rgba(229,231,235,0.50)] -outline-offset-1">
