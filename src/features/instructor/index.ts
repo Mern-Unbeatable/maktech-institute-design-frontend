@@ -4,6 +4,7 @@ export * from "./components/InstructorCoursesView";
 export * from "./components/InstructorDashboardOverviewView";
 export * from "./components/InstructorHeroSection";
 export * from "./components/InstructorView";
+export * from "./mocks/instructorCoursesMockData";
 export * from "./mocks/instructorDashboardMockData";
 export * from "./mocks/instructorData";
 export * from "./repositories/IInstructorRepository";

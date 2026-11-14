@@ -7,7 +7,7 @@ import { useMemo, useState } from "react";
 import { ProductCard } from "@/components/common/ProductCard";
 import { cn } from "@/lib/utils/cn";
 
-import { INSTRUCTOR_MY_COURSES_MOCK_DATA } from "../mocks/instructorDashboardMockData";
+import { INSTRUCTOR_MY_COURSES_MOCK_DATA } from "../mocks/instructorCoursesMockData";
 import type { InstructorAssignedCourseDto } from "../types";
 
 export type CourseFilterKey = "all" | "online" | "offline";
@@ -18,7 +18,7 @@ export interface InstructorCoursesViewProps {
 }
 
 export function InstructorCoursesView({
-  initialCourses = INSTRUCTOR_MY_COURSES_MOCK_DATA,
+  initialCourses,
   className,
 }: InstructorCoursesViewProps) {
   const t = useTranslations("instructorCourses");
@@ -26,6 +26,17 @@ export function InstructorCoursesView({
   const isBangla = locale === "bn";
 
   const [activeFilter, setActiveFilter] = useState<CourseFilterKey>("all");
+
+  // Defensive fallback ensuring courses is always a valid array
+  const courses = useMemo(() => {
+    if (Array.isArray(initialCourses) && initialCourses.length > 0) {
+      return initialCourses;
+    }
+    if (Array.isArray(INSTRUCTOR_MY_COURSES_MOCK_DATA) && INSTRUCTOR_MY_COURSES_MOCK_DATA.length > 0) {
+      return INSTRUCTOR_MY_COURSES_MOCK_DATA;
+    }
+    return [];
+  }, [initialCourses]);
 
   // Bengali numeral conversion
   const formatNumber = (num: number) => {
@@ -40,22 +51,22 @@ export function InstructorCoursesView({
 
   // Dynamic counts for each filter category
   const counts = useMemo(() => {
-    const all = initialCourses.length;
-    const online = initialCourses.filter(
+    const all = courses.length;
+    const online = courses.filter(
       (c) =>
         c.deliveryMode === "online" ||
-        c.badges.some((b) => b.toLowerCase().includes("online")) ||
+        c.badges?.some((b) => b.toLowerCase().includes("online")) ||
         c.badgesBn?.some((b) => b.includes("অনলাইন")),
     ).length;
-    const offline = initialCourses.filter(
+    const offline = courses.filter(
       (c) =>
         c.deliveryMode === "offline" ||
-        c.badges.some((b) => b.toLowerCase().includes("offline")) ||
+        c.badges?.some((b) => b.toLowerCase().includes("offline")) ||
         c.badgesBn?.some((b) => b.includes("অফলাইন")),
     ).length;
 
     return { all, online, offline };
-  }, [initialCourses]);
+  }, [courses]);
 
   const filterTabs: Array<{ id: CourseFilterKey; label: string; count: number }> = [
     { id: "all", label: t("filterAll"), count: counts.all },
@@ -65,25 +76,25 @@ export function InstructorCoursesView({
 
   // Filtered course items
   const filteredCourses = useMemo(() => {
-    if (activeFilter === "all") return initialCourses;
+    if (activeFilter === "all") return courses;
     if (activeFilter === "online") {
-      return initialCourses.filter(
+      return courses.filter(
         (c) =>
           c.deliveryMode === "online" ||
-          c.badges.some((b) => b.toLowerCase().includes("online")) ||
+          c.badges?.some((b) => b.toLowerCase().includes("online")) ||
           c.badgesBn?.some((b) => b.includes("অনলাইন")),
       );
     }
     if (activeFilter === "offline") {
-      return initialCourses.filter(
+      return courses.filter(
         (c) =>
           c.deliveryMode === "offline" ||
-          c.badges.some((b) => b.toLowerCase().includes("offline")) ||
+          c.badges?.some((b) => b.toLowerCase().includes("offline")) ||
           c.badgesBn?.some((b) => b.includes("অফলাইন")),
       );
     }
-    return initialCourses;
-  }, [initialCourses, activeFilter]);
+    return courses;
+  }, [courses, activeFilter]);
 
   return (
     <div className={cn("flex w-full flex-col gap-6 sm:gap-7 font-plus-jakarta-sans", className)}>

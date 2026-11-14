@@ -3,6 +3,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { InstructorCoursesView } from "@/features/instructor/components/InstructorCoursesView";
+import { INSTRUCTOR_MY_COURSES_MOCK_DATA } from "@/features/instructor/mocks/instructorCoursesMockData";
 import { routing } from "@/i18n/routing";
 import { buildMetadata } from "@/lib/seo";
 import bnMessages from "@/messages/bn.json";
@@ -37,7 +38,7 @@ export default async function InstructorCoursesPage({ params }: InstructorCourse
   return (
     <NextIntlClientProvider locale={locale} messages={messages}>
       <div className="w-full bg-[#F7F7F5] p-4 sm:p-6 lg:p-8">
-        <InstructorCoursesView />
+        <InstructorCoursesView initialCourses={INSTRUCTOR_MY_COURSES_MOCK_DATA} />
       </div>
     </NextIntlClientProvider>
   );
