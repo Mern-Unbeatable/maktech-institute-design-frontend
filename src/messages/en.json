@@ -1539,5 +1539,16 @@
       "heading": "Course performance",
       "description": "Average completion by course"
     }
+  },
+  "instructorCourses": {
+    "metaTitle": "My Courses — Instructor Portal | MakTech Institute",
+    "metaDescription": "View and manage the courses assigned to you by the institute.",
+    "heading": "My Courses",
+    "subtitle": "View and manage the courses assigned to you by the institute.",
+    "filterAll": "All Courses",
+    "filterLiveOnline": "Live Online",
+    "filterOffline": "Offline",
+    "viewDetails": "View Details",
+    "noCoursesFound": "No courses found matching this filter."
   }
 }

@@ -2293,6 +2293,25 @@ Before creating any component, agents must consult this catalog to match existin
 - Slots / composition: ProductCard, Lucide icons, Link from `@/i18n/navigation`.
 - Used in: `src/app/[locale]/(dashboard)/instructor/dashboard/page.tsx`
 
+### InstructorCoursesView
+
+- Path: `src/features/instructor/components/InstructorCoursesView.tsx`
+- Type: feature
+- Purpose: Dedicated Instructor "My Courses" management view displaying course counts, category filter pills (`All Courses`, `Live Online`, `Offline`), and a responsive 3-column grid of assigned teaching courses reusing `ProductCard` with `variant="enrolled"`.
+- LAYOUT SIGNATURE: Container layout on `#F7F7F5` (`flex flex-col gap-6 sm:gap-7 font-plus-jakarta-sans`):
+  1. Header Row: Manrope title (`font-manrope text-xl font-bold tracking-tight text-neutral-900 sm:text-2xl`) + description (`font-plus-jakarta-sans mt-0.5 text-xs text-neutral-500 sm:text-sm`).
+  2. Filter Pills Row: Horizontal scrollable container with rounded-full pill buttons showing label and dynamic count (Active: `bg-[#121212] text-white`, Inactive: `bg-white text-[#777777] border border-[#E9E9EC]`).
+  3. Courses Grid: Responsive 3-column grid (`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6`) of reused `ProductCard` with `variant="enrolled"`, peach badges, lesson progress bars, and black action button.
+  4. Empty State: Dashed border card with icon and fallback notification if no courses match selected filter.
+- Props / variants:
+  | Prop             | Type                            | Default                          | Description                       |
+  | :--------------- | :------------------------------ | :------------------------------- | :-------------------------------- |
+  | `initialCourses` | `InstructorAssignedCourseDto[]` | `INSTRUCTOR_MY_COURSES_MOCK_DATA`| Array of assigned course items    |
+  | `className`      | `string`                        | `undefined`                      | Custom styling overrides          |
+- Slots / composition: Reuses `ProductCard` (`variant="enrolled"`).
+- Used in: `src/app/[locale]/(dashboard)/instructor/dashboard/courses/page.tsx`
+
+
 
 
 

@@ -67,6 +67,7 @@ export interface InstructorAssignedCourseDto {
   thumbnail: string;
   badges: string[];
   badgesBn?: string[];
+  deliveryMode?: "online" | "offline";
   completedLessons: number;
   totalLessons: number;
   progressPercent: number;

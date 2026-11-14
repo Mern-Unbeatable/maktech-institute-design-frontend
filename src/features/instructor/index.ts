@@ -1,5 +1,6 @@
 export * from "./components/InstructorApplicationForm";
 export * from "./components/InstructorBenefitCard";
+export * from "./components/InstructorCoursesView";
 export * from "./components/InstructorDashboardOverviewView";
 export * from "./components/InstructorHeroSection";
 export * from "./components/InstructorView";
