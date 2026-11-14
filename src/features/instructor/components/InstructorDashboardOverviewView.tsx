@@ -453,3 +453,5 @@ export function InstructorDashboardOverviewView({
     </div>
   );
 }
+
+export default InstructorDashboardOverviewView;

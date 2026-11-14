@@ -167,3 +167,5 @@ export function InstructorCoursesView({
     </div>
   );
 }
+
+export default InstructorCoursesView;
