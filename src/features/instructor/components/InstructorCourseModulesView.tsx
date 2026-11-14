@@ -350,6 +350,14 @@ export function InstructorCourseModulesView({
                             <span>{t("upload")}</span>
                             <Upload className="size-4" />
                           </Link>
+                        ) : item.type === "assignment" ? (
+                          <Link
+                            href={`/instructor/dashboard/courses/${data.courseSlug ?? "complete-digital-marketing-masterclass-b25"}/assignment`}
+                            className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-[8px] bg-[#121212] px-3.5 sm:px-4 py-2 font-plus-jakarta-sans text-xs sm:text-sm font-medium text-white shadow-xs transition-colors hover:bg-neutral-800 active:scale-98"
+                          >
+                            <span>{t("upload")}</span>
+                            <Upload className="size-4" />
+                          </Link>
                         ) : (
                           <button
                             type="button"

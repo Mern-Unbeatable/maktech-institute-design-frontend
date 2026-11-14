@@ -216,5 +216,43 @@ export interface InstructorCreateQuizDataDto {
   questions: QuizQuestionDto[];
 }
 
+// ----------------------------------------------------
+// Instructor Create / Manage Assignment DTOs
+// ----------------------------------------------------
+
+export interface AssignmentRequirementItemDto {
+  id: string;
+  text: string;
+}
+
+export interface AssignmentSubmissionStepDto {
+  id: string;
+  stepNumber: number;
+  text: string;
+}
+
+export interface AssignmentReferenceFileDto {
+  id: string;
+  name: string;
+  size: string;
+  type?: string;
+  uploadedAt?: string;
+}
+
+export interface InstructorCreateAssignmentDataDto {
+  courseSlug?: string;
+  courseTitle?: string;
+  assignmentTitle: string;
+  greeting: string;
+  overview: string;
+  expectationsHighlight: string;
+  totalMarks: string;
+  passingScore: string;
+  dueDate: string;
+  requirements: AssignmentRequirementItemDto[];
+  submissionSteps: AssignmentSubmissionStepDto[];
+  referenceFiles: AssignmentReferenceFileDto[];
+}
+
 
 

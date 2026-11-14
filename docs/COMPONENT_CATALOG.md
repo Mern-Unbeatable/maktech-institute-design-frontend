@@ -2359,6 +2359,32 @@ Before creating any component, agents must consult this catalog to match existin
 - Slots / composition: Lucide icons (`ChevronLeft`, `Plus`, `Trash2`, `CheckCircle2`), Link from `@/i18n/navigation`.
 - Used in: `src/app/[locale]/(dashboard)/instructor/dashboard/courses/[slug]/quiz/page.tsx`, `src/app/[locale]/(dashboard)/instructor/dashboard/exams/page.tsx`
 
+### InstructorCreateAssignmentView
+
+- Path: `src/features/instructor/components/InstructorCreateAssignmentView.tsx`
+- Type: feature
+- Purpose: Dedicated Instructor Create & Upload Assignment Requirements authoring page where instructors define assignment title, greeting, overview description, orange-highlighted core expectations box, checklist of deliverables/requirements, numbered submission steps (1-4+), and upload reference starter kits / resource materials (PDF, DOCX, ZIP, JSON, XLSX), with a real-time live preview tab matching the student portal view.
+- LAYOUT SIGNATURE: Container layout on `#F7F7F5` (`flex flex-col gap-6 font-plus-jakarta-sans`):
+  1. Top Navigation: Back button (`font-manrope text-sm font-medium text-neutral-700 hover:text-[#FD640F]`) linking back to `/instructor/dashboard/courses/${slug}`.
+  2. Page Header: Harmonized heading (`font-manrope text-xl font-bold tracking-tight text-neutral-900 sm:text-2xl`) + subtitle (`font-plus-jakarta-sans mt-0.5 text-xs text-neutral-500 sm:text-sm`).
+  3. View Toggle Tabs: "Edit Requirements" and "Preview Student View".
+  4. Edit Mode Card (`bg-[#FAFAFA] rounded-[12px] shadow-xs outline outline-1 outline-[#F3F4F6] p-6 sm:p-8 lg:p-10 flex flex-col gap-8`):
+     - Section A (Basic Details): Title, Total Marks, Passing Score, Due Date.
+     - Section B (Salutation & Overview): Greeting, Overview textarea, Highlighted Callout Box (`border border-[#FD640F]/30 bg-[#FFF9F5]`).
+     - Section C (Requirements): Dynamic checklist with green file icons, inputs, remove buttons, and "+ Add Another Requirement".
+     - Section D (Submission Steps): Dynamic numbered steps (1, 2, 3...) with badge, input, remove buttons, and "+ Add Submission Step".
+     - Section E (Reference Materials): Drag-and-drop file upload zone + list of attached files with size and remove actions.
+     - Section F (Actions): Save Draft & Publish and Assign to Students buttons.
+  5. Preview Mode: Student View matching `media_1794650121653_c497ef4c.jpg` (black top bar, white card with salutation, overview, callout, requirements, numbered steps, reference downloads, due date, and action CTAs).
+- Props:
+  | Prop          | Type                                | Default                             | Description                                      |
+  | :------------ | :---------------------------------- | :---------------------------------- | :----------------------------------------------- |
+  | `initialData` | `InstructorCreateAssignmentDataDto` | `MOCK_INSTRUCTOR_ASSIGNMENT_DATA`   | Initial assignment configuration & deliverables  |
+  | `courseSlug`  | `string`                            | `undefined`                         | Associated course slug                           |
+  | `className`   | `string`                            | `undefined`                         | Custom styling overrides                         |
+- Slots / composition: Lucide icons (`ChevronLeft`, `Plus`, `Trash2`, `CheckCircle2`, `Eye`, `PenSquare`, `UploadCloud`, `FileCheck`, `FileText`, `Bookmark`, `Download`, `Paperclip`), Link from `@/i18n/navigation`.
+- Used in: `src/app/[locale]/(dashboard)/instructor/dashboard/courses/[slug]/assignment/page.tsx`
+
 
 
 
