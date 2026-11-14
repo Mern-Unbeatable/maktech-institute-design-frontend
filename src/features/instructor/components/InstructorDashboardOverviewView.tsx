@@ -12,7 +12,7 @@ import {
   Users,
 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import { ProductCard } from "@/components/common/ProductCard";
 import { useAuth } from "@/features/auth/context/AuthContext";
@@ -51,7 +51,41 @@ export function InstructorDashboardOverviewView({
   const isBangla = locale === "bn";
   const { user } = useAuth();
 
-  const [_scheduleWeekOffset, setScheduleWeekOffset] = useState<number>(0);
+  const scheduleScrollRef = useRef<HTMLDivElement>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
+
+  const updateScrollState = useCallback(() => {
+    const el = scheduleScrollRef.current;
+    if (!el) return;
+    const { scrollLeft, scrollWidth, clientWidth } = el;
+    setCanScrollLeft(scrollLeft > 6);
+    setCanScrollRight(scrollLeft + clientWidth < scrollWidth - 6);
+  }, []);
+
+  useEffect(() => {
+    const el = scheduleScrollRef.current;
+    if (!el) return;
+    updateScrollState();
+    el.addEventListener("scroll", updateScrollState, { passive: true });
+    window.addEventListener("resize", updateScrollState);
+    return () => {
+      el.removeEventListener("scroll", updateScrollState);
+      window.removeEventListener("resize", updateScrollState);
+    };
+  }, [updateScrollState]);
+
+  const handleScrollSchedule = (direction: "left" | "right") => {
+    const el = scheduleScrollRef.current;
+    if (!el) return;
+    // Scroll smoothly by ~2-3 columns on mobile (220px) or ~60% of container width on larger screens
+    const scrollDistance = Math.max(220, Math.round(el.clientWidth * 0.6));
+    el.scrollBy({
+      left: direction === "left" ? -scrollDistance : scrollDistance,
+      behavior: "smooth",
+    });
+    setTimeout(updateScrollState, 350);
+  };
 
   // Greeting name priority: active session name -> mock name -> "Ismail"
   const displayName =
@@ -305,16 +339,28 @@ export function InstructorDashboardOverviewView({
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
-                onClick={() => setScheduleWeekOffset((prev) => prev - 1)}
-                className="flex size-8 items-center justify-center rounded-[9px] border border-[#E9E9EC] bg-white text-neutral-700 transition-colors hover:bg-neutral-50 hover:text-neutral-900 cursor-pointer"
+                onClick={() => handleScrollSchedule("left")}
+                disabled={!canScrollLeft}
+                className={cn(
+                  "flex size-8 items-center justify-center rounded-[9px] border border-[#E9E9EC] bg-white text-neutral-700 transition-colors hover:bg-neutral-50 hover:text-neutral-900",
+                  canScrollLeft
+                    ? "cursor-pointer"
+                    : "opacity-40 cursor-not-allowed",
+                )}
                 aria-label={t("schedule.previousWeek")}
               >
                 <ChevronLeft className="size-4" />
               </button>
               <button
                 type="button"
-                onClick={() => setScheduleWeekOffset((prev) => prev + 1)}
-                className="flex size-8 items-center justify-center rounded-[9px] border border-[#E9E9EC] bg-white text-neutral-700 transition-colors hover:bg-neutral-50 hover:text-neutral-900 cursor-pointer"
+                onClick={() => handleScrollSchedule("right")}
+                disabled={!canScrollRight}
+                className={cn(
+                  "flex size-8 items-center justify-center rounded-[9px] border border-[#E9E9EC] bg-white text-neutral-700 transition-colors hover:bg-neutral-50 hover:text-neutral-900",
+                  canScrollRight
+                    ? "cursor-pointer"
+                    : "opacity-40 cursor-not-allowed",
+                )}
                 aria-label={t("schedule.nextWeek")}
               >
                 <ChevronRight className="size-4" />
@@ -323,7 +369,10 @@ export function InstructorDashboardOverviewView({
           </div>
 
           {/* Schedule Strip (Horizontal scrollable calendar columns with clean left dividers) */}
-          <div className="mt-4 flex items-stretch overflow-x-auto divide-x divide-[#E9E9EC] pb-2 min-h-[175px] no-scrollbar">
+          <div
+            ref={scheduleScrollRef}
+            className="mt-4 flex items-stretch overflow-x-auto divide-x divide-[#E9E9EC] pb-2 min-h-[175px] scroll-smooth no-scrollbar"
+          >
             {initialSchedule.map((day) => {
               const event = day.event;
 
