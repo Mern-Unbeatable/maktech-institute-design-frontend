@@ -42,7 +42,7 @@ export const INSTRUCTOR_DASHBOARD_MOCK_DATA: InstructorDashboardOverviewDto = {
   assignedCourses: [
     {
       id: "course-1",
-      slug: "complete-digital-marketing-masterclass",
+      slug: "complete-digital-marketing-masterclass-b25",
       title: "Complete Digital Marketing Masterclass",
       titleBn: "কমপ্লিট ডিজিটাল মার্কেটিং মাস্টারক্লাস",
       description: "Learn SEO, social media marketing, content strategy, and paid advertising.",
@@ -54,11 +54,11 @@ export const INSTRUCTOR_DASHBOARD_MOCK_DATA: InstructorDashboardOverviewDto = {
       completedLessons: 12,
       totalLessons: 28,
       progressPercent: 86,
-      href: "/instructor/dashboard/courses",
+      href: "/instructor/dashboard/courses/complete-digital-marketing-masterclass-b25",
     },
     {
       id: "course-2",
-      slug: "seo-google-ads-from-beginner-to-pro",
+      slug: "seo-google-ads-batch-25",
       title: "SEO & Google Ads: From Beginner to Pro",
       titleBn: "এসইও ও গুগল এডস: বিগিনার থেকে প্রো",
       description: "Boost search rankings and drive targeted traffic with SEO and Google Ads.",
@@ -70,7 +70,7 @@ export const INSTRUCTOR_DASHBOARD_MOCK_DATA: InstructorDashboardOverviewDto = {
       completedLessons: 12,
       totalLessons: 28,
       progressPercent: 86,
-      href: "/instructor/dashboard/courses",
+      href: "/instructor/dashboard/courses/seo-google-ads-batch-25",
     },
     {
       id: "course-3",
@@ -86,7 +86,7 @@ export const INSTRUCTOR_DASHBOARD_MOCK_DATA: InstructorDashboardOverviewDto = {
       completedLessons: 12,
       totalLessons: 28,
       progressPercent: 86,
-      href: "/instructor/dashboard/courses",
+      href: "/instructor/dashboard/courses/seo-google-ads-batch-27",
     },
   ],
   upcomingClasses: [

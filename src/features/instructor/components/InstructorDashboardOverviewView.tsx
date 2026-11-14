@@ -187,7 +187,11 @@ export function InstructorDashboardOverviewView({
               totalLessons={course.totalLessons}
               progressPercent={course.progressPercent}
               ctaText={t("assignedCourses.viewDetails")}
-              href={course.href}
+              href={
+                course.href && course.href !== "/instructor/dashboard/courses"
+                  ? course.href
+                  : `/instructor/dashboard/courses/${course.slug}`
+              }
             />
           ))}
         </div>
