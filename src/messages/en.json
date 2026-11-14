@@ -1497,5 +1497,47 @@
       "subtitle": "End your current session on this device.",
       "logoutButton": "Log out"
     }
+  },
+  "instructorDashboard": {
+    "metaTitle": "Instructor Dashboard — MakTech Institute",
+    "metaDescription": "Faculty desk overview: assigned courses, teaching schedule, upcoming classes, and student activity.",
+    "greeting": "Good morning, {name}",
+    "subtitle": "Here’s what’s happening across your Digital Marketing courses.",
+    "metrics": {
+      "assignedCourses": "Assigned Courses",
+      "totalStudents": "Total Students",
+      "upcomingClasses": "Upcoming Classes",
+      "completedClasses": "Completed Classes",
+      "avgRating": "Avg. Student Rating"
+    },
+    "assignedCourses": {
+      "heading": "My assigned courses",
+      "description": "Courses currently assigned to you",
+      "viewAll": "View all",
+      "viewDetails": "View Details"
+    },
+    "upcomingClasses": {
+      "heading": "Upcoming classes",
+      "description": "Your next teaching sessions",
+      "viewAll": "View all",
+      "liveNow": "Live now",
+      "upcoming": "Upcoming",
+      "joinClass": "Join class",
+      "details": "Details"
+    },
+    "recentActivity": {
+      "heading": "Recent student activity",
+      "description": "Latest updates from your learners"
+    },
+    "schedule": {
+      "heading": "Weekly teaching schedule",
+      "month": "November 2026",
+      "previousWeek": "Previous week",
+      "nextWeek": "Next week"
+    },
+    "coursePerformance": {
+      "heading": "Course performance",
+      "description": "Average completion by course"
+    }
   }
 }

@@ -2270,6 +2270,30 @@ Before creating any component, agents must consult this catalog to match existin
 - Slots / composition: DashboardSidebar, BrandLogo, Menu icon, AuthProvider.
 - Used in: `src/app/[locale]/(dashboard)/layout.tsx`
 
+### InstructorDashboardOverviewView
+
+- Path: `src/features/instructor/components/InstructorDashboardOverviewView.tsx`
+- Type: feature
+- Purpose: Comprehensive faculty desk overview displaying metrics, assigned courses, upcoming teaching classes, recent student activity, weekly teaching schedule timeline, and course performance bars.
+- LAYOUT SIGNATURE: Full-width dashboard overview container on `#F7F7F5` (`flex flex-col gap-7 sm:gap-8`):
+  1. Top Page Greeting: `font-manrope text-2xl sm:text-3xl font-bold` + subtitle in `font-plus-jakarta-sans text-xs sm:text-sm text-neutral-500`.
+  2. Metrics Strip: 5-column responsive grid (`grid-cols-2 sm:grid-cols-3 lg:grid-cols-5`) of white rounded-[14px] cards with peach icon tiles (`bg-[#FFF3EB] text-[#FD640F]`) and large bold metric values.
+  3. Assigned Courses Section: Section header with "View all" link + 3-column responsive grid of reused `ProductCard` (variant="enrolled") with lesson progress bars, badges, and black CTA buttons.
+  4. Middle Row: 2:1 column grid on desktop: Left card "Upcoming classes" with calendar date tiles, live indicator with pulsing dot, and "Join class" / "Details" action links; Right card "Recent student activity" with dark avatar initials and activity feeds.
+  5. Bottom Row: 2:1 column grid on desktop: Left card "Weekly teaching schedule" with November 2026 month navigation and horizontal scrollable 10-day column timeline with color-coded event chips (`peach`, `lime`, `mint`); Right card "Course performance" with completion percentage badges and orange progress bars.
+- Props / variants:
+  | Prop                 | Type                               | Default                             | Description                                      |
+  | :------------------- | :--------------------------------- | :---------------------------------- | :----------------------------------------------- |
+  | `initialMetrics`     | `InstructorMetricDto[]`            | `INSTRUCTOR_DASHBOARD_MOCK_DATA...` | 5 metrics summary items                          |
+  | `initialCourses`     | `InstructorAssignedCourseDto[]`    | `INSTRUCTOR_DASHBOARD_MOCK_DATA...` | Assigned active teaching courses                 |
+  | `initialClasses`     | `InstructorUpcomingClassDto[]`     | `INSTRUCTOR_DASHBOARD_MOCK_DATA...` | Upcoming scheduled teaching sessions             |
+  | `initialActivities`  | `InstructorStudentActivityDto[]`   | `INSTRUCTOR_DASHBOARD_MOCK_DATA...` | Recent student interactions feed                 |
+  | `initialSchedule`    | `InstructorScheduleDayDto[]`       | `INSTRUCTOR_DASHBOARD_MOCK_DATA...` | Daily schedule columns with events               |
+  | `initialPerformance` | `InstructorCoursePerformanceDto[]` | `INSTRUCTOR_DASHBOARD_MOCK_DATA...` | Course completion percentage bars                |
+- Slots / composition: ProductCard, Lucide icons, Link from `@/i18n/navigation`.
+- Used in: `src/app/[locale]/(dashboard)/instructor/dashboard/page.tsx`
+
+
 
 
 
