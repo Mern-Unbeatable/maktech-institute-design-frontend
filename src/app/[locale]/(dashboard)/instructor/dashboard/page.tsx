@@ -1,5 +1,5 @@
 import {
-  CheckCircle2,
+  ClipboardCheck,
   Layers,
   Star,
   Users,
@@ -81,7 +81,7 @@ export default async function InstructorDashboardPage({ params }: DashboardPageP
 
         <div className="flex items-center gap-3.5 rounded-[16px] border border-neutral-200/80 bg-white p-4">
           <div className="flex size-10 items-center justify-center rounded-[10px] bg-emerald-50 text-emerald-600">
-            <CheckCircle2 className="size-5" />
+            <ClipboardCheck className="size-5" />
           </div>
           <div>
             <span className="font-plus-jakarta-sans text-xs text-neutral-500">Graded Reviews</span>

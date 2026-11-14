@@ -6,7 +6,7 @@ import {
   BookMarked,
   BookOpen,
   Calendar,
-  CheckCircle2,
+  ClipboardCheck,
   CreditCard,
   FileText,
   FolderGit2,
@@ -162,7 +162,7 @@ export const DASHBOARD_NAV_CONFIG: Record<UserRole, DashboardRoleNavConfig> = {
         name: "Submissions",
         nameBn: "এসাইনমেন্ট সাবমিশন",
         href: "/instructor/dashboard/submissions",
-        icon: CheckCircle2,
+        icon: ClipboardCheck,
       },
       {
         id: "students",
