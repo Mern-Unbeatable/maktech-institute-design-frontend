@@ -2324,8 +2324,9 @@ Before creating any component, agents must consult this catalog to match existin
      - Item Row: Green checkmark badge (`bg-[#009E1D] size-5 sm:size-6 rounded-full`), content type graphic icon (red `LIVE` camera badge, document icon, folder icon, medal icon), badges row (peach type pill, dark date pill, green completed pill), item title (`font-manrope font-semibold text-sm sm:text-base text-[#101828]`), and right-aligned black action CTA button (`Upload Record`, `Share Link`, `Upload`).
      - Collapsed Card (`bg-[#F3F0EC] border border-[#E6E9EE] rounded-[16px] sm:rounded-[18px] p-3.5 sm:p-5 shadow-2xs`): Light cream number box (`bg-[#FAF8F5] size-10 sm:size-11 rounded-[10px]`), module title, summary meta, and ChevronRight.
   4. Interactive Modals:
-     - Upload Modal: File dropzone, notes input, and upload confirmation.
-     - Share Link Modal: Meeting link input with 1-click clipboard copy and update action.
+     - Upload Class Recording Modal (`media_1794645633616_fa9f1506.png`): Dedicated modal triggered by "Upload Record" with circular light gray close button (`bg-[#E8E8E8] text-[#4C4C4C]`), video title input (`bg-[#F9FAFB] border border-[#D0D5DD]`), dashed dropzone with cloud icon (`UploadCloud`), format tags (`MP4, MOV`, `Max 2GB`), pill button (`Browse Video`), and left-aligned `Upload Record` CTA with upload icon.
+     - Share Live Class Link Modal (`media_1794645642067_d99b18d6.png`): Dedicated modal triggered by "Share Link" with circular close button, dashed-border meeting link input (`border-2 border-dashed border-[#D0D5DD] bg-[#F9FAFB]`), and left-aligned `Save` CTA.
+     - Share Learning Resources Modal (`media_1794645650018_a037e378.png`): Dedicated modal triggered by "Upload" with circular close button, resources title input (`bg-[#F9FAFB] border border-[#D0D5DD]`), dashed dropzone with cloud icon (`UploadCloud`), format tags (`PDF, DOCX, PPTX, XLSX, ZIP`, `Max 2GB`), pill button (`Browse Files`), and left-aligned `Share` CTA.
 - Props / variants:
   | Prop          | Type                                  | Default                          | Description                       |
   | :------------ | :------------------------------------ | :------------------------------- | :-------------------------------- |

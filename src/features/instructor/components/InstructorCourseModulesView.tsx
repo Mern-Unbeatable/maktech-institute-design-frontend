@@ -7,16 +7,16 @@ import {
   ChevronLeft,
   ChevronRight,
   ChevronUp,
-  Copy,
   FileText,
   FolderGit2,
   Share2,
   Upload,
+  UploadCloud,
   Video,
   X,
 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils/cn";
@@ -51,17 +51,18 @@ export function InstructorCourseModulesView({
     () => data.modules[0]?.id ?? "module-01",
   );
 
-  // Modal states
-  const [activeUploadItem, setActiveUploadItem] =
-    useState<InstructorModuleItemDto | null>(null);
-  const [activeShareItem, setActiveShareItem] =
+  // Active Modal Type: "recording" (Modal 1) | "live_link" (Modal 2) | "resources" (Modal 3) | null
+  type ActiveModalType = "recording" | "live_link" | "resources" | null;
+  const [activeModalType, setActiveModalType] = useState<ActiveModalType>(null);
+  const [_activeModalItem, setActiveModalItem] =
     useState<InstructorModuleItemDto | null>(null);
 
   // Form states for modals
-  const [meetingUrlInput, setMeetingUrlInput] = useState<string>("");
-  const [selectedFileName, setSelectedFileName] = useState<string>("");
-  const [uploadNotes, setUploadNotes] = useState<string>("");
-  const [isCopied, setIsCopied] = useState(false);
+  const [videoTitle, setVideoTitle] = useState<string>("");
+  const [recordingFileName, setRecordingFileName] = useState<string>("");
+  const [liveClassLink, setLiveClassLink] = useState<string>("");
+  const [resourcesTitle, setResourcesTitle] = useState<string>("");
+  const [resourceFileName, setResourceFileName] = useState<string>("");
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   const showToast = (msg: string) => {
@@ -71,45 +72,69 @@ export function InstructorCourseModulesView({
     }, 3000);
   };
 
+  const closeModal = () => {
+    setActiveModalType(null);
+    setActiveModalItem(null);
+  };
+
+  // Close modal on Escape key press
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        closeModal();
+      }
+    };
+    if (activeModalType) {
+      window.addEventListener("keydown", handleKeyDown);
+    }
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [activeModalType]);
+
   const toggleModule = (id: string) => {
     setExpandedModuleId((prev) => (prev === id ? null : id));
   };
 
-  // Open Upload modal
-  const handleOpenUpload = (item: InstructorModuleItemDto) => {
-    setActiveUploadItem(item);
-    setSelectedFileName("");
-    setUploadNotes("");
+  // Open Modal 1: Upload Class Recording
+  const handleOpenUploadRecord = (item: InstructorModuleItemDto) => {
+    setActiveModalItem(item);
+    setVideoTitle(isBangla && item.titleBn ? item.titleBn : item.title);
+    setRecordingFileName("");
+    setActiveModalType("recording");
   };
 
-  // Open Share Link modal
-  const handleOpenShare = (item: InstructorModuleItemDto) => {
-    setActiveShareItem(item);
-    setMeetingUrlInput(item.meetingUrl ?? "https://meet.google.com/mak-inst-live");
-    setIsCopied(false);
+  // Open Modal 2: Share Live Class Link
+  const handleOpenShareLink = (item: InstructorModuleItemDto) => {
+    setActiveModalItem(item);
+    setLiveClassLink(
+      item.meetingUrl ?? "https://meet.example.com/ui/ux-class1234",
+    );
+    setActiveModalType("live_link");
   };
 
-  const handleCopyMeetingUrl = async () => {
-    try {
-      await navigator.clipboard.writeText(meetingUrlInput);
-      setIsCopied(true);
-      showToast(t("modal.linkCopiedToast"));
-      setTimeout(() => setIsCopied(false), 2000);
-    } catch {
-      showToast(t("modal.linkCopiedToast"));
-    }
+  // Open Modal 3: Share Learning Resources
+  const handleOpenUploadResource = (item: InstructorModuleItemDto) => {
+    setActiveModalItem(item);
+    setResourcesTitle(isBangla && item.titleBn ? item.titleBn : item.title);
+    setResourceFileName("");
+    setActiveModalType("resources");
   };
 
-  const handleSaveMeetingUrl = (e: React.FormEvent) => {
+  const handleSubmitRecording = (e: React.FormEvent) => {
     e.preventDefault();
-    showToast(t("modal.linkUpdatedToast"));
-    setActiveShareItem(null);
+    showToast(t("modal.recordingUploadedToast"));
+    closeModal();
   };
 
-  const handleSubmitUpload = (e: React.FormEvent) => {
+  const handleSaveLiveLink = (e: React.FormEvent) => {
     e.preventDefault();
-    showToast(t("modal.uploadSuccessToast"));
-    setActiveUploadItem(null);
+    showToast(t("modal.linkSavedToast"));
+    closeModal();
+  };
+
+  const handleSubmitResources = (e: React.FormEvent) => {
+    e.preventDefault();
+    showToast(t("modal.resourcesSharedToast"));
+    closeModal();
   };
 
   // Bengali numeral conversion
@@ -302,29 +327,29 @@ export function InstructorCourseModulesView({
                         {item.actionType === "upload_record" ? (
                           <button
                             type="button"
-                            onClick={() => handleOpenUpload(item)}
+                            onClick={() => handleOpenUploadRecord(item)}
                             className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-[8px] bg-[#121212] px-3.5 sm:px-4 py-2 font-plus-jakarta-sans text-xs sm:text-sm font-medium text-white shadow-xs transition-colors hover:bg-neutral-800 active:scale-98"
                           >
-                            <Upload className="size-4" />
                             <span>{t("uploadRecord")}</span>
+                            <Upload className="size-4" />
                           </button>
                         ) : item.actionType === "share_link" ? (
                           <button
                             type="button"
-                            onClick={() => handleOpenShare(item)}
+                            onClick={() => handleOpenShareLink(item)}
                             className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-[8px] bg-[#121212] px-3.5 sm:px-4 py-2 font-plus-jakarta-sans text-xs sm:text-sm font-medium text-white shadow-xs transition-colors hover:bg-neutral-800 active:scale-98"
                           >
-                            <Share2 className="size-4" />
                             <span>{t("shareLink")}</span>
+                            <Share2 className="size-4" />
                           </button>
                         ) : (
                           <button
                             type="button"
-                            onClick={() => handleOpenUpload(item)}
+                            onClick={() => handleOpenUploadResource(item)}
                             className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-[8px] bg-[#121212] px-3.5 sm:px-4 py-2 font-plus-jakarta-sans text-xs sm:text-sm font-medium text-white shadow-xs transition-colors hover:bg-neutral-800 active:scale-98"
                           >
-                            <Upload className="size-4" />
                             <span>{t("upload")}</span>
+                            <Upload className="size-4" />
                           </button>
                         )}
                       </div>
@@ -371,91 +396,115 @@ export function InstructorCourseModulesView({
         })}
       </div>
 
-      {/* 4. Upload Content Modal Dialog */}
-      {activeUploadItem && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs animate-in fade-in duration-200">
-          <div
-            className="fixed inset-0"
-            onClick={() => setActiveUploadItem(null)}
-          />
-          <div className="relative z-10 w-full max-w-lg rounded-[20px] border border-neutral-200 bg-white p-6 sm:p-7 shadow-2xl animate-in zoom-in-95 duration-200">
+      {/* ======================================================== */}
+      {/* MODAL 1: Upload Class Recording (media_1794645633616_fa9f1506.png) */}
+      {/* ======================================================== */}
+      {activeModalType === "recording" && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-[2px] animate-in fade-in duration-200">
+          <div className="fixed inset-0" onClick={closeModal} />
+          <div className="relative z-10 w-full max-w-[530px] rounded-[24px] bg-white p-6 sm:p-8 shadow-2xl animate-in zoom-in-95 duration-200">
+            {/* Circular Close Button */}
             <button
               type="button"
-              onClick={() => setActiveUploadItem(null)}
-              className="absolute right-4 top-4 flex size-8 cursor-pointer items-center justify-center rounded-full text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900 transition-colors"
+              onClick={closeModal}
+              className="absolute right-5 top-5 flex size-8 cursor-pointer items-center justify-center rounded-full bg-[#E8E8E8] text-[#4C4C4C] transition-colors hover:bg-[#D8D8D8]"
+              aria-label="Close"
             >
-              <X className="size-4.5" />
+              <X className="size-4" />
             </button>
 
-            <div className="flex flex-col gap-1 pr-6">
-              <h3 className="font-manrope text-lg font-bold text-neutral-900">
-                {activeUploadItem.actionType === "upload_record"
-                  ? t("modal.uploadRecordingTitle")
-                  : activeUploadItem.type === "assignment"
-                    ? t("modal.uploadAssignmentTitle")
-                    : activeUploadItem.type === "quiz"
-                      ? t("modal.uploadQuizTitle")
-                      : t("modal.uploadResourceTitle")}
+            {/* Header */}
+            <div className="flex flex-col gap-1 pr-8">
+              <h3 className="font-manrope text-lg sm:text-xl font-bold text-[#101828]">
+                {t("modal.recordingTitle")}
               </h3>
-              <p className="font-plus-jakarta-sans text-xs text-neutral-500 truncate">
-                {isBangla && activeUploadItem.titleBn
-                  ? activeUploadItem.titleBn
-                  : activeUploadItem.title}
+              <p className="font-plus-jakarta-sans text-xs sm:text-sm text-[#667085] leading-relaxed mt-0.5">
+                {t("modal.recordingSubtitle")}
               </p>
             </div>
 
-            <form onSubmit={handleSubmitUpload} className="mt-5 flex flex-col gap-4">
-              {/* File Dropzone */}
+            {/* Form */}
+            <form onSubmit={handleSubmitRecording} className="mt-5 flex flex-col gap-4 sm:gap-5">
+              {/* Field 1: Video Title */}
               <div className="flex flex-col gap-1.5">
-                <label className="font-plus-jakarta-sans text-xs font-semibold text-neutral-700">
-                  {t("modal.chooseFile")}
+                <label
+                  htmlFor="recording-video-title"
+                  className="font-plus-jakarta-sans text-xs sm:text-sm font-semibold text-[#344054]"
+                >
+                  {t("modal.videoTitleLabel")}
                 </label>
-                <label className="flex flex-col items-center justify-center rounded-[12px] border-2 border-dashed border-neutral-300 bg-[#FAF8F5] p-6 text-center cursor-pointer hover:border-[#FD640F] hover:bg-[#FFF8F3] transition-colors">
-                  <Upload className="size-7 text-[#FD640F] mb-2" />
-                  <span className="font-plus-jakarta-sans text-xs font-medium text-neutral-700">
-                    {selectedFileName || t("modal.dropzone")}
-                  </span>
-                  <input
-                    type="file"
-                    className="hidden"
-                    onChange={(e) => {
-                      const file = e.target.files?.[0];
-                      if (file) {
-                        setSelectedFileName(file.name);
-                      }
-                    }}
-                  />
-                </label>
-              </div>
-
-              {/* Notes Input */}
-              <div className="flex flex-col gap-1.5">
-                <label className="font-plus-jakarta-sans text-xs font-semibold text-neutral-700">
-                  {t("modal.notesLabel")}
-                </label>
-                <textarea
-                  value={uploadNotes}
-                  onChange={(e) => setUploadNotes(e.target.value)}
-                  placeholder={t("modal.notesPlaceholder")}
-                  rows={3}
-                  className="w-full rounded-[10px] border border-neutral-300 p-2.5 font-plus-jakarta-sans text-xs text-neutral-900 placeholder:text-neutral-400 focus:border-[#FD640F] focus:outline-none"
+                <input
+                  id="recording-video-title"
+                  type="text"
+                  value={videoTitle}
+                  onChange={(e) => setVideoTitle(e.target.value)}
+                  placeholder={t("modal.videoTitlePlaceholder")}
+                  className="w-full rounded-[10px] border border-[#D0D5DD] bg-[#F9FAFB] px-3.5 py-2.5 font-plus-jakarta-sans text-xs sm:text-sm text-[#101828] placeholder:text-[#98A2B3] focus:border-[#FD640F] focus:outline-none"
                 />
               </div>
 
-              {/* Action Buttons */}
-              <div className="mt-2 flex items-center justify-end gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => setActiveUploadItem(null)}
-                  className="rounded-[8px] border border-neutral-300 bg-white px-4 py-2 font-plus-jakarta-sans text-xs font-medium text-neutral-700 hover:bg-neutral-50 transition-colors cursor-pointer"
+              {/* Field 2: Upload Recording Dropzone */}
+              <div className="flex flex-col gap-1.5">
+                <label className="font-plus-jakarta-sans text-xs sm:text-sm font-semibold text-[#344054]">
+                  {t("modal.uploadRecordingLabel")}
+                </label>
+                <div
+                  onDragOver={(e) => e.preventDefault()}
+                  onDrop={(e) => {
+                    e.preventDefault();
+                    const file = e.dataTransfer.files?.[0];
+                    if (file) setRecordingFileName(file.name);
+                  }}
+                  className="flex flex-col items-center justify-center rounded-[16px] border-2 border-dashed border-[#D0D5DD] bg-[#F9FAFB]/50 p-6 sm:p-7 text-center transition-colors hover:border-[#98A2B3]"
                 >
-                  {t("modal.cancel")}
-                </button>
+                  <div className="mb-3 flex size-12 items-center justify-center rounded-full bg-[#F2F4F7] text-[#475467]">
+                    <UploadCloud className="size-6 text-[#475467]" />
+                  </div>
+                  <p className="font-manrope text-sm sm:text-base font-bold text-[#101828]">
+                    {t("modal.dragDropVideo")}
+                  </p>
+                  <p className="font-plus-jakarta-sans text-xs text-[#667085] mt-0.5">
+                    {t("modal.orBrowse")}
+                  </p>
+                  <div className="mt-2.5 flex flex-wrap items-center justify-center gap-3 text-xs text-[#667085]">
+                    <span className="inline-flex items-center gap-1">
+                      <CheckCircle2 className="size-3.5 text-[#667085]" />
+                      <span>{t("modal.videoFormats")}</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1">
+                      <CheckCircle2 className="size-3.5 text-[#667085]" />
+                      <span>{t("modal.maxSize")}</span>
+                    </span>
+                  </div>
+                  {recordingFileName && (
+                    <div className="mt-3 inline-flex items-center gap-1.5 rounded-md bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700">
+                      <Check className="size-3.5" />
+                      <span className="max-w-[260px] truncate">{recordingFileName}</span>
+                    </div>
+                  )}
+                  <label className="mt-4 cursor-pointer rounded-full bg-[#1D1E22] px-5 py-2 font-plus-jakarta-sans text-xs font-semibold text-white shadow-xs transition-colors hover:bg-black">
+                    {t("modal.browseVideo")}
+                    <input
+                      type="file"
+                      accept="video/mp4,video/quicktime,video/*"
+                      className="hidden"
+                      onChange={(e) => {
+                        const file = e.target.files?.[0];
+                        if (file) setRecordingFileName(file.name);
+                      }}
+                    />
+                  </label>
+                </div>
+              </div>
+
+              {/* Bottom CTA Button (Left aligned with Upload icon on the right) */}
+              <div className="pt-1">
                 <button
                   type="submit"
-                  className="rounded-[8px] bg-[#121212] px-5 py-2 font-plus-jakarta-sans text-xs font-medium text-white hover:bg-neutral-800 transition-colors cursor-pointer shadow-xs"
+                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-[8px] bg-[#18181B] px-5 py-2.5 font-plus-jakarta-sans text-xs sm:text-sm font-medium text-white shadow-xs transition-colors hover:bg-black active:scale-98"
                 >
-                  {t("modal.submitUpload")}
+                  <span>{t("modal.uploadRecordBtn")}</span>
+                  <Upload className="size-4" />
                 </button>
               </div>
             </form>
@@ -463,72 +512,176 @@ export function InstructorCourseModulesView({
         </div>
       )}
 
-      {/* 5. Share Meeting Link Modal Dialog */}
-      {activeShareItem && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs animate-in fade-in duration-200">
-          <div
-            className="fixed inset-0"
-            onClick={() => setActiveShareItem(null)}
-          />
-          <div className="relative z-10 w-full max-w-lg rounded-[20px] border border-neutral-200 bg-white p-6 sm:p-7 shadow-2xl animate-in zoom-in-95 duration-200">
+      {/* ======================================================== */}
+      {/* MODAL 2: Share Live Class Link (media_1794645642067_d99b18d6.png) */}
+      {/* ======================================================== */}
+      {activeModalType === "live_link" && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-[2px] animate-in fade-in duration-200">
+          <div className="fixed inset-0" onClick={closeModal} />
+          <div className="relative z-10 w-full max-w-[480px] rounded-[24px] bg-white p-6 sm:p-8 shadow-2xl animate-in zoom-in-95 duration-200">
+            {/* Circular Close Button */}
             <button
               type="button"
-              onClick={() => setActiveShareItem(null)}
-              className="absolute right-4 top-4 flex size-8 cursor-pointer items-center justify-center rounded-full text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900 transition-colors"
+              onClick={closeModal}
+              className="absolute right-5 top-5 flex size-8 cursor-pointer items-center justify-center rounded-full bg-[#E8E8E8] text-[#4C4C4C] transition-colors hover:bg-[#D8D8D8]"
+              aria-label="Close"
             >
-              <X className="size-4.5" />
+              <X className="size-4" />
             </button>
 
-            <div className="flex flex-col gap-1 pr-6">
-              <h3 className="font-manrope text-lg font-bold text-neutral-900">
-                {t("modal.meetingLinkTitle")}
+            {/* Header */}
+            <div className="flex flex-col gap-1 pr-8">
+              <h3 className="font-manrope text-lg sm:text-xl font-bold text-[#101828]">
+                {t("modal.liveLinkTitle")}
               </h3>
-              <p className="font-plus-jakarta-sans text-xs text-neutral-500 truncate">
-                {isBangla && activeShareItem.titleBn
-                  ? activeShareItem.titleBn
-                  : activeShareItem.title}
+              <p className="font-plus-jakarta-sans text-xs sm:text-sm text-[#667085] leading-relaxed mt-0.5">
+                {t("modal.liveLinkSubtitle")}
               </p>
             </div>
 
-            <form onSubmit={handleSaveMeetingUrl} className="mt-5 flex flex-col gap-4">
+            {/* Form */}
+            <form onSubmit={handleSaveLiveLink} className="mt-5 flex flex-col gap-4 sm:gap-5">
+              {/* Field: Live Class Link (Dashed Border Input) */}
               <div className="flex flex-col gap-1.5">
-                <label className="font-plus-jakarta-sans text-xs font-semibold text-neutral-700">
-                  {t("modal.meetingUrlLabel")}
+                <label
+                  htmlFor="live-class-link-input"
+                  className="font-plus-jakarta-sans text-xs sm:text-sm font-semibold text-[#344054]"
+                >
+                  {t("modal.liveClassLinkLabel")}
                 </label>
-                <div className="flex items-center gap-2">
-                  <input
-                    type="url"
-                    value={meetingUrlInput}
-                    onChange={(e) => setMeetingUrlInput(e.target.value)}
-                    placeholder={t("modal.meetingUrlPlaceholder")}
-                    required
-                    className="flex-1 rounded-[10px] border border-neutral-300 px-3 py-2 font-plus-jakarta-sans text-xs text-neutral-900 placeholder:text-neutral-400 focus:border-[#FD640F] focus:outline-none"
-                  />
-                  <button
-                    type="button"
-                    onClick={handleCopyMeetingUrl}
-                    className="inline-flex items-center gap-1.5 rounded-[10px] border border-[#E9E9EC] bg-[#FAF8F5] px-3 py-2 font-plus-jakarta-sans text-xs font-medium text-neutral-700 hover:bg-neutral-100 transition-colors cursor-pointer shrink-0"
-                  >
-                    <Copy className="size-3.5" />
-                    <span>{isCopied ? t("modal.copied") : t("modal.copyLink")}</span>
-                  </button>
+                <input
+                  id="live-class-link-input"
+                  type="url"
+                  value={liveClassLink}
+                  onChange={(e) => setLiveClassLink(e.target.value)}
+                  placeholder="https://meet.example.com/ui/ux-class1234"
+                  required
+                  className="w-full rounded-[10px] border-2 border-dashed border-[#D0D5DD] bg-[#F9FAFB] px-3.5 py-2.5 font-plus-jakarta-sans text-xs sm:text-sm text-[#475467] placeholder:text-[#98A2B3] focus:border-[#FD640F] focus:outline-none"
+                />
+              </div>
+
+              {/* Bottom CTA Button (Left aligned Save button) */}
+              <div className="pt-1">
+                <button
+                  type="submit"
+                  className="inline-flex cursor-pointer items-center justify-center rounded-[8px] bg-[#18181B] px-6 py-2.5 font-plus-jakarta-sans text-xs sm:text-sm font-medium text-white shadow-xs transition-colors hover:bg-black active:scale-98"
+                >
+                  <span>{t("modal.saveBtn")}</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* ======================================================== */}
+      {/* MODAL 3: Share Learning Resources (media_1794645650018_a037e378.png) */}
+      {/* ======================================================== */}
+      {activeModalType === "resources" && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-[2px] animate-in fade-in duration-200">
+          <div className="fixed inset-0" onClick={closeModal} />
+          <div className="relative z-10 w-full max-w-[530px] rounded-[24px] bg-white p-6 sm:p-8 shadow-2xl animate-in zoom-in-95 duration-200">
+            {/* Circular Close Button */}
+            <button
+              type="button"
+              onClick={closeModal}
+              className="absolute right-5 top-5 flex size-8 cursor-pointer items-center justify-center rounded-full bg-[#E8E8E8] text-[#4C4C4C] transition-colors hover:bg-[#D8D8D8]"
+              aria-label="Close"
+            >
+              <X className="size-4" />
+            </button>
+
+            {/* Header */}
+            <div className="flex flex-col gap-1 pr-8">
+              <h3 className="font-manrope text-lg sm:text-xl font-bold text-[#101828]">
+                {t("modal.resourcesTitle")}
+              </h3>
+              <p className="font-plus-jakarta-sans text-xs sm:text-sm text-[#667085] leading-relaxed mt-0.5">
+                {t("modal.resourcesSubtitle")}
+              </p>
+            </div>
+
+            {/* Form */}
+            <form onSubmit={handleSubmitResources} className="mt-5 flex flex-col gap-4 sm:gap-5">
+              {/* Field 1: Resources Title */}
+              <div className="flex flex-col gap-1.5">
+                <label
+                  htmlFor="resource-title-input"
+                  className="font-plus-jakarta-sans text-xs sm:text-sm font-semibold text-[#344054]"
+                >
+                  {t("modal.resourceTitleLabel")}
+                </label>
+                <input
+                  id="resource-title-input"
+                  type="text"
+                  value={resourcesTitle}
+                  onChange={(e) => setResourcesTitle(e.target.value)}
+                  placeholder={t("modal.resourceTitlePlaceholder")}
+                  className="w-full rounded-[10px] border border-[#D0D5DD] bg-[#F9FAFB] px-3.5 py-2.5 font-plus-jakarta-sans text-xs sm:text-sm text-[#101828] placeholder:text-[#98A2B3] focus:border-[#FD640F] focus:outline-none"
+                />
+              </div>
+
+              {/* Field 2: Upload Resource Dropzone */}
+              <div className="flex flex-col gap-1.5">
+                <label className="font-plus-jakarta-sans text-xs sm:text-sm font-semibold text-[#344054]">
+                  {t("modal.uploadResourceLabel")}
+                </label>
+                <div
+                  onDragOver={(e) => e.preventDefault()}
+                  onDrop={(e) => {
+                    e.preventDefault();
+                    const file = e.dataTransfer.files?.[0];
+                    if (file) setResourceFileName(file.name);
+                  }}
+                  className="flex flex-col items-center justify-center rounded-[16px] border-2 border-dashed border-[#D0D5DD] bg-[#F9FAFB]/50 p-6 sm:p-7 text-center transition-colors hover:border-[#98A2B3]"
+                >
+                  <div className="mb-3 flex size-12 items-center justify-center rounded-full bg-[#F2F4F7] text-[#475467]">
+                    <UploadCloud className="size-6 text-[#475467]" />
+                  </div>
+                  <p className="font-manrope text-sm sm:text-base font-bold text-[#101828]">
+                    {t("modal.dragDropFiles")}
+                  </p>
+                  <p className="font-plus-jakarta-sans text-xs text-[#667085] mt-0.5">
+                    {t("modal.orBrowse")}
+                  </p>
+                  <div className="mt-2.5 flex flex-wrap items-center justify-center gap-3 text-xs text-[#667085]">
+                    <span className="inline-flex items-center gap-1">
+                      <CheckCircle2 className="size-3.5 text-[#667085]" />
+                      <span>{t("modal.resourceFormats")}</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1">
+                      <CheckCircle2 className="size-3.5 text-[#667085]" />
+                      <span>{t("modal.maxSize")}</span>
+                    </span>
+                  </div>
+                  {resourceFileName && (
+                    <div className="mt-3 inline-flex items-center gap-1.5 rounded-md bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700">
+                      <Check className="size-3.5" />
+                      <span className="max-w-[260px] truncate">{resourceFileName}</span>
+                    </div>
+                  )}
+                  <label className="mt-4 cursor-pointer rounded-full bg-[#1D1E22] px-5 py-2 font-plus-jakarta-sans text-xs font-semibold text-white shadow-xs transition-colors hover:bg-black">
+                    {t("modal.browseFiles")}
+                    <input
+                      type="file"
+                      accept=".pdf,.docx,.doc,.pptx,.ppt,.xlsx,.xls,.zip"
+                      className="hidden"
+                      onChange={(e) => {
+                        const file = e.target.files?.[0];
+                        if (file) setResourceFileName(file.name);
+                      }}
+                    />
+                  </label>
                 </div>
               </div>
 
-              {/* Action Buttons */}
-              <div className="mt-2 flex items-center justify-end gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => setActiveShareItem(null)}
-                  className="rounded-[8px] border border-neutral-300 bg-white px-4 py-2 font-plus-jakarta-sans text-xs font-medium text-neutral-700 hover:bg-neutral-50 transition-colors cursor-pointer"
-                >
-                  {t("modal.cancel")}
-                </button>
+              {/* Bottom CTA Button (Left aligned Share button) */}
+              <div className="pt-1">
                 <button
                   type="submit"
-                  className="rounded-[8px] bg-[#121212] px-5 py-2 font-plus-jakarta-sans text-xs font-medium text-white hover:bg-neutral-800 transition-colors cursor-pointer shadow-xs"
+                  className="inline-flex cursor-pointer items-center justify-center rounded-[8px] bg-[#18181B] px-6 py-2.5 font-plus-jakarta-sans text-xs sm:text-sm font-medium text-white shadow-xs transition-colors hover:bg-black active:scale-98"
                 >
-                  Save & Update
+                  <span>{t("modal.shareBtn")}</span>
                 </button>
               </div>
             </form>
