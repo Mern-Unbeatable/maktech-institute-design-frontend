@@ -425,5 +425,121 @@ export interface InstructorCommunityPageDataDto {
   posts: StudentCommunityPostDto[];
 }
 
+// ----------------------------------------------------
+// Instructor Affiliate & Promo DTOs
+// ----------------------------------------------------
+
+export type InstructorPromoStatusTone = "active" | "inactive";
+
+export interface InstructorAffiliateStatDto {
+  id: string;
+  label: string;
+  labelBn?: string;
+  value: string;
+  valueBn?: string;
+}
+
+export interface InstructorAffiliateUsageItemDto {
+  id: string;
+  studentName: string;
+  studentNameBn?: string;
+  courseTitle: string;
+  courseTitleBn?: string;
+  orderAmount: string;
+  orderAmountBn?: string;
+  studentDiscount: string;
+  studentDiscountBn?: string;
+  purchaseDate: string;
+  purchaseDateBn?: string;
+}
+
+export interface InstructorAffiliatePromoDto {
+  statusTone: InstructorPromoStatusTone;
+  statusLabel: string;
+  statusLabelBn?: string;
+  code: string;
+  discountPercent: number;
+  shareUrl: string;
+  stats: InstructorAffiliateStatDto[];
+}
+
+export interface InstructorAffiliatePageDataDto {
+  promo: InstructorAffiliatePromoDto;
+  usageHistory: InstructorAffiliateUsageItemDto[];
+}
+
+// ----------------------------------------------------
+// Instructor Earnings DTOs
+// ----------------------------------------------------
+
+export type InstructorEarningMetricIcon =
+  | "Wallet"
+  | "Clock"
+  | "CircleCheck"
+  | "Share2";
+
+export type InstructorPaymentStatusTone = "approved" | "pending" | "rejected";
+
+export interface InstructorEarningMetricDto {
+  id: string;
+  label: string;
+  labelBn?: string;
+  value: string;
+  valueBn?: string;
+  iconName: InstructorEarningMetricIcon;
+}
+
+export interface InstructorCourseEarningBarDto {
+  id: string;
+  label: string;
+  labelBn?: string;
+  amountLabel: string;
+  amountLabelBn?: string;
+  /** Absolute amount used to scale bar height relative to peers */
+  amountValue: number;
+}
+
+export interface InstructorEarningsPeriodOptionDto {
+  id: string;
+  label: string;
+  labelBn?: string;
+  periodCaption: string;
+  periodCaptionBn?: string;
+  bars: InstructorCourseEarningBarDto[];
+}
+
+export interface InstructorNextPayoutDto {
+  statusLabel: string;
+  statusLabelBn?: string;
+  estimatedAmount: string;
+  estimatedAmountBn?: string;
+  expectedBy: string;
+  expectedByBn?: string;
+  /** 0–100 progress toward payout date */
+  progressPercent: number;
+}
+
+export interface InstructorPaymentHistoryItemDto {
+  id: string;
+  date: string;
+  dateBn?: string;
+  type: string;
+  typeBn?: string;
+  accountType: string;
+  accountTypeBn?: string;
+  accountNumber: string;
+  amount: string;
+  amountBn?: string;
+  statusLabel: string;
+  statusLabelBn?: string;
+  statusTone: InstructorPaymentStatusTone;
+}
+
+export interface InstructorEarningsPageDataDto {
+  metrics: InstructorEarningMetricDto[];
+  chartPeriods: InstructorEarningsPeriodOptionDto[];
+  nextPayout: InstructorNextPayoutDto;
+  paymentHistory: InstructorPaymentHistoryItemDto[];
+}
 
 

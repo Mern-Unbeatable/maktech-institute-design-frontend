@@ -1,8 +1,10 @@
 import { IInstructorRepository } from "../repositories/IInstructorRepository";
 import {
+  InstructorAffiliatePageDataDto,
   InstructorApplicationSubmissionDto,
   InstructorClassesPageDataDto,
   InstructorCommunityPageDataDto,
+  InstructorEarningsPageDataDto,
   InstructorExamsPageDataDto,
   InstructorPageDataDto,
   InstructorResourcesPageDataDto,
@@ -41,6 +43,14 @@ export class InstructorService {
 
   async getInstructorCommunityData(locale?: string): Promise<InstructorCommunityPageDataDto> {
     return this.repository.getInstructorCommunityData(locale);
+  }
+
+  async getInstructorAffiliateData(locale?: string): Promise<InstructorAffiliatePageDataDto> {
+    return this.repository.getInstructorAffiliateData(locale);
+  }
+
+  async getInstructorEarningsData(locale?: string): Promise<InstructorEarningsPageDataDto> {
+    return this.repository.getInstructorEarningsData(locale);
   }
 }
 

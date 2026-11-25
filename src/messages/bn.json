@@ -1842,5 +1842,68 @@
       "cancel": "বাতিল",
       "submit": "রিসোর্স আপলোড করুন"
     }
+  },
+  "instructorAffiliate": {
+    "metaTitle": "অ্যাফিলিয়েট ও প্রমো — প্রশিক্ষক পোর্টাল | ম্যাকটেক ইনস্টিটিউট",
+    "metaDescription": "অ্যাডমিন কর্তৃক আপনাকে বরাদ্দকৃত প্রমো কোড দেখুন ও শেয়ার করুন।",
+    "heading": "অ্যাফিলিয়েট ও প্রমো কোড",
+    "subtitle": "অ্যাডমিন কর্তৃক আপনাকে বরাদ্দকৃত প্রমো কোড দেখুন ও শেয়ার করুন।",
+    "yourPromoCode": "আপনার প্রমো কোড",
+    "discountDescription": "শিক্ষার্থীরা যোগ্য কোর্সে <highlight>{discount}% ছাড়</highlight> পায়। আপনার অ্যাফিলিয়েট কমিশন অ্যাডমিন আলাদাভাবে হিসাব করেন।",
+    "copyShareLink": "শেয়ার লিংক কপি",
+    "shareCode": "কোড শেয়ার",
+    "copyCodeAria": "প্রমো কোড কপি করুন",
+    "codeCopiedToast": "প্রমো কোড কপি হয়েছে!",
+    "linkCopiedToast": "শেয়ার লিংক কপি হয়েছে!",
+    "copyFailedToast": "কপি করা যায়নি। আবার চেষ্টা করুন।",
+    "shareText": "ম্যাকটেকের যোগ্য কোর্সে {discount}% ছাড় পেতে আমার প্রমো কোড {code} ব্যবহার করুন।",
+    "usageHeading": "ব্যবহারের ইতিহাস",
+    "usageSubtitle": "আপনার বরাদ্দকৃত কোড দিয়ে করা কেনাকাটা",
+    "columns": {
+      "student": "শিক্ষার্থী",
+      "course": "কোর্স",
+      "orderAmount": "অর্ডার পরিমাণ",
+      "studentDiscount": "শিক্ষার্থী ছাড়",
+      "purchaseDate": "কেনার তারিখ"
+    },
+    "showingResults": "{total}টির মধ্যে {start} থেকে {end} দেখানো হচ্ছে",
+    "emptyState": "আপনার প্রমো কোড দিয়ে এখনো কোনো কেনাকাটা হয়নি।"
+  },
+  "instructorEarnings": {
+    "metaTitle": "আয় — প্রশিক্ষক পোর্টাল | ম্যাকটেক ইনস্টিটিউট",
+    "metaDescription": "ক্ষতিপূরণ ও অ্যাফিলিয়েট আয়ের প্রোটোটাইপ ওভারভিউ।",
+    "heading": "আয়",
+    "subtitle": "ক্ষতিপূরণ ও অ্যাফিলিয়েট আয়ের প্রোটোটাইপ ওভারভিউ।",
+    "withdraw": "উত্তোলন",
+    "withdrawToast": "উত্তোলনের অনুরোধ অ্যাডমিন পর্যালোচনার জন্য জমা হয়েছে।",
+    "chartHeading": "কোর্সভিত্তিক আয়",
+    "periodFallback": "গতশ ৩০ দিন",
+    "nextPayoutHeading": "পরবর্তী পেআউট",
+    "nextPayoutSubtitle": "অ্যাডমিন-নিয়ন্ত্রিত পেআউট সময়সূচি",
+    "estimatedAmount": "আনুমানিক পরিমাণ",
+    "payoutNote": "পেমেন্ট প্রসেসিং ও পেআউট পদ্ধতি অ্যাডমিন নিয়ন্ত্রণ করেন।",
+    "historyHeading": "পেমেন্ট ইতিহাস",
+    "columns": {
+      "date": "তারিখ",
+      "type": "ধরন",
+      "accountType": "অ্যাকাউন্ট ধরন",
+      "accountNumber": "অ্যাকাউন্ট নম্বর",
+      "amount": "পরিমাণ",
+      "status": "স্ট্যাটাস"
+    },
+    "showingResults": "{total}টির মধ্যে {start} থেকে {end} দেখানো হচ্ছে",
+    "emptyState": "এখনো কোনো পেমেন্ট ইতিহাস নেই।",
+    "withdrawModal": {
+      "title": "ফান্ড উত্তোলন",
+      "amountLabel": "পরিমাণ",
+      "amountPlaceholder": "$400.00",
+      "bkashLabel": "বিকাশ নম্বর",
+      "bkashPlaceholder": "**** **** ****",
+      "cancel": "বাতিল",
+      "submit": "সাবমিট",
+      "closeAria": "উত্তোলন মোডাল বন্ধ করুন",
+      "invalidAmountToast": "সঠিক উত্তোলনের পরিমাণ লিখুন।",
+      "invalidBkashToast": "সঠিক বিকাশ নম্বর লিখুন (কমপক্ষে ১১ ডিজিট)।"
+    }
   }
 }

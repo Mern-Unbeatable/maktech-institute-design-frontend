@@ -1842,5 +1842,68 @@
       "cancel": "Cancel",
       "submit": "Upload Resource"
     }
+  },
+  "instructorAffiliate": {
+    "metaTitle": "Affiliate & Promo — Instructor Portal | MakTech Institute",
+    "metaDescription": "View and share the promotional code assigned to you by Admin.",
+    "heading": "Affiliate & Promo Codes",
+    "subtitle": "View and share the promotional code assigned to you by Admin.",
+    "yourPromoCode": "Your promo code",
+    "discountDescription": "Students receive <highlight>{discount}% off</highlight> eligible courses. Your affiliate commission is calculated separately by Admin.",
+    "copyShareLink": "Copy share link",
+    "shareCode": "Share code",
+    "copyCodeAria": "Copy promo code",
+    "codeCopiedToast": "Promo code copied!",
+    "linkCopiedToast": "Share link copied!",
+    "copyFailedToast": "Could not copy. Please try again.",
+    "shareText": "Use my promo code {code} for {discount}% off eligible MakTech courses.",
+    "usageHeading": "Usage History",
+    "usageSubtitle": "Purchases made with your assigned code",
+    "columns": {
+      "student": "Student",
+      "course": "Course",
+      "orderAmount": "Order Amount",
+      "studentDiscount": "Student Discount",
+      "purchaseDate": "Purchase Date"
+    },
+    "showingResults": "Showing {start} to {end} of {total} results",
+    "emptyState": "No purchases have been made with your promo code yet."
+  },
+  "instructorEarnings": {
+    "metaTitle": "Earnings — Instructor Portal | MakTech Institute",
+    "metaDescription": "Prototype compensation and affiliate earnings overview.",
+    "heading": "Earnings",
+    "subtitle": "Prototype compensation and affiliate earnings overview.",
+    "withdraw": "Withdraw",
+    "withdrawToast": "Withdrawal request submitted for Admin review.",
+    "chartHeading": "Course-wise earnings",
+    "periodFallback": "Last 30 days",
+    "nextPayoutHeading": "Next payout",
+    "nextPayoutSubtitle": "Admin-managed payout schedule",
+    "estimatedAmount": "Estimated amount",
+    "payoutNote": "Payment processing and payout methods are controlled by Admin.",
+    "historyHeading": "Payment History",
+    "columns": {
+      "date": "Date",
+      "type": "Type",
+      "accountType": "Account Type",
+      "accountNumber": "Account Number",
+      "amount": "Amount",
+      "status": "Status"
+    },
+    "showingResults": "Showing {start} to {end} of {total} results",
+    "emptyState": "No payment history available yet.",
+    "withdrawModal": {
+      "title": "Withdraw Funds",
+      "amountLabel": "Amount",
+      "amountPlaceholder": "$400.00",
+      "bkashLabel": "Bkash Number",
+      "bkashPlaceholder": "**** **** ****",
+      "cancel": "Cancel",
+      "submit": "Submit",
+      "closeAria": "Close withdraw modal",
+      "invalidAmountToast": "Enter a valid withdrawal amount.",
+      "invalidBkashToast": "Enter a valid Bkash number (at least 11 digits)."
+    }
   }
 }

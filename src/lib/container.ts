@@ -23,9 +23,8 @@ import { CourseService } from "@/features/courses/services/CourseService";
 import { FaqApiRepository } from "@/features/help/repositories/FaqApiRepository";
 import { FaqMockRepository } from "@/features/help/repositories/FaqMockRepository";
 import { HelpService } from "@/features/help/services/HelpService";
-import { InstructorApiRepository } from "@/features/instructor/repositories/InstructorApiRepository";
-import { InstructorMockRepository } from "@/features/instructor/repositories/InstructorMockRepository";
-import { InstructorService } from "@/features/instructor/services/InstructorService";
+import { createInstructorService } from "@/features/instructor/createInstructorService";
+import type { InstructorService } from "@/features/instructor/services/InstructorService";
 import { PrivacyApiRepository } from "@/features/privacy/repositories/PrivacyApiRepository";
 import { PrivacyMockRepository } from "@/features/privacy/repositories/PrivacyMockRepository";
 import { PrivacyService } from "@/features/privacy/services/PrivacyService";
@@ -170,13 +169,12 @@ export class Container {
   }
 
   public getInstructorService(): InstructorService {
-    return this.resolve("InstructorService", () => {
-      const isMock = this.shouldMockFeature(env.USE_MOCK_DATA);
-      const repository = isMock
-        ? new InstructorMockRepository()
-        : new InstructorApiRepository(this.apiClient);
-      return new InstructorService(repository);
-    });
+    return this.resolve("InstructorService", () =>
+      createInstructorService(
+        this.apiClient,
+        this.shouldMockFeature(env.USE_MOCK_DATA),
+      ),
+    );
   }
 
   public getCertificateService(): CertificateService {

@@ -2456,8 +2456,47 @@ Before creating any component, agents must consult this catalog to match existin
 - Slots / composition: `Button`, `Badge`, `Pagination`, Lucide icons, interactive modals.
 - Used in: `src/app/[locale]/(dashboard)/instructor/dashboard/exams/page.tsx`
 
+### InstructorAffiliateView
 
+- Path: `src/features/instructor/components/InstructorAffiliateView.tsx`
+- Type: feature
+- Purpose: Instructor "Affiliate & Promo" portal page showing the admin-assigned promo code, share/copy actions, nested performance stats, and a usage-history purchases table matching `InstructorStudentsView` typography.
+- LAYOUT SIGNATURE: Full-width dashboard view on `#F7F7F5` (`flex flex-col gap-6 sm:gap-7 font-plus-jakarta-sans`):
+  1. Header: Title (`font-manrope text-xl sm:text-2xl font-bold text-[#121212]`) + subtitle (`text-[#6D6F78] text-xs sm:text-sm`).
+  2. Promo Card (`rounded-[14px] border-[#E9E9EC] bg-white p-5 sm:p-6 lg:p-7`): Responsive split (`flex-col` → `lg:flex-row`):
+     - Left: `Badge` (`success` Active), "Your promo code" label, extrabold Manrope code (`tracking-[2px]`) + `#FFF3EB` copy icon button, rich discount description, dual CTAs (`Copy share link` primary + `Share code` outline).
+     - Right: 2×2 stats grid (`rounded-[10px] border-[#E9E9EC] bg-[#FAFAFA] p-[15px]`) for Total uses / Referred students / Sales generated / Commission Rate.
+  3. Usage History section: Title + subtitle, then table card (`rounded-[12px] bg-white`) with `#FFF2EB` header (`Student`, `Course`, `Order Amount`, `Student Discount`, `Purchase Date` at `text-xs`), `#E4E4E4` row dividers, My Students-matched body sizes (`text-[13px] sm:text-sm` name; `text-xs sm:text-[13px]` cells), and `#F2F0ED` footer with results summary + shared `<Pagination />` when multi-page.
+- Props / variants:
+  | Prop          | Type                             | Default                          | Description                          |
+  | :------------ | :------------------------------- | :------------------------------- | :----------------------------------- |
+  | `initialData` | `InstructorAffiliatePageDataDto` | `INSTRUCTOR_AFFILIATE_MOCK_DATA` | Promo details + usage history rows   |
+  | `pageSize`    | `number`                         | `7`                              | Rows per page                        |
+  | `className`   | `string`                         | `undefined`                      | Custom outer wrapper CSS classes     |
+- Slots / composition: `Badge`, `Button`, `Pagination`, Lucide icons (`Copy`, `Share2`, `CheckCircle2`, `Tag`).
+- Used in: `src/app/[locale]/(dashboard)/instructor/dashboard/affiliate/page.tsx`
 
+### InstructorEarningsView
+
+- Path: `src/features/instructor/components/InstructorEarningsView.tsx`
+- Type: feature
+- Purpose: Instructor "Earnings" portal page with KPI metric cards, course-wise orange bar chart with period filter, next-payout progress card, and alternating-row payment history table matching My Students typography.
+- LAYOUT SIGNATURE: Full-width dashboard view on `#F7F7F5` (`flex flex-col gap-6 sm:gap-7 font-plus-jakarta-sans`):
+  1. Header: Title + subtitle left; orange `Withdraw` `Button` right (`h-[39px] rounded-[9px] text-[13px] font-bold`).
+  2. 4 KPI cards (`grid` 1→2→4 cols): White `rounded-[14px] border-[#E9E9EC] p-[18px]` with `#FFF3EB`/`#FD640F` icon tile (`Wallet` / `Clock` / `CircleCheck` / `Share2`), label (`text-xs text-[#6D6F78]`), extrabold value (`text-xl sm:text-2xl`).
+  3. Chart + Next payout (`xl:grid-cols-12`):
+     - Chart (`xl:col-span-8`): Course-wise orange bars (`bg-[#FD640F] rounded-t-[7px]`), period caption, `Last 30 days` dropdown.
+     - Next payout (`xl:col-span-4`): Pending pill (`#FFF3EB`/`#DF5000`), estimated amount, expected date, orange progress bar on `#EEEEEE`, admin note.
+  4. Payment History table: Alternating `#FEF5E7` / white rows, columns Date/Type/Account Type/Account Number/Amount/Status (`#22BB33` approved), My Students font scale, `#F2F0ED` footer + `<Pagination />`.
+  5. Withdraw Funds modal (opened by header `Withdraw` CTA): Centered white card (`max-w-[420px] rounded-[16px]`) with title + circular close `X`, Amount + Bkash Number inputs (`h-11 rounded-[10px] border-[#E0E0E0]`), footer `Cancel` (orange outline) + `Submit` (primary). Valid submit prepends a Pending row to payment history.
+- Props / variants:
+  | Prop          | Type                            | Default                         | Description                         |
+  | :------------ | :------------------------------ | :------------------------------ | :---------------------------------- |
+  | `initialData` | `InstructorEarningsPageDataDto` | `INSTRUCTOR_EARNINGS_MOCK_DATA` | Metrics, chart, payout, history     |
+  | `pageSize`    | `number`                        | `7`                             | Payment history rows per page       |
+  | `className`   | `string`                        | `undefined`                     | Custom outer wrapper CSS classes    |
+- Slots / composition: `Button`, `Pagination`, Lucide icons.
+- Used in: `src/app/[locale]/(dashboard)/instructor/dashboard/earnings/page.tsx`
 
 
 
