@@ -121,23 +121,23 @@ export function InstructorDashboardOverviewView({
         </p>
       </div>
 
-      {/* 2. Top 5-Card Metrics Strip */}
-      <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-5">
+      {/* 2. Top 5-Card Metrics Strip — stacked on mobile so labels never truncate */}
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-3.5 lg:grid-cols-5">
         {initialMetrics.map((metric) => {
           const Icon = getMetricIcon(metric.iconName);
           return (
             <div
               key={metric.id}
-              className="flex items-center gap-3.5 rounded-[14px] border border-[#E9E9EC] bg-white p-4 shadow-[0px_8px_24px_rgba(18,18,18,0.04),0px_1px_2px_rgba(18,18,18,0.03)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm"
+              className="flex h-full flex-col items-start gap-2.5 rounded-[14px] border border-[#E9E9EC] bg-white p-3.5 shadow-[0px_8px_24px_rgba(18,18,18,0.04),0px_1px_2px_rgba(18,18,18,0.03)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm sm:flex-row sm:items-center sm:gap-3.5 sm:p-4"
             >
-              <div className="flex size-[42px] shrink-0 items-center justify-center rounded-[11px] bg-[#FFF3EB] text-[#FD640F]">
-                <Icon className="size-5" />
+              <div className="flex size-9 shrink-0 items-center justify-center rounded-[10px] bg-[#FFF3EB] text-[#FD640F] sm:size-[42px] sm:rounded-[11px]">
+                <Icon className="size-4 sm:size-5" aria-hidden="true" />
               </div>
               <div className="flex min-w-0 flex-col">
-                <span className="font-plus-jakarta-sans truncate text-xs font-normal text-[#6D6F78]">
+                <span className="font-plus-jakarta-sans text-[11px] font-normal leading-snug text-[#6D6F78] sm:text-xs">
                   {isBangla && metric.labelBn ? metric.labelBn : metric.label}
                 </span>
-                <span className="font-manrope text-2xl font-extrabold text-[#121212] sm:text-[30px] leading-tight">
+                <span className="font-manrope mt-0.5 text-xl font-extrabold leading-tight text-[#121212] tabular-nums sm:text-2xl lg:text-[30px]">
                   {metric.value}
                 </span>
               </div>

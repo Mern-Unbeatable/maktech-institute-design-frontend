@@ -17,6 +17,12 @@
       "lastPage": "শেষ পৃষ্ঠা",
       "pageNumber": "পৃষ্ঠা {page}",
       "ariaLabel": "পেজিনেশন নেভিগেশন"
+    },
+    "comingSoon": {
+      "badge": "শীঘ্রই আসছে",
+      "title": "{page} শীঘ্রই আসছে",
+      "description": "এই সেকশনটি নির্মাণাধীন। শীঘ্রই ফিরে দেখুন — অথবা dashboardFeatureFlags.ts-এ ফ্ল্যাগ চালু করে আসল পেজ দেখান।",
+      "navBadge": "শীঘ্রই"
     }
   },
   "navigation": {

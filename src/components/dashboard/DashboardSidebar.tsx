@@ -4,6 +4,7 @@ import { LogOut, X } from "lucide-react";
 import { useLocale } from "next-intl";
 
 import { BrandLogo } from "@/components/common/BrandLogo";
+import { isDashboardPageEnabled } from "@/config/dashboardFeatureFlags";
 import { useAuth } from "@/features/auth/context/AuthContext";
 import { DEMO_ACCOUNTS } from "@/features/auth/mocks/authMockData";
 import type { UserRole } from "@/features/auth/types";
@@ -109,6 +110,12 @@ export function DashboardSidebar({
           <nav className="flex flex-col gap-1 pb-2" aria-label="Dashboard navigation">
             {roleConfig.items.map((item) => {
               const Icon = item.icon;
+              const isComingSoon = !isDashboardPageEnabled(currentRole, item.id);
+              const badgeLabel = isComingSoon
+                ? isBangla
+                  ? "শীঘ্রই"
+                  : "Soon"
+                : item.badge;
 
               // Check if item is active (exact match, nested subroutes, or course learning routes)
               const isActive = (() => {
@@ -165,9 +172,14 @@ export function DashboardSidebar({
                     </span>
                   </div>
 
-                  {item.badge && (
-                    <span className="rounded-full bg-[#FD640F] px-2 py-0.5 text-[10px] font-bold text-white">
-                      {item.badge}
+                  {badgeLabel && (
+                    <span
+                      className={cn(
+                        "rounded-full px-2 py-0.5 text-[10px] font-bold text-white",
+                        isComingSoon ? "bg-neutral-600" : "bg-[#FD640F]",
+                      )}
+                    >
+                      {badgeLabel}
                     </span>
                   )}
                 </Link>

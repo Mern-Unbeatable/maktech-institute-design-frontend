@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
+import { DashboardComingSoonGate } from "@/components/dashboard/DashboardComingSoonGate";
 import { InstructorAffiliateView } from "@/features/instructor/components/InstructorAffiliateView";
 import { createInstructorService } from "@/features/instructor/createInstructorService";
 import { routing } from "@/i18n/routing";
@@ -44,7 +45,13 @@ export default async function InstructorAffiliatePage({
   return (
     <NextIntlClientProvider locale={locale} messages={messages}>
       <div className="w-full min-h-screen bg-[#F7F7F5] p-4 sm:p-6 lg:p-8">
-        <InstructorAffiliateView initialData={data} />
+        <DashboardComingSoonGate
+          role="instructor"
+          pageId="affiliate-promo"
+          title="Affiliate & Promo"
+        >
+          <InstructorAffiliateView initialData={data} />
+        </DashboardComingSoonGate>
       </div>
     </NextIntlClientProvider>
   );

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
+import { DashboardComingSoonGate } from "@/components/dashboard/DashboardComingSoonGate";
 import { InstructorExamsView } from "@/features/instructor/components/InstructorExamsView";
 import { routing } from "@/i18n/routing";
 import { Container } from "@/lib/container";
@@ -45,7 +46,13 @@ export default async function InstructorExamsPage({
   return (
     <NextIntlClientProvider locale={locale} messages={messages}>
       <div className="w-full min-h-screen bg-[#F7F7F5] p-4 sm:p-6 lg:p-8">
-        <InstructorExamsView initialData={data} />
+        <DashboardComingSoonGate
+          role="instructor"
+          pageId="exams"
+          title="Exams & Assessments"
+        >
+          <InstructorExamsView initialData={data} />
+        </DashboardComingSoonGate>
       </div>
     </NextIntlClientProvider>
   );

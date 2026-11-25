@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 
+import { DashboardComingSoonGate } from "@/components/dashboard/DashboardComingSoonGate";
 import { StudentCommunityView } from "@/features/student/components/StudentCommunityView";
 import { routing } from "@/i18n/routing";
 import { Container } from "@/lib/container";
@@ -45,11 +46,17 @@ export default async function InstructorCommunityPage({
   return (
     <NextIntlClientProvider locale={locale} messages={messages}>
       <div className="w-full max-w-full min-h-screen bg-[#F7F7F5] px-3.5 py-4 sm:p-6 lg:p-8 overflow-x-hidden">
-        <StudentCommunityView
-          initialPosts={data.posts}
-          basePath="/instructor/dashboard/community"
-          fallbackRole="instructor"
-        />
+        <DashboardComingSoonGate
+          role="instructor"
+          pageId="community"
+          title="Community"
+        >
+          <StudentCommunityView
+            initialPosts={data.posts}
+            basePath="/instructor/dashboard/community"
+            fallbackRole="instructor"
+          />
+        </DashboardComingSoonGate>
       </div>
     </NextIntlClientProvider>
   );

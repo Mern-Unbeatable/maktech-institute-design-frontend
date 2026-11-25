@@ -17,6 +17,12 @@
       "lastPage": "Last page",
       "pageNumber": "Page {page}",
       "ariaLabel": "Pagination navigation"
+    },
+    "comingSoon": {
+      "badge": "Coming soon",
+      "title": "{page} is coming soon",
+      "description": "This section is under construction. Check back shortly — or flip its flag in dashboardFeatureFlags.ts to enable the real page.",
+      "navBadge": "Soon"
     }
   },
   "navigation": {
