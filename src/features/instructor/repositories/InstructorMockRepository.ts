@@ -1,3 +1,4 @@
+import { STUDENT_COMMUNITY_POSTS } from "@/features/student/mocks/studentCommunityMockData";
 import { MOCK_STUDENT_RESOURCES } from "@/features/student/mocks/studentResourcesMockData";
 
 import { INSTRUCTOR_CLASSES_MOCK_DATA } from "../mocks/instructorClassesMockData";
@@ -10,6 +11,7 @@ import { INSTRUCTOR_STUDENTS_MOCK_DATA } from "../mocks/instructorStudentsMockDa
 import {
   InstructorApplicationSubmissionDto,
   InstructorClassesPageDataDto,
+  InstructorCommunityPageDataDto,
   InstructorExamsPageDataDto,
   InstructorPageDataDto,
   InstructorResourcesPageDataDto,
@@ -54,6 +56,12 @@ export class InstructorMockRepository implements IInstructorRepository {
   async getInstructorResourcesData(_locale?: string): Promise<InstructorResourcesPageDataDto> {
     return {
       resources: MOCK_STUDENT_RESOURCES,
+    };
+  }
+
+  async getInstructorCommunityData(_locale?: string): Promise<InstructorCommunityPageDataDto> {
+    return {
+      posts: STUDENT_COMMUNITY_POSTS,
     };
   }
 }

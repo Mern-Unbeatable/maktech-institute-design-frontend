@@ -21,18 +21,24 @@ import {
 
 export interface StudentCommunityPostDetailViewProps {
   post: StudentCommunityPostDto;
+  basePath?: string;
+  fallbackRole?: "student" | "instructor";
   className?: string;
 }
 
 export function StudentCommunityPostDetailView({
   post,
+  basePath = "/student/dashboard/community",
+  fallbackRole = "student",
   className,
 }: StudentCommunityPostDetailViewProps) {
   const t = useTranslations("studentLearning.community");
   const { user } = useAuth();
   const commentInputRef = useRef<HTMLTextAreaElement>(null);
 
-  const currentUser = user ?? DEMO_ACCOUNTS.student;
+  const fallbackAccount =
+    fallbackRole === "instructor" ? DEMO_ACCOUNTS.instructor : DEMO_ACCOUNTS.student;
+  const currentUser = user ?? fallbackAccount;
   const userInitials = useMemo(() => {
     const parts = (currentUser.name || "Student User").split(" ");
     if (parts.length >= 2) {
@@ -132,7 +138,7 @@ export function StudentCommunityPostDetailView({
       {/* 1. Back Button */}
       <div className="flex items-center">
         <Link
-          href="/student/dashboard/community"
+          href={basePath}
           className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-normal text-[#272727] hover:text-neutral-900 transition-colors font-inter group cursor-pointer"
         >
           <ArrowLeft className="size-3.5 transition-transform group-hover:-translate-x-0.5" />
@@ -148,6 +154,7 @@ export function StudentCommunityPostDetailView({
           comments,
         }}
         isDetailView
+        basePath={basePath}
         onEdit={(_id, data: UpdatedCommunityPostData) => {
           setCurrentPost((prev) => ({
             ...prev,

@@ -742,8 +742,9 @@ Before creating any component, agents must consult this catalog to match existin
   | Prop             | Type                                                     | Default     | Description                                           |
   | :--------------- | :------------------------------------------------------- | :---------- | :---------------------------------------------------- |
   | `post`           | `StudentCommunityPostDto`                                | required    | Post data model                                       |
-  | `isDetailView`   | `boolean`                                                | `false`     | Whether rendered on dedicated detail page             |
-  | `onLikeToggle`   | `(postId: string) => void`                               | `undefined` | Callback fired when like is toggled                   |
+  | `isDetailView`   | `boolean`                                                | `false`                        | Whether rendered on dedicated detail page             |
+  | `basePath`       | `string`                                                 | `"/student/dashboard/community"`| Base community route path for Share & Comment links   |
+  | `onLikeToggle`   | `(postId: string) => void`                               | `undefined`                    | Callback fired when like is toggled                   |
   | `onCommentClick` | `() => void`                                             | `undefined` | Callback fired when comment button is clicked         |
   | `onEdit`         | `(postId: string, data: UpdatedCommunityPostData) => void` | `undefined` | Callback fired on full post edit (type, text, file) |
   | `className`      | `string`                                                 | `undefined` | Custom outer styling overrides                        |
@@ -760,14 +761,17 @@ Before creating any component, agents must consult this catalog to match existin
 - Purpose: Complete interactive community feed view for the Student Portal with standardized typography, category filtering, in-place post/question composer with direct image and PDF attachment upload, mobile-scrollable filter pills, and dynamic post list.
 - LAYOUT SIGNATURE: Full-width container (`w-full flex flex-col gap-5 sm:gap-6`): Top header row with Manrope title (`font-manrope text-xl font-bold tracking-tight text-neutral-900 sm:text-2xl`), description (`font-plus-jakarta-sans mt-0.5 text-xs text-neutral-500 sm:text-sm`), and right-aligned category select dropdown (`min-w-[190px] bg-white rounded-[10px] border border-[#E8E6E2]`); In-place Create Post card without popup modals (`bg-white rounded-[12px] p-4 border border-[#E5E7EB] shadow-xs`, avatar circle, direct text input surface with paperclip file attachment for any image or PDF, attached file preview chip with remove button, "Create Post" button publishing as `POST`, and "Ask a Question" button publishing as `QUESTION`); Horizontal filter pill tabs without scrollbars on mobile (`overflow-x-auto scrollbar-none flex gap-2 pb-1`: `All`, `My Post`, `My Questions`, `Updates`); Vertical stack of `StudentCommunityPostCard` items; Empty state fallback.
 - Props / variants:
-  | Prop        | Type     | Default     | Description                   |
-  | :---------- | :------- | :---------- | :---------------------------- |
-  | `className` | `string` | `undefined` | Custom outer styling classes  |
+  | Prop           | Type                        | Default                         | Description                                      |
+  | :------------- | :-------------------------- | :------------------------------ | :----------------------------------------------- |
+  | `initialPosts` | `StudentCommunityPostDto[]` | `STUDENT_COMMUNITY_POSTS`       | Initial feed posts array                         |
+  | `basePath`     | `string`                    | `"/student/dashboard/community"`| Base route path for post detail navigation       |
+  | `fallbackRole` | `"student" \| "instructor"` | `"student"`                     | Fallback demo user profile when unauthenticated  |
+  | `className`    | `string`                    | `undefined`                     | Custom outer styling classes                     |
 - Example usage:
   ```tsx
   <StudentCommunityView />
   ```
-- Used in: `src/app/[locale]/(dashboard)/student/dashboard/community/page.tsx`
+- Used in: `src/app/[locale]/(dashboard)/student/dashboard/community/page.tsx`, `src/app/[locale]/(dashboard)/instructor/dashboard/community/page.tsx`
 
 ### StudentCommunityPostDetailView
 
@@ -776,15 +780,17 @@ Before creating any component, agents must consult this catalog to match existin
 - Purpose: Full post detail and comments discussion thread view opened upon clicking "Comment" or discussion metrics.
 - LAYOUT SIGNATURE: Container layout (`w-full flex flex-col gap-4 sm:gap-6`): Top `< Back` link navigating to `/student/dashboard/community`; Full `StudentCommunityPostCard` in detail mode (`isDetailView`); Comments section card (`bg-white rounded-[12px] p-5 sm:p-6 border border-[#E5E7EB] shadow-[0px_1px_2px_rgba(0,0,0,0.05)] flex flex-col gap-6`): Section title (`Comments (N)` in `font-inter font-semibold text-base text-[#111827]`); Comment composer with current user avatar pill (`size-10 bg-[#EFF6FF] text-[#1E3A8A]`), textarea (`min-h-[96px] border border-[#D1D5DB] rounded-[8px] p-3 text-sm font-inter`), and right-aligned orange submit button (`bg-[#FD640F] hover:bg-[#ea580c] text-white font-semibold text-sm rounded-[6px] px-4 py-2`); Chronological comments feed with author avatar circle (`size-10 rounded-full`), speech bubble with rounded corners (`bg-[#F4F5F7] rounded-tr-[16px] rounded-br-[16px] rounded-bl-[16px] p-4`, author name in `font-manrope text-sm font-bold text-[#111827]`, body in `font-plus-jakarta-sans text-sm text-[#1F2937] leading-[1.625]`); Engagement action bar below bubble (time, `Like` toggle with counter, `Reply` toggle, and `View 1 reply` / `Hide replies` blue link); Collapsible nested reply bubbles.
 - Props / variants:
-  | Prop        | Type                       | Default     | Description                   |
-  | :---------- | :------------------------- | :---------- | :---------------------------- |
-  | `post`      | `StudentCommunityPostDto`  | required    | Post data model with comments |
-  | `className` | `string`                   | `undefined` | Custom outer styling overrides|
+  | Prop           | Type                        | Default                         | Description                                     |
+  | :------------- | :-------------------------- | :------------------------------ | :---------------------------------------------- |
+  | `post`         | `StudentCommunityPostDto`   | required                        | Post data model with comments                   |
+  | `basePath`     | `string`                    | `"/student/dashboard/community"`| Back navigation & post link base path           |
+  | `fallbackRole` | `"student" \| "instructor"` | `"student"`                     | Fallback demo user profile for comment author   |
+  | `className`    | `string`                    | `undefined`                     | Custom outer styling overrides                  |
 - Example usage:
   ```tsx
   <StudentCommunityPostDetailView post={post} />
   ```
-- Used in: `src/app/[locale]/(dashboard)/student/dashboard/community/[id]/page.tsx`
+- Used in: `src/app/[locale]/(dashboard)/student/dashboard/community/[id]/page.tsx`, `src/app/[locale]/(dashboard)/instructor/dashboard/community/[id]/page.tsx`
 
 ### ChatInterface
 

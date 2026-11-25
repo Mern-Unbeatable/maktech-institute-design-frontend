@@ -1,6 +1,7 @@
 import {
   InstructorApplicationSubmissionDto,
   InstructorClassesPageDataDto,
+  InstructorCommunityPageDataDto,
   InstructorExamsPageDataDto,
   InstructorPageDataDto,
   InstructorResourcesPageDataDto,
@@ -17,5 +18,6 @@ export interface IInstructorRepository {
   getInstructorClassesData(locale?: string): Promise<InstructorClassesPageDataDto>;
   getInstructorExamsData(locale?: string): Promise<InstructorExamsPageDataDto>;
   getInstructorResourcesData(locale?: string): Promise<InstructorResourcesPageDataDto>;
+  getInstructorCommunityData(locale?: string): Promise<InstructorCommunityPageDataDto>;
 }
 

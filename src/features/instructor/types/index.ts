@@ -1,4 +1,4 @@
-import type { StudentResourceDto } from "@/features/student/types";
+import type { StudentCommunityPostDto, StudentResourceDto } from "@/features/student/types";
 
 export interface InstructorBenefitDto {
   id: string;
@@ -415,6 +415,14 @@ export interface InstructorExamsPageDataDto {
 
 export interface InstructorResourcesPageDataDto {
   resources: StudentResourceDto[];
+}
+
+// ----------------------------------------------------
+// Instructor Community DTOs
+// ----------------------------------------------------
+
+export interface InstructorCommunityPageDataDto {
+  posts: StudentCommunityPostDto[];
 }
 
 

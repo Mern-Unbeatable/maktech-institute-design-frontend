@@ -2,6 +2,7 @@ import { IInstructorRepository } from "../repositories/IInstructorRepository";
 import {
   InstructorApplicationSubmissionDto,
   InstructorClassesPageDataDto,
+  InstructorCommunityPageDataDto,
   InstructorExamsPageDataDto,
   InstructorPageDataDto,
   InstructorResourcesPageDataDto,
@@ -36,6 +37,10 @@ export class InstructorService {
 
   async getInstructorResourcesData(locale?: string): Promise<InstructorResourcesPageDataDto> {
     return this.repository.getInstructorResourcesData(locale);
+  }
+
+  async getInstructorCommunityData(locale?: string): Promise<InstructorCommunityPageDataDto> {
+    return this.repository.getInstructorCommunityData(locale);
   }
 }
 

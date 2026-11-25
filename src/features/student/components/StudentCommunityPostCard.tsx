@@ -33,6 +33,7 @@ export interface UpdatedCommunityPostData {
 export interface StudentCommunityPostCardProps {
   post: StudentCommunityPostDto;
   isDetailView?: boolean;
+  basePath?: string;
   onLikeToggle?: (postId: string) => void;
   onCommentClick?: () => void;
   onEdit?: (postId: string, data: UpdatedCommunityPostData) => void;
@@ -42,6 +43,7 @@ export interface StudentCommunityPostCardProps {
 export function StudentCommunityPostCard({
   post,
   isDetailView = false,
+  basePath = "/student/dashboard/community",
   onLikeToggle,
   onCommentClick,
   onEdit,
@@ -102,7 +104,7 @@ export function StudentCommunityPostCard({
     try {
       if (typeof window !== "undefined") {
         await navigator.clipboard.writeText(
-          `${window.location.origin}/student/dashboard/community/${post.id}`,
+          `${window.location.origin}${basePath}/${post.id}`,
         );
         setCopiedShare(true);
         setTimeout(() => setCopiedShare(false), 2500);
@@ -459,7 +461,7 @@ export function StudentCommunityPostCard({
           </span>
         ) : (
           <Link
-            href={`/student/dashboard/community/${post.id}`}
+            href={`${basePath}/${post.id}`}
             className="hover:text-neutral-900 transition-colors"
           >
             {t("reactionsAndComments", {
@@ -500,7 +502,7 @@ export function StudentCommunityPostCard({
           </button>
         ) : (
           <Link
-            href={`/student/dashboard/community/${post.id}`}
+            href={`${basePath}/${post.id}`}
             className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 py-1.5 sm:px-3 rounded-[6px] text-[#4B5563] hover:text-[#111827] hover:bg-neutral-50 transition-colors cursor-pointer"
           >
             <MessageSquare className="size-3.5 sm:size-4" />

@@ -34,25 +34,35 @@ import {
 type FilterTabKey = "all" | "myPost" | "myQuestions" | "updates";
 
 export interface StudentCommunityViewProps {
+  initialPosts?: StudentCommunityPostDto[];
+  basePath?: string;
+  fallbackRole?: "student" | "instructor";
   className?: string;
 }
 
-export function StudentCommunityView({ className }: StudentCommunityViewProps) {
+export function StudentCommunityView({
+  initialPosts = STUDENT_COMMUNITY_POSTS,
+  basePath = "/student/dashboard/community",
+  fallbackRole = "student",
+  className,
+}: StudentCommunityViewProps) {
   const t = useTranslations("studentLearning.community");
   const { user } = useAuth();
 
-  const currentUser = user ?? DEMO_ACCOUNTS.student;
+  const fallbackAccount =
+    fallbackRole === "instructor" ? DEMO_ACCOUNTS.instructor : DEMO_ACCOUNTS.student;
+  const currentUser = user ?? fallbackAccount;
   const userInitials = useMemo(() => {
-    const parts = (currentUser.name || "Student User").split(" ");
+    const parts = (currentUser.name || "User").split(" ");
     if (parts.length >= 2) {
       return `${parts[0]?.charAt(0) ?? ""}${parts[1]?.charAt(0) ?? ""}`.toUpperCase();
     }
-    return (currentUser.name || "ST").slice(0, 2).toUpperCase();
+    return (currentUser.name || "US").slice(0, 2).toUpperCase();
   }, [currentUser.name]);
 
   const [selectedCategory, setSelectedCategory] = useState<string>("web-development");
   const [activeTab, setActiveTab] = useState<FilterTabKey>("all");
-  const [posts, setPosts] = useState<StudentCommunityPostDto[]>(STUDENT_COMMUNITY_POSTS);
+  const [posts, setPosts] = useState<StudentCommunityPostDto[]>(initialPosts);
 
   // In-place Composer State (No modal)
   const [postText, setPostText] = useState<string>("");
@@ -392,6 +402,7 @@ export function StudentCommunityView({ className }: StudentCommunityViewProps) {
             <StudentCommunityPostCard
               key={post.id}
               post={post}
+              basePath={basePath}
               onEdit={handleEditPost}
             />
           ))

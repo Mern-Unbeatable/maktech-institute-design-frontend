@@ -213,53 +213,53 @@ export class Container {
 export const container = Container.getInstance();
 
 export function getAuthService(): AuthService {
-  return container.getAuthService();
+  return Container.getInstance().getAuthService();
 }
 
 export function getProductService(): ProductService {
-  return container.getProductService();
+  return Container.getInstance().getProductService();
 }
 
 export function getCourseService(): CourseService {
-  return container.getCourseService();
+  return Container.getInstance().getCourseService();
 }
 
 export function getCartService(): CartService {
-  return container.getCartService();
+  return Container.getInstance().getCartService();
 }
 
 export function getCheckoutService(): CheckoutService {
-  return container.getCheckoutService();
+  return Container.getInstance().getCheckoutService();
 }
 
 export function getHelpService(): HelpService {
-  return container.getHelpService();
+  return Container.getInstance().getHelpService();
 }
 
 export function getTermsService(): TermsService {
-  return container.getTermsService();
+  return Container.getInstance().getTermsService();
 }
 
 export function getPrivacyService(): PrivacyService {
-  return container.getPrivacyService();
+  return Container.getInstance().getPrivacyService();
 }
 
 export function getSubProcessorsService(): SubProcessorsService {
-  return container.getSubProcessorsService();
+  return Container.getInstance().getSubProcessorsService();
 }
 
 export function getAffiliateService(): AffiliateService {
-  return container.getAffiliateService();
+  return Container.getInstance().getAffiliateService();
 }
 
 export function getInstructorService(): InstructorService {
-  return container.getInstructorService();
+  return Container.getInstance().getInstructorService();
 }
 
 export function getCertificateService(): CertificateService {
-  return container.getCertificateService();
+  return Container.getInstance().getCertificateService();
 }
 
 export function getAboutService(): AboutService {
-  return container.getAboutService();
+  return Container.getInstance().getAboutService();
 }
