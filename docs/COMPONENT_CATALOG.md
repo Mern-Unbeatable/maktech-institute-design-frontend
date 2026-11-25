@@ -1436,7 +1436,7 @@ Before creating any component, agents must consult this catalog to match existin
   ```tsx
   <StudentNotificationsView />
   ```
-- Used in: `src/app/[locale]/(dashboard)/student/dashboard/notifications/page.tsx`
+- Used in: `src/app/[locale]/(dashboard)/student/dashboard/notifications/page.tsx`, `src/app/[locale]/(dashboard)/instructor/dashboard/notifications/page.tsx`
 
 ### StudentProfileView
 

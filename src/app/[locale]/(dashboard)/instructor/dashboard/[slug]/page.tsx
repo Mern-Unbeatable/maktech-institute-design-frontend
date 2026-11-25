@@ -17,7 +17,6 @@ export function generateStaticParams() {
     "live",
     "submissions",
     "payouts",
-    "notifications",
     "profile",
   ];
 

@@ -22,6 +22,7 @@ export * from "./mocks/instructorDashboardMockData";
 export * from "./mocks/instructorData";
 export * from "./mocks/instructorEarningsMockData";
 export * from "./mocks/instructorExamsMockData";
+export * from "./mocks/instructorNotificationsMockData";
 export * from "./mocks/instructorQuizMockData";
 export * from "./mocks/instructorStudentsMockData";
 export * from "./repositories/IInstructorRepository";
