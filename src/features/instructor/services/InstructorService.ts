@@ -4,6 +4,7 @@ import {
   InstructorClassesPageDataDto,
   InstructorExamsPageDataDto,
   InstructorPageDataDto,
+  InstructorResourcesPageDataDto,
   InstructorStudentsPageDataDto,
   InstructorSubmissionResponseDto,
 } from "../types";
@@ -31,6 +32,10 @@ export class InstructorService {
 
   async getInstructorExamsData(locale?: string): Promise<InstructorExamsPageDataDto> {
     return this.repository.getInstructorExamsData(locale);
+  }
+
+  async getInstructorResourcesData(locale?: string): Promise<InstructorResourcesPageDataDto> {
+    return this.repository.getInstructorResourcesData(locale);
   }
 }
 

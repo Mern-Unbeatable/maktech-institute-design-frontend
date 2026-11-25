@@ -682,18 +682,19 @@ Before creating any component, agents must consult this catalog to match existin
 
 - Path: `src/features/student/components/StudentResourcesView.tsx`
 - Type: feature
-- Purpose: Full student portal learning resources dashboard page with real-time text search, course category dropdown filtering, responsive 4-column resource cards grid, 12-item client-side pagination with common `<Pagination />`, empty state fallback, and interactive document preview modal.
-- LAYOUT SIGNATURE: Container layout (`w-full flex flex-col gap-6 sm:gap-7`): Top header with Manrope title (`font-manrope text-xl font-bold tracking-tight text-neutral-900 sm:text-2xl` matching My Courses page) and description (`font-plus-jakarta-sans mt-0.5 text-xs text-neutral-500 sm:text-sm`); Search & filter container (`rounded-[15px] bg-white p-3.5 outline outline-1 outline-[#E8E6E2] -outline-offset-1 flex flex-col sm:flex-row items-stretch sm:items-end gap-3`) with search input and Course select dropdown; Responsive 4-column grid (`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-7 lg:gap-[30px] xl:gap-[34px]`) of `StudentResourceCard`; Bottom centered `<Pagination page={currentPage} totalPages={totalPages} />` (rendered when total items > 12); Interactive document preview modal and download confirmation toast.
+- Purpose: Full student and instructor portal learning resources page with real-time text search, course category dropdown filtering, responsive 4-column resource cards grid, 12-item client-side pagination with common `<Pagination />`, empty state fallback, interactive document preview modal, and optional instructor "Upload Resources" CTA + modal.
+- LAYOUT SIGNATURE: Container layout (`w-full flex flex-col gap-6 sm:gap-7`): Top header row (`flex flex-col sm:flex-row sm:items-center sm:justify-between`) with Manrope title (`font-manrope text-xl font-bold tracking-tight text-neutral-900 sm:text-2xl`), subtitle (`font-plus-jakarta-sans mt-0.5 text-xs text-neutral-500 sm:text-sm`), and optional right-aligned `#FD640F` `<Button>` (`Upload Resources` when `allowUpload={true}`); Search & filter container (`rounded-[15px] bg-white p-3.5 outline outline-1 outline-[#E8E6E2] -outline-offset-1 flex flex-col sm:flex-row items-stretch sm:items-end gap-3`) with search input and Course select dropdown; Responsive 4-column grid (`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-7 lg:gap-[30px] xl:gap-[34px]`) of `StudentResourceCard`; Bottom centered `<Pagination page={safeCurrentPage} totalPages={totalPages} />` (rendered when total items > 12); Interactive document preview modal, instructor resource upload modal (when `allowUpload={true}`), and notification toasts.
 - Props / variants:
-  | Prop               | Type                   | Default                   | Description                           |
-  | :----------------- | :--------------------- | :------------------------ | :------------------------------------ |
-  | `initialResources` | `StudentResourceDto[]` | `MOCK_STUDENT_RESOURCES`  | Array of student learning resources   |
-  | `className`        | `string`               | `undefined`               | Custom outer styling overrides        |
+  | Prop               | Type                   | Default                   | Description                                  |
+  | :----------------- | :--------------------- | :------------------------ | :------------------------------------------- |
+  | `initialResources` | `StudentResourceDto[]` | `MOCK_STUDENT_RESOURCES`  | Array of learning resources                  |
+  | `allowUpload`      | `boolean`              | `false`                   | Shows Upload Resources button & modal        |
+  | `className`        | `string`               | `undefined`               | Custom outer styling overrides               |
 - Example usage:
   ```tsx
-  <StudentResourcesView />
+  <StudentResourcesView allowUpload />
   ```
-- Used in: `src/app/[locale]/(dashboard)/student/dashboard/resources/page.tsx`
+- Used in: `src/app/[locale]/(dashboard)/student/dashboard/resources/page.tsx`, `src/app/[locale]/(dashboard)/instructor/dashboard/resources/page.tsx`
 
 ### StudentCertificateCard
 

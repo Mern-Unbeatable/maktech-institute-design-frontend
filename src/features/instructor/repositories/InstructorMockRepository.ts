@@ -1,3 +1,5 @@
+import { MOCK_STUDENT_RESOURCES } from "@/features/student/mocks/studentResourcesMockData";
+
 import { INSTRUCTOR_CLASSES_MOCK_DATA } from "../mocks/instructorClassesMockData";
 import {
   mockInstructorDataBn,
@@ -10,6 +12,7 @@ import {
   InstructorClassesPageDataDto,
   InstructorExamsPageDataDto,
   InstructorPageDataDto,
+  InstructorResourcesPageDataDto,
   InstructorStudentsPageDataDto,
   InstructorSubmissionResponseDto,
 } from "../types";
@@ -46,6 +49,12 @@ export class InstructorMockRepository implements IInstructorRepository {
 
   async getInstructorExamsData(_locale?: string): Promise<InstructorExamsPageDataDto> {
     return INSTRUCTOR_EXAMS_MOCK_DATA;
+  }
+
+  async getInstructorResourcesData(_locale?: string): Promise<InstructorResourcesPageDataDto> {
+    return {
+      resources: MOCK_STUDENT_RESOURCES,
+    };
   }
 }
 

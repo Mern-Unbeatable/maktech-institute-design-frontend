@@ -1817,5 +1817,30 @@
       "cancel": "Cancel",
       "continue": "Continue"
     }
+  },
+  "instructorResources": {
+    "metaTitle": "Resources — Instructor Portal | MakTech Institute",
+    "metaDescription": "Share learning materials with students in your assigned courses.",
+    "heading": "Resources",
+    "description": "Share learning materials with students in your assigned courses.",
+    "uploadResources": "Upload Resources",
+    "uploadSuccessToast": "Resource uploaded and shared with students!",
+    "missingUploadFieldsToast": "Please enter a resource title and attach a file.",
+    "modal": {
+      "title": "Upload Resource",
+      "subtitle": "Share study guides, checklists, templates, or files with students.",
+      "resourceTitleLabel": "Resource Title",
+      "resourceTitlePlaceholder": "e.g. Digital Marketing Complete Guide",
+      "courseLabel": "Course",
+      "moduleLessonLabel": "Module & Lesson",
+      "moduleLessonPlaceholder": "e.g. Module 01 · Lesson 03",
+      "fileLabel": "Upload File",
+      "dragDropTitle": "Drag & drop resource file here",
+      "orBrowse": "or browse from your device",
+      "supportedFormats": "PDF, DOC, PPT, XLS, ZIP, FIG",
+      "browseBtn": "Browse File",
+      "cancel": "Cancel",
+      "submit": "Upload Resource"
+    }
   }
 }

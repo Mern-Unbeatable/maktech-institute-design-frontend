@@ -50,6 +50,9 @@ export class Container {
   }
 
   public static getInstance(): Container {
+    if (process.env.NODE_ENV === "development") {
+      return new Container();
+    }
     if (!Container.instance) {
       Container.instance = new Container();
     }

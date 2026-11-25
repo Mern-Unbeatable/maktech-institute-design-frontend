@@ -1817,5 +1817,30 @@
       "cancel": "বাতিল",
       "continue": "এগিয়ে যান"
     }
+  },
+  "instructorResources": {
+    "metaTitle": "রিসোর্স — প্রশিক্ষক পোর্টাল | ম্যাকটেক ইনস্টিটিউট",
+    "metaDescription": "আপনার নির্ধারিত কোর্সগুলোর শিক্ষার্থীদের সাথে সহায়ক পাঠ্য উপকরণ শেয়ার করুন।",
+    "heading": "রিসোর্স",
+    "description": "আপনার নির্ধারিত কোর্সগুলোর শিক্ষার্থীদের সাথে সহায়ক পাঠ্য উপকরণ শেয়ার করুন।",
+    "uploadResources": "রিসোর্স আপলোড",
+    "uploadSuccessToast": "রিসোর্স সফলভাবে আপলোড ও শেয়ার করা হয়েছে!",
+    "missingUploadFieldsToast": "অনুগ্রহ করে রিসোর্সের শিরোনাম দিন এবং একটি ফাইল সংযুক্ত করুন।",
+    "modal": {
+      "title": "রিসোর্স আপলোড করুন",
+      "subtitle": "শিক্ষার্থীদের জন্য স্টাডি গাইড, চেকলিস্ট, টেমপ্লেট বা ফাইল শেয়ার করুন।",
+      "resourceTitleLabel": "রিসোর্সের শিরোনাম",
+      "resourceTitlePlaceholder": "যেমন: ডিজিটাল মার্কেটিং কমপ্লিট গাইড",
+      "courseLabel": "কোর্স",
+      "moduleLessonLabel": "মডিউল ও লেসন",
+      "moduleLessonPlaceholder": "যেমন: Module 01 · Lesson 03",
+      "fileLabel": "ফাইল আপলোড",
+      "dragDropTitle": "এখানে ফাইল ড্র্যাগ ও ড্রপ করুন",
+      "orBrowse": "অথবা ডিভাইস থেকে নির্বাচন করুন",
+      "supportedFormats": "PDF, DOC, PPT, XLS, ZIP, FIG",
+      "browseBtn": "ফাইল নির্বাচন করুন",
+      "cancel": "বাতিল",
+      "submit": "রিসোর্স আপলোড করুন"
+    }
   }
 }

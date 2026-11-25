@@ -1,3 +1,5 @@
+import type { StudentResourceDto } from "@/features/student/types";
+
 export interface InstructorBenefitDto {
   id: string;
   title: string;
@@ -405,6 +407,14 @@ export interface InstructorExamsPageDataDto {
   metrics: InstructorExamMetricDto[];
   courseOptions: InstructorExamCourseOptionDto[];
   submissions: InstructorAssessmentSubmissionDto[];
+}
+
+// ----------------------------------------------------
+// Instructor Resources DTOs
+// ----------------------------------------------------
+
+export interface InstructorResourcesPageDataDto {
+  resources: StudentResourceDto[];
 }
 
 

@@ -5,6 +5,7 @@ import {
   InstructorClassesPageDataDto,
   InstructorExamsPageDataDto,
   InstructorPageDataDto,
+  InstructorResourcesPageDataDto,
   InstructorStudentsPageDataDto,
   InstructorSubmissionResponseDto,
 } from "../types";
@@ -43,6 +44,12 @@ export class InstructorApiRepository implements IInstructorRepository {
   async getInstructorExamsData(locale?: string): Promise<InstructorExamsPageDataDto> {
     return this.client.get<InstructorExamsPageDataDto>(
       `/api/instructor/exams?locale=${locale || "en"}`,
+    );
+  }
+
+  async getInstructorResourcesData(locale?: string): Promise<InstructorResourcesPageDataDto> {
+    return this.client.get<InstructorResourcesPageDataDto>(
+      `/api/instructor/resources?locale=${locale || "en"}`,
     );
   }
 }
