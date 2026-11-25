@@ -1760,5 +1760,62 @@
       "meetingLink": "Join Session Link",
       "close": "Close"
     }
+  },
+  "instructorExams": {
+    "metaTitle": "Exams & Assessments — Instructor Portal | MakTech Institute",
+    "metaDescription": "Create assessments and evaluate submissions for your assigned courses.",
+    "heading": "Exams & Assessments",
+    "subtitle": "Create assessments and evaluate submissions for your assigned courses.",
+    "createAssessment": "Create assessment",
+    "allCourses": "All courses",
+    "searchPlaceholder": "Search student, assessment, or course...",
+    "clearSearch": "Clear search",
+    "columns": {
+      "student": "Student",
+      "assessment": "Assessment",
+      "module": "Module",
+      "marks": "Marks",
+      "submitted": "Submitted",
+      "status": "Status",
+      "action": "Action"
+    },
+    "badges": {
+      "evaluated": "Evaluated",
+      "pending": "Pending",
+      "quiz": "Quiz",
+      "assignment": "Assignment"
+    },
+    "view": "View",
+    "showingResults": "Showing {start} to {end} of {total} results",
+    "emptyState": "No assessment submissions found matching your current filters.",
+    "evaluatedToast": "Submission evaluation saved successfully!",
+    "invalidMarksToast": "Please enter valid marks between 0 and {max}.",
+    "modal": {
+      "title": "Submission Details & Evaluation",
+      "student": "Student",
+      "course": "Course",
+      "assessment": "Assessment",
+      "module": "Module",
+      "submitted": "Submitted Date",
+      "submissionLink": "Open Submitted File / Link",
+      "marksLabel": "Awarded Marks (out of {total})",
+      "feedbackLabel": "Instructor Feedback",
+      "feedbackPlaceholder": "Add concise grading notes or improvement feedback...",
+      "saveEvaluation": "Save Evaluation",
+      "updateEvaluation": "Update Marks",
+      "close": "Close"
+    },
+    "createModal": {
+      "title": "Create assessment",
+      "subtitle": "Select a course and choose the assessment format to build.",
+      "courseLabel": "Select Course",
+      "typeLabel": "Assessment Format",
+      "quizTitle": "Final Quiz / MCQ Exam",
+      "quizDesc": "Build auto-graded multiple-choice questions with passing scores.",
+      "assignmentTitle": "Project Assignment",
+      "assignmentDesc": "Upload requirements, deliverables checklist, and starter files.",
+      "cancel": "Cancel",
+      "continue": "Continue"
+    }
   }
 }

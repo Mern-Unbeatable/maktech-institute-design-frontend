@@ -174,15 +174,15 @@ Before creating any component, agents must consult this catalog to match existin
 - Purpose: Atomic pill badge primitive for tags and statuses.
 - LAYOUT SIGNATURE: Inline flex pill badge with rounded-full border.
 - Props / variants:
-  | Variant / Prop | Type                                                                                         | Default     | Description                                                                                                       |
-  | :------------- | :------------------------------------------------------------------------------------------- | :---------- | :---------------------------------------------------------------------------------------------------------------- |
-  | `variant`      | `"default" \| "brand" \| "action" \| "hero" \| "live" \| "offline" \| "success" \| "danger"` | `"default"` | Color theme styling (`"live"`: green `#E5FFE4`/`#058600`, `"offline"`: peach `#FFECE2`/`#FD640F`, `"success"`: mint `#EAF8F1`/`#16845B`, `"danger"`: rose `#FFF0F1`/`#C93F47`) |
+  | Variant / Prop | Type                                                                                                      | Default     | Description                                                                                                                                    |
+  | :------------- | :-------------------------------------------------------------------------------------------------------- | :---------- | :--------------------------------------------------------------------------------------------------------------------------------------------- |
+  | `variant`      | `"default" \| "brand" \| "action" \| "hero" \| "live" \| "offline" \| "pending" \| "success" \| "danger"` | `"default"` | Color theme styling (`"live"`: green `#E5FFE4`/`#058600`, `"offline"`: peach `#FFECE2`/`#FD640F`, `"pending"`: `#FFE6D8`/`#FD640F`, `"success"`: mint `#EAF8F1`/`#16845B`, `"danger"`: rose `#FFF0F1`/`#C93F47`) |
 - Slots / composition: Accepts `children: ReactNode`.
 - Example usage:
   ```tsx
   <Badge variant="hero">YOUR NEXT SKILL STARTS HERE</Badge>
   ```
-- Used in: `src/features/home/components/HeroSection.tsx`, `src/features/instructor/components/InstructorStudentsView.tsx`
+- Used in: `src/features/home/components/HeroSection.tsx`, `src/features/instructor/components/InstructorStudentsView.tsx`, `src/features/instructor/components/InstructorExamsView.tsx`
 
 ### HeroSection
 
@@ -1475,7 +1475,7 @@ Before creating any component, agents must consult this catalog to match existin
   ```tsx
   <Pagination page={1} totalPages={10} scrollToId="store-catalog-top" />
   ```
-- Used in: `src/app/[locale]/(marketing)/courses/page.tsx`, `src/app/[locale]/(marketing)/store/page.tsx`, `src/features/student/components/StudentResourcesView.tsx`, `src/features/student/components/StudentEBooksView.tsx`, `src/features/instructor/components/InstructorStudentsView.tsx`
+- Used in: `src/app/[locale]/(marketing)/courses/page.tsx`, `src/app/[locale]/(marketing)/store/page.tsx`, `src/features/student/components/StudentResourcesView.tsx`, `src/features/student/components/StudentEBooksView.tsx`, `src/features/instructor/components/InstructorStudentsView.tsx`, `src/features/instructor/components/InstructorExamsView.tsx`
 
 ### BookDetailsHero
 
@@ -2414,7 +2414,7 @@ Before creating any component, agents must consult this catalog to match existin
 - Type: feature
 - Purpose: Instructor "My Classes" teaching calendar view for scheduling and reviewing assigned live/offline class sessions.
 - LAYOUT SIGNATURE: Full-width dashboard view on `#F7F7F5` (`flex flex-col gap-6 sm:gap-7 font-plus-jakarta-sans`):
-  1. Header Row: Left title (`font-manrope text-xl sm:text-2xl font-bold tracking-tight text-[#121212]`) + subtitle (`text-[#6D6F78] text-xs sm:text-sm`); Right primary orange `Button` (`+ Schedule class`).
+  1. Header Row: Left title (`font-manrope text-xl sm:text-2xl font-bold tracking-tight text-[#121212]`) + subtitle (`text-[#6D6F78] text-xs sm:text-sm`); Right primary orange `Button` (`+ Schedule class`, `self-end sm:self-auto` on mobile).
   2. Weekly Schedule Calendar Card (`rounded-[14px] border border-[#E9E9EC] bg-white p-4 sm:p-[22px]`):
      - Header Strip: Left "Weekly teaching schedule" (`font-manrope text-base sm:text-lg font-medium`) + month subtitle (`November 2026`, `text-xs text-[#6D6F78]`); Right square/rounded `<` and `>` period navigation buttons (`rounded-[9px] border-[#E9E9EC]`).
      - Desktop/Tablet Calendar Strip (`hidden sm:block overflow-x-auto`): 13 vertical full-height day columns divided by `1px #E9E9EC` left borders (`min-h-[520px] lg:min-h-[600px]`), displaying day headers (`Sun 1`..`Fri 13`, `text-[11px] font-bold text-[#6D6F78]`) and color-coded pastel class chips (`peach`, `lime`, `emerald`, `green`, `magenta`, `indigo`, `blue`, `teal`, `sand`, `jade`) with `text-[11px]` time & title.
@@ -2427,6 +2427,27 @@ Before creating any component, agents must consult this catalog to match existin
   | `className`   | `string`                        | `undefined`                    | Custom outer wrapper CSS classes         |
 - Slots / composition: `Button` (`@/components/ui/Button`), `Badge` (`@/components/ui/Badge`), Lucide icons, Session modals.
 - Used in: `src/app/[locale]/(dashboard)/instructor/dashboard/classes/page.tsx`
+
+### InstructorExamsView
+
+- Path: `src/features/instructor/components/InstructorExamsView.tsx`
+- Type: feature
+- Purpose: Instructor "Exams & Assessments" portal page with term KPI cards, search & course filtering beside each other, 7-column submissions evaluation table matching `InstructorStudentsView` typography, shared `<Pagination />`, evaluation modal, and assessment creator launcher modal.
+- LAYOUT SIGNATURE: Full-width dashboard view on `#F7F7F5` (`flex flex-col gap-6 sm:gap-7 font-plus-jakarta-sans`):
+  1. Header Row: Left title (`font-manrope text-xl sm:text-2xl font-bold tracking-tight text-[#121212]`) + subtitle (`text-[#6D6F78] text-xs sm:text-sm`); Right primary orange `Button` (`+ Create assessment`).
+  2. 4-Card Metrics Row (`grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-5`): White cards (`rounded-[14px] border-[#E9E9EC] p-3.5 sm:p-[18px]`, stacked `flex-col` on mobile so full labels remain visible without truncation, switching to `sm:flex-row`) with `#FFF3EB`/`#FD640F` icon tile, full metric label (`text-xs text-[#6D6F78]`), bold value (`text-xl sm:text-2xl font-extrabold text-[#121212]`), and `"This term"` caption (`text-[11px]`).
+  3. Search Bar Beside Course Filter + Table Card:
+     - Top Filter Row (`flex flex-col sm:flex-row gap-3`): Expanded white search input (`h-10 sm:h-[42px] rounded-[10px] border-[#E9E9EC] shrink-0 sm:flex-1`) beside `All courses` dropdown selector (`h-10 sm:h-[42px] rounded-[10px] sm:w-[220px]`).
+     - Table Card (`rounded-[12px] bg-white overflow-hidden`): `#FFF2EB` header (`Student`, `Assessment`, `Module`, `Marks`, `Submitted`, `Status`, `Action` at `text-xs font-medium`), `#E4E4E4` dividers, `text-[13px] sm:text-sm` student name, `text-xs sm:text-[13px]` cells (`#16845B`/`#373737` marks or `--`), `Badge` (`success` / `pending`, `text-[11px]`), orange `View` CTA (`rounded-[4px] bg-[#FD640F] text-xs font-bold`), and `#F2F0ED` responsive footer with shared `<Pagination />`.
+  4. Modals: Submission Details & Evaluation form modal + Create Assessment format/course launcher modal.
+- Props / variants:
+  | Prop          | Type                         | Default                     | Description                               |
+  | :------------ | :--------------------------- | :-------------------------- | :---------------------------------------- |
+  | `initialData` | `InstructorExamsPageDataDto` | `INSTRUCTOR_EXAMS_MOCK_DATA`| Metrics, course options, and submissions  |
+  | `pageSize`    | `number`                     | `8`                         | Rows per page                             |
+  | `className`   | `string`                     | `undefined`                 | Custom outer wrapper CSS classes          |
+- Slots / composition: `Button`, `Badge`, `Pagination`, Lucide icons, interactive modals.
+- Used in: `src/app/[locale]/(dashboard)/instructor/dashboard/exams/page.tsx`
 
 
 

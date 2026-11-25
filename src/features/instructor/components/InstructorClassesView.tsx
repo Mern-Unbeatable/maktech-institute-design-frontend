@@ -314,7 +314,7 @@ export function InstructorClassesView({
           type="button"
           variant="primary"
           onClick={handleOpenScheduleModal}
-          className="h-9 rounded-[9px] border border-white px-3.5 font-plus-jakarta-sans text-xs font-bold shadow-none gap-1.5 self-start sm:self-auto"
+          className="h-9 rounded-[9px] border border-white px-3.5 font-plus-jakarta-sans text-xs font-bold shadow-none gap-1.5 self-end sm:self-auto"
         >
           <Plus className="size-3.5 shrink-0" aria-hidden="true" />
           <span>{t("scheduleClass")}</span>

@@ -3,6 +3,7 @@ import { ApiClient } from "@/lib/http/ApiClient";
 import {
   InstructorApplicationSubmissionDto,
   InstructorClassesPageDataDto,
+  InstructorExamsPageDataDto,
   InstructorPageDataDto,
   InstructorStudentsPageDataDto,
   InstructorSubmissionResponseDto,
@@ -36,6 +37,12 @@ export class InstructorApiRepository implements IInstructorRepository {
   async getInstructorClassesData(locale?: string): Promise<InstructorClassesPageDataDto> {
     return this.client.get<InstructorClassesPageDataDto>(
       `/api/instructor/classes?locale=${locale || "en"}`,
+    );
+  }
+
+  async getInstructorExamsData(locale?: string): Promise<InstructorExamsPageDataDto> {
+    return this.client.get<InstructorExamsPageDataDto>(
+      `/api/instructor/exams?locale=${locale || "en"}`,
     );
   }
 }

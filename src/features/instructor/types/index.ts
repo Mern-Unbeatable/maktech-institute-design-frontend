@@ -349,5 +349,63 @@ export interface InstructorClassesPageDataDto {
   courseOptions: InstructorStudentCourseOptionDto[];
 }
 
+// ----------------------------------------------------
+// Instructor Exams & Assessments DTOs
+// ----------------------------------------------------
+
+export type InstructorExamMetricIcon =
+  | "ClipboardCheck"
+  | "CheckCircle2"
+  | "Clock"
+  | "FileCheck2";
+
+export type InstructorAssessmentStatus = "evaluated" | "pending";
+
+export interface InstructorExamMetricDto {
+  id: string;
+  label: string;
+  labelBn?: string;
+  value: number;
+  periodLabel: string;
+  periodLabelBn?: string;
+  iconName: InstructorExamMetricIcon;
+}
+
+export interface InstructorExamCourseOptionDto {
+  id: string;
+  slug?: string;
+  label: string;
+  labelBn?: string;
+}
+
+export interface InstructorAssessmentSubmissionDto {
+  id: string;
+  studentName: string;
+  studentNameBn?: string;
+  studentEmail: string;
+  assessmentTitle: string;
+  assessmentTitleBn?: string;
+  assessmentType: "quiz" | "assignment";
+  courseId: string;
+  courseTitle: string;
+  courseTitleBn?: string;
+  moduleLabel: string;
+  moduleLabelBn?: string;
+  obtainedMarks?: number;
+  totalMarks: number;
+  submittedDate: string;
+  submittedDateBn?: string;
+  status: InstructorAssessmentStatus;
+  feedback?: string;
+  feedbackBn?: string;
+  submissionUrl?: string;
+}
+
+export interface InstructorExamsPageDataDto {
+  metrics: InstructorExamMetricDto[];
+  courseOptions: InstructorExamCourseOptionDto[];
+  submissions: InstructorAssessmentSubmissionDto[];
+}
+
 
 
