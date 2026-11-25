@@ -1458,9 +1458,7 @@ Before creating any component, agents must consult this catalog to match existin
   ```tsx
   <StudentProfileView />
   ```
-- Used in: `src/app/[locale]/(dashboard)/student/dashboard/profile/page.tsx`
-
-
+- Used in: `src/app/[locale]/(dashboard)/student/dashboard/profile/page.tsx`, `src/app/[locale]/(dashboard)/instructor/dashboard/profile/page.tsx`
 
 ### Pagination
 
