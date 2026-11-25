@@ -1714,5 +1714,51 @@
       "status": "অবস্থা",
       "close": "বন্ধ করুন"
     }
+  },
+  "instructorClasses": {
+    "metaTitle": "আমার ক্লাস — প্রশিক্ষক পোর্টাল | ম্যাকটেক ইনস্টিটিউট",
+    "metaDescription": "আপনার নির্ধারিত কোর্সগুলোর সেশন সময়সূচি নির্ধারণ ও পরিচালনা করুন।",
+    "heading": "আমার ক্লাস",
+    "subtitle": "আপনার নির্ধারিত কোর্সগুলোর সেশন সময়সূচি নির্ধারণ ও পরিচালনা করুন।",
+    "scheduleClass": "ক্লাস শিডিউল করুন",
+    "scheduleHeading": "সাপ্তাহিক পাঠদান সময়সূচি",
+    "previousWeek": "পূর্ববর্তী সময়সূচি",
+    "nextWeek": "পরবর্তী সময়সূচি",
+    "noClassesScheduled": "কোনো ক্লাস নির্ধারিত নেই",
+    "badges": {
+      "live": "লাইভ",
+      "offline": "অফলাইন"
+    },
+    "scheduledToast": "ক্লাস সেশনটি সময়সূচিতে যুক্ত হয়েছে!",
+    "missingFieldsToast": "অনুগ্রহ করে সঠিক তারিখ (MM/DD/YY), ক্লাসের নাম এবং শুরুর ও শেষের সময় দিন।",
+    "modal": {
+      "createTitle": "নতুন ক্লাস শিডিউল করুন",
+      "createSubtitle": "শুধুমাত্র নির্ধারিত কোর্সগুলোই এখানে প্রদর্শিত হচ্ছে।",
+      "courseLabel": "নির্ধারিত কোর্স",
+      "typeLabel": "ক্লাসের ধরন",
+      "liveOnlineOption": "লাইভ অনলাইন",
+      "offlineOption": "অফলাইন ক্লাস",
+      "classNameLabel": "ক্লাসের নাম",
+      "customClassOption": "অন্যান্য (নিজে নাম লিখুন)",
+      "customClassPlaceholder": "ক্লাসের নাম লিখুন...",
+      "dateLabel": "তারিখ",
+      "datePlaceholder": "MM/DD/YY",
+      "pickDateAria": "ক্যালেন্ডার থেকে তারিখ নির্বাচন করুন",
+      "startTimeLabel": "শুরুর সময়",
+      "startTimePlaceholder": "10:00 AM",
+      "endTimeLabel": "শেষের সময়",
+      "endTimePlaceholder": "11:00 AM",
+      "colorLabel": "কার্ডের রঙের থিম",
+      "cancel": "বাতিল",
+      "submit": "সময়সূচি সংরক্ষণ"
+    },
+    "detailModal": {
+      "course": "কোর্স",
+      "day": "নির্ধারিত দিন",
+      "time": "সময়সীমা",
+      "location": "রুম / ব্যাচ তথ্য",
+      "meetingLink": "সেশন লিংক",
+      "close": "বন্ধ করুন"
+    }
   }
 }

@@ -1714,5 +1714,51 @@
       "status": "Status",
       "close": "Close"
     }
+  },
+  "instructorClasses": {
+    "metaTitle": "My Classes — Instructor Portal | MakTech Institute",
+    "metaDescription": "Schedule and manage sessions for your assigned courses.",
+    "heading": "My Classes",
+    "subtitle": "Schedule and manage sessions for your assigned courses.",
+    "scheduleClass": "Schedule class",
+    "scheduleHeading": "Weekly teaching schedule",
+    "previousWeek": "Previous schedule period",
+    "nextWeek": "Next schedule period",
+    "noClassesScheduled": "No classes scheduled",
+    "badges": {
+      "live": "Live",
+      "offline": "Offline"
+    },
+    "scheduledToast": "Class session added to schedule!",
+    "missingFieldsToast": "Please enter a valid date (MM/DD/YY), class name, start time, and end time.",
+    "modal": {
+      "createTitle": "Schedule a class",
+      "createSubtitle": "Only assigned courses are available.",
+      "courseLabel": "Assigned course",
+      "typeLabel": "Class type",
+      "liveOnlineOption": "Live Online",
+      "offlineOption": "Offline Class",
+      "classNameLabel": "Class Name",
+      "customClassOption": "Other (Custom class name)",
+      "customClassPlaceholder": "Enter custom class name...",
+      "dateLabel": "Date",
+      "datePlaceholder": "MM/DD/YY",
+      "pickDateAria": "Choose date from calendar",
+      "startTimeLabel": "Start time",
+      "startTimePlaceholder": "10:00 AM",
+      "endTimeLabel": "End time",
+      "endTimePlaceholder": "11:00 AM",
+      "colorLabel": "Card Color Theme",
+      "cancel": "Cancel",
+      "submit": "Save schedule"
+    },
+    "detailModal": {
+      "course": "Course",
+      "day": "Schedule Day",
+      "time": "Time Slot",
+      "location": "Session Room / Batch",
+      "meetingLink": "Join Session Link",
+      "close": "Close"
+    }
   }
 }

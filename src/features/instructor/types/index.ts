@@ -287,10 +287,65 @@ export interface InstructorStudentCourseOptionDto {
   id: string;
   label: string;
   labelBn?: string;
+  classOptions?: {
+    id: string;
+    label: string;
+    labelBn?: string;
+  }[];
 }
 
 export interface InstructorStudentsPageDataDto {
   students: InstructorStudentItemDto[];
+  courseOptions: InstructorStudentCourseOptionDto[];
+}
+
+// ----------------------------------------------------
+// Instructor My Classes Calendar & Schedule DTOs
+// ----------------------------------------------------
+
+export type InstructorClassColorTheme =
+  | "peach"
+  | "lime"
+  | "emerald"
+  | "green"
+  | "magenta"
+  | "indigo"
+  | "blue"
+  | "teal"
+  | "sand"
+  | "jade";
+
+export interface InstructorClassSessionDto {
+  id: string;
+  timeRange: string;
+  timeRangeBn?: string;
+  title: string;
+  titleBn?: string;
+  courseTitle: string;
+  courseTitleBn?: string;
+  deliveryType: InstructorStudentCourseType;
+  theme: InstructorClassColorTheme;
+  meetingLink?: string;
+  roomOrBatch?: string;
+  roomOrBatchBn?: string;
+}
+
+export interface InstructorClassDayColumnDto {
+  id: string;
+  dayLabel: string;
+  dayLabelBn?: string;
+  sessions: InstructorClassSessionDto[];
+}
+
+export interface InstructorClassesPeriodDto {
+  id: string;
+  monthLabel: string;
+  monthLabelBn?: string;
+  days: InstructorClassDayColumnDto[];
+}
+
+export interface InstructorClassesPageDataDto {
+  periods: InstructorClassesPeriodDto[];
   courseOptions: InstructorStudentCourseOptionDto[];
 }
 

@@ -1,5 +1,6 @@
 export * from "./components/InstructorApplicationForm";
 export * from "./components/InstructorBenefitCard";
+export * from "./components/InstructorClassesView";
 export * from "./components/InstructorCourseModulesView";
 export * from "./components/InstructorCoursesView";
 export * from "./components/InstructorCreateAssignmentView";
@@ -9,6 +10,7 @@ export * from "./components/InstructorHeroSection";
 export * from "./components/InstructorStudentsView";
 export * from "./components/InstructorView";
 export * from "./mocks/instructorAssignmentMockData";
+export * from "./mocks/instructorClassesMockData";
 export * from "./mocks/instructorCourseModulesMockData";
 export * from "./mocks/instructorCoursesMockData";
 export * from "./mocks/instructorDashboardMockData";

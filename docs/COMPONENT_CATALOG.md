@@ -2408,6 +2408,26 @@ Before creating any component, agents must consult this catalog to match existin
 - Slots / composition: `Badge`, `Button`, Lucide icons (`Download`, `ChevronDown`, `Eye`, `Check`, `CheckCircle2`, `Mail`, `Phone`, `Users`, `X`).
 - Used in: `src/app/[locale]/(dashboard)/instructor/dashboard/students/page.tsx`
 
+### InstructorClassesView
+
+- Path: `src/features/instructor/components/InstructorClassesView.tsx`
+- Type: feature
+- Purpose: Instructor "My Classes" teaching calendar view for scheduling and reviewing assigned live/offline class sessions.
+- LAYOUT SIGNATURE: Full-width dashboard view on `#F7F7F5` (`flex flex-col gap-6 sm:gap-7 font-plus-jakarta-sans`):
+  1. Header Row: Left title (`font-manrope text-xl sm:text-2xl font-bold tracking-tight text-[#121212]`) + subtitle (`text-[#6D6F78] text-xs sm:text-sm`); Right primary orange `Button` (`+ Schedule class`).
+  2. Weekly Schedule Calendar Card (`rounded-[14px] border border-[#E9E9EC] bg-white p-4 sm:p-[22px]`):
+     - Header Strip: Left "Weekly teaching schedule" (`font-manrope text-base sm:text-lg font-medium`) + month subtitle (`November 2026`, `text-xs text-[#6D6F78]`); Right square/rounded `<` and `>` period navigation buttons (`rounded-[9px] border-[#E9E9EC]`).
+     - Desktop/Tablet Calendar Strip (`hidden sm:block overflow-x-auto`): 13 vertical full-height day columns divided by `1px #E9E9EC` left borders (`min-h-[520px] lg:min-h-[600px]`), displaying day headers (`Sun 1`..`Fri 13`, `text-[11px] font-bold text-[#6D6F78]`) and color-coded pastel class chips (`peach`, `lime`, `emerald`, `green`, `magenta`, `indigo`, `blue`, `teal`, `sand`, `jade`) with `text-[11px]` time & title.
+     - Mobile Agenda View (`sm:hidden divide-y divide-[#E9E9EC]`): Derived stacked day rows with day label on left and full-width clickable pastel session cards on right.
+  3. Modals: Interactive "Schedule a class" modal (`Assigned course`, `Class type`, `Class Name`, `Date` (`MM/DD/YY`), `Start time` / `End time`, 10-swatch `Card Color Theme` selector, `Cancel` & `Save schedule`) and clickable "Session Details" modal with live/offline `Badge`.
+- Props / variants:
+  | Prop          | Type                            | Default                        | Description                              |
+  | :------------ | :------------------------------ | :----------------------------- | :--------------------------------------- |
+  | `initialData` | `InstructorClassesPageDataDto`  | `INSTRUCTOR_CLASSES_MOCK_DATA` | Periods, daily columns, and course list  |
+  | `className`   | `string`                        | `undefined`                    | Custom outer wrapper CSS classes         |
+- Slots / composition: `Button` (`@/components/ui/Button`), `Badge` (`@/components/ui/Badge`), Lucide icons, Session modals.
+- Used in: `src/app/[locale]/(dashboard)/instructor/dashboard/classes/page.tsx`
+
 
 
 

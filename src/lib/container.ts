@@ -61,6 +61,9 @@ export class Container {
   }
 
   public resolve<T>(token: string, factory: () => T): T {
+    if (process.env.NODE_ENV === "development") {
+      return factory();
+    }
     if (!this.singletons.has(token)) {
       this.singletons.set(token, factory());
     }
