@@ -809,7 +809,7 @@ Before creating any component, agents must consult this catalog to match existin
   ```tsx
   <ChatInterface initialCategory="Web Development" />
   ```
-- Used in: `src/app/[locale]/(dashboard)/student/dashboard/chat/page.tsx`
+- Used in: `src/app/[locale]/(dashboard)/student/dashboard/chat/page.tsx`, `src/app/[locale]/(dashboard)/instructor/dashboard/chat/page.tsx`
 
 ### MakAiInterface
 
