@@ -145,28 +145,28 @@ export function StudentCoursesDashboard() {
 
   return (
     <div className="flex w-full flex-col gap-8">
-      {/* 1. Top Metrics 4-Card Summary Strip */}
-      <div className="grid grid-cols-2 gap-3.5 sm:gap-4 lg:grid-cols-4">
+      {/* 1. Top Metrics 4-Card Summary Strip — stacked on mobile so labels never truncate */}
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {metrics.map((metric) => {
           const Icon = metric.icon;
           return (
             <div
               key={metric.id}
-              className="flex items-center gap-3.5 rounded-[16px] border border-neutral-200/80 bg-white p-4 shadow-xs sm:p-5"
+              className="flex h-full flex-col items-start gap-2.5 rounded-[16px] border border-neutral-200/80 bg-white p-3.5 shadow-xs sm:flex-row sm:items-center sm:gap-3.5 sm:p-5"
             >
               <div
                 className={cn(
-                  "flex size-11 shrink-0 items-center justify-center rounded-[12px] sm:size-12",
+                  "flex size-9 shrink-0 items-center justify-center rounded-[10px] sm:size-12 sm:rounded-[12px]",
                   metric.iconBg,
                 )}
               >
-                <Icon className="size-5 sm:size-6" />
+                <Icon className="size-4 sm:size-6" aria-hidden="true" />
               </div>
               <div className="flex min-w-0 flex-col">
-                <span className="font-plus-jakarta-sans truncate text-xs font-medium text-neutral-500">
+                <span className="font-plus-jakarta-sans text-[11px] font-medium leading-snug text-neutral-500 sm:text-xs">
                   {metric.label}
                 </span>
-                <span className="font-manrope mt-0.5 text-xl font-bold text-neutral-900 sm:text-2xl">
+                <span className="font-manrope mt-0.5 text-xl font-bold leading-tight text-neutral-900 tabular-nums sm:text-2xl">
                   {metric.value}
                 </span>
               </div>
