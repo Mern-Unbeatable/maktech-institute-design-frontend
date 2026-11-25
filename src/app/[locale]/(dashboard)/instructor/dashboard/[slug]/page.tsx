@@ -16,7 +16,6 @@ export function generateStaticParams() {
     "batches",
     "live",
     "submissions",
-    "students",
     "payouts",
     "chat",
     "notifications",

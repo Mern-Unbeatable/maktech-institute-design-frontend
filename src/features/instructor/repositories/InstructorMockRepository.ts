@@ -2,9 +2,11 @@ import {
   mockInstructorDataBn,
   mockInstructorDataEn,
 } from "../mocks/instructorData";
+import { INSTRUCTOR_STUDENTS_MOCK_DATA } from "../mocks/instructorStudentsMockData";
 import {
   InstructorApplicationSubmissionDto,
   InstructorPageDataDto,
+  InstructorStudentsPageDataDto,
   InstructorSubmissionResponseDto,
 } from "../types";
 import { IInstructorRepository } from "./IInstructorRepository";
@@ -28,6 +30,10 @@ export class InstructorMockRepository implements IInstructorRepository {
       message:
         "Thank you for submitting your instructor application! Our academic review board will examine your credentials and reach out soon.",
     };
+  }
+
+  async getInstructorStudentsData(_locale?: string): Promise<InstructorStudentsPageDataDto> {
+    return INSTRUCTOR_STUDENTS_MOCK_DATA;
   }
 }
 

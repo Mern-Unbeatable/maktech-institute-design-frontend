@@ -2,6 +2,7 @@ import { IInstructorRepository } from "../repositories/IInstructorRepository";
 import {
   InstructorApplicationSubmissionDto,
   InstructorPageDataDto,
+  InstructorStudentsPageDataDto,
   InstructorSubmissionResponseDto,
 } from "../types";
 
@@ -16,6 +17,10 @@ export class InstructorService {
     data: InstructorApplicationSubmissionDto,
   ): Promise<InstructorSubmissionResponseDto> {
     return this.repository.submitApplication(data);
+  }
+
+  async getInstructorStudentsData(locale?: string): Promise<InstructorStudentsPageDataDto> {
+    return this.repository.getInstructorStudentsData(locale);
   }
 }
 

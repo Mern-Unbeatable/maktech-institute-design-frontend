@@ -1671,5 +1671,48 @@
     "draftSavedToast": "Draft saved successfully!",
     "missingFieldsToast": "Please fill in all required assignment details.",
     "previewNotice": "This is a real-time preview of how the assignment instructions and deliverables appear to students on their dashboard."
+  },
+  "instructorStudents": {
+    "metaTitle": "My Students — Instructor Portal | MakTech Institute",
+    "metaDescription": "Learners enrolled in your assigned Digital Marketing courses.",
+    "heading": "My Students",
+    "subtitle": "Learners enrolled in your assigned Digital Marketing courses.",
+    "exportList": "Export list",
+    "exportedToast": "Student list exported successfully!",
+    "allCourses": "All courses",
+    "searchPlaceholder": "Search by student name, email, or course...",
+    "clearSearch": "Clear search",
+    "columns": {
+      "student": "Student",
+      "course": "Course",
+      "enrolled": "Enrolled",
+      "progress": "Progress",
+      "attendance": "Attendance",
+      "status": "Status",
+      "action": "Action"
+    },
+    "badges": {
+      "live": "Live",
+      "offline": "Offline",
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "view": "View",
+    "showingResults": "Showing {start} to {end} of {total} results",
+    "previous": "Previous",
+    "next": "Next",
+    "emptyState": "No students found matching your current filters.",
+    "modal": {
+      "title": "Student Details",
+      "email": "Email",
+      "phone": "Phone",
+      "course": "Enrolled Course",
+      "enrolledDate": "Enrolled Date",
+      "progress": "Course Progress",
+      "lessonsCompleted": "{completed} of {total} lessons completed",
+      "attendance": "Class Attendance",
+      "status": "Status",
+      "close": "Close"
+    }
   }
 }

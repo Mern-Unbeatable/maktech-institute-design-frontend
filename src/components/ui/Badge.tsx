@@ -12,6 +12,10 @@ export const badgeVariants = cva(
         brand: "bg-brand-surface border border-brand-border text-brand-primary px-2.5 py-0.5",
         action: "bg-brand-action text-brand-white px-2.5 py-0.5",
         hero: "bg-[#FFEDD5]/60 border border-[#FED7AA]/60 text-brand-action px-2.5 py-1 text-xs font-medium tracking-[0.1px]",
+        live: "bg-[#E5FFE4] text-[#058600] px-2 py-0.5 text-xs font-medium capitalize leading-4",
+        offline: "bg-[#FFECE2] text-[#FD640F] px-2 py-0.5 text-xs font-medium capitalize leading-4",
+        success: "bg-[#EAF8F1] text-[#16845B] px-2 py-0.5 text-xs font-medium capitalize leading-4",
+        danger: "bg-[#FFF0F1] text-[#C93F47] px-2 py-0.5 text-xs font-medium capitalize leading-4",
       },
     },
     defaultVariants: {

@@ -254,5 +254,45 @@ export interface InstructorCreateAssignmentDataDto {
   referenceFiles: AssignmentReferenceFileDto[];
 }
 
+// ----------------------------------------------------
+// Instructor My Students Directory DTOs
+// ----------------------------------------------------
+
+export type InstructorStudentCourseType = "live" | "offline";
+
+export type InstructorStudentStatusTone = "active" | "danger";
+
+export interface InstructorStudentItemDto {
+  id: string;
+  name: string;
+  nameBn?: string;
+  email: string;
+  phone?: string;
+  courseId: string;
+  courseTitle: string;
+  courseTitleBn?: string;
+  deliveryType: InstructorStudentCourseType;
+  enrolledDate: string;
+  enrolledDateBn?: string;
+  progressPercent: number;
+  attendancePercent: number;
+  statusLabel: string;
+  statusLabelBn?: string;
+  statusTone: InstructorStudentStatusTone;
+  completedLessons: number;
+  totalLessons: number;
+}
+
+export interface InstructorStudentCourseOptionDto {
+  id: string;
+  label: string;
+  labelBn?: string;
+}
+
+export interface InstructorStudentsPageDataDto {
+  students: InstructorStudentItemDto[];
+  courseOptions: InstructorStudentCourseOptionDto[];
+}
+
 
 

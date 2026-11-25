@@ -29,6 +29,10 @@
   --color-brand-stat-accent: #e85402; /* Figma: #E85402 100% (Stat Number, Label, and Description) */
   --color-brand-product-card: #f8f1e8; /* Figma: #F8F1E8 100% (Common Product Card background) */
   --color-brand-live-features-bg: #f3f0ec; /* Figma: #F3F0EC 100% (Live Courses Features Section background) */
+  --color-brand-table-header: #fff2eb; /* Figma: #FFF2EB (Dashboard Data Table Header background) */
+  --color-brand-table-footer: #f2f0ed; /* Figma: #F2F0ED (Dashboard Data Table Footer background) */
+  --color-brand-muted-text: #6d6f78; /* Figma: #6D6F78 (Dashboard Subtitle & Secondary label) */
+  --color-brand-border-subtle: #e9e9ec; /* Figma: #E9E9EC (Dashboard Card & Input border) */
 
   --font-manrope: var(--font-manrope), var(--font-bangla), sans-serif;
   --font-plus-jakarta-sans: var(--font-plus-jakarta-sans), var(--font-bangla), sans-serif;
@@ -216,6 +220,10 @@
   --color-brand-stat-accent: var(--color-brand-stat-accent);
   --color-brand-product-card: var(--color-brand-product-card);
   --color-brand-live-features-bg: var(--color-brand-live-features-bg);
+  --color-brand-table-header: var(--color-brand-table-header);
+  --color-brand-table-footer: var(--color-brand-table-footer);
+  --color-brand-muted-text: var(--color-brand-muted-text);
+  --color-brand-border-subtle: var(--color-brand-border-subtle);
   --shadow-cta: var(--shadow-cta);
   --shadow-hero-cta: var(--shadow-hero-cta);
   --radius-cta: var(--radius-cta);

@@ -116,7 +116,10 @@ export function Pagination({
     <nav
       role="navigation"
       aria-label={t("ariaLabel")}
-      className={cn("flex items-center justify-center gap-1.5 sm:gap-2 font-plus-jakarta-sans", className)}
+      className={cn(
+        "flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 font-plus-jakarta-sans",
+        className,
+      )}
     >
       {/* 1. First Page Button («) */}
       {page > 1 ? (

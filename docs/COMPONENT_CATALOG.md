@@ -174,15 +174,15 @@ Before creating any component, agents must consult this catalog to match existin
 - Purpose: Atomic pill badge primitive for tags and statuses.
 - LAYOUT SIGNATURE: Inline flex pill badge with rounded-full border.
 - Props / variants:
-  | Variant / Prop | Type                                         | Default     | Description                                                             |
-  | :------------- | :------------------------------------------- | :---------- | :---------------------------------------------------------------------- |
-  | `variant`      | `"default" \| "brand" \| "action" \| "hero"` | `"default"` | Color theme styling (`"hero"`: peach tint with orange text and borders) |
+  | Variant / Prop | Type                                                                                         | Default     | Description                                                                                                       |
+  | :------------- | :------------------------------------------------------------------------------------------- | :---------- | :---------------------------------------------------------------------------------------------------------------- |
+  | `variant`      | `"default" \| "brand" \| "action" \| "hero" \| "live" \| "offline" \| "success" \| "danger"` | `"default"` | Color theme styling (`"live"`: green `#E5FFE4`/`#058600`, `"offline"`: peach `#FFECE2`/`#FD640F`, `"success"`: mint `#EAF8F1`/`#16845B`, `"danger"`: rose `#FFF0F1`/`#C93F47`) |
 - Slots / composition: Accepts `children: ReactNode`.
 - Example usage:
   ```tsx
   <Badge variant="hero">YOUR NEXT SKILL STARTS HERE</Badge>
   ```
-- Used in: `src/features/home/components/HeroSection.tsx`
+- Used in: `src/features/home/components/HeroSection.tsx`, `src/features/instructor/components/InstructorStudentsView.tsx`
 
 ### HeroSection
 
@@ -1475,7 +1475,7 @@ Before creating any component, agents must consult this catalog to match existin
   ```tsx
   <Pagination page={1} totalPages={10} scrollToId="store-catalog-top" />
   ```
-- Used in: `src/app/[locale]/(marketing)/courses/page.tsx`, `src/app/[locale]/(marketing)/store/page.tsx`, `src/features/student/components/StudentResourcesView.tsx`, `src/features/student/components/StudentEBooksView.tsx`
+- Used in: `src/app/[locale]/(marketing)/courses/page.tsx`, `src/app/[locale]/(marketing)/store/page.tsx`, `src/features/student/components/StudentResourcesView.tsx`, `src/features/student/components/StudentEBooksView.tsx`, `src/features/instructor/components/InstructorStudentsView.tsx`
 
 ### BookDetailsHero
 
@@ -2384,6 +2384,29 @@ Before creating any component, agents must consult this catalog to match existin
   | `className`   | `string`                            | `undefined`                         | Custom styling overrides                         |
 - Slots / composition: Lucide icons (`ChevronLeft`, `Plus`, `Trash2`, `CheckCircle2`, `Eye`, `PenSquare`, `UploadCloud`, `FileCheck`, `FileText`, `Bookmark`, `Download`, `Paperclip`), Link from `@/i18n/navigation`.
 - Used in: `src/app/[locale]/(dashboard)/instructor/dashboard/courses/[slug]/assignment/page.tsx`
+
+### InstructorStudentsView
+
+- Path: `src/features/instructor/components/InstructorStudentsView.tsx`
+- Type: feature
+- Purpose: Instructor "My Students" directory displaying enrolled learners across assigned courses with course filtering (`All courses` dropdown), CSV list export (`Export list` CTA), 7-column student progress/attendance table, status/delivery badges, paginated footer (`Showing X to Y of Z results` with Previous/Next), and a student detail modal triggered by the row `View` CTA.
+- LAYOUT SIGNATURE: Full-width dashboard view on `#F7F7F5` (`flex flex-col gap-6 sm:gap-7 font-plus-jakarta-sans`):
+  1. Header Row: Left title (`font-manrope text-xl sm:text-2xl font-bold tracking-tight text-[#121212]`) + subtitle (`text-[#6D6F78] text-xs sm:text-sm`); Right controls with orange `Button` (`Export list` + `Download` icon) and `All courses` dropdown selector (`h-9 rounded-[9px] border-[#E9E9EC] bg-white`).
+  2. Search Bar + Data Table Card (`flex flex-col gap-3 sm:gap-3.5`):
+     - Top Search Bar (`h-10 sm:h-[42px] rounded-[10px] border-[#E9E9EC] bg-white focus-within:border-[#FD640F]`): Left `Search` icon (`#6D6F78` -> `#FD640F`), live query filter (name, email, course), and conditional `#FFF2EB`/`#FD640F` clear `X` pill button.
+     - Data Table Card (`rounded-[12px] bg-white overflow-hidden`):
+       - Header Strip (`bg-[#FFF2EB]`): 7 columns (`Student`, `Course`, `Enrolled`, `Progress`, `Attendance`, `Status`, `Action`) at crisp `text-xs font-medium`.
+       - Body Rows (`divide-y divide-[#E4E4E4]`): Student name (`#0C0C0C`, wraps long names naturally across 2 lines, `text-[13px] sm:text-sm font-medium`), course title (`text-xs sm:text-[13px]`) + `Badge` (`live` / `offline`, `text-[11px]`), enrolled date, `w-14` orange progress bar (`bg-[#FD640F]` on `#EEEEEE`) + %, attendance %, status `Badge` (`success` / `danger`, `text-[11px]`), and orange `View` CTA (`rounded-[4px] bg-[#FD640F] text-xs font-bold`) with `Eye` icon.
+       - Footer Strip (`bg-[#F2F0ED]`): Stacked centered layout on mobile (`flex-col items-center text-center gap-3 py-4`) transitioning to split row on `sm:` (`sm:flex-row sm:justify-between sm:text-left`), showing results summary + shared common `<Pagination />` (`« < 1 2 > »`).
+  3. Detail Modal: Opens on row `View` click displaying student contact info, enrolled course, progress bar, lesson completion ratio, and attendance.
+- Props / variants:
+  | Prop          | Type                            | Default                        | Description                                 |
+  | :------------ | :------------------------------ | :----------------------------- | :------------------------------------------ |
+  | `initialData` | `InstructorStudentsPageDataDto` | `INSTRUCTOR_STUDENTS_MOCK_DATA`| Student directory rows & course options     |
+  | `pageSize`    | `number`                        | `9`                            | Rows rendered per page                      |
+  | `className`   | `string`                        | `undefined`                    | Custom outer container classes              |
+- Slots / composition: `Badge`, `Button`, Lucide icons (`Download`, `ChevronDown`, `Eye`, `Check`, `CheckCircle2`, `Mail`, `Phone`, `Users`, `X`).
+- Used in: `src/app/[locale]/(dashboard)/instructor/dashboard/students/page.tsx`
 
 
 
