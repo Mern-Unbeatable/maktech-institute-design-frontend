@@ -4,10 +4,10 @@ import { BrandLogo } from "@/components/common/BrandLogo";
 import { Container } from "@/components/common/Container";
 import { Image } from "@/components/common/Image";
 import { LanguageSwitcher } from "@/components/common/LanguageSwitcher";
-import { Button } from "@/components/ui/Button";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils/cn";
 
+import { HeaderAuthActions } from "./HeaderAuthActions";
 import { HeaderCartButton } from "./HeaderCartButton";
 import { MobileMenu } from "./MobileMenu";
 import { Navbar } from "./Navbar";
@@ -24,7 +24,8 @@ export interface HeaderProps {
  * LAYOUT ANATOMY:
  * - Left: Brand Logo (Vector SVG or 90x94 Image) + Navbar ("All Courses" with ChevronDown + "Store")
  * - Center: SearchBar (Pill with Search icon and Plus Jakarta Sans placeholder, max-w-[726px])
- * - Right: Action controls (LanguageSwitcher pill + ShoppingCart) + Auth buttons ("Log In" + "Sign Up Free" CTA)
+ * - Right: Action controls (LanguageSwitcher pill + ShoppingCart) + Auth
+ *   (guest: "Log In" + "Sign Up Free"; signed-in: one CTA with profile icon + "Dashboard" text)
  * - Mobile: Responsive hamburger drawer via MobileMenu
  */
 export function Header({ className, logoSrc }: HeaderProps) {
@@ -74,17 +75,7 @@ export function Header({ className, logoSrc }: HeaderProps) {
             />
           </div>
 
-          <div className="flex items-center gap-5">
-            <Link
-              href="/login"
-              className="font-manrope text-brand-primary text-base font-semibold transition-opacity hover:opacity-80"
-            >
-              {t("login")}
-            </Link>
-            <Link href="/signup">
-              <Button variant="primary">{t("signUp")}</Button>
-            </Link>
-          </div>
+          <HeaderAuthActions variant="desktop" />
         </div>
 
         {/* Mobile & Tablet: Cart + Menu Toggle */}

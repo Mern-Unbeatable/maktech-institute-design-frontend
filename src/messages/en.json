@@ -37,6 +37,9 @@
     "searchPlaceholder": "Search courses, skills, eBooks...",
     "login": "Log In",
     "signUp": "Sign Up Free",
+    "dashboard": "Dashboard",
+    "profile": "Profile",
+    "logout": "Log out",
     "cart": "Cart",
     "menu": "Toggle navigation menu",
     "close": "Close menu"

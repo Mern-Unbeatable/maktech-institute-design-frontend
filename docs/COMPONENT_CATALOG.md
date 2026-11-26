@@ -46,18 +46,32 @@ Before creating any component, agents must consult this catalog to match existin
 - Path: `src/components/layout/Header.tsx`
 - Type: layout
 - Purpose: Primary application top navigation and utility bar.
-- LAYOUT SIGNATURE: 3-column horizontal bar across all screen sizes: Left (Logo + Navbar links hidden on <1024px), Center (pill SearchBar between logo and action controls on mobile, tablet, and desktop), Right (LanguageSwitcher pill + ShoppingCart + "Log In" text + "Sign Up Free" CTA on desktop; ShoppingCart + MobileMenu hamburger toggle on mobile/tablet).
+- LAYOUT SIGNATURE: 3-column horizontal bar across all screen sizes: Left (Logo + Navbar links hidden on <1024px), Center (pill SearchBar between logo and action controls on mobile, tablet, and desktop), Right (LanguageSwitcher pill + ShoppingCart + auth slot on desktop — guest shows "Log In"/"Sign Up Free", signed-in shows avatar name chip → dashboard + logout; ShoppingCart + MobileMenu hamburger toggle on mobile/tablet).
 - Props / variants:
   | Prop        | Type     | Default     | Description                      |
   | :---------- | :------- | :---------- | :------------------------------- |
   | `className` | `string` | `undefined` | Custom outer styling overrides   |
   | `logoSrc`   | `string` | `undefined` | Optional brand logo asset source |
-- Slots / composition: Self-contained composite containing `Navbar`, `SearchBar`, `LanguageSwitcher`, `Button`, and `MobileMenu`.
+- Slots / composition: Self-contained composite containing `Navbar`, `SearchBar`, `LanguageSwitcher`, `HeaderAuthActions`, and `MobileMenu`.
 - Example usage:
   ```tsx
   <Header logoSrc="/logo.png" />
   ```
 - Used in: `src/app/[locale]/(marketing)/layout.tsx`
+
+### HeaderAuthActions
+
+- Path: `src/components/layout/HeaderAuthActions.tsx`
+- Type: layout
+- Purpose: Auth-aware header controls for guest vs signed-in visitors.
+- LAYOUT SIGNATURE: Desktop/mobile signed-in state is a single primary CTA (`CircleUserRound` profile icon + "Dashboard" text) linking to the role dashboard. Guest shows "Log In" text + "Sign Up Free" CTA.
+- Props / variants:
+  | Prop         | Type                   | Default     | Description                         |
+  | :----------- | :--------------------- | :---------- | :---------------------------------- |
+  | `variant`    | `"desktop" \| "mobile"`| `"desktop"` | Layout density for header vs drawer |
+  | `onNavigate` | `() => void`           | `undefined` | Optional close callback for drawer  |
+  | `className`  | `string`               | `undefined` | Outer styling overrides             |
+- Used in: `src/components/layout/Header.tsx`, `src/components/layout/MobileMenu.tsx`
 
 ### Navbar
 

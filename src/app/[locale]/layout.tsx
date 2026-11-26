@@ -7,6 +7,7 @@ import { getMessages, setRequestLocale } from "next-intl/server";
 
 import { WebVitals } from "@/components/common";
 import { OrganizationJsonLd, WebSiteJsonLd } from "@/components/seo";
+import { AuthProvider } from "@/features/auth/context/AuthContext";
 import { CartProvider } from "@/features/cart";
 import { routing } from "@/i18n/routing";
 import { buildMetadata } from "@/lib/seo";
@@ -60,10 +61,12 @@ export default async function RootLayout({ children, params }: RootLayoutProps) 
         suppressHydrationWarning
       >
         <NextIntlClientProvider messages={messages} locale={locale}>
-          <CartProvider>
-            <WebVitals />
-            {children}
-          </CartProvider>
+          <AuthProvider>
+            <CartProvider>
+              <WebVitals />
+              {children}
+            </CartProvider>
+          </AuthProvider>
         </NextIntlClientProvider>
       </body>
     </html>

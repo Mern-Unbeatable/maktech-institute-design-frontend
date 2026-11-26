@@ -29,27 +29,36 @@ const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 // Local fallback auth service for client context
 const clientAuthService = new AuthService(new AuthMockRepository());
 
-export function AuthProvider({ children }: { children: ReactNode }) {
+function AuthProviderInner({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AuthUserDto | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [activeAction, setActiveAction] = useState<UserRole | "credentials" | null>(null);
 
   useEffect(() => {
     let mounted = true;
-    clientAuthService
-      .getCurrentUser()
-      .then((existingUser) => {
-        if (mounted) {
-          setUser(existingUser);
-          setIsLoading(false);
-        }
-      })
-      .catch(() => {
-        if (mounted) setIsLoading(false);
-      });
+
+    const syncUser = () => {
+      clientAuthService
+        .getCurrentUser()
+        .then((existingUser) => {
+          if (mounted) {
+            setUser(existingUser);
+            setIsLoading(false);
+          }
+        })
+        .catch(() => {
+          if (mounted) setIsLoading(false);
+        });
+    };
+
+    syncUser();
+    window.addEventListener("storage", syncUser);
+    window.addEventListener("focus", syncUser);
 
     return () => {
       mounted = false;
+      window.removeEventListener("storage", syncUser);
+      window.removeEventListener("focus", syncUser);
     };
   }, []);
 
@@ -103,6 +112,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+}
+
+/**
+ * Provides auth state app-wide. Nested providers reuse the nearest parent
+ * so login/dashboard wrappers stay safe when a root provider already exists.
+ */
+export function AuthProvider({ children }: { children: ReactNode }) {
+  const existing = useContext(AuthContext);
+  if (existing) {
+    return <>{children}</>;
+  }
+  return <AuthProviderInner>{children}</AuthProviderInner>;
 }
 
 export function useAuth(): AuthContextValue {

@@ -6,10 +6,11 @@ import { useEffect, useState } from "react";
 
 import { BrandLogo } from "@/components/common/BrandLogo";
 import { LanguageSwitcher } from "@/components/common/LanguageSwitcher";
-import { Button } from "@/components/ui/Button";
 import { useCart } from "@/features/cart";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils/cn";
+
+import { HeaderAuthActions } from "./HeaderAuthActions";
 
 export interface MobileMenuProps {
   className?: string;
@@ -168,20 +169,8 @@ export function MobileMenu({ className }: MobileMenuProps) {
             </div>
 
             {/* Bottom Auth Action Buttons */}
-            <div className="border-brand-border/60 flex flex-col gap-3 border-t pt-6">
-              <Link href="/login" onClick={closeDrawer} className="w-full">
-                <Button variant="outline" className="w-full justify-center text-base font-semibold">
-                  {t("login")}
-                </Button>
-              </Link>
-              <Link href="/signup" onClick={closeDrawer} className="w-full">
-                <Button
-                  variant="primary"
-                  className="shadow-cta w-full justify-center text-base font-semibold"
-                >
-                  {t("signUp")}
-                </Button>
-              </Link>
+            <div className="border-brand-border/60 border-t pt-6">
+              <HeaderAuthActions variant="mobile" onNavigate={closeDrawer} />
             </div>
           </aside>
         </div>
