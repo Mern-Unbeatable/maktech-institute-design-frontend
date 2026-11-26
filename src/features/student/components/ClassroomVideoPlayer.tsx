@@ -84,16 +84,33 @@ export function ClassroomVideoPlayer({
   const isMobileViewport = () =>
     typeof window !== "undefined" && window.matchMedia("(max-width: 1023px)").matches;
 
+  const isIOSDevice = () => {
+    if (typeof navigator === "undefined") return false;
+    const ua = navigator.userAgent;
+    const iOSUa = /iPad|iPhone|iPod/i.test(ua);
+    // iPadOS 13+ reports as MacIntel but is touch
+    const iPadOs =
+      navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
+    return iOSUa || iPadOs;
+  };
+
+  type IOSVideoElement = HTMLVideoElement & {
+    webkitEnterFullscreen?: () => void;
+    webkitExitFullscreen?: () => void;
+    webkitDisplayingFullscreen?: boolean;
+    webkitSupportsFullscreen?: boolean;
+  };
+
   const lockLandscape = async () => {
     try {
       const orientation = screen.orientation as ScreenOrientation & {
-        lock?: (orientation: string) => Promise<void>;
+        lock?: (orientation: OrientationLockType | string) => Promise<void>;
       };
       if (orientation?.lock) {
         await orientation.lock("landscape");
       }
     } catch {
-      // Orientation lock is optional — unsupported browsers ignore it
+      // iOS Safari does not support orientation.lock — native FS still allows rotate
     }
   };
 
@@ -105,42 +122,63 @@ export function ClassroomVideoPlayer({
     }
   };
 
-  const enterFullscreenLandscape = async () => {
+  /**
+   * Enter fullscreen for landscape viewing.
+   * CRITICAL (iOS): `webkitEnterFullscreen` must run synchronously inside the
+   * user-gesture handler. Calling it after `play().then(...)` loses the gesture
+   * and silently fails on iPhone/iPad.
+   */
+  const enterFullscreenLandscape = (opts?: { syncForGesture?: boolean }) => {
     const container = containerRef.current;
-    const video = videoRef.current;
-    if (!container || !video) return;
+    const video = videoRef.current as IOSVideoElement | null;
+    if (!container || !video) return false;
 
-    try {
-      // iOS Safari: only the video element supports native fullscreen
-      const iosVideo = video as HTMLVideoElement & {
-        webkitEnterFullscreen?: () => void;
-        webkitSupportsFullscreen?: boolean;
-      };
-      if (typeof iosVideo.webkitEnterFullscreen === "function") {
-        iosVideo.webkitEnterFullscreen();
+    // iOS path — sync only, video-element fullscreen
+    if (
+      isIOSDevice() &&
+      typeof video.webkitEnterFullscreen === "function"
+    ) {
+      try {
+        video.webkitEnterFullscreen();
+        setIsFullscreen(true);
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    // Android / desktop — Fullscreen API on the player shell
+    const runAsync = async () => {
+      try {
+        if (container.requestFullscreen) {
+          await container.requestFullscreen();
+        } else {
+          const anyContainer = container as HTMLElement & {
+            webkitRequestFullscreen?: () => Promise<void> | void;
+          };
+          await anyContainer.webkitRequestFullscreen?.();
+        }
         setIsFullscreen(true);
         await lockLandscape();
-        return;
+      } catch {
+        // Fullscreen may be blocked; playback still continues
       }
+    };
 
-      if (container.requestFullscreen) {
-        await container.requestFullscreen();
-      } else {
-        const anyContainer = container as HTMLElement & {
-          webkitRequestFullscreen?: () => Promise<void> | void;
-        };
-        await anyContainer.webkitRequestFullscreen?.();
-      }
-      setIsFullscreen(true);
-      await lockLandscape();
-    } catch {
-      // Fullscreen may be blocked; playback still continues
+    if (opts?.syncForGesture) {
+      void runAsync();
+    } else {
+      void runAsync();
     }
+    return true;
   };
 
   const exitFullscreen = async () => {
+    const video = videoRef.current as IOSVideoElement | null;
     try {
-      if (document.fullscreenElement) {
+      if (video?.webkitDisplayingFullscreen && video.webkitExitFullscreen) {
+        video.webkitExitFullscreen();
+      } else if (document.fullscreenElement) {
         await document.exitFullscreen();
       }
     } catch {
@@ -155,19 +193,28 @@ export function ClassroomVideoPlayer({
     if (!video) return;
 
     if (video.paused || video.ended) {
-      video
-        .play()
-        .then(async () => {
-          setIsPlaying(true);
-          setIsPosterActive(false);
-          // Big center/poster play on mobile opens landscape fullscreen
-          if (opts?.openLandscape && isMobileViewport()) {
-            await enterFullscreenLandscape();
+      const shouldOpenLandscape = Boolean(opts?.openLandscape && isMobileViewport());
+
+      setIsPosterActive(false);
+      setIsPlaying(true);
+
+      // Kick off playback (do not await before iOS fullscreen)
+      const playPromise = video.play();
+
+      // iOS: webkitEnterFullscreen MUST stay in this sync user-gesture turn
+      if (shouldOpenLandscape && isIOSDevice()) {
+        enterFullscreenLandscape({ syncForGesture: true });
+      }
+
+      void playPromise
+        .then(() => {
+          // Android/desktop: request shell fullscreen after play resolves
+          if (shouldOpenLandscape && !isIOSDevice()) {
+            enterFullscreenLandscape();
           }
         })
         .catch(() => {
-          setIsPlaying(true);
-          setIsPosterActive(false);
+          // Autoplay/fullscreen policy — keep UI in playing intent; user can retry
         });
     } else {
       video.pause();
@@ -239,11 +286,14 @@ export function ClassroomVideoPlayer({
   };
 
   const toggleFullscreen = () => {
-    if (document.fullscreenElement || isFullscreen) {
+    const video = videoRef.current as IOSVideoElement | null;
+    const iosFs = Boolean(video?.webkitDisplayingFullscreen);
+    if (document.fullscreenElement || iosFs || isFullscreen) {
       void exitFullscreen();
       return;
     }
-    void enterFullscreenLandscape();
+    // Keep sync for iOS gesture requirements
+    enterFullscreenLandscape({ syncForGesture: true });
   };
 
   useEffect(() => {
@@ -308,10 +358,19 @@ export function ClassroomVideoPlayer({
       {/* 1. Video Element & Poster — slightly taller on mobile; 16:9 from lg */}
       <div className="relative aspect-[5/4] w-full overflow-hidden bg-black sm:aspect-[16/10] lg:aspect-video [&:fullscreen]:aspect-auto [&:fullscreen]:h-full group-[:fullscreen]:aspect-auto group-[:fullscreen]:h-full group-[:-webkit-full-screen]:aspect-auto group-[:-webkit-full-screen]:h-full">
         <video
-          ref={videoRef}
+          ref={(node) => {
+            videoRef.current = node;
+            if (node) {
+              // Legacy iOS Safari attrs (React camelCase covers modern playsInline)
+              node.setAttribute("webkit-playsinline", "true");
+              node.setAttribute("x-webkit-airplay", "allow");
+            }
+          }}
           src={src}
           poster={poster}
           playsInline
+          preload="metadata"
+          controls={false}
           onTimeUpdate={handleTimeUpdate}
           onLoadedMetadata={handleLoadedMetadata}
           onEnded={() => {
