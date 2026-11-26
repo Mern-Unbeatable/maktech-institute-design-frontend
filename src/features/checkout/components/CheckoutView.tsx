@@ -190,7 +190,7 @@ export function CheckoutView({
               {t("orderSuccessfulTitle")}
             </h2>
             <p className="font-plus-jakarta-sans max-w-md text-sm break-words text-[#444748]">
-              {t("orderSuccessfulDesc", { orderId: orderCompleteId })}
+              {t("orderSuccessfulDesc", { orderId: orderCompleteId ?? "" })}
             </p>
           </div>
         ) : (

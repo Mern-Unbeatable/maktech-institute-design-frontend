@@ -483,7 +483,7 @@ export function InstructorClassesView({
         (c) => c.label === session.courseTitle || c.labelBn === session.courseTitleBn,
       ) ?? initialData.courseOptions[0];
     const matchedClass =
-      matchedCourse?.classOptions.find(
+      matchedCourse?.classOptions?.find(
         (opt) => opt.label === session.title || opt.labelBn === session.titleBn,
       ) ?? null;
     const { start, end } = parseTimeRange(session.timeRange);
