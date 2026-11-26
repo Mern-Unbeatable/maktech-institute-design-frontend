@@ -19,13 +19,13 @@ export const INSTRUCTOR_PAGE_FLAGS = {
   "my-students": true,
   "my-classes": true,
   exams: true,
-  resources: true,
-  community: true,
-  chat: true,
-  "affiliate-promo": true,
-  earnings: true,
-  notifications: true,
-  profile: true,
+  resources: false,
+  community: false,
+  chat: false,
+  "affiliate-promo": false,
+  earnings: false,
+  notifications: false,
+  profile: false,
 } as const;
 
 export const STUDENT_PAGE_FLAGS = {
