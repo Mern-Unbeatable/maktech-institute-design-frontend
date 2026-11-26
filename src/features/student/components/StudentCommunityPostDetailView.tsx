@@ -50,11 +50,40 @@ export function StudentCommunityPostDetailView({
   const [currentPost, setCurrentPost] = useState<StudentCommunityPostDto>(post);
   const [comments, setComments] = useState<CommunityCommentDto[]>(post.comments ?? []);
   const [newCommentText, setNewCommentText] = useState<string>("");
-  const [replyingToCommentId, setReplyingToCommentId] = useState<string | null>(null);
+  /** Reply target: top-level comment, or a nested reply under that comment */
+  const [replyTarget, setReplyTarget] = useState<{
+    commentId: string;
+    replyToName: string;
+    replyId?: string;
+  } | null>(null);
   const [replyText, setReplyText] = useState<string>("");
   const [expandedReplies, setExpandedReplies] = useState<Record<string, boolean>>({
     "comm-1": true,
   });
+
+  const openReplyToComment = (comment: CommunityCommentDto) => {
+    setReplyTarget((prev) =>
+      prev?.commentId === comment.id && !prev.replyId
+        ? null
+        : { commentId: comment.id, replyToName: comment.authorName },
+    );
+    setReplyText("");
+  };
+
+  const openReplyToReply = (commentId: string, reply: CommunityCommentReplyDto) => {
+    setReplyTarget((prev) =>
+      prev?.replyId === reply.id
+        ? null
+        : { commentId, replyToName: reply.authorName, replyId: reply.id },
+    );
+    setReplyText("");
+    setExpandedReplies((prev) => ({ ...prev, [commentId]: true }));
+  };
+
+  const closeReplyForm = () => {
+    setReplyTarget(null);
+    setReplyText("");
+  };
 
   const handleAddComment = (e: React.FormEvent) => {
     e.preventDefault();
@@ -100,17 +129,24 @@ export function StudentCommunityPostDetailView({
     }));
   };
 
-  const handleAddReply = (commentId: string, e: React.FormEvent) => {
+  const handleAddReply = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!replyTarget) return;
     const trimmed = replyText.trim();
     if (!trimmed) return;
+
+    // When replying to a nested reply, keep an @mention so the thread stays clear
+    const content =
+      replyTarget.replyId && !trimmed.startsWith("@")
+        ? `@${replyTarget.replyToName} ${trimmed}`
+        : trimmed;
 
     const newReply: CommunityCommentReplyDto = {
       id: `rep-${Date.now()}`,
       authorName: currentUser.name,
       authorInitials: userInitials,
       authorAvatarColor: "bg-[#EFF6FF] text-[#1E3A8A]",
-      content: trimmed,
+      content,
       createdAt: "Just now",
       likesCount: 0,
       isLiked: false,
@@ -118,7 +154,7 @@ export function StudentCommunityPostDetailView({
 
     setComments((prev) =>
       prev.map((c) => {
-        if (c.id === commentId) {
+        if (c.id === replyTarget.commentId) {
           return {
             ...c,
             replies: [...(c.replies ?? []), newReply],
@@ -128,9 +164,69 @@ export function StudentCommunityPostDetailView({
       }),
     );
 
-    setExpandedReplies((prev) => ({ ...prev, [commentId]: true }));
-    setReplyText("");
-    setReplyingToCommentId(null);
+    setExpandedReplies((prev) => ({ ...prev, [replyTarget.commentId]: true }));
+    closeReplyForm();
+  };
+
+  const handleToggleReplyLike = (commentId: string, replyId: string) => {
+    setComments((prev) =>
+      prev.map((c) => {
+        if (c.id !== commentId) return c;
+        return {
+          ...c,
+          replies: (c.replies ?? []).map((rep) => {
+            if (rep.id !== replyId) return rep;
+            const nextLiked = !rep.isLiked;
+            return {
+              ...rep,
+              isLiked: nextLiked,
+              likesCount: (rep.likesCount ?? 0) + (nextLiked ? 1 : -1),
+            };
+          }),
+        };
+      }),
+    );
+  };
+
+  const renderReplyForm = () => {
+    if (!replyTarget) return null;
+    return (
+      <form
+        onSubmit={handleAddReply}
+        className="mt-1 flex w-full flex-col gap-2 rounded-[8px] border border-[#E5E7EB] bg-[#F9FAFB] p-2.5"
+      >
+        <div className="flex items-center gap-1.5 text-xs font-medium text-neutral-500">
+          <CornerDownRight className="size-3 text-[#FD640F]" />
+          <span>{t("replyPlaceholder", { name: replyTarget.replyToName })}</span>
+        </div>
+
+        <input
+          type="text"
+          autoFocus
+          value={replyText}
+          onChange={(e) => setReplyText(e.target.value)}
+          placeholder={t("replyPlaceholder", { name: replyTarget.replyToName })}
+          className="w-full rounded-[6px] border border-[#D1D5DB] bg-white px-3 py-2 font-inter text-xs text-[#1F2937] placeholder:text-[#6B7280] focus:border-[#FD640F] focus:outline-none"
+        />
+
+        <div className="flex items-center justify-end gap-2">
+          <button
+            type="button"
+            onClick={closeReplyForm}
+            className="cursor-pointer rounded-[6px] px-2.5 py-1.5 text-xs text-neutral-500 hover:text-neutral-800"
+          >
+            {t("cancel")}
+          </button>
+          <button
+            type="submit"
+            disabled={!replyText.trim()}
+            className="cursor-pointer rounded-[6px] bg-[#FD640F] px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-[#ea580c] disabled:opacity-50"
+          >
+            {t("reply")}
+          </button>
+        </div>
+      </form>
+    );
   };
 
   return (
@@ -273,11 +369,7 @@ export function StudentCommunityPostDetailView({
 
                   <button
                     type="button"
-                    onClick={() =>
-                      setReplyingToCommentId((prev) =>
-                        prev === comment.id ? null : comment.id,
-                      )
-                    }
+                    onClick={() => openReplyToComment(comment)}
                     className="hover:text-neutral-900 transition-colors cursor-pointer"
                   >
                     {t("reply")}
@@ -298,84 +390,73 @@ export function StudentCommunityPostDetailView({
                   )}
                 </div>
 
-                {/* Inline Reply Form: Stacks cleanly without horizontal overflow */}
-                {replyingToCommentId === comment.id && (
-                  <form
-                    onSubmit={(e) => handleAddReply(comment.id, e)}
-                    className="mt-1 flex flex-col gap-2 w-full bg-[#F9FAFB] p-2.5 rounded-[8px] border border-[#E5E7EB]"
-                  >
-                    <div className="flex items-center gap-1.5 text-xs text-neutral-500 font-medium">
-                      <CornerDownRight className="size-3 text-[#FD640F]" />
-                      <span>{t("replyPlaceholder", { name: comment.authorName })}</span>
-                    </div>
+                {/* Reply form under top-level comment */}
+                {replyTarget?.commentId === comment.id && !replyTarget.replyId &&
+                  renderReplyForm()}
 
-                    <input
-                      type="text"
-                      autoFocus
-                      value={replyText}
-                      onChange={(e) => setReplyText(e.target.value)}
-                      placeholder="Write your response..."
-                      className="w-full bg-white border border-[#D1D5DB] rounded-[6px] px-3 py-2 text-xs text-[#1F2937] placeholder:text-[#6B7280] font-inter focus:outline-none focus:border-[#FD640F]"
-                    />
-
-                    <div className="flex items-center justify-end gap-2">
-                      <button
-                        type="button"
-                        onClick={() => setReplyingToCommentId(null)}
-                        className="text-neutral-500 hover:text-neutral-800 text-xs px-2.5 py-1.5 rounded-[6px] cursor-pointer"
-                      >
-                        {t("cancel")}
-                      </button>
-                      <button
-                        type="submit"
-                        disabled={!replyText.trim()}
-                        className="bg-[#FD640F] hover:bg-[#ea580c] disabled:opacity-50 text-white font-medium text-xs rounded-[6px] px-3 py-1.5 transition-colors cursor-pointer"
-                      >
-                        {t("reply")}
-                      </button>
-                    </div>
-                  </form>
-                )}
-
-                {/* Nested Replies: Clean tree with full text width */}
+                {/* Nested Replies — each can be replied to */}
                 {hasReplies && areRepliesOpen && (
-                  <div className="mt-2 pl-3 sm:pl-4 border-l-2 border-[#E5E7EB] flex flex-col gap-3">
+                  <div className="mt-2 flex flex-col gap-3 border-l-2 border-[#E5E7EB] pl-3 sm:pl-4">
                     {comment.replies?.map((rep) => (
-                      <div key={rep.id} className="flex flex-col gap-1.5 w-full">
+                      <div key={rep.id} className="flex w-full flex-col gap-1.5">
                         <div className="flex items-center justify-between gap-2">
-                          <div className="flex items-center gap-2 min-w-0">
+                          <div className="flex min-w-0 items-center gap-2">
                             <div
                               className={cn(
-                                "size-6 rounded-full font-bold text-[10px] flex items-center justify-center shrink-0 select-none",
+                                "flex size-6 shrink-0 select-none items-center justify-center rounded-full text-[10px] font-bold",
                                 rep.authorAvatarColor ?? "bg-[#DBEAFE] text-[#1E40AF]",
                               )}
                             >
                               {rep.authorInitials}
                             </div>
-                            <span className="font-manrope text-xs font-bold text-[#111827] truncate">
+                            <span className="truncate font-manrope text-xs font-bold text-[#111827]">
                               {rep.authorName}
                             </span>
                           </div>
 
-                          <span className="text-[11px] text-[#6B7280] font-inter shrink-0">
+                          <span className="shrink-0 font-inter text-[11px] text-[#6B7280]">
                             {rep.createdAt}
                           </span>
                         </div>
 
-                        <div className="bg-[#F4F5F7] rounded-[10px] p-2.5 sm:p-3 w-full">
-                          <p className="font-plus-jakarta-sans text-xs text-[#1F2937] leading-relaxed break-words whitespace-pre-wrap">
+                        <div className="w-full rounded-[10px] bg-[#F4F5F7] p-2.5 sm:p-3">
+                          <p className="whitespace-pre-wrap break-words font-plus-jakarta-sans text-xs leading-relaxed text-[#1F2937]">
                             {rep.content}
                           </p>
                         </div>
 
-                        <div className="px-1 flex items-center gap-3 text-[11px] text-[#6B7280]">
+                        <div className="flex items-center gap-3 px-1 text-[11px] text-[#6B7280]">
                           <button
                             type="button"
-                            className="hover:text-[#FD640F] transition-colors cursor-pointer"
+                            onClick={() => handleToggleReplyLike(comment.id, rep.id)}
+                            className={cn(
+                              "flex cursor-pointer items-center gap-1 transition-colors hover:text-[#FD640F]",
+                              rep.isLiked && "font-semibold text-[#FD640F]",
+                            )}
                           >
-                            {t("like")}
+                            <Heart
+                              className={cn(
+                                "size-3",
+                                rep.isLiked && "fill-[#FD640F]",
+                              )}
+                            />
+                            <span>{t("like")}</span>
+                            {(rep.likesCount ?? 0) > 0 && (
+                              <span>({rep.likesCount})</span>
+                            )}
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => openReplyToReply(comment.id, rep)}
+                            className="cursor-pointer transition-colors hover:text-neutral-900"
+                          >
+                            {t("reply")}
                           </button>
                         </div>
+
+                        {/* Reply form under this nested reply */}
+                        {replyTarget?.replyId === rep.id && renderReplyForm()}
                       </div>
                     ))}
                   </div>
