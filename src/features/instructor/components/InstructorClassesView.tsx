@@ -10,7 +10,9 @@ import {
   Clock,
   ExternalLink,
   MapPin,
+  Pencil,
   Plus,
+  Trash2,
   X,
 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
@@ -23,7 +25,6 @@ import { cn } from "@/lib/utils/cn";
 import { INSTRUCTOR_CLASSES_MOCK_DATA } from "../mocks/instructorClassesMockData";
 import type {
   InstructorClassColorTheme,
-  InstructorClassDayColumnDto,
   InstructorClassesPageDataDto,
   InstructorClassesPeriodDto,
   InstructorClassSessionDto,
@@ -62,9 +63,290 @@ const THEME_OPTIONS: InstructorClassColorTheme[] = [
 ];
 
 interface SelectedSessionContext {
+  dayKey: string;
+  dayId: string;
   dayLabel: string;
   monthLabel: string;
+  /** English month label used for reliable date parsing (e.g. "November 2026"). */
+  monthLabelEn: string;
   session: InstructorClassSessionDto;
+}
+
+function parseTimeRange(timeRange: string): { start: string; end: string } {
+  const parts = timeRange.split(/\s*-\s*/);
+  const start = (parts[0] ?? "").trim();
+  const end = (parts[1] ?? "").trim();
+  return { start, end };
+}
+
+const WEEKDAY_LABELS_EN = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] as const;
+const WEEKDAY_LABELS_BN = ["রবি", "সোম", "মঙ্গল", "বুধ", "বৃহ", "শুক্র", "শনি"] as const;
+const MONTH_LABELS_EN = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+] as const;
+const MONTH_ABBR_INDEX: Record<string, number> = {
+  jan: 0,
+  feb: 1,
+  mar: 2,
+  apr: 3,
+  may: 4,
+  jun: 5,
+  jul: 6,
+  aug: 7,
+  sep: 8,
+  oct: 9,
+  nov: 10,
+  dec: 11,
+};
+
+function getStartOfToday(): Date {
+  const now = new Date();
+  return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+}
+
+function isPastCalendarDate(date: Date): boolean {
+  return date.getTime() < getStartOfToday().getTime();
+}
+
+function sameCalendarDay(a: Date, b: Date): boolean {
+  return (
+    a.getFullYear() === b.getFullYear() &&
+    a.getMonth() === b.getMonth() &&
+    a.getDate() === b.getDate()
+  );
+}
+
+function toIsoDateInputMin(date: Date): string {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+function formatFormDate(date: Date): string {
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  const year = String(date.getFullYear()).slice(-2);
+  return `${month}/${day}/${year}`;
+}
+
+function resolveDateFromDayId(dayId: string, monthLabelEn: string): Date | null {
+  if (/^\d{4}-\d{2}-\d{2}$/.test(dayId)) {
+    return parseFormDateToDate(dayId);
+  }
+
+  const yearMatch = monthLabelEn.match(/(\d{4})/);
+  const yearFromLabel = yearMatch ? parseInt(yearMatch[1] ?? "", 10) : NaN;
+
+  const prefixed = dayId.match(/^([a-z]+)-(\d{1,2})$/i);
+  if (prefixed) {
+    const monthIndex = MONTH_ABBR_INDEX[(prefixed[1] ?? "").toLowerCase()];
+    const dayNum = parseInt(prefixed[2] ?? "", 10);
+    if (monthIndex === undefined || Number.isNaN(dayNum)) return null;
+
+    const year = Number.isNaN(yearFromLabel) ? new Date().getFullYear() : yearFromLabel;
+    return new Date(year, monthIndex, dayNum);
+  }
+
+  const dayPart = dayId.split("-").at(-1);
+  const dayNum = dayPart ? parseInt(dayPart, 10) : NaN;
+  if (Number.isNaN(dayNum)) return null;
+
+  const monthMatch = monthLabelEn.match(/([A-Za-z]+)\s+(\d{4})/);
+  if (!monthMatch) return null;
+
+  const monthName = monthMatch[1] ?? "";
+  const year = parseInt(monthMatch[2] ?? "", 10);
+  if (!monthName || Number.isNaN(year)) return null;
+
+  const monthIndex = new Date(`${monthName} 1, ${year}`).getMonth();
+  if (Number.isNaN(monthIndex)) return null;
+
+  return new Date(year, monthIndex, dayNum);
+}
+
+function dayIdToFormDate(dayId: string, monthLabelEn: string): string {
+  const resolved = resolveDateFromDayId(dayId, monthLabelEn);
+  return resolved ? formatFormDate(resolved) : "";
+}
+
+interface TimelineDay {
+  key: string;
+  date: Date;
+  dayId: string;
+  dayLabel: string;
+  dayLabelBn?: string;
+  monthLabel: string;
+  monthLabelBn?: string;
+  sessions: InstructorClassSessionDto[];
+}
+
+const PAGE_SIZE = 13;
+
+function buildDayLabels(date: Date): { dayLabel: string; dayLabelBn: string; monthLabel: string } {
+  const weekday = date.getDay();
+  const monthName = MONTH_LABELS_EN[date.getMonth()] ?? "November";
+  return {
+    dayLabel: `${WEEKDAY_LABELS_EN[weekday]} ${date.getDate()}`,
+    dayLabelBn: `${WEEKDAY_LABELS_BN[weekday]} ${date.getDate()}`,
+    monthLabel: `${monthName} ${date.getFullYear()}`,
+  };
+}
+
+function createTimelineDay(date: Date, sessions: InstructorClassSessionDto[] = []): TimelineDay {
+  const labels = buildDayLabels(date);
+  const key = toIsoDateInputMin(date);
+  return {
+    key,
+    date,
+    dayId: key,
+    dayLabel: labels.dayLabel,
+    dayLabelBn: labels.dayLabelBn,
+    monthLabel: labels.monthLabel,
+    monthLabelBn: labels.monthLabel,
+    sessions,
+  };
+}
+
+/** Collapse overlapping period columns into one chronological day list. */
+function flattenPeriodsToTimeline(sourcePeriods: InstructorClassesPeriodDto[]): TimelineDay[] {
+  const byKey = new Map<string, TimelineDay>();
+
+  for (const period of sourcePeriods) {
+    for (const day of period.days) {
+      const resolved = resolveDateFromDayId(day.id, period.monthLabel);
+      if (!resolved) continue;
+
+      const key = toIsoDateInputMin(resolved);
+      const existing = byKey.get(key);
+      if (!existing) {
+        byKey.set(key, {
+          key,
+          date: resolved,
+          dayId: day.id,
+          dayLabel: day.dayLabel,
+          dayLabelBn: day.dayLabelBn,
+          monthLabel: period.monthLabel,
+          monthLabelBn: period.monthLabelBn,
+          sessions: [...day.sessions],
+        });
+        continue;
+      }
+
+      const seen = new Set(existing.sessions.map((session) => session.id));
+      for (const session of day.sessions) {
+        if (!seen.has(session.id)) {
+          existing.sessions.push(session);
+          seen.add(session.id);
+        }
+      }
+    }
+  }
+
+  return Array.from(byKey.values()).sort((a, b) => a.date.getTime() - b.date.getTime());
+}
+
+function getPageCount(dayCount: number): number {
+  return Math.max(1, Math.ceil(dayCount / PAGE_SIZE));
+}
+
+function findPageIndexForDate(days: TimelineDay[], targetDate: Date): number {
+  const idx = days.findIndex((day) => sameCalendarDay(day.date, targetDate));
+  if (idx < 0) return 0;
+  return Math.floor(idx / PAGE_SIZE);
+}
+
+function insertSessionIntoTimeline(
+  sourceDays: TimelineDay[],
+  targetDate: Date,
+  session: InstructorClassSessionDto,
+): { nextDays: TimelineDay[]; pageIndex: number } {
+  const existingIndex = sourceDays.findIndex((day) => sameCalendarDay(day.date, targetDate));
+
+  if (existingIndex >= 0) {
+    const nextDays = sourceDays.map((day, idx) =>
+      idx === existingIndex
+        ? { ...day, sessions: [...day.sessions, session] }
+        : day,
+    );
+    return {
+      nextDays,
+      pageIndex: Math.floor(existingIndex / PAGE_SIZE),
+    };
+  }
+
+  const nextDays = [...sourceDays];
+  const lastDay = nextDays.at(-1);
+  const firstDay = nextDays[0];
+
+  if (lastDay && targetDate.getTime() > lastDay.date.getTime()) {
+    const cursor = new Date(
+      lastDay.date.getFullYear(),
+      lastDay.date.getMonth(),
+      lastDay.date.getDate() + 1,
+    );
+    while (cursor.getTime() <= targetDate.getTime()) {
+      const isTarget = sameCalendarDay(cursor, targetDate);
+      nextDays.push(createTimelineDay(new Date(cursor), isTarget ? [session] : []));
+      cursor.setDate(cursor.getDate() + 1);
+    }
+  } else if (firstDay && targetDate.getTime() < firstDay.date.getTime()) {
+    const prefix: TimelineDay[] = [];
+    const cursor = new Date(targetDate);
+    while (cursor.getTime() < firstDay.date.getTime()) {
+      const isTarget = sameCalendarDay(cursor, targetDate);
+      prefix.push(createTimelineDay(new Date(cursor), isTarget ? [session] : []));
+      cursor.setDate(cursor.getDate() + 1);
+    }
+    nextDays.unshift(...prefix);
+  } else {
+    nextDays.push(createTimelineDay(targetDate, [session]));
+    nextDays.sort((a, b) => a.date.getTime() - b.date.getTime());
+  }
+
+  return {
+    nextDays,
+    pageIndex: findPageIndexForDate(nextDays, targetDate),
+  };
+}
+
+function parseFormDateToDate(dateTrimmed: string): Date | null {
+  if (/^\d{1,2}\/\d{1,2}\/\d{2,4}$/.test(dateTrimmed)) {
+    const parts = dateTrimmed.split("/");
+    const month = parseInt(parts[0] ?? "", 10);
+    const day = parseInt(parts[1] ?? "", 10);
+    let year = parseInt(parts[2] ?? "", 10);
+    if (Number.isNaN(month) || Number.isNaN(day) || Number.isNaN(year)) return null;
+    if (year < 100) year += 2000;
+    return new Date(year, month - 1, day);
+  }
+
+  if (/^\d{4}-\d{1,2}-\d{1,2}$/.test(dateTrimmed)) {
+    const parts = dateTrimmed.split("-");
+    const year = parseInt(parts[0] ?? "", 10);
+    const month = parseInt(parts[1] ?? "", 10);
+    const day = parseInt(parts[2] ?? "", 10);
+    if (Number.isNaN(year) || Number.isNaN(month) || Number.isNaN(day)) return null;
+    return new Date(year, month - 1, day);
+  }
+
+  return null;
+}
+
+function parseDayNumberFromDate(dateTrimmed: string): number | null {
+  const resolved = parseFormDateToDate(dateTrimmed);
+  return resolved ? resolved.getDate() : null;
 }
 
 export function InstructorClassesView({
@@ -75,17 +357,33 @@ export function InstructorClassesView({
   const locale = useLocale();
   const isBangla = locale === "bn";
 
-  const [periods, setPeriods] = useState<InstructorClassesPeriodDto[]>(initialData.periods);
-  const [periodIndex, setPeriodIndex] = useState<number>(0);
+  const [timelineDays, setTimelineDays] = useState<TimelineDay[]>(() =>
+    flattenPeriodsToTimeline(initialData.periods),
+  );
+  const [pageIndex, setPageIndex] = useState<number>(() => {
+    const days = flattenPeriodsToTimeline(initialData.periods);
+    return findPageIndexForDate(days, getStartOfToday());
+  });
   const [selectedSessionCtx, setSelectedSessionCtx] = useState<SelectedSessionContext | null>(null);
   const [isScheduleModalOpen, setIsScheduleModalOpen] = useState<boolean>(false);
+  const [editingSession, setEditingSession] = useState<SelectedSessionContext | null>(null);
+  const [sessionPendingDelete, setSessionPendingDelete] =
+    useState<SelectedSessionContext | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
+  const pageCount = getPageCount(timelineDays.length);
+  const activeDays = useMemo(
+    () => timelineDays.slice(pageIndex * PAGE_SIZE, pageIndex * PAGE_SIZE + PAGE_SIZE),
+    [timelineDays, pageIndex],
+  );
+  const activeMonthLabel = activeDays[0]?.monthLabel ?? "November 2026";
+  const activeMonthLabelBn = activeDays[0]?.monthLabelBn ?? activeMonthLabel;
+
   // Schedule modal form state
-  const activePeriod = periods[periodIndex] ?? periods[0];
   const defaultCourse = initialData.courseOptions[0];
   const defaultClassPreset = defaultCourse?.classOptions?.[0]?.id ?? "custom";
   const datePickerRef = useRef<HTMLInputElement | null>(null);
+  const isEditMode = editingSession !== null;
 
   const [formCourseId, setFormCourseId] = useState<string>(defaultCourse?.id ?? "");
   const [formDeliveryType, setFormDeliveryType] = useState<InstructorStudentCourseType>("live");
@@ -108,6 +406,15 @@ export function InstructorClassesView({
     [activeCourse],
   );
 
+  const todayIsoMin = useMemo(() => toIsoDateInputMin(getStartOfToday()), []);
+
+  const isSessionPast = (ctx: Pick<SelectedSessionContext, "dayId" | "monthLabelEn">) => {
+    const resolved = resolveDateFromDayId(ctx.dayId, ctx.monthLabelEn);
+    return resolved ? isPastCalendarDate(resolved) : false;
+  };
+
+  const isTimelineDayPast = (day: TimelineDay) => isPastCalendarDate(day.date);
+
   const showToast = (msg: string) => {
     setToastMessage(msg);
     setTimeout(() => {
@@ -115,11 +422,23 @@ export function InstructorClassesView({
     }, 3000);
   };
 
-  const getMonthLabel = (period: InstructorClassesPeriodDto) =>
-    isBangla && period.monthLabelBn ? period.monthLabelBn : period.monthLabel;
+  const getMonthLabel = () =>
+    isBangla && activeMonthLabelBn ? activeMonthLabelBn : activeMonthLabel;
 
-  const getDayLabel = (day: InstructorClassDayColumnDto) =>
+  const getDayLabel = (day: TimelineDay) =>
     isBangla && day.dayLabelBn ? day.dayLabelBn : day.dayLabel;
+
+  const buildSessionContext = (
+    day: TimelineDay,
+    session: InstructorClassSessionDto,
+  ): SelectedSessionContext => ({
+    dayKey: day.key,
+    dayId: day.dayId,
+    dayLabel: getDayLabel(day),
+    monthLabel: getMonthLabel(),
+    monthLabelEn: day.monthLabel,
+    session,
+  });
 
   const getTimeRange = (session: InstructorClassSessionDto) =>
     isBangla && session.timeRangeBn ? session.timeRangeBn : session.timeRange;
@@ -133,16 +452,52 @@ export function InstructorClassesView({
   const getLocationLabel = (session: InstructorClassSessionDto) =>
     isBangla && session.roomOrBatchBn ? session.roomOrBatchBn : session.roomOrBatch;
 
+  const closeScheduleModal = () => {
+    setIsScheduleModalOpen(false);
+    setEditingSession(null);
+  };
+
   const handleOpenScheduleModal = () => {
     const firstCourse = initialData.courseOptions[0];
+    setEditingSession(null);
     setFormCourseId(firstCourse?.id ?? "");
     setFormDeliveryType("live");
     setFormClassOptionId(firstCourse?.classOptions?.[0]?.id ?? "custom");
     setFormCustomClassName("");
-    setFormDate("");
+    setFormDate(formatFormDate(getStartOfToday()));
     setFormStartTime("10:00 AM");
     setFormEndTime("11:00 AM");
     setFormTheme("peach");
+    setIsScheduleModalOpen(true);
+  };
+
+  const handleOpenEditSession = (ctx: SelectedSessionContext) => {
+    if (isSessionPast(ctx)) {
+      showToast(t("pastDateToast"));
+      return;
+    }
+
+    const { session } = ctx;
+    const matchedCourse =
+      initialData.courseOptions.find(
+        (c) => c.label === session.courseTitle || c.labelBn === session.courseTitleBn,
+      ) ?? initialData.courseOptions[0];
+    const matchedClass =
+      matchedCourse?.classOptions.find(
+        (opt) => opt.label === session.title || opt.labelBn === session.titleBn,
+      ) ?? null;
+    const { start, end } = parseTimeRange(session.timeRange);
+
+    setEditingSession(ctx);
+    setSelectedSessionCtx(null);
+    setFormCourseId(matchedCourse?.id ?? "");
+    setFormDeliveryType(session.deliveryType);
+    setFormClassOptionId(matchedClass?.id ?? "custom");
+    setFormCustomClassName(matchedClass ? "" : session.title);
+    setFormDate(dayIdToFormDate(ctx.dayId, ctx.monthLabelEn));
+    setFormStartTime(start || "10:00 AM");
+    setFormEndTime(end || "11:00 AM");
+    setFormTheme(session.theme);
     setIsScheduleModalOpen(true);
   };
 
@@ -155,6 +510,12 @@ export function InstructorClassesView({
 
   const handleNativeDatePick = (isoValue: string) => {
     if (!isoValue) return;
+    const picked = parseFormDateToDate(isoValue);
+    if (!picked) return;
+    if (isPastCalendarDate(picked)) {
+      showToast(t("pastDateToast"));
+      return;
+    }
     const parts = isoValue.split("-");
     const year = parts[0];
     const month = parts[1];
@@ -165,14 +526,47 @@ export function InstructorClassesView({
   };
 
   const handlePrevPeriod = () => {
-    setPeriodIndex((prev) => Math.max(0, prev - 1));
+    setPageIndex((prev) => Math.max(0, prev - 1));
   };
 
   const handleNextPeriod = () => {
-    setPeriodIndex((prev) => Math.min(periods.length - 1, prev + 1));
+    setPageIndex((prev) => Math.min(pageCount - 1, prev + 1));
   };
 
-  const handleCreateSession = (e: FormEvent<HTMLFormElement>) => {
+  const removeSessionFromTimeline = (ctx: SelectedSessionContext) => {
+    setTimelineDays((prev) =>
+      prev.map((day) => {
+        if (day.key !== ctx.dayKey && day.dayId !== ctx.dayId) return day;
+        return {
+          ...day,
+          sessions: day.sessions.filter((s) => s.id !== ctx.session.id),
+        };
+      }),
+    );
+  };
+
+  const handleRequestDeleteSession = (ctx: SelectedSessionContext) => {
+    if (isSessionPast(ctx)) {
+      showToast(t("pastDateToast"));
+      return;
+    }
+    setSelectedSessionCtx(null);
+    setSessionPendingDelete(ctx);
+  };
+
+  const handleConfirmDeleteSession = () => {
+    if (!sessionPendingDelete) return;
+    if (isSessionPast(sessionPendingDelete)) {
+      setSessionPendingDelete(null);
+      showToast(t("pastDateToast"));
+      return;
+    }
+    removeSessionFromTimeline(sessionPendingDelete);
+    setSessionPendingDelete(null);
+    showToast(t("deletedToast"));
+  };
+
+  const handleSaveSession = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     const selectedPreset = classOptionsForCourse.find(
@@ -191,35 +585,25 @@ export function InstructorClassesView({
     const endTrimmed = formEndTime.trim();
     const dateTrimmed = formDate.trim();
 
-    if (!resolvedTitleEn || !startTrimmed || !endTrimmed || !dateTrimmed || !activePeriod) {
+    if (!resolvedTitleEn || !startTrimmed || !endTrimmed || !dateTrimmed || activeDays.length === 0) {
       showToast(t("missingFieldsToast"));
       return;
     }
 
-    // Parse MM/DD/YY or YYYY-MM-DD to locate the target day column
-    let parsedDayNum: number | null = null;
-    if (/^\d{1,2}\/\d{1,2}\/\d{2,4}$/.test(dateTrimmed)) {
-      const parts = dateTrimmed.split("/");
-      const dayPart = parseInt(parts[1] ?? "", 10);
-      if (!Number.isNaN(dayPart) && dayPart >= 1 && dayPart <= 31) {
-        parsedDayNum = dayPart;
-      }
-    } else if (/^\d{4}-\d{1,2}-\d{1,2}$/.test(dateTrimmed)) {
-      const parts = dateTrimmed.split("-");
-      const dayPart = parseInt(parts[2] ?? "", 10);
-      if (!Number.isNaN(dayPart) && dayPart >= 1 && dayPart <= 31) {
-        parsedDayNum = dayPart;
-      }
+    const parsedDate = parseFormDateToDate(dateTrimmed);
+    if (!parsedDate || parseDayNumberFromDate(dateTrimmed) === null) {
+      showToast(t("missingFieldsToast"));
+      return;
     }
 
-    if (parsedDayNum === null) {
-      showToast(t("missingFieldsToast"));
+    if (isPastCalendarDate(parsedDate)) {
+      showToast(t("pastDateToast"));
       return;
     }
 
     const timeFormatted = `${startTrimmed.toLowerCase()} - ${endTrimmed.toLowerCase()}`;
-    const newSession: InstructorClassSessionDto = {
-      id: `cls-custom-${Date.now()}`,
+    const sessionPayload: InstructorClassSessionDto = {
+      id: editingSession?.session.id ?? `cls-custom-${Date.now()}`,
       timeRange: timeFormatted,
       timeRangeBn: `${startTrimmed} - ${endTrimmed}`,
       title: resolvedTitleEn,
@@ -228,6 +612,7 @@ export function InstructorClassesView({
       courseTitleBn: activeCourse?.labelBn ?? activeCourse?.label,
       deliveryType: formDeliveryType,
       theme: formTheme,
+      meetingLink: editingSession?.session.meetingLink,
       roomOrBatch:
         formDeliveryType === "live"
           ? isBangla
@@ -240,52 +625,35 @@ export function InstructorClassesView({
         formDeliveryType === "live" ? "লাইভ অনলাইন সেশন" : "অফলাইন ক্লাসরুম সেশন",
     };
 
-    const candidateDayId = `nov-${parsedDayNum}`;
-    const matchingPeriodIdx = periods.findIndex((p) =>
-      p.days.some((d) => d.id === candidateDayId),
-    );
-
-    if (matchingPeriodIdx >= 0) {
-      setPeriods((prev) =>
-        prev.map((period, idx) => {
-          if (idx !== matchingPeriodIdx) return period;
-          return {
-            ...period,
-            days: period.days.map((day) => {
-              if (day.id !== candidateDayId) return day;
-              return {
-                ...day,
-                sessions: [...day.sessions, newSession],
-              };
-            }),
-          };
-        }),
+    if (isEditMode && editingSession) {
+      const cleared = timelineDays.map((day) => ({
+        ...day,
+        sessions: day.sessions.filter((s) => s.id !== editingSession.session.id),
+      }));
+      const { nextDays, pageIndex: nextPage } = insertSessionIntoTimeline(
+        cleared,
+        parsedDate,
+        sessionPayload,
       );
-      setPeriodIndex(matchingPeriodIdx);
-    } else {
-      const fallbackDayId = activePeriod.days[0]?.id;
-      setPeriods((prev) =>
-        prev.map((period, idx) => {
-          if (idx !== periodIndex) return period;
-          return {
-            ...period,
-            days: period.days.map((day) => {
-              if (day.id !== fallbackDayId) return day;
-              return {
-                ...day,
-                sessions: [...day.sessions, newSession],
-              };
-            }),
-          };
-        }),
-      );
+      setTimelineDays(nextDays);
+      setPageIndex(nextPage);
+      closeScheduleModal();
+      showToast(t("updatedToast"));
+      return;
     }
 
-    setIsScheduleModalOpen(false);
+    const { nextDays, pageIndex: nextPage } = insertSessionIntoTimeline(
+      timelineDays,
+      parsedDate,
+      sessionPayload,
+    );
+    setTimelineDays(nextDays);
+    setPageIndex(nextPage);
+    closeScheduleModal();
     showToast(t("scheduledToast"));
   };
 
-  if (!activePeriod) {
+  if (activeDays.length === 0) {
     return null;
   }
 
@@ -330,7 +698,7 @@ export function InstructorClassesView({
               {t("scheduleHeading")}
             </h2>
             <p className="font-plus-jakarta-sans mt-0.5 text-xs font-normal text-[#6D6F78]">
-              {getMonthLabel(activePeriod)}
+              {getMonthLabel()}
             </p>
           </div>
 
@@ -338,7 +706,7 @@ export function InstructorClassesView({
             <button
               type="button"
               onClick={handlePrevPeriod}
-              disabled={periodIndex <= 0}
+              disabled={pageIndex <= 0}
               aria-label={t("previousWeek")}
               className="inline-flex h-9 w-10 cursor-pointer items-center justify-center rounded-[9px] border border-[#E9E9EC] bg-white text-[#121212] transition-colors hover:border-[#FD640F] hover:text-[#FD640F] disabled:cursor-not-allowed disabled:opacity-40"
             >
@@ -347,7 +715,7 @@ export function InstructorClassesView({
             <button
               type="button"
               onClick={handleNextPeriod}
-              disabled={periodIndex >= periods.length - 1}
+              disabled={pageIndex >= pageCount - 1}
               aria-label={t("nextWeek")}
               className="inline-flex h-9 w-10 cursor-pointer items-center justify-center rounded-[9px] border border-[#E9E9EC] bg-white text-[#121212] transition-colors hover:border-[#FD640F] hover:text-[#FD640F] disabled:cursor-not-allowed disabled:opacity-40"
             >
@@ -359,9 +727,9 @@ export function InstructorClassesView({
         {/* Desktop & Tablet Calendar Grid (Exact Figma 13-Column Vertical Lanes) */}
         <div className="hidden sm:block w-full overflow-x-auto pt-[18px]">
           <div className="flex w-full min-w-[1140px] xl:min-w-full items-stretch divide-x divide-[#E9E9EC] border-l border-[#E9E9EC] min-h-[520px] lg:min-h-[600px]">
-            {activePeriod.days.map((day) => (
+            {activeDays.map((day) => (
               <div
-                key={day.id}
+                key={day.key}
                 className="flex min-w-0 flex-1 flex-col gap-3 px-2 pt-3 pb-4"
               >
                 <span className="font-plus-jakarta-sans px-0.5 text-[11px] font-bold text-[#6D6F78]">
@@ -370,30 +738,63 @@ export function InstructorClassesView({
 
                 {day.sessions.length > 0 && (
                   <div className="flex flex-col gap-2">
-                    {day.sessions.map((session) => (
-                      <button
-                        key={session.id}
-                        type="button"
-                        onClick={() =>
-                          setSelectedSessionCtx({
-                            dayLabel: getDayLabel(day),
-                            monthLabel: getMonthLabel(activePeriod),
-                            session,
-                          })
-                        }
-                        className={cn(
-                          "flex w-full cursor-pointer flex-col gap-1 rounded-[7px] px-2 py-2 text-left transition-transform duration-150 hover:scale-[1.02]",
-                          SESSION_THEME_STYLES[session.theme],
-                        )}
-                      >
-                        <span className="font-plus-jakarta-sans text-[11px] font-bold leading-snug">
-                          {getTimeRange(session)}
-                        </span>
-                        <span className="font-plus-jakarta-sans text-[11px] font-normal leading-snug">
-                          {getSessionTitle(session)}
-                        </span>
-                      </button>
-                    ))}
+                    {day.sessions.map((session) => {
+                      const sessionCtx = buildSessionContext(day, session);
+                      const pastDay = isTimelineDayPast(day);
+
+                      return (
+                        <div
+                          key={session.id}
+                          className={cn(
+                            "flex w-full flex-col gap-1.5 rounded-[7px] px-2 py-2",
+                            SESSION_THEME_STYLES[session.theme],
+                            pastDay && "opacity-70",
+                          )}
+                        >
+                          <button
+                            type="button"
+                            onClick={() => setSelectedSessionCtx(sessionCtx)}
+                            className="flex w-full cursor-pointer flex-col gap-1 text-left"
+                          >
+                            <span className="font-plus-jakarta-sans text-[11px] font-bold leading-snug">
+                              {getTimeRange(session)}
+                            </span>
+                            <span className="font-plus-jakarta-sans text-[11px] font-normal leading-snug">
+                              {getSessionTitle(session)}
+                            </span>
+                          </button>
+
+                          {pastDay ? (
+                            <span className="inline-flex h-6 items-center justify-center rounded-[5px] bg-white/70 px-1 text-[10px] font-bold text-[#6D6F78]">
+                              {t("pastSessionLocked")}
+                            </span>
+                          ) : (
+                            <div className="flex items-center gap-1">
+                              <button
+                                type="button"
+                                onClick={() => handleOpenEditSession(sessionCtx)}
+                                title={t("detailModal.edit")}
+                                aria-label={t("detailModal.edit")}
+                                className="inline-flex h-6 flex-1 items-center justify-center gap-1 rounded-[5px] bg-white/70 px-1 text-[10px] font-bold text-current transition-colors hover:bg-white cursor-pointer"
+                              >
+                                <Pencil className="size-2.5 shrink-0" aria-hidden="true" />
+                                <span className="truncate">{t("detailModal.edit")}</span>
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handleRequestDeleteSession(sessionCtx)}
+                                title={t("detailModal.delete")}
+                                aria-label={t("detailModal.delete")}
+                                className="inline-flex h-6 flex-1 items-center justify-center gap-1 rounded-[5px] bg-white/70 px-1 text-[10px] font-bold text-red-600 transition-colors hover:bg-white cursor-pointer"
+                              >
+                                <Trash2 className="size-2.5 shrink-0" aria-hidden="true" />
+                                <span className="truncate">{t("detailModal.delete")}</span>
+                              </button>
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
                   </div>
                 )}
               </div>
@@ -403,38 +804,67 @@ export function InstructorClassesView({
 
         {/* Mobile Agenda View (Derived below sm breakpoint for clean single-column scanning) */}
         <div className="mt-4 flex flex-col divide-y divide-[#E9E9EC] border-t border-[#E9E9EC] sm:hidden">
-          {activePeriod.days.map((day) => (
-            <div key={day.id} className="flex items-start gap-3 py-3">
+          {activeDays.map((day) => (
+            <div key={day.key} className="flex items-start gap-3 py-3">
               <span className="w-16 shrink-0 pt-0.5 font-plus-jakarta-sans text-xs font-bold text-[#6D6F78]">
                 {getDayLabel(day)}
               </span>
 
               <div className="flex min-w-0 flex-1 flex-col gap-2">
                 {day.sessions.length > 0 ? (
-                  day.sessions.map((session) => (
-                    <button
-                      key={session.id}
-                      type="button"
-                      onClick={() =>
-                        setSelectedSessionCtx({
-                          dayLabel: getDayLabel(day),
-                          monthLabel: getMonthLabel(activePeriod),
-                          session,
-                        })
-                      }
-                      className={cn(
-                        "flex w-full cursor-pointer flex-col gap-1 rounded-[9px] px-3 py-2.5 text-left transition-opacity hover:opacity-90",
-                        SESSION_THEME_STYLES[session.theme],
-                      )}
-                    >
-                      <span className="font-plus-jakarta-sans text-xs font-bold leading-snug">
-                        {getTimeRange(session)}
-                      </span>
-                      <span className="font-plus-jakarta-sans text-xs font-medium leading-snug">
-                        {getSessionTitle(session)}
-                      </span>
-                    </button>
-                  ))
+                  day.sessions.map((session) => {
+                    const sessionCtx = buildSessionContext(day, session);
+                    const pastDay = isTimelineDayPast(day);
+
+                    return (
+                      <div
+                        key={session.id}
+                        className={cn(
+                          "flex w-full flex-col gap-2 rounded-[9px] px-3 py-2.5",
+                          SESSION_THEME_STYLES[session.theme],
+                          pastDay && "opacity-70",
+                        )}
+                      >
+                        <button
+                          type="button"
+                          onClick={() => setSelectedSessionCtx(sessionCtx)}
+                          className="flex w-full cursor-pointer flex-col gap-1 text-left"
+                        >
+                          <span className="font-plus-jakarta-sans text-xs font-bold leading-snug">
+                            {getTimeRange(session)}
+                          </span>
+                          <span className="font-plus-jakarta-sans text-xs font-medium leading-snug">
+                            {getSessionTitle(session)}
+                          </span>
+                        </button>
+
+                        {pastDay ? (
+                          <span className="inline-flex h-8 items-center justify-center rounded-[7px] bg-white/80 px-2 text-xs font-bold text-[#6D6F78]">
+                            {t("pastSessionLocked")}
+                          </span>
+                        ) : (
+                          <div className="flex items-center gap-2">
+                            <button
+                              type="button"
+                              onClick={() => handleOpenEditSession(sessionCtx)}
+                              className="inline-flex h-8 flex-1 items-center justify-center gap-1.5 rounded-[7px] bg-white/80 px-2 text-xs font-bold text-current transition-colors hover:bg-white cursor-pointer"
+                            >
+                              <Pencil className="size-3.5 shrink-0" aria-hidden="true" />
+                              <span>{t("detailModal.edit")}</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleRequestDeleteSession(sessionCtx)}
+                              className="inline-flex h-8 flex-1 items-center justify-center gap-1.5 rounded-[7px] bg-white/80 px-2 text-xs font-bold text-red-600 transition-colors hover:bg-white cursor-pointer"
+                            >
+                              <Trash2 className="size-3.5 shrink-0" aria-hidden="true" />
+                              <span>{t("detailModal.delete")}</span>
+                            </button>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })
                 ) : (
                   <span className="font-plus-jakarta-sans text-xs text-[#6D6F78]/70">
                     {t("noClassesScheduled")}
@@ -446,14 +876,14 @@ export function InstructorClassesView({
         </div>
       </div>
 
-      {/* 3. Schedule New Class Modal */}
+      {/* 3. Schedule / Edit Class Modal */}
       {isScheduleModalOpen && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-[2px]"
           role="dialog"
           aria-modal="true"
           aria-labelledby="schedule-class-modal-title"
-          onClick={() => setIsScheduleModalOpen(false)}
+          onClick={closeScheduleModal}
         >
           <div
             className="flex w-full max-w-[500px] flex-col gap-5 rounded-[16px] border border-[#E9E9EC] bg-white p-6 shadow-2xl"
@@ -466,15 +896,15 @@ export function InstructorClassesView({
                   id="schedule-class-modal-title"
                   className="font-manrope text-lg sm:text-xl font-bold text-[#121212]"
                 >
-                  {t("modal.createTitle")}
+                  {isEditMode ? t("modal.editTitle") : t("modal.createTitle")}
                 </h2>
                 <p className="font-plus-jakarta-sans mt-0.5 text-xs text-[#6D6F78]">
-                  {t("modal.createSubtitle")}
+                  {isEditMode ? t("modal.editSubtitle") : t("modal.createSubtitle")}
                 </p>
               </div>
               <button
                 type="button"
-                onClick={() => setIsScheduleModalOpen(false)}
+                onClick={closeScheduleModal}
                 aria-label={t("modal.cancel")}
                 className="flex size-8 cursor-pointer items-center justify-center rounded-[8px] bg-[#F7F7F5] text-[#121212] transition-colors hover:bg-neutral-200"
               >
@@ -482,7 +912,7 @@ export function InstructorClassesView({
               </button>
             </div>
 
-            <form onSubmit={handleCreateSession} className="flex flex-col gap-3.5 sm:gap-4">
+            <form onSubmit={handleSaveSession} className="flex flex-col gap-3.5 sm:gap-4">
               {/* Assigned course */}
               <div className="flex flex-col gap-1.5">
                 <label
@@ -597,6 +1027,7 @@ export function InstructorClassesView({
                   <input
                     ref={datePickerRef}
                     type="date"
+                    min={todayIsoMin}
                     tabIndex={-1}
                     aria-hidden="true"
                     onChange={(e) => handleNativeDatePick(e.target.value)}
@@ -611,6 +1042,9 @@ export function InstructorClassesView({
                     <Calendar className="size-4" aria-hidden="true" />
                   </button>
                 </div>
+                <p className="font-plus-jakarta-sans text-[11px] text-[#6D6F78]">
+                  {t("modal.dateHint")}
+                </p>
               </div>
 
               {/* Start time & End time */}
@@ -684,7 +1118,7 @@ export function InstructorClassesView({
               <div className="mt-1 flex items-center justify-end gap-2.5 border-t border-[#E9E9EC] pt-4">
                 <button
                   type="button"
-                  onClick={() => setIsScheduleModalOpen(false)}
+                  onClick={closeScheduleModal}
                   className="h-9 cursor-pointer rounded-[9px] border border-[#E9E9EC] bg-white px-4 text-xs font-semibold text-[#121212] transition-colors hover:bg-neutral-50"
                 >
                   {t("modal.cancel")}
@@ -694,7 +1128,7 @@ export function InstructorClassesView({
                   variant="primary"
                   className="h-9 rounded-[9px] px-4 text-xs font-bold shadow-none"
                 >
-                  {t("modal.submit")}
+                  {isEditMode ? t("modal.update") : t("modal.submit")}
                 </Button>
               </div>
             </form>
@@ -806,13 +1240,98 @@ export function InstructorClassesView({
               )}
             </div>
 
-            <div className="flex justify-end pt-1">
+            {isSessionPast(selectedSessionCtx) ? (
+              <div className="flex flex-col gap-3 border-t border-neutral-200/80 pt-4">
+                <p className="font-plus-jakarta-sans text-xs text-[#6D6F78]">
+                  {t("detailModal.pastLocked")}
+                </p>
+                <div className="flex justify-end">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedSessionCtx(null)}
+                    className="h-9 cursor-pointer rounded-[9px] bg-[#121212] px-5 text-xs font-semibold text-white transition-colors hover:bg-neutral-800 sm:text-sm"
+                  >
+                    {t("detailModal.close")}
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <div className="flex flex-col-reverse gap-2 border-t border-neutral-200/80 pt-4 sm:flex-row sm:items-center sm:justify-between">
+                <button
+                  type="button"
+                  onClick={() => handleRequestDeleteSession(selectedSessionCtx)}
+                  className="inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-[9px] border border-red-200 bg-white px-4 text-xs font-semibold text-red-600 transition-colors hover:bg-red-50"
+                >
+                  <Trash2 className="size-3.5 shrink-0" aria-hidden="true" />
+                  <span>{t("detailModal.delete")}</span>
+                </button>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedSessionCtx(null)}
+                    className="h-9 cursor-pointer rounded-[9px] border border-[#E9E9EC] bg-white px-4 text-xs font-semibold text-[#121212] transition-colors hover:bg-neutral-50"
+                  >
+                    {t("detailModal.close")}
+                  </button>
+                  <Button
+                    type="button"
+                    variant="primary"
+                    onClick={() => handleOpenEditSession(selectedSessionCtx)}
+                    className="h-9 rounded-[9px] px-4 text-xs font-bold shadow-none gap-1.5"
+                  >
+                    <Pencil className="size-3.5 shrink-0" aria-hidden="true" />
+                    <span>{t("detailModal.edit")}</span>
+                  </Button>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* 5. Delete confirmation */}
+      {sessionPendingDelete && (
+        <div
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/50 p-4 backdrop-blur-[2px]"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="delete-class-modal-title"
+          onClick={() => setSessionPendingDelete(null)}
+        >
+          <div
+            className="flex w-full max-w-sm flex-col gap-4 rounded-[16px] border border-[#E9E9EC] bg-white p-5 shadow-2xl sm:p-6"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex flex-col gap-1">
+              <h2
+                id="delete-class-modal-title"
+                className="font-manrope text-lg font-bold text-[#121212]"
+              >
+                {t("deleteModal.title")}
+              </h2>
+              <p className="font-plus-jakarta-sans text-xs text-[#6D6F78] sm:text-[13px]">
+                {t("deleteModal.message", {
+                  title: getSessionTitle(sessionPendingDelete.session),
+                })}
+              </p>
+            </div>
+
+            <div className="flex items-center justify-end gap-2.5">
               <button
                 type="button"
-                onClick={() => setSelectedSessionCtx(null)}
-                className="cursor-pointer rounded-[8px] bg-[#121212] px-5 py-2 text-xs sm:text-sm font-semibold text-white transition-colors hover:bg-neutral-800"
+                onClick={() => setSessionPendingDelete(null)}
+                className="h-9 cursor-pointer rounded-[9px] border border-[#E9E9EC] bg-white px-4 text-xs font-semibold text-[#121212] transition-colors hover:bg-neutral-50"
               >
-                {t("detailModal.close")}
+                {t("deleteModal.cancel")}
+              </button>
+              <button
+                type="button"
+                onClick={handleConfirmDeleteSession}
+                className="inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-[9px] bg-red-600 px-4 text-xs font-bold text-white transition-colors hover:bg-red-700"
+              >
+                <Trash2 className="size-3.5 shrink-0" aria-hidden="true" />
+                <span>{t("deleteModal.confirm")}</span>
               </button>
             </div>
           </div>

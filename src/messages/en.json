@@ -1814,10 +1814,16 @@
       "offline": "Offline"
     },
     "scheduledToast": "Class session added to schedule!",
+    "updatedToast": "Class session updated!",
+    "deletedToast": "Class session deleted.",
+    "pastDateToast": "Past dates cannot be scheduled, edited, or deleted.",
+    "pastSessionLocked": "Past",
     "missingFieldsToast": "Please enter a valid date (MM/DD/YY), class name, start time, and end time.",
     "modal": {
       "createTitle": "Schedule a class",
       "createSubtitle": "Only assigned courses are available.",
+      "editTitle": "Edit class",
+      "editSubtitle": "Update the schedule details for this session.",
       "courseLabel": "Assigned course",
       "typeLabel": "Class type",
       "liveOnlineOption": "Live Online",
@@ -1827,6 +1833,7 @@
       "customClassPlaceholder": "Enter custom class name...",
       "dateLabel": "Date",
       "datePlaceholder": "MM/DD/YY",
+      "dateHint": "Only today or future dates can be scheduled.",
       "pickDateAria": "Choose date from calendar",
       "startTimeLabel": "Start time",
       "startTimePlaceholder": "10:00 AM",
@@ -1834,7 +1841,8 @@
       "endTimePlaceholder": "11:00 AM",
       "colorLabel": "Card Color Theme",
       "cancel": "Cancel",
-      "submit": "Save schedule"
+      "submit": "Save schedule",
+      "update": "Save changes"
     },
     "detailModal": {
       "course": "Course",
@@ -1842,7 +1850,16 @@
       "time": "Time Slot",
       "location": "Session Room / Batch",
       "meetingLink": "Join Session Link",
-      "close": "Close"
+      "edit": "Edit",
+      "delete": "Delete",
+      "close": "Close",
+      "pastLocked": "This class date has passed and can no longer be edited or deleted."
+    },
+    "deleteModal": {
+      "title": "Delete class?",
+      "message": "Remove “{title}” from your teaching schedule? This cannot be undone.",
+      "cancel": "Cancel",
+      "confirm": "Delete class"
     }
   },
   "instructorExams": {
