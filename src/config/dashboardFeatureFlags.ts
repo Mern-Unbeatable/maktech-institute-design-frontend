@@ -18,7 +18,7 @@ export const INSTRUCTOR_PAGE_FLAGS = {
   "my-courses": true,
   "my-students": true,
   "my-classes": true,
-  exams: false,
+  exams: true,
   resources: false,
   community: false,
   chat: false,
