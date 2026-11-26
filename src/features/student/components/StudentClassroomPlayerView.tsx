@@ -207,12 +207,12 @@ export function StudentClassroomPlayerView({
       </div>
 
       {/* 2. Main 2-Column Classroom Layout */}
-      {/* Left side: Video player or Assignment/Text Instructions | Right side: Course modules */}
-      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-8">
+      {/* Video/title flex-1 takes all leftover width; modules are a fixed rail from xl */}
+      <div className="flex w-full min-w-0 flex-col items-stretch gap-6 xl:flex-row xl:items-start xl:gap-6">
         {/* ============================================================== */}
-        {/* LEFT COLUMN: Media Container & Details (7 or 8 cols on lg)     */}
+        {/* LEFT COLUMN: Video + title (full remaining width)             */}
         {/* ============================================================== */}
-        <div className="relative flex flex-col gap-5 lg:col-span-7 xl:col-span-8">
+        <div className="relative flex min-w-0 w-full flex-1 flex-col gap-5">
           {/* Automatic 80% Completed Notification Banner */}
           {showAutoCompletedToast && (
             <div className="animate-in fade-in slide-in-from-top-2 duration-300 flex items-center justify-between rounded-[12px] border border-emerald-500/30 bg-emerald-50 px-4 py-2.5 text-xs font-semibold text-emerald-800 shadow-sm">
@@ -248,9 +248,9 @@ export function StudentClassroomPlayerView({
                 onProgress={handleVideoProgress}
               />
 
-              {/* Module Title Heading */}
-              <div className="flex flex-col gap-2 border-b border-neutral-200/80 pb-4">
-                <h1 className="font-manrope text-xl font-bold tracking-tight text-neutral-900 sm:text-2xl lg:text-3xl">
+              {/* Module Title Heading — full width of the video column */}
+              <div className="flex w-full min-w-0 flex-col gap-2 border-b border-neutral-200/80 pb-4">
+                <h1 className="w-full font-manrope text-xl font-bold tracking-tight text-neutral-900 sm:text-2xl lg:text-3xl">
                   {activeItem.moduleTitle || "Google Ads Foundation & AI Integration"}
                 </h1>
 
@@ -532,11 +532,11 @@ export function StudentClassroomPlayerView({
         </div>
 
         {/* ============================================================== */}
-        {/* RIGHT COLUMN: Course Modules Sidebar (4 or 5 cols on lg)       */}
+        {/* RIGHT COLUMN: Course Modules Sidebar                          */}
         {/* Reusing common StudentModulesAccordion component               */}
         {/* ============================================================== */}
-        <div className="flex w-full min-w-0 flex-col gap-4 lg:col-span-5 xl:col-span-4">
-          <div className="sticky top-6 flex w-full min-w-0 flex-col gap-4 overflow-hidden rounded-[20px] border border-neutral-200/80 bg-white p-4 shadow-xs sm:p-5">
+        <div className="flex w-full min-w-0 flex-col gap-4 xl:w-[340px] xl:shrink-0 2xl:w-[380px]">
+          <div className="xl:sticky xl:top-6 flex w-full min-w-0 flex-col gap-4 overflow-hidden rounded-[20px] border border-neutral-200/80 bg-white p-4 shadow-xs sm:p-5">
             {/* Sidebar Header: Course Outline & Total Progress */}
             <div className="flex flex-col gap-1 border-b border-neutral-200/80 pb-3.5">
               <div className="flex items-center justify-between">

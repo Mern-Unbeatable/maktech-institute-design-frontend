@@ -126,8 +126,8 @@ export function StudentModulesAccordion({
   }, [modules, searchQuery, t]);
 
   const renderItemIcon = (item: StudentLearningItemDto) => {
-    const sizeClasses = compact ? "size-8 sm:size-9" : "size-9 sm:size-10";
-    const iconClasses = compact ? "size-4" : "size-5";
+    const sizeClasses = compact ? "size-7" : "size-9 sm:size-10";
+    const iconClasses = compact ? "size-3.5" : "size-5";
 
     switch (item.type) {
       case "live_class":
@@ -225,19 +225,12 @@ export function StudentModulesAccordion({
     switch (item.actionType) {
       case "recording":
         if (compact) {
+          // Active state uses an inline "Now Playing" chip in the card meta row — not a side column
           if (activeItemId === item.id) {
-            return (
-              <div className="hidden sm:flex items-center gap-1.5 rounded-full bg-[#FD640F]/15 px-2.5 py-1 text-[11px] font-semibold text-[#FD640F]">
-                <span className="relative flex size-2">
-                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#FD640F] opacity-75"></span>
-                  <span className="relative inline-flex size-2 rounded-full bg-[#FD640F]"></span>
-                </span>
-                <span>{t("player.nowPlaying")}</span>
-              </div>
-            );
+            return null;
           }
           return (
-            <div className="flex size-7 items-center justify-center rounded-full text-neutral-400 transition-colors group-hover/item:bg-[#FD640F] group-hover/item:text-white">
+            <div className="flex size-7 items-center justify-center rounded-full bg-white text-neutral-500 ring-1 ring-neutral-200 transition-colors group-hover/item:bg-[#FD640F] group-hover/item:text-white group-hover/item:ring-[#FD640F]">
               <Play className="ml-0.5 size-3 fill-current" />
             </div>
           );
@@ -314,14 +307,14 @@ export function StudentModulesAccordion({
         );
       case "resources_actions":
         return (
-          <div className="flex items-center gap-1.5 sm:gap-2">
+          <div className="flex items-center gap-2">
             <button
               type="button"
               aria-label={t("actions.viewResource")}
               onClick={handleAction}
               className={cn(
                 "flex cursor-pointer items-center justify-center rounded-[8px] bg-[#D9D9D9] text-neutral-800 transition-colors hover:bg-neutral-300 hover:text-black",
-                compact ? "size-8 sm:size-9" : "size-10 sm:size-11",
+                compact ? "size-8" : "size-10 sm:size-11",
               )}
             >
               <Eye className={compact ? "size-4" : "size-5"} />
@@ -332,7 +325,7 @@ export function StudentModulesAccordion({
               onClick={handleAction}
               className={cn(
                 "flex cursor-pointer items-center justify-center rounded-[8px] bg-[#D9D9D9] text-neutral-800 transition-colors hover:bg-neutral-300 hover:text-black",
-                compact ? "size-8 sm:size-9" : "size-10 sm:size-11",
+                compact ? "size-8" : "size-10 sm:size-11",
               )}
             >
               <Download className={compact ? "size-4" : "size-5"} />
@@ -457,6 +450,8 @@ export function StudentModulesAccordion({
                     ? unlockedItemIds.includes(item.id)
                     : true;
 
+                  const actions = renderItemActions(item, module, isItemUnlocked);
+
                   return (
                     <div
                       key={item.id}
@@ -466,73 +461,120 @@ export function StudentModulesAccordion({
                         }
                       }}
                       className={cn(
-                        "group/item flex w-full min-w-0 border-b border-[#DEDEDE] pb-3 last:border-b-0 last:pb-0 transition-all",
+                        "group/item w-full min-w-0 border-b border-[#DEDEDE] pb-3 last:border-b-0 last:pb-0 transition-all",
                         isItemUnlocked
                           ? "cursor-pointer"
                           : "cursor-not-allowed opacity-60",
                         compact
-                          ? "items-center justify-between gap-3 rounded-[12px] p-2.5 hover:bg-neutral-100/90 active:scale-[0.99]"
-                          : "flex-col justify-between gap-4 lg:flex-row lg:items-center",
-                        isActive && compact && "bg-orange-500/10 ring-1 ring-[#FD640F]/50 hover:bg-orange-500/15",
+                          ? "flex flex-col gap-2 rounded-[12px] p-3 hover:bg-neutral-100/90 active:scale-[0.99]"
+                          : "flex flex-col justify-between gap-4 lg:flex-row lg:items-center",
+                        isActive &&
+                          compact &&
+                          "bg-orange-500/10 ring-1 ring-[#FD640F]/50 hover:bg-orange-500/15",
                       )}
                     >
-                      {/* Left: Status Icon + Badges + Title */}
-                      <div className="flex min-w-0 flex-1 items-start gap-2.5 sm:gap-3.5">
-                        {/* Completed Checkmark */}
-                        <div
-                          className={cn(
-                            "mt-0.5 flex size-5 sm:size-6 shrink-0 items-center justify-center rounded-full",
-                            isItemCompleted
-                              ? "bg-[#009E1D] text-white"
-                              : "border border-neutral-300 bg-white text-transparent",
-                          )}
-                        >
-                          <Check className="size-3 sm:size-3.5 stroke-[3]" />
-                        </div>
-
-                        {/* Content Type Graphic Icon */}
-                        <div className="shrink-0">{renderItemIcon(item)}</div>
-
-                        {/* Detail Info */}
-                        <div className="flex min-w-0 flex-1 flex-col gap-1 overflow-hidden">
-                          {/* Badges Row */}
-                          <div className="flex flex-wrap items-center gap-1.5">
-                            <span className="rounded-[4px] bg-[#FD640F]/20 px-2 py-0.5 font-manrope text-[11px] font-semibold text-neutral-900 sm:text-xs shrink-0">
-                              {t(`badges.${item.badgeLabelKey}`)}
-                            </span>
-                            <span className="rounded-[4px] bg-[#292522] px-2 py-0.5 font-manrope text-[11px] font-medium text-white sm:text-xs shrink-0">
-                              {item.dateText}
-                            </span>
+                      {compact ? (
+                        <>
+                          {/* Row 1: status + type + badges (+ Now Playing when active) */}
+                          <div className="flex w-full min-w-0 items-center gap-2">
+                            <div
+                              className={cn(
+                                "flex size-5 shrink-0 items-center justify-center rounded-full",
+                                isItemCompleted
+                                  ? "bg-[#009E1D] text-white"
+                                  : "border border-neutral-300 bg-white text-transparent",
+                              )}
+                            >
+                              <Check className="size-3 stroke-[3]" />
+                            </div>
+                            <div className="shrink-0">{renderItemIcon(item)}</div>
+                            <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
+                              <span className="rounded-[4px] bg-[#FD640F]/20 px-2 py-0.5 font-manrope text-[11px] font-semibold text-neutral-900">
+                                {t(`badges.${item.badgeLabelKey}`)}
+                              </span>
+                              <span className="rounded-[4px] bg-[#292522] px-2 py-0.5 font-manrope text-[11px] font-medium text-white">
+                                {item.dateText}
+                              </span>
+                              {isActive && item.actionType === "recording" && (
+                                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FD640F]/15 px-2.5 py-0.5 text-[11px] font-semibold text-[#FD640F]">
+                                  <span className="relative flex size-1.5">
+                                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#FD640F] opacity-75" />
+                                    <span className="relative inline-flex size-1.5 rounded-full bg-[#FD640F]" />
+                                  </span>
+                                  {t("player.nowPlaying")}
+                                </span>
+                              )}
+                            </div>
                           </div>
 
-                          {/* Item Title: Always displays full title without truncation */}
+                          {/* Row 2: title — always full card width */}
                           <h3
                             className={cn(
-                              "font-manrope font-semibold text-[#101828] break-words",
-                              compact ? "text-xs sm:text-sm" : "text-base sm:text-lg",
+                              "w-full font-manrope text-sm font-semibold leading-snug text-[#101828] break-words",
                               isActive && "text-[#FD640F]",
                             )}
                           >
                             {item.title}
                           </h3>
-                        </div>
-                      </div>
 
-                      {/* Right: Action Indicator or Lock */}
-                      <div
-                        className={cn(
-                          "shrink-0",
-                          compact ? "flex items-center" : "pl-9 lg:pl-0",
-                        )}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          if (isItemUnlocked && onSelectItem) {
-                            onSelectItem(item, module);
-                          }
-                        }}
-                      >
-                        {renderItemActions(item, module, isItemUnlocked)}
-                      </div>
+                          {/* Row 3: actions (play / join / resources) — only if present */}
+                          {actions && (
+                            <div
+                              className="flex w-full items-center justify-end"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                if (isItemUnlocked && onSelectItem) {
+                                  onSelectItem(item, module);
+                                }
+                              }}
+                            >
+                              {actions}
+                            </div>
+                          )}
+                        </>
+                      ) : (
+                        <>
+                          {/* Non-compact: Status + Badges + Title */}
+                          <div className="flex min-w-0 flex-1 items-start gap-2.5 sm:gap-3.5">
+                            <div
+                              className={cn(
+                                "mt-0.5 flex size-5 sm:size-6 shrink-0 items-center justify-center rounded-full",
+                                isItemCompleted
+                                  ? "bg-[#009E1D] text-white"
+                                  : "border border-neutral-300 bg-white text-transparent",
+                              )}
+                            >
+                              <Check className="size-3 sm:size-3.5 stroke-[3]" />
+                            </div>
+                            <div className="shrink-0">{renderItemIcon(item)}</div>
+                            <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                <span className="rounded-[4px] bg-[#FD640F]/20 px-2 py-0.5 font-manrope text-[11px] font-semibold text-neutral-900 sm:text-xs">
+                                  {t(`badges.${item.badgeLabelKey}`)}
+                                </span>
+                                <span className="rounded-[4px] bg-[#292522] px-2 py-0.5 font-manrope text-[11px] font-medium text-white sm:text-xs">
+                                  {item.dateText}
+                                </span>
+                              </div>
+                              <h3 className="font-manrope text-base font-semibold text-[#101828] break-words sm:text-lg">
+                                {item.title}
+                              </h3>
+                            </div>
+                          </div>
+
+                          <div
+                            className="flex shrink-0 items-center pl-9 lg:pl-0"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              if (isItemUnlocked && onSelectItem) {
+                                onSelectItem(item, module);
+                              }
+                            }}
+                          >
+                            {actions}
+                          </div>
+                        </>
+                      )}
                     </div>
                   );
                 })

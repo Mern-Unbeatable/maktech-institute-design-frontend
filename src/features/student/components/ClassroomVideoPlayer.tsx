@@ -209,8 +209,8 @@ export function ClassroomVideoPlayer({
         className,
       )}
     >
-      {/* 1. Video Element & Poster */}
-      <div className="relative aspect-video w-full overflow-hidden bg-black">
+      {/* 1. Video Element & Poster — taller on small screens; 16:9 from lg (no min-h that blows grid min-width) */}
+      <div className="relative aspect-[4/3] w-full overflow-hidden bg-black sm:aspect-[16/10] lg:aspect-video">
         <video
           ref={videoRef}
           src={src}
