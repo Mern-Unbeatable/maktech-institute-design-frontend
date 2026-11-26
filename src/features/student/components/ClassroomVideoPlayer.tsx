@@ -81,18 +81,94 @@ export function ClassroomVideoPlayer({
     return `${mins < 10 ? "0" : ""}${mins}:${secs < 10 ? "0" : ""}${secs}`;
   };
 
-  const togglePlay = () => {
+  const isMobileViewport = () =>
+    typeof window !== "undefined" && window.matchMedia("(max-width: 1023px)").matches;
+
+  const lockLandscape = async () => {
+    try {
+      const orientation = screen.orientation as ScreenOrientation & {
+        lock?: (orientation: string) => Promise<void>;
+      };
+      if (orientation?.lock) {
+        await orientation.lock("landscape");
+      }
+    } catch {
+      // Orientation lock is optional — unsupported browsers ignore it
+    }
+  };
+
+  const unlockOrientation = () => {
+    try {
+      screen.orientation?.unlock?.();
+    } catch {
+      // ignore
+    }
+  };
+
+  const enterFullscreenLandscape = async () => {
+    const container = containerRef.current;
+    const video = videoRef.current;
+    if (!container || !video) return;
+
+    try {
+      // iOS Safari: only the video element supports native fullscreen
+      const iosVideo = video as HTMLVideoElement & {
+        webkitEnterFullscreen?: () => void;
+        webkitSupportsFullscreen?: boolean;
+      };
+      if (typeof iosVideo.webkitEnterFullscreen === "function") {
+        iosVideo.webkitEnterFullscreen();
+        setIsFullscreen(true);
+        await lockLandscape();
+        return;
+      }
+
+      if (container.requestFullscreen) {
+        await container.requestFullscreen();
+      } else {
+        const anyContainer = container as HTMLElement & {
+          webkitRequestFullscreen?: () => Promise<void> | void;
+        };
+        await anyContainer.webkitRequestFullscreen?.();
+      }
+      setIsFullscreen(true);
+      await lockLandscape();
+    } catch {
+      // Fullscreen may be blocked; playback still continues
+    }
+  };
+
+  const exitFullscreen = async () => {
+    try {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+      }
+    } catch {
+      // ignore
+    }
+    unlockOrientation();
+    setIsFullscreen(false);
+  };
+
+  const togglePlay = (opts?: { openLandscape?: boolean }) => {
     const video = videoRef.current;
     if (!video) return;
 
     if (video.paused || video.ended) {
-      video.play().then(() => {
-        setIsPlaying(true);
-        setIsPosterActive(false);
-      }).catch(() => {
-        // Fallback for autoplay policy or error
-        setIsPlaying(true);
-      });
+      video
+        .play()
+        .then(async () => {
+          setIsPlaying(true);
+          setIsPosterActive(false);
+          // Big center/poster play on mobile opens landscape fullscreen
+          if (opts?.openLandscape && isMobileViewport()) {
+            await enterFullscreenLandscape();
+          }
+        })
+        .catch(() => {
+          setIsPlaying(true);
+          setIsPosterActive(false);
+        });
     } else {
       video.pause();
       setIsPlaying(false);
@@ -163,26 +239,44 @@ export function ClassroomVideoPlayer({
   };
 
   const toggleFullscreen = () => {
-    if (!containerRef.current) return;
-
-    if (!document.fullscreenElement) {
-      containerRef.current.requestFullscreen().then(() => {
-        setIsFullscreen(true);
-      }).catch(() => {});
-    } else {
-      document.exitFullscreen().then(() => {
-        setIsFullscreen(false);
-      }).catch(() => {});
+    if (document.fullscreenElement || isFullscreen) {
+      void exitFullscreen();
+      return;
     }
+    void enterFullscreenLandscape();
   };
 
   useEffect(() => {
     const handleFullscreenChange = () => {
-      setIsFullscreen(!!document.fullscreenElement);
+      const active = !!document.fullscreenElement;
+      setIsFullscreen(active);
+      if (!active) unlockOrientation();
     };
     document.addEventListener("fullscreenchange", handleFullscreenChange);
+    document.addEventListener("webkitfullscreenchange", handleFullscreenChange);
+
+    const video = videoRef.current as
+      | (HTMLVideoElement & {
+          webkitDisplayingFullscreen?: boolean;
+          addEventListener: HTMLVideoElement["addEventListener"];
+          removeEventListener: HTMLVideoElement["removeEventListener"];
+        })
+      | null;
+
+    const handleWebkitBegin = () => setIsFullscreen(true);
+    const handleWebkitEnd = () => {
+      setIsFullscreen(false);
+      unlockOrientation();
+    };
+
+    video?.addEventListener("webkitbeginfullscreen", handleWebkitBegin);
+    video?.addEventListener("webkitendfullscreen", handleWebkitEnd);
+
     return () => {
       document.removeEventListener("fullscreenchange", handleFullscreenChange);
+      document.removeEventListener("webkitfullscreenchange", handleFullscreenChange);
+      video?.removeEventListener("webkitbeginfullscreen", handleWebkitBegin);
+      video?.removeEventListener("webkitendfullscreen", handleWebkitEnd);
     };
   }, []);
 
@@ -206,11 +300,13 @@ export function ClassroomVideoPlayer({
       onMouseMove={handleMouseMove}
       className={cn(
         "group relative flex w-full flex-col overflow-hidden rounded-[16px] border border-neutral-800 bg-black shadow-lg sm:rounded-[20px]",
+        "[&:fullscreen]:h-screen [&:fullscreen]:w-screen [&:fullscreen]:rounded-none [&:fullscreen]:border-0",
+        "[&:-webkit-full-screen]:h-screen [&:-webkit-full-screen]:w-screen [&:-webkit-full-screen]:rounded-none",
         className,
       )}
     >
-      {/* 1. Video Element & Poster — taller on small screens; 16:9 from lg (no min-h that blows grid min-width) */}
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-black sm:aspect-[16/10] lg:aspect-video">
+      {/* 1. Video Element & Poster — slightly taller on mobile; 16:9 from lg */}
+      <div className="relative aspect-[5/4] w-full overflow-hidden bg-black sm:aspect-[16/10] lg:aspect-video [&:fullscreen]:aspect-auto [&:fullscreen]:h-full group-[:fullscreen]:aspect-auto group-[:fullscreen]:h-full group-[:-webkit-full-screen]:aspect-auto group-[:-webkit-full-screen]:h-full">
         <video
           ref={videoRef}
           src={src}
@@ -222,14 +318,14 @@ export function ClassroomVideoPlayer({
             setIsPlaying(false);
             if (onEnded) onEnded();
           }}
-          onClick={togglePlay}
-          className="size-full cursor-pointer object-cover"
+          onClick={() => togglePlay()}
+          className="size-full cursor-pointer object-contain bg-black lg:object-cover"
         />
 
         {/* Fallback Poster Image if video is idle or hasn't started */}
         {isPosterActive && (
           <div
-            onClick={togglePlay}
+            onClick={() => togglePlay({ openLandscape: true })}
             className="absolute inset-0 cursor-pointer overflow-hidden bg-black"
           >
             <Image
@@ -243,13 +339,13 @@ export function ClassroomVideoPlayer({
           </div>
         )}
 
-        {/* Center Play Button Overlay when paused */}
+        {/* Center Play Button — on mobile opens landscape fullscreen */}
         {!isPlaying && (
           <button
             type="button"
-            onClick={togglePlay}
+            onClick={() => togglePlay({ openLandscape: true })}
             aria-label={t("play")}
-            className="absolute inset-0 m-auto flex size-16 sm:size-20 cursor-pointer items-center justify-center rounded-full bg-[#121212]/80 text-white backdrop-blur-sm transition-all hover:scale-110 hover:bg-[#FD640F] active:scale-95"
+            className="absolute inset-0 z-10 m-auto flex size-16 sm:size-20 cursor-pointer items-center justify-center rounded-full bg-[#121212]/80 text-white backdrop-blur-sm transition-all hover:scale-110 hover:bg-[#FD640F] active:scale-95"
           >
             <Play className="ml-1 size-8 sm:size-10 fill-white text-white" />
           </button>
@@ -287,7 +383,7 @@ export function ClassroomVideoPlayer({
               {/* Play / Pause Toggle */}
               <button
                 type="button"
-                onClick={togglePlay}
+                onClick={() => togglePlay()}
                 aria-label={isPlaying ? t("pause") : t("play")}
                 className="flex size-7 cursor-pointer items-center justify-center text-white transition-transform hover:scale-110 hover:text-[#FD640F]"
               >
