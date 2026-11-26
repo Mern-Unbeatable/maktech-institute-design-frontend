@@ -355,8 +355,8 @@ export function StoreFilterSidebar({
 
       {/* Main Catalog Area */}
       <div className="flex-1 min-w-0">
-        {/* Header Row: Title & Count on left, Filter Toggle on right for <lg */}
-        <header className="mb-6 sm:mb-8 flex items-start sm:items-center justify-between gap-4">
+        {/* Header: Title first, then count + filter on one row */}
+        <header className="mb-6 sm:mb-8 flex flex-col gap-3 sm:gap-4">
           <div>
             {eyebrow && (
               <p className="text-xs font-bold uppercase tracking-wider text-[#FD640F]">
@@ -368,28 +368,33 @@ export function StoreFilterSidebar({
                 {title}
               </h2>
             )}
-            {subtitleCount && (
-              <p className="mt-1 font-plus-jakarta-sans text-xs sm:text-sm text-neutral-500">
-                {subtitleCount}
-              </p>
-            )}
           </div>
 
-          {/* Mobile & Tablet Filter Button (Visible on <lg) */}
-          <button
-            type="button"
-            onClick={() => setIsMobileOpen(true)}
-            aria-label={t("filterButton")}
-            className="flex lg:hidden items-center gap-2 rounded-xl border border-neutral-200 bg-white px-3 sm:px-3.5 py-2 text-xs sm:text-sm font-semibold text-neutral-800 shadow-xs hover:bg-neutral-50 hover:border-neutral-300 active:scale-95 transition-all cursor-pointer shrink-0"
-          >
-            <SlidersHorizontal className="size-4 text-[#FD640F]" aria-hidden="true" />
-            <span>{t("filterButton")}</span>
-            {activeFilterCount > 0 && (
-              <span className="flex size-5 items-center justify-center rounded-full bg-[#FD640F] text-[11px] font-bold text-white leading-none">
-                {activeFilterCount}
-              </span>
+          <div className="flex items-center justify-between gap-3">
+            {subtitleCount ? (
+              <p className="min-w-0 font-plus-jakarta-sans text-xs sm:text-sm text-neutral-500">
+                {subtitleCount}
+              </p>
+            ) : (
+              <span />
             )}
-          </button>
+
+            {/* Mobile & Tablet Filter Button (Visible on <lg) */}
+            <button
+              type="button"
+              onClick={() => setIsMobileOpen(true)}
+              aria-label={t("filterButton")}
+              className="flex lg:hidden items-center gap-2 rounded-xl border border-neutral-200 bg-white px-3 sm:px-3.5 py-2 text-xs sm:text-sm font-semibold text-neutral-800 shadow-xs hover:bg-neutral-50 hover:border-neutral-300 active:scale-95 transition-all cursor-pointer shrink-0"
+            >
+              <SlidersHorizontal className="size-4 text-[#FD640F]" aria-hidden="true" />
+              <span>{t("filterButton")}</span>
+              {activeFilterCount > 0 && (
+                <span className="flex size-5 items-center justify-center rounded-full bg-[#FD640F] text-[11px] font-bold text-white leading-none">
+                  {activeFilterCount}
+                </span>
+              )}
+            </button>
+          </div>
         </header>
 
         {children}
