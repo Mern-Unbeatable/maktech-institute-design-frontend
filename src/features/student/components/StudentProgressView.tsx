@@ -238,64 +238,65 @@ export function StudentProgressView({
         <div className="flex flex-col divide-y divide-[#E8E6E2]/80">
           {activeMetrics.leaderboard.map((student, idx) => {
             const studentName = isBangla ? student.nameBn : student.name;
+            const coursesLabel = t("coursesCompleted", {
+              count: student.completedCoursesCount,
+            });
+            const performanceLabel = t("testPerformance");
 
             return (
               <div
                 key={`leaderboard-${student.rank}-${idx}`}
                 className={cn(
-                  "flex items-center justify-between py-3 px-3 sm:px-4 rounded-[10px] transition-colors",
+                  "flex items-center gap-2.5 py-3 px-2.5 sm:gap-4 sm:px-4 rounded-[10px] transition-colors",
                   student.isCurrentUser
                     ? "bg-[#FFF1E8] border border-[#FFD6BD] my-1"
                     : "hover:bg-neutral-50/60",
                 )}
               >
-                {/* Left: Rank, Avatar, Student Name & Courses */}
-                <div className="flex items-center gap-3 sm:gap-4 min-w-0">
-                  {/* Rank */}
-                  <span className="font-manrope text-xs sm:text-sm font-bold text-neutral-900 w-6 sm:w-8 shrink-0">
-                    #{student.rank}
-                  </span>
+                {/* Rank */}
+                <span className="font-manrope w-5 shrink-0 text-xs font-bold text-neutral-900 sm:w-8 sm:text-sm">
+                  #{student.rank}
+                </span>
 
-                  {/* Avatar */}
-                  <div
-                    style={{
-                      backgroundColor: student.avatarBgColor ?? "#FFE3D2",
-                      color: student.avatarTextColor ?? "#9D3A00",
-                    }}
-                    className="flex size-8 sm:size-9 shrink-0 items-center justify-center rounded-full text-xs font-bold font-plus-jakarta-sans"
-                  >
-                    {student.initials}
-                  </div>
-
-                  {/* Name & Completed count */}
-                  <div className="flex flex-col min-w-0">
-                    <span className="truncate font-plus-jakarta-sans text-xs sm:text-sm font-bold text-neutral-900">
-                      {studentName}
-                    </span>
-                    <span className="font-plus-jakarta-sans text-[11px] sm:text-xs text-neutral-500 font-normal">
-                      {t("coursesCompleted", {
-                        count: student.completedCoursesCount,
-                      })}
-                    </span>
-                  </div>
+                {/* Avatar */}
+                <div
+                  style={{
+                    backgroundColor: student.avatarBgColor ?? "#FFE3D2",
+                    color: student.avatarTextColor ?? "#9D3A00",
+                  }}
+                  className="flex size-8 shrink-0 items-center justify-center rounded-full font-plus-jakarta-sans text-xs font-bold sm:size-9"
+                >
+                  {student.initials}
                 </div>
 
-                {/* Right: Score Performance & Optional 'You' badge */}
-                <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-                  <div className="flex flex-col items-end">
-                    <span className="font-manrope text-xs sm:text-sm font-bold text-neutral-900">
-                      {student.testPerformancePercentage}%
+                {/* Name + courses — flex-1/min-w-0 keeps score from colliding */}
+                <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                  <div className="flex min-w-0 items-center gap-1.5">
+                    <span className="truncate font-plus-jakarta-sans text-sm font-bold text-neutral-900">
+                      {studentName}
                     </span>
-                    <span className="font-plus-jakarta-sans text-[10px] sm:text-xs text-neutral-500 font-normal">
-                      {t("testPerformance")}
-                    </span>
+                    {student.isCurrentUser && (
+                      <span className="shrink-0 rounded-[6px] border border-[#FFD6BD] bg-white/70 px-1.5 py-0.5 font-plus-jakarta-sans text-[10px] font-bold uppercase tracking-wide text-[#A64008]">
+                        {t("youBadge")}
+                      </span>
+                    )}
                   </div>
+                  <span className="truncate font-plus-jakarta-sans text-xs font-normal text-neutral-500">
+                    {coursesLabel}
+                  </span>
+                </div>
 
-                  {student.isCurrentUser && (
-                    <span className="rounded-[6px] bg-[#FFF1E8] border border-[#FFD6BD] px-2 py-0.5 font-plus-jakarta-sans text-[10px] font-bold text-[#A64008] uppercase tracking-wide">
-                      {t("youBadge")}
-                    </span>
-                  )}
+                {/* Score */}
+                <div
+                  className="flex shrink-0 flex-col items-end"
+                  title={`${student.testPerformancePercentage}% ${performanceLabel}`}
+                >
+                  <span className="font-manrope text-sm font-bold tabular-nums text-neutral-900">
+                    {student.testPerformancePercentage}%
+                  </span>
+                  <span className="max-w-[4.5rem] text-right font-plus-jakarta-sans text-[10px] leading-tight font-normal text-neutral-500 sm:max-w-none sm:text-xs">
+                    {performanceLabel}
+                  </span>
                 </div>
               </div>
             );
