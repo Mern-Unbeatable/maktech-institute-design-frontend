@@ -377,33 +377,34 @@ export function Footer({ className }: FooterProps) {
           </div>
         </div>
 
-        {/* Bottom Student / Partner Showcase Strip: Single line infinite continuous sliding marquee */}
-        <div
-          role="region"
-          aria-label="Student and partner project showcase"
-          className="relative w-full overflow-hidden py-3"
-        >
-          <div className="animate-marquee flex w-max flex-nowrap items-center gap-3 will-change-transform hover:[animation-play-state:paused] motion-reduce:animate-none">
-            {[...SHOWCASE_ITEMS, ...SHOWCASE_ITEMS, ...SHOWCASE_ITEMS, ...SHOWCASE_ITEMS].map(
-              (item, index) => (
-                <div
-                  key={`${item.id}-${index}`}
-                  className="relative size-20 shrink-0 overflow-hidden rounded-[8px] bg-neutral-200 shadow-sm transition-transform duration-200 hover:scale-105 sm:size-24"
-                >
-                  <Image
-                    src={item.src}
-                    alt={item.label}
-                    width={96}
-                    height={96}
-                    loading="lazy"
-                    className="size-full object-cover"
-                  />
-                </div>
-              ),
-            )}
-          </div>
-        </div>
       </Container>
+
+      {/* Full-bleed marquee outside Container so w-max track cannot widen page layout */}
+      <div
+        role="region"
+        aria-label="Student and partner project showcase"
+        className="relative mt-9 w-full overflow-x-clip py-3 [overflow-anchor:none]"
+      >
+        <div className="animate-marquee flex w-max max-w-none flex-nowrap items-center gap-3 will-change-transform hover:[animation-play-state:paused] motion-reduce:animate-none">
+          {[...SHOWCASE_ITEMS, ...SHOWCASE_ITEMS, ...SHOWCASE_ITEMS, ...SHOWCASE_ITEMS].map(
+            (item, index) => (
+              <div
+                key={`${item.id}-${index}`}
+                className="relative size-20 shrink-0 overflow-hidden rounded-[8px] bg-neutral-200 shadow-sm transition-transform duration-200 hover:scale-105 sm:size-24"
+              >
+                <Image
+                  src={item.src}
+                  alt={item.label}
+                  width={96}
+                  height={96}
+                  loading="lazy"
+                  className="size-full object-cover"
+                />
+              </div>
+            ),
+          )}
+        </div>
+      </div>
     </footer>
   );
 }

@@ -1,4 +1,4 @@
-import { ScrollToTopButton } from "@/components/common";
+import { ScrollToTopButton, ScrollToTopOnRouteChange } from "@/components/common";
 import { Footer, Header } from "@/components/layout";
 
 interface MarketingLayoutProps {
@@ -8,8 +8,13 @@ interface MarketingLayoutProps {
 export default function MarketingLayout({ children }: MarketingLayoutProps) {
   return (
     <>
+      <ScrollToTopOnRouteChange />
       <Header />
-      <div className="flex flex-1 flex-col">{children}</div>
+      {/*
+        Do not wrap children in flex-1: that sticky-footer stretch leaves a tall empty
+        band under short pages (e.g. checkout success). Footer should follow content.
+      */}
+      {children}
       <Footer />
       <ScrollToTopButton />
     </>

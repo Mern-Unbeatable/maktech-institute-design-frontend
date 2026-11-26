@@ -29,7 +29,7 @@ export function CheckoutStudentInfoForm({
   return (
     <div
       className={cn(
-        "rounded-[16px] bg-white p-5 sm:p-7 shadow-[0px_1px_2px_rgba(0,0,0,0.05)] border border-neutral-100 flex flex-col gap-5",
+        "flex max-w-full min-w-0 flex-col gap-5 rounded-[16px] border border-neutral-100 bg-white p-5 shadow-[0px_1px_2px_rgba(0,0,0,0.05)] sm:p-7",
         className,
       )}
     >

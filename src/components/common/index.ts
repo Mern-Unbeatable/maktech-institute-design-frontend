@@ -14,6 +14,7 @@ export * from "./NotFoundView";
 export * from "./Pagination";
 export * from "./ProductCard";
 export * from "./ScrollToTopButton";
+export * from "./ScrollToTopOnRouteChange";
 export * from "./Section";
 export * from "./SingleVideoPlayer";
 export * from "./SingleVideoSection";

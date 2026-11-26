@@ -138,30 +138,66 @@ export function CheckoutView({
     }
   };
 
+  const isComplete = Boolean(orderCompleteId);
+
+  // Pay Now is often tapped near the bottom of the long form. After success the page
+  // collapses to a short banner — without a scroll reset, mobile stays parked on the footer.
+  useEffect(() => {
+    if (!orderCompleteId) return;
+
+    const scrollToTop = () => {
+      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    };
+
+    scrollToTop();
+    const frame = window.requestAnimationFrame(scrollToTop);
+    const t0 = window.setTimeout(scrollToTop, 0);
+    const t1 = window.setTimeout(scrollToTop, 50);
+
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.clearTimeout(t0);
+      window.clearTimeout(t1);
+    };
+  }, [orderCompleteId]);
+
   return (
-    <Section as="section" className={cn("bg-[#FAF8F5] py-8 sm:py-12 min-h-screen", className)}>
-      <Container>
+    <Section
+      as="section"
+      className={cn(
+        // Override Section `section-spacing` so short success state does not leave a tall empty band
+        "overflow-x-clip bg-[#FAF8F5]",
+        isComplete ? "!py-4 sm:!py-6" : "!py-6 sm:!py-10",
+        className,
+      )}
+    >
+      <Container className="min-w-0">
         {/* Header */}
-        <CheckoutHeader />
+        <CheckoutHeader className={isComplete ? "pb-3" : undefined} />
 
         {/* Order Completion Banner if paid */}
-        {orderCompleteId ? (
-          <div className="rounded-[16px] bg-emerald-50 border border-emerald-300 p-8 text-center flex flex-col items-center justify-center gap-3 my-8">
-            <div className="size-14 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 font-bold text-2xl">
+        {isComplete ? (
+          <div
+            id="checkout-success"
+            className="mb-0 flex max-w-full flex-col items-center justify-center gap-3 rounded-[16px] border border-emerald-300 bg-emerald-50 p-5 text-center sm:p-8"
+          >
+            <div className="flex size-14 items-center justify-center rounded-full bg-emerald-100 text-2xl font-bold text-emerald-600">
               ✓
             </div>
-            <h2 className="font-manrope text-2xl font-bold text-[#1B1C1A]">
+            <h2 className="font-manrope text-xl font-bold text-[#1B1C1A] sm:text-2xl">
               {t("orderSuccessfulTitle")}
             </h2>
-            <p className="font-plus-jakarta-sans text-sm text-[#444748] max-w-md">
+            <p className="font-plus-jakarta-sans max-w-md text-sm break-words text-[#444748]">
               {t("orderSuccessfulDesc", { orderId: orderCompleteId })}
             </p>
           </div>
         ) : (
           /* 2-Column Responsive Checkout Grid */
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <div className="grid min-w-0 grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
             {/* Left Column (Span 7/8): Forms & Payment Methods */}
-            <div className="lg:col-span-7 xl:col-span-8 flex flex-col gap-6">
+            <div className="flex min-w-0 flex-col gap-6 lg:col-span-7 xl:col-span-8">
               {/* Step 1: Your Information */}
               <CheckoutStudentInfoForm
                 formData={formData}
@@ -178,7 +214,7 @@ export function CheckoutView({
             </div>
 
             {/* Right Column (Span 5/4): Order Summary */}
-            <div className="lg:col-span-5 xl:col-span-4 lg:sticky lg:top-36">
+            <div className="min-w-0 lg:sticky lg:top-36 lg:col-span-5 xl:col-span-4">
               <CheckoutOrderSummary
                 items={items}
                 appliedCoupon={appliedCoupon}

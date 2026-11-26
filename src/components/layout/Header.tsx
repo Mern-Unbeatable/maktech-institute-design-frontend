@@ -37,7 +37,7 @@ export function Header({ className, logoSrc }: HeaderProps) {
         className,
       )}
     >
-      <Container className="flex items-center justify-between gap-2 sm:gap-4 lg:gap-8">
+      <Container className="flex min-w-0 items-center justify-between gap-2 sm:gap-4 lg:gap-8">
         {/* Left: Brand Logo & Navigation */}
         <div className="flex shrink-0 items-center gap-4 lg:gap-10">
           <Link href="/" className="flex items-center" aria-label="MAKTECH Institute Home">
@@ -59,8 +59,8 @@ export function Header({ className, logoSrc }: HeaderProps) {
         </div>
 
         {/* Center: Search Bar (Mobile, Tablet, Desktop) */}
-        <div className="flex flex-1 justify-center px-1 sm:px-2 md:px-4">
-          <SearchBar />
+        <div className="flex min-w-0 flex-1 justify-center px-1 sm:px-2 md:px-4">
+          <SearchBar className="min-w-0" />
         </div>
 
         {/* Right: Controls & Auth (Desktop) */}

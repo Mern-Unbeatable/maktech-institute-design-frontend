@@ -57,9 +57,9 @@ export default async function CheckoutPage({ params }: CheckoutPageProps) {
   ];
 
   return (
-    <main className="min-h-screen bg-[#FAF8F5]">
+    <main className="flex-none overflow-x-clip bg-[#FAF8F5]">
       <BreadcrumbJsonLd items={breadcrumbs} />
-      <Suspense fallback={<div className="min-h-screen bg-[#FAF8F5]" />}>
+      <Suspense fallback={<div className="bg-[#FAF8F5] py-8" />}>
         <CheckoutView initialUpsellOffer={initialUpsellOffer} />
       </Suspense>
     </main>

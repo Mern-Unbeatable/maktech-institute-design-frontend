@@ -204,7 +204,9 @@ export function CartOrderSummary({
         <button
           type="button"
           disabled={summary.itemCount === 0}
-          onClick={() => router.push("/checkout?from=cart")}
+          onClick={() => {
+            router.push("/checkout?from=cart", { scroll: true });
+          }}
           className="w-full h-14 rounded-[12px] bg-[#FD640F] hover:bg-[#ea580c] active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed text-white font-plus-jakarta-sans text-sm sm:text-base font-bold shadow-[0px_2px_4px_-2px_rgba(0,0,0,0.1),0px_4px_6px_-1px_rgba(0,0,0,0.1)] transition-all flex items-center justify-center gap-2 cursor-pointer shrink-0"
         >
           <span className="whitespace-nowrap">{t("proceedToCheckout")}</span>
