@@ -1,4 +1,9 @@
-import type { ChatCategory, ChatConversationDto } from "../types";
+import type {
+  ChatCategory,
+  ChatConversationDto,
+  ChatDirectoryContactDto,
+  ChatDirectoryGroupDto,
+} from "../types";
 
 export const CHAT_CATEGORIES: ChatCategory[] = [
   "Web Development",
@@ -333,6 +338,122 @@ export const MOCK_GROUP_CONVERSATIONS: ChatConversationDto[] = [
         status: "read",
       },
     ],
+  },
+];
+
+/** People available to start a new direct conversation with (Plus button directory). */
+export const MOCK_CHAT_DIRECTORY: ChatDirectoryContactDto[] = [
+  {
+    id: "contact-nadia",
+    name: "Nadia Rahman",
+    role: "Lead Instructor · Full Stack",
+    initials: "NR",
+    avatarColor: "bg-[#0F766E] text-white",
+    isOnline: true,
+    category: "Web Development",
+  },
+  {
+    id: "contact-karim",
+    name: "Karim Hossain",
+    role: "Mentor · React & Next.js",
+    initials: "KH",
+    avatarColor: "bg-[#1D4ED8] text-white",
+    isOnline: true,
+    category: "Web Development",
+  },
+  {
+    id: "contact-sabrina",
+    name: "Sabrina Akter",
+    role: "Batch Peer · Cohort #4",
+    initials: "SA",
+    avatarColor: "bg-[#BE185D] text-white",
+    isOnline: false,
+    category: "Web Development",
+  },
+  {
+    id: "contact-imran",
+    name: "Imran Chowdhury",
+    role: "SEO Specialist",
+    initials: "IC",
+    avatarColor: "bg-[#B45309] text-white",
+    isOnline: true,
+    category: "SEO & Google Ads",
+  },
+  {
+    id: "contact-farhana",
+    name: "Farhana Islam",
+    role: "UI/UX Mentor",
+    initials: "FI",
+    avatarColor: "bg-[#6D28D9] text-white",
+    isOnline: false,
+    category: "Graphic Design & UI/UX",
+  },
+  {
+    id: "contact-rafi",
+    name: "Rafi Ahmed",
+    role: "Digital Marketing Instructor",
+    initials: "RA",
+    avatarColor: "bg-[#C2410C] text-white",
+    isOnline: true,
+    category: "Digital Marketing",
+  },
+];
+
+/** Study groups available to join via Plus button when Groups tab is active. */
+export const MOCK_CHAT_GROUP_DIRECTORY: ChatDirectoryGroupDto[] = [
+  {
+    id: "group-dir-frontend",
+    name: "Frontend Study Circle",
+    description: "32 members · Weekly UI critiques",
+    initials: "FS",
+    avatarColor: "bg-[#0369A1] text-white",
+    membersCount: 32,
+    category: "Web Development",
+  },
+  {
+    id: "group-dir-algorithms",
+    name: "Algorithms Practice Lab",
+    description: "54 members · Daily problem sets",
+    initials: "AP",
+    avatarColor: "bg-[#4338CA] text-white",
+    membersCount: 54,
+    category: "Web Development",
+  },
+  {
+    id: "group-dir-career",
+    name: "Career Prep & Mock Interviews",
+    description: "41 members · Portfolio reviews",
+    initials: "CP",
+    avatarColor: "bg-[#0F766E] text-white",
+    membersCount: 41,
+    category: "Web Development",
+  },
+  {
+    id: "group-dir-ads",
+    name: "Meta Ads Growth Lab",
+    description: "28 members · Campaign audits",
+    initials: "MA",
+    avatarColor: "bg-[#C2410C] text-white",
+    membersCount: 28,
+    category: "Digital Marketing",
+  },
+  {
+    id: "group-dir-uiux",
+    name: "UI Critique Fridays",
+    description: "37 members · Design feedback",
+    initials: "UC",
+    avatarColor: "bg-[#6D28D9] text-white",
+    membersCount: 37,
+    category: "Graphic Design & UI/UX",
+  },
+  {
+    id: "group-dir-seo",
+    name: "SEO Experiments Hub",
+    description: "22 members · Ranking tests",
+    initials: "SE",
+    avatarColor: "bg-[#B45309] text-white",
+    membersCount: 22,
+    category: "SEO & Google Ads",
   },
 ];
 

@@ -41,6 +41,14 @@ export interface ChatConversationDto {
   };
   messages: ChatMessageDto[];
   membersCount?: number;
+  /** Short group purpose / house rules shown in settings. */
+  rules?: string;
+  /** Invite-only groups are hidden from the public join directory. */
+  isPrivate?: boolean;
+  /** Contact IDs currently in the group (excluding the current user). */
+  memberIds?: string[];
+  /** True when the current user created/owns the group and can manage members/privacy. */
+  isOwnedByCurrentUser?: boolean;
 }
 
 export type ChatCategory =
@@ -50,4 +58,24 @@ export type ChatCategory =
   | "SEO & Google Ads";
 
 export type ChatTabType = "messages" | "groups";
+
+export interface ChatDirectoryContactDto {
+  id: string;
+  name: string;
+  role: string;
+  initials: string;
+  avatarColor: string;
+  isOnline: boolean;
+  category: ChatCategory;
+}
+
+export interface ChatDirectoryGroupDto {
+  id: string;
+  name: string;
+  description: string;
+  initials: string;
+  avatarColor: string;
+  membersCount: number;
+  category: ChatCategory;
+}
 
