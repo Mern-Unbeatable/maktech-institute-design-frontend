@@ -104,11 +104,13 @@ export interface InstructorStudentActivityDto {
 }
 
 export interface InstructorScheduleEventDto {
+  id?: string;
   time: string;
   timeBn?: string;
   title: string;
   titleBn?: string;
-  theme: "peach" | "lime" | "mint";
+  /** Prefer InstructorClassColorTheme; "mint" kept for legacy mock data (maps to jade). */
+  theme: InstructorClassColorTheme | "mint";
 }
 
 export interface InstructorScheduleDayDto {
@@ -116,6 +118,10 @@ export interface InstructorScheduleDayDto {
   dayNumber: number;
   dayName: string;
   dayNameBn?: string;
+  /** Calendar month 1-12; defaults to November when omitted (legacy mock). */
+  month?: number;
+  /** Full year; defaults to 2026 when omitted (legacy mock). */
+  year?: number;
   event?: InstructorScheduleEventDto;
 }
 

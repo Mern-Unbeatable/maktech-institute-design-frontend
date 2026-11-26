@@ -765,30 +765,28 @@ export function InstructorClassesView({
                           </button>
 
                           {pastDay ? (
-                            <span className="inline-flex h-6 items-center justify-center rounded-[5px] bg-white/70 px-1 text-[10px] font-bold text-[#6D6F78]">
+                            <span className="inline-flex h-6 w-full items-center justify-center rounded-[5px] bg-white/80 px-1 text-[10px] font-bold text-[#6D6F78]">
                               {t("pastSessionLocked")}
                             </span>
                           ) : (
-                            <div className="flex items-center gap-1">
+                            <div className="flex w-full min-w-0 items-center justify-center gap-1.5 pt-0.5">
                               <button
                                 type="button"
                                 onClick={() => handleOpenEditSession(sessionCtx)}
                                 title={t("detailModal.edit")}
                                 aria-label={t("detailModal.edit")}
-                                className="inline-flex h-6 flex-1 items-center justify-center gap-1 rounded-[5px] bg-white/70 px-1 text-[10px] font-bold text-current transition-colors hover:bg-white cursor-pointer"
+                                className="inline-flex size-7 shrink-0 items-center justify-center rounded-[6px] border border-black/5 bg-white/85 text-current transition-colors hover:bg-white cursor-pointer"
                               >
-                                <Pencil className="size-2.5 shrink-0" aria-hidden="true" />
-                                <span className="truncate">{t("detailModal.edit")}</span>
+                                <Pencil className="size-3" aria-hidden="true" />
                               </button>
                               <button
                                 type="button"
                                 onClick={() => handleRequestDeleteSession(sessionCtx)}
                                 title={t("detailModal.delete")}
                                 aria-label={t("detailModal.delete")}
-                                className="inline-flex h-6 flex-1 items-center justify-center gap-1 rounded-[5px] bg-white/70 px-1 text-[10px] font-bold text-red-600 transition-colors hover:bg-white cursor-pointer"
+                                className="inline-flex size-7 shrink-0 items-center justify-center rounded-[6px] border border-red-200/70 bg-white/85 text-red-600 transition-colors hover:bg-white cursor-pointer"
                               >
-                                <Trash2 className="size-2.5 shrink-0" aria-hidden="true" />
-                                <span className="truncate">{t("detailModal.delete")}</span>
+                                <Trash2 className="size-3" aria-hidden="true" />
                               </button>
                             </div>
                           )}

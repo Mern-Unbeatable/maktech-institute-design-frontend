@@ -3,31 +3,160 @@
 import {
   BookOpen,
   Calendar,
+  Check,
+  CheckCircle2,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   ClipboardCheck,
   Clock,
+  Pencil,
   Radio,
   Star,
+  Trash2,
   Users,
+  X,
 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { type FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { ProductCard } from "@/components/common/ProductCard";
+import { Button } from "@/components/ui/Button";
 import { useAuth } from "@/features/auth/context/AuthContext";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils/cn";
 
+import { INSTRUCTOR_CLASSES_MOCK_DATA } from "../mocks/instructorClassesMockData";
 import { INSTRUCTOR_DASHBOARD_MOCK_DATA } from "../mocks/instructorDashboardMockData";
 import type {
   InstructorAssignedCourseDto,
+  InstructorClassColorTheme,
   InstructorCoursePerformanceDto,
   InstructorMetricDto,
   InstructorScheduleDayDto,
+  InstructorScheduleEventDto,
   InstructorStudentActivityDto,
+  InstructorStudentCourseType,
   InstructorUpcomingClassDto,
 } from "../types";
+
+const MONTH_LABELS_EN = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+] as const;
+
+const SESSION_THEME_STYLES: Record<InstructorClassColorTheme, string> = {
+  peach: "bg-[#FFF3EB] text-[#A9440D] border border-orange-200/60",
+  lime: "bg-[#FCFFEB] text-[#353C0A] border border-lime-200/60",
+  emerald: "bg-[#EBFFF2] text-[#096529] border border-emerald-200/60",
+  green: "bg-[#EDFFEB] text-[#275C22] border border-green-200/60",
+  magenta: "bg-[#FFEBFF] text-[#A800A8] border border-fuchsia-200/60",
+  indigo: "bg-[#ECEBFF] text-[#0800A9] border border-indigo-200/60",
+  blue: "bg-[#EBF3FF] text-[#002660] border border-blue-200/60",
+  teal: "bg-[#EBFFFB] text-[#133F36] border border-teal-200/60",
+  sand: "bg-[#FFF5EB] text-[#4A3521] border border-amber-200/60",
+  jade: "bg-[#EAF8F1] text-[#16845B] border border-emerald-200/60",
+};
+
+const THEME_OPTIONS: InstructorClassColorTheme[] = [
+  "peach",
+  "lime",
+  "emerald",
+  "green",
+  "magenta",
+  "indigo",
+  "blue",
+  "teal",
+  "sand",
+  "jade",
+];
+
+function normalizeScheduleTheme(
+  theme: InstructorScheduleEventDto["theme"],
+): InstructorClassColorTheme {
+  return theme === "mint" ? "jade" : theme;
+}
+
+function getStartOfToday(): Date {
+  const now = new Date();
+  return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+}
+
+function isPastCalendarDate(date: Date): boolean {
+  return date.getTime() < getStartOfToday().getTime();
+}
+
+function sameCalendarDay(a: Date, b: Date): boolean {
+  return (
+    a.getFullYear() === b.getFullYear() &&
+    a.getMonth() === b.getMonth() &&
+    a.getDate() === b.getDate()
+  );
+}
+
+function toIsoDateInputMin(date: Date): string {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+function formatFormDate(date: Date): string {
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  const year = String(date.getFullYear()).slice(-2);
+  return `${month}/${day}/${year}`;
+}
+
+function parseFormDateToDate(dateTrimmed: string): Date | null {
+  if (/^\d{1,2}\/\d{1,2}\/\d{2,4}$/.test(dateTrimmed)) {
+    const parts = dateTrimmed.split("/");
+    const month = parseInt(parts[0] ?? "", 10);
+    const day = parseInt(parts[1] ?? "", 10);
+    let year = parseInt(parts[2] ?? "", 10);
+    if (Number.isNaN(month) || Number.isNaN(day) || Number.isNaN(year)) return null;
+    if (year < 100) year += 2000;
+    return new Date(year, month - 1, day);
+  }
+
+  if (/^\d{4}-\d{1,2}-\d{1,2}$/.test(dateTrimmed)) {
+    const parts = dateTrimmed.split("-");
+    const year = parseInt(parts[0] ?? "", 10);
+    const month = parseInt(parts[1] ?? "", 10);
+    const day = parseInt(parts[2] ?? "", 10);
+    if (Number.isNaN(year) || Number.isNaN(month) || Number.isNaN(day)) return null;
+    return new Date(year, month - 1, day);
+  }
+
+  return null;
+}
+
+function parseTimeRange(timeRange: string): { start: string; end: string } {
+  const parts = timeRange.split(/\s*-\s*/);
+  const start = (parts[0] ?? "").trim();
+  const end = (parts[1] ?? "").trim();
+  return { start, end };
+}
+
+function resolveScheduleDayDate(day: InstructorScheduleDayDto): Date {
+  const year = day.year ?? 2026;
+  const monthIndex = (day.month ?? 11) - 1;
+  return new Date(year, monthIndex, day.dayNumber);
+}
+
+function isPastScheduleDay(day: InstructorScheduleDayDto): boolean {
+  return isPastCalendarDate(resolveScheduleDayDate(day));
+}
 
 export interface InstructorDashboardOverviewViewProps {
   initialMetrics?: InstructorMetricDto[];
@@ -47,13 +176,243 @@ export function InstructorDashboardOverviewView({
   initialPerformance = INSTRUCTOR_DASHBOARD_MOCK_DATA.performance,
 }: InstructorDashboardOverviewViewProps) {
   const t = useTranslations("instructorDashboard");
+  const tModal = useTranslations("instructorClasses.modal");
+  const tClasses = useTranslations("instructorClasses");
   const locale = useLocale();
   const isBangla = locale === "bn";
   const { user } = useAuth();
 
+  const courseOptions = INSTRUCTOR_CLASSES_MOCK_DATA.courseOptions;
+  const defaultCourse = courseOptions[0];
+  const defaultClassPreset = defaultCourse?.classOptions?.[0]?.id ?? "custom";
+  const datePickerRef = useRef<HTMLInputElement | null>(null);
+
   const scheduleScrollRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
+  const [scheduleDays, setScheduleDays] =
+    useState<InstructorScheduleDayDto[]>(initialSchedule);
+  const [selectedDayId, setSelectedDayId] = useState<string | null>(null);
+  const [editingDayId, setEditingDayId] = useState<string | null>(null);
+  const [isScheduleModalOpen, setIsScheduleModalOpen] = useState(false);
+  const [formCourseId, setFormCourseId] = useState(defaultCourse?.id ?? "");
+  const [formDeliveryType, setFormDeliveryType] =
+    useState<InstructorStudentCourseType>("live");
+  const [formClassOptionId, setFormClassOptionId] = useState(defaultClassPreset);
+  const [formCustomClassName, setFormCustomClassName] = useState("");
+  const [formDate, setFormDate] = useState("");
+  const [formStartTime, setFormStartTime] = useState("10:00 AM");
+  const [formEndTime, setFormEndTime] = useState("11:00 AM");
+  const [formTheme, setFormTheme] = useState<InstructorClassColorTheme>("peach");
+  const [pendingDeleteDayId, setPendingDeleteDayId] = useState<string | null>(null);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  const scheduleMonthLabel = useMemo(() => {
+    const first = scheduleDays[0];
+    if (!first) return t("schedule.month");
+    const monthName = MONTH_LABELS_EN[(first.month ?? 11) - 1] ?? "November";
+    return `${monthName} ${first.year ?? 2026}`;
+  }, [scheduleDays, t]);
+
+  const selectedDay = useMemo(
+    () => scheduleDays.find((day) => day.id === selectedDayId) ?? null,
+    [scheduleDays, selectedDayId],
+  );
+
+  const editingDay = useMemo(
+    () => scheduleDays.find((day) => day.id === editingDayId) ?? null,
+    [scheduleDays, editingDayId],
+  );
+
+  const pendingDeleteDay = useMemo(
+    () => scheduleDays.find((day) => day.id === pendingDeleteDayId) ?? null,
+    [scheduleDays, pendingDeleteDayId],
+  );
+
+  const activeCourse = useMemo(
+    () => courseOptions.find((opt) => opt.id === formCourseId) ?? courseOptions[0],
+    [courseOptions, formCourseId],
+  );
+
+  const classOptionsForCourse = useMemo(
+    () => activeCourse?.classOptions ?? [],
+    [activeCourse],
+  );
+
+  const todayIsoMin = useMemo(() => toIsoDateInputMin(getStartOfToday()), []);
+
+  const showToast = (msg: string) => {
+    setToastMessage(msg);
+    setTimeout(() => setToastMessage(null), 3000);
+  };
+
+  const openSessionDetails = (day: InstructorScheduleDayDto) => {
+    if (!day.event) return;
+    setSelectedDayId(day.id);
+  };
+
+  const closeEditSession = () => {
+    setIsScheduleModalOpen(false);
+    setEditingDayId(null);
+    setFormCustomClassName("");
+  };
+
+  const openEditSession = (day: InstructorScheduleDayDto) => {
+    if (!day.event) return;
+    if (isPastScheduleDay(day)) {
+      showToast(t("schedule.pastDateToast"));
+      return;
+    }
+
+    const matchedCourse =
+      courseOptions.find((c) =>
+        c.classOptions?.some(
+          (opt) => opt.label === day.event?.title || opt.labelBn === day.event?.titleBn,
+        ),
+      ) ?? courseOptions[0];
+    const matchedClass =
+      matchedCourse?.classOptions?.find(
+        (opt) => opt.label === day.event?.title || opt.labelBn === day.event?.titleBn,
+      ) ?? null;
+    const { start, end } = parseTimeRange(day.event.time);
+
+    setSelectedDayId(null);
+    setEditingDayId(day.id);
+    setFormCourseId(matchedCourse?.id ?? "");
+    setFormDeliveryType("live");
+    setFormClassOptionId(matchedClass?.id ?? "custom");
+    setFormCustomClassName(matchedClass ? "" : day.event.title);
+    setFormDate(formatFormDate(resolveScheduleDayDate(day)));
+    setFormStartTime(start || "10:00 AM");
+    setFormEndTime(end || "11:00 AM");
+    setFormTheme(normalizeScheduleTheme(day.event.theme));
+    setIsScheduleModalOpen(true);
+  };
+
+  const handleCourseChange = (nextCourseId: string) => {
+    setFormCourseId(nextCourseId);
+    const nextCourse = courseOptions.find((c) => c.id === nextCourseId);
+    setFormClassOptionId(nextCourse?.classOptions?.[0]?.id ?? "custom");
+    setFormCustomClassName("");
+  };
+
+  const handleNativeDatePick = (isoValue: string) => {
+    if (!isoValue) return;
+    const picked = parseFormDateToDate(isoValue);
+    if (!picked) return;
+    if (isPastCalendarDate(picked)) {
+      showToast(t("schedule.pastDateToast"));
+      return;
+    }
+    const parts = isoValue.split("-");
+    const year = parts[0];
+    const month = parts[1];
+    const day = parts[2];
+    if (year && month && day) {
+      setFormDate(`${month}/${day}/${year.slice(-2)}`);
+    }
+  };
+
+  const handleSaveEdit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!editingDayId) return;
+    const sourceDay = scheduleDays.find((d) => d.id === editingDayId);
+    if (!sourceDay?.event) return;
+    if (isPastScheduleDay(sourceDay)) {
+      showToast(t("schedule.pastDateToast"));
+      closeEditSession();
+      return;
+    }
+
+    const selectedPreset = classOptionsForCourse.find(
+      (opt) => opt.id === formClassOptionId,
+    );
+    const resolvedTitleEn =
+      formClassOptionId === "custom"
+        ? formCustomClassName.trim()
+        : (selectedPreset?.label ?? formCustomClassName.trim());
+    const resolvedTitleBn =
+      formClassOptionId === "custom"
+        ? formCustomClassName.trim()
+        : (selectedPreset?.labelBn ?? resolvedTitleEn);
+
+    const startTrimmed = formStartTime.trim();
+    const endTrimmed = formEndTime.trim();
+    const dateTrimmed = formDate.trim();
+
+    if (!resolvedTitleEn || !startTrimmed || !endTrimmed || !dateTrimmed) {
+      showToast(tClasses("missingFieldsToast"));
+      return;
+    }
+
+    const parsedDate = parseFormDateToDate(dateTrimmed);
+    if (!parsedDate) {
+      showToast(tClasses("missingFieldsToast"));
+      return;
+    }
+
+    if (isPastCalendarDate(parsedDate)) {
+      showToast(t("schedule.pastDateToast"));
+      return;
+    }
+
+    const targetDay =
+      scheduleDays.find((d) => sameCalendarDay(resolveScheduleDayDate(d), parsedDate)) ??
+      null;
+    if (!targetDay) {
+      showToast(tClasses("missingFieldsToast"));
+      return;
+    }
+
+    const timeFormatted = `${startTrimmed.toLowerCase()} - ${endTrimmed.toLowerCase()}`;
+    const nextEvent: InstructorScheduleEventDto = {
+      ...sourceDay.event,
+      time: timeFormatted,
+      timeBn: `${startTrimmed} - ${endTrimmed}`,
+      title: resolvedTitleEn,
+      titleBn: resolvedTitleBn,
+      theme: formTheme,
+    };
+
+    setScheduleDays((prev) =>
+      prev.map((d) => {
+        if (d.id === editingDayId && d.id !== targetDay.id) {
+          return { ...d, event: undefined };
+        }
+        if (d.id === targetDay.id) {
+          return { ...d, event: nextEvent };
+        }
+        return d;
+      }),
+    );
+    closeEditSession();
+    showToast(t("schedule.updatedToast"));
+  };
+
+  const requestDeleteSession = (day: InstructorScheduleDayDto) => {
+    if (!day.event) return;
+    if (isPastScheduleDay(day)) {
+      showToast(t("schedule.pastDateToast"));
+      return;
+    }
+    setSelectedDayId(null);
+    setPendingDeleteDayId(day.id);
+  };
+
+  const confirmDeleteSession = () => {
+    if (!pendingDeleteDayId) return;
+    const day = scheduleDays.find((d) => d.id === pendingDeleteDayId);
+    if (day && isPastScheduleDay(day)) {
+      setPendingDeleteDayId(null);
+      showToast(t("schedule.pastDateToast"));
+      return;
+    }
+    setScheduleDays((prev) =>
+      prev.map((d) => (d.id === pendingDeleteDayId ? { ...d, event: undefined } : d)),
+    );
+    setPendingDeleteDayId(null);
+    showToast(t("schedule.deletedToast"));
+  };
 
   const updateScrollState = useCallback(() => {
     const el = scheduleScrollRef.current;
@@ -111,6 +470,13 @@ export function InstructorDashboardOverviewView({
 
   return (
     <div className="flex w-full flex-col gap-7 sm:gap-8">
+      {toastMessage && (
+        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 rounded-xl bg-neutral-900 px-4 py-2.5 text-xs sm:text-sm font-medium text-white shadow-xl animate-in fade-in slide-in-from-bottom-2">
+          <CheckCircle2 className="size-4 shrink-0 text-[#00A74B]" />
+          <span>{toastMessage}</span>
+        </div>
+      )}
+
       {/* 1. Page Header (Styled identically to student dashboard header) */}
       <div className="flex flex-col gap-1">
         <h1 className="font-manrope text-2xl font-bold tracking-tight text-neutral-900 sm:text-3xl">
@@ -330,17 +696,23 @@ export function InstructorDashboardOverviewView({
         {/* Left: Weekly Teaching Schedule */}
         <div className="flex flex-col rounded-[14px] border border-[#E9E9EC] bg-white p-5 shadow-[0px_8px_24px_rgba(18,18,18,0.04),0px_1px_2px_rgba(18,18,18,0.03)] sm:p-6 lg:col-span-2">
           {/* Header with Month & Controls */}
-          <div className="flex items-center justify-between pb-3 border-b border-[#E9E9EC]">
-            <div>
+          <div className="flex items-center justify-between gap-3 pb-3 border-b border-[#E9E9EC]">
+            <div className="min-w-0">
               <h2 className="font-manrope text-lg font-bold text-[#121212]">
                 {t("schedule.heading")}
               </h2>
               <p className="font-plus-jakarta-sans text-xs text-[#6D6F78]">
-                {t("schedule.month")}
+                {scheduleMonthLabel}
               </p>
             </div>
 
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-1.5 shrink-0">
+              <Link
+                href="/instructor/dashboard/classes"
+                className="hidden sm:inline-flex items-center rounded-[9px] border border-[#E9E9EC] bg-white px-2.5 py-1.5 font-plus-jakarta-sans text-[11px] font-bold text-[#585960] transition-colors hover:border-[#FD640F] hover:text-[#FD640F]"
+              >
+                {t("schedule.manageAll")}
+              </Link>
               <button
                 type="button"
                 onClick={() => handleScrollSchedule("left")}
@@ -375,15 +747,16 @@ export function InstructorDashboardOverviewView({
           {/* Schedule Strip (Horizontal scrollable calendar columns with clean left dividers) */}
           <div
             ref={scheduleScrollRef}
-            className="mt-4 flex items-stretch overflow-x-auto divide-x divide-[#E9E9EC] pb-2 min-h-[175px] scroll-smooth no-scrollbar"
+            className="mt-4 flex items-stretch overflow-x-auto divide-x divide-[#E9E9EC] pb-2 min-h-[210px] scroll-smooth no-scrollbar"
           >
-            {initialSchedule.map((day) => {
+            {scheduleDays.map((day) => {
               const event = day.event;
+              const pastDay = isPastScheduleDay(day);
 
               return (
                 <div
                   key={day.id}
-                  className="flex w-[105px] min-w-[105px] sm:w-auto sm:flex-1 shrink-0 flex-col gap-2.5 px-2.5 py-2 first:pl-0"
+                  className="flex w-[118px] min-w-[118px] sm:w-auto sm:min-w-[120px] sm:flex-1 shrink-0 flex-col gap-2.5 px-2.5 py-2 first:pl-0"
                 >
                   {/* Day Header */}
                   <span className="font-plus-jakarta-sans text-[11px] font-bold text-[#6D6F78]">
@@ -394,21 +767,56 @@ export function InstructorDashboardOverviewView({
                   {event && (
                     <div
                       className={cn(
-                        "flex flex-col gap-1 rounded-[7px] p-2 text-[10px] transition-transform hover:scale-[1.02] shadow-2xs",
-                        event.theme === "peach" &&
-                          "bg-[#FFF3EB] text-[#A9440D] border border-orange-200/60",
-                        event.theme === "lime" &&
-                          "bg-[#FCFFEB] text-[#353C0A] border border-lime-200/60",
-                        event.theme === "mint" &&
-                          "bg-[#EAF8F1] text-[#16845B] border border-emerald-200/60",
+                        "flex w-full min-w-0 flex-col gap-1.5 overflow-hidden rounded-[7px] p-2 text-[10px] shadow-2xs",
+                        pastDay && "opacity-70",
+                        SESSION_THEME_STYLES[normalizeScheduleTheme(event.theme)],
                       )}
                     >
-                      <span className="font-plus-jakarta-sans font-bold leading-tight">
-                        {isBangla && event.timeBn ? event.timeBn : event.time}
-                      </span>
-                      <span className="font-plus-jakarta-sans font-normal leading-tight line-clamp-2">
-                        {isBangla && event.titleBn ? event.titleBn : event.title}
-                      </span>
+                      <button
+                        type="button"
+                        onClick={() => openSessionDetails(day)}
+                        className="flex w-full cursor-pointer flex-col gap-1 text-left transition-opacity hover:opacity-90"
+                      >
+                        <span className="font-plus-jakarta-sans font-bold leading-tight break-words">
+                          {isBangla && event.timeBn ? event.timeBn : event.time}
+                        </span>
+                        <span className="font-plus-jakarta-sans font-normal leading-tight line-clamp-2">
+                          {isBangla && event.titleBn ? event.titleBn : event.title}
+                        </span>
+                      </button>
+
+                      {pastDay ? (
+                        <span className="inline-flex h-6 w-full items-center justify-center rounded-[5px] bg-white/80 px-1 text-[10px] font-bold text-[#6D6F78]">
+                          {t("schedule.past")}
+                        </span>
+                      ) : (
+                        <div className="flex w-full min-w-0 items-center justify-center gap-1.5 pt-0.5">
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              openEditSession(day);
+                            }}
+                            title={t("schedule.edit")}
+                            aria-label={t("schedule.edit")}
+                            className="inline-flex size-7 shrink-0 items-center justify-center rounded-[6px] border border-black/5 bg-white/85 text-current transition-colors hover:bg-white cursor-pointer"
+                          >
+                            <Pencil className="size-3" aria-hidden="true" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              requestDeleteSession(day);
+                            }}
+                            title={t("schedule.delete")}
+                            aria-label={t("schedule.delete")}
+                            className="inline-flex size-7 shrink-0 items-center justify-center rounded-[6px] border border-red-200/70 bg-white/85 text-red-600 transition-colors hover:bg-white cursor-pointer"
+                          >
+                            <Trash2 className="size-3" aria-hidden="true" />
+                          </button>
+                        </div>
+                      )}
                     </div>
                   )}
                 </div>
@@ -454,6 +862,427 @@ export function InstructorDashboardOverviewView({
           </div>
         </div>
       </div>
+
+      {/* Session details modal (same pattern as My Classes) */}
+      {selectedDay?.event && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-[2px]"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="overview-class-detail-title"
+          onClick={() => setSelectedDayId(null)}
+        >
+          <div
+            className="flex w-full max-w-md flex-col gap-5 rounded-[16px] border border-neutral-200 bg-white p-6 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4 border-b border-neutral-200/80 pb-4">
+              <div className="flex min-w-0 flex-col gap-1">
+                <p className="font-plus-jakarta-sans text-[11px] font-bold uppercase tracking-wide text-[#6D6F78]">
+                  {t("schedule.detailTitle")}
+                </p>
+                <h2
+                  id="overview-class-detail-title"
+                  className="font-manrope text-lg sm:text-xl font-bold text-[#121212]"
+                >
+                  {isBangla && selectedDay.event.titleBn
+                    ? selectedDay.event.titleBn
+                    : selectedDay.event.title}
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedDayId(null)}
+                aria-label={t("schedule.detailClose")}
+                className="flex size-8 cursor-pointer items-center justify-center rounded-full bg-neutral-100 text-neutral-600 transition-colors hover:bg-neutral-200 hover:text-neutral-900"
+              >
+                <X className="size-4" />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3 text-xs sm:text-[13px]">
+              <div className="flex items-center gap-2 rounded-[10px] border border-[#E9E9EC] p-3">
+                <Calendar className="size-4 shrink-0 text-[#FD640F]" aria-hidden="true" />
+                <div className="min-w-0">
+                  <span className="block text-[11px] text-[#6D6F78]">
+                    {t("schedule.detailDay")}
+                  </span>
+                  <span className="block truncate font-medium text-[#121212]">
+                    {isBangla && selectedDay.dayNameBn
+                      ? selectedDay.dayNameBn
+                      : selectedDay.dayName}{" "}
+                    {selectedDay.dayNumber}, {scheduleMonthLabel}
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2 rounded-[10px] border border-[#E9E9EC] p-3">
+                <Clock className="size-4 shrink-0 text-[#FD640F]" aria-hidden="true" />
+                <div className="min-w-0">
+                  <span className="block text-[11px] text-[#6D6F78]">
+                    {t("schedule.detailTime")}
+                  </span>
+                  <span className="block truncate font-medium text-[#121212]">
+                    {isBangla && selectedDay.event.timeBn
+                      ? selectedDay.event.timeBn
+                      : selectedDay.event.time}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {isPastScheduleDay(selectedDay) ? (
+              <div className="flex flex-col gap-3 border-t border-neutral-200/80 pt-4">
+                <p className="font-plus-jakarta-sans text-xs text-[#6D6F78]">
+                  {t("schedule.detailPastLocked")}
+                </p>
+                <div className="flex justify-end">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedDayId(null)}
+                    className="h-9 cursor-pointer rounded-[9px] bg-[#121212] px-5 text-xs font-semibold text-white transition-colors hover:bg-neutral-800 sm:text-sm"
+                  >
+                    {t("schedule.detailClose")}
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <div className="flex flex-col-reverse gap-2 border-t border-neutral-200/80 pt-4 sm:flex-row sm:items-center sm:justify-between">
+                <button
+                  type="button"
+                  onClick={() => requestDeleteSession(selectedDay)}
+                  className="inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-[9px] border border-red-200 bg-white px-4 text-xs font-semibold text-red-600 transition-colors hover:bg-red-50"
+                >
+                  <Trash2 className="size-3.5 shrink-0" aria-hidden="true" />
+                  <span>{t("schedule.delete")}</span>
+                </button>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedDayId(null)}
+                    className="h-9 cursor-pointer rounded-[9px] border border-[#E9E9EC] bg-white px-4 text-xs font-semibold text-[#121212] transition-colors hover:bg-neutral-50"
+                  >
+                    {t("schedule.detailClose")}
+                  </button>
+                  <Button
+                    type="button"
+                    variant="primary"
+                    onClick={() => openEditSession(selectedDay)}
+                    className="h-9 rounded-[9px] px-4 text-xs font-bold shadow-none gap-1.5"
+                  >
+                    <Pencil className="size-3.5 shrink-0" aria-hidden="true" />
+                    <span>{t("schedule.edit")}</span>
+                  </Button>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Edit schedule session modal (same fields as My Classes) */}
+      {isScheduleModalOpen && editingDay?.event && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-[2px]"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="overview-edit-class-title"
+          onClick={closeEditSession}
+        >
+          <div
+            className="flex w-full max-w-[500px] flex-col gap-5 rounded-[16px] border border-[#E9E9EC] bg-white p-6 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <h2
+                  id="overview-edit-class-title"
+                  className="font-manrope text-lg sm:text-xl font-bold text-[#121212]"
+                >
+                  {tModal("editTitle")}
+                </h2>
+                <p className="font-plus-jakarta-sans mt-0.5 text-xs text-[#6D6F78]">
+                  {tModal("editSubtitle")}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={closeEditSession}
+                aria-label={tModal("cancel")}
+                className="flex size-8 cursor-pointer items-center justify-center rounded-[8px] bg-[#F7F7F5] text-[#121212] transition-colors hover:bg-neutral-200"
+              >
+                <X className="size-4" />
+              </button>
+            </div>
+
+            <form onSubmit={handleSaveEdit} className="flex flex-col gap-3.5 sm:gap-4">
+              <div className="flex flex-col gap-1.5">
+                <label
+                  htmlFor="overview-class-course-select"
+                  className="text-xs font-semibold text-[#121212]"
+                >
+                  {tModal("courseLabel")}
+                </label>
+                <div className="relative">
+                  <select
+                    id="overview-class-course-select"
+                    value={formCourseId}
+                    onChange={(e) => handleCourseChange(e.target.value)}
+                    className="h-10 sm:h-[42px] w-full cursor-pointer appearance-none rounded-[9px] border border-[#E9E9EC] bg-white pl-3.5 pr-9 text-xs sm:text-[13px] text-[#121212] focus:border-[#FD640F] focus:outline-none"
+                  >
+                    {courseOptions.map((opt) => (
+                      <option key={opt.id} value={opt.id}>
+                        {isBangla && opt.labelBn ? opt.labelBn : opt.label}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown
+                    className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-[#121212]"
+                    aria-hidden="true"
+                  />
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <label
+                  htmlFor="overview-class-type-select"
+                  className="text-xs font-semibold text-[#121212]"
+                >
+                  {tModal("typeLabel")}
+                </label>
+                <div className="relative">
+                  <select
+                    id="overview-class-type-select"
+                    value={formDeliveryType}
+                    onChange={(e) =>
+                      setFormDeliveryType(e.target.value as InstructorStudentCourseType)
+                    }
+                    className="h-10 sm:h-[42px] w-full cursor-pointer appearance-none rounded-[9px] border border-[#E9E9EC] bg-white pl-3.5 pr-9 text-xs sm:text-[13px] text-[#121212] focus:border-[#FD640F] focus:outline-none"
+                  >
+                    <option value="live">{tModal("liveOnlineOption")}</option>
+                    <option value="offline">{tModal("offlineOption")}</option>
+                  </select>
+                  <ChevronDown
+                    className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-[#121212]"
+                    aria-hidden="true"
+                  />
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <label
+                  htmlFor="overview-class-name-select"
+                  className="text-xs font-semibold text-[#121212]"
+                >
+                  {tModal("classNameLabel")}
+                </label>
+                <div className="relative">
+                  <select
+                    id="overview-class-name-select"
+                    value={formClassOptionId}
+                    onChange={(e) => setFormClassOptionId(e.target.value)}
+                    className="h-10 sm:h-[42px] w-full cursor-pointer appearance-none rounded-[9px] border border-[#E9E9EC] bg-white pl-3.5 pr-9 text-xs sm:text-[13px] text-[#121212] focus:border-[#FD640F] focus:outline-none"
+                  >
+                    {classOptionsForCourse.map((opt) => (
+                      <option key={opt.id} value={opt.id}>
+                        {isBangla && opt.labelBn ? opt.labelBn : opt.label}
+                      </option>
+                    ))}
+                    <option value="custom">{tModal("customClassOption")}</option>
+                  </select>
+                  <ChevronDown
+                    className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-[#121212]"
+                    aria-hidden="true"
+                  />
+                </div>
+                {formClassOptionId === "custom" && (
+                  <input
+                    type="text"
+                    value={formCustomClassName}
+                    onChange={(e) => setFormCustomClassName(e.target.value)}
+                    placeholder={tModal("customClassPlaceholder")}
+                    className="mt-1 h-10 sm:h-[42px] w-full rounded-[9px] border border-[#E9E9EC] bg-white px-3.5 text-xs sm:text-[13px] text-[#121212] placeholder:text-[#6D6F78] focus:border-[#FD640F] focus:outline-none"
+                  />
+                )}
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <label
+                  htmlFor="overview-class-date-input"
+                  className="text-xs font-semibold text-[#121212]"
+                >
+                  {tModal("dateLabel")}
+                </label>
+                <div className="relative">
+                  <input
+                    id="overview-class-date-input"
+                    type="text"
+                    value={formDate}
+                    onChange={(e) => setFormDate(e.target.value)}
+                    placeholder={tModal("datePlaceholder")}
+                    maxLength={10}
+                    className="h-10 sm:h-[42px] w-full rounded-[9px] border border-[#E9E9EC] bg-white pl-3.5 pr-10 text-xs sm:text-[13px] text-[#121212] placeholder:text-[#6D6F78] focus:border-[#FD640F] focus:outline-none"
+                  />
+                  <input
+                    ref={datePickerRef}
+                    type="date"
+                    min={todayIsoMin}
+                    tabIndex={-1}
+                    aria-hidden="true"
+                    onChange={(e) => handleNativeDatePick(e.target.value)}
+                    className="sr-only"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => datePickerRef.current?.showPicker?.()}
+                    aria-label={tModal("pickDateAria")}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 cursor-pointer rounded p-1 text-[#6D6F78] transition-colors hover:text-[#FD640F]"
+                  >
+                    <Calendar className="size-4" aria-hidden="true" />
+                  </button>
+                </div>
+                <p className="font-plus-jakarta-sans text-[11px] text-[#6D6F78]">
+                  {tModal("dateHint")}
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div className="flex flex-col gap-1.5">
+                  <label
+                    htmlFor="overview-class-start-time"
+                    className="text-xs font-semibold text-[#121212]"
+                  >
+                    {tModal("startTimeLabel")}
+                  </label>
+                  <input
+                    id="overview-class-start-time"
+                    type="text"
+                    value={formStartTime}
+                    onChange={(e) => setFormStartTime(e.target.value)}
+                    placeholder={tModal("startTimePlaceholder")}
+                    className="h-10 sm:h-[42px] w-full rounded-[9px] border border-[#E9E9EC] bg-white px-3.5 text-xs sm:text-[13px] text-[#121212] placeholder:text-[#6D6F78] focus:border-[#FD640F] focus:outline-none"
+                  />
+                </div>
+
+                <div className="flex flex-col gap-1.5">
+                  <label
+                    htmlFor="overview-class-end-time"
+                    className="text-xs font-semibold text-[#121212]"
+                  >
+                    {tModal("endTimeLabel")}
+                  </label>
+                  <input
+                    id="overview-class-end-time"
+                    type="text"
+                    value={formEndTime}
+                    onChange={(e) => setFormEndTime(e.target.value)}
+                    placeholder={tModal("endTimePlaceholder")}
+                    className="h-10 sm:h-[42px] w-full rounded-[9px] border border-[#E9E9EC] bg-white px-3.5 text-xs sm:text-[13px] text-[#121212] placeholder:text-[#6D6F78] focus:border-[#FD640F] focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <span className="text-xs font-semibold text-[#121212]">
+                  {tModal("colorLabel")}
+                </span>
+                <div className="flex flex-wrap items-center gap-2">
+                  {THEME_OPTIONS.map((theme) => {
+                    const isSelected = formTheme === theme;
+                    return (
+                      <button
+                        key={theme}
+                        type="button"
+                        onClick={() => setFormTheme(theme)}
+                        aria-label={theme}
+                        aria-pressed={isSelected}
+                        className={cn(
+                          "inline-flex size-7 cursor-pointer items-center justify-center rounded-[7px] border transition-all",
+                          SESSION_THEME_STYLES[theme],
+                          isSelected
+                            ? "border-[#121212] ring-2 ring-[#FD640F]/30 scale-105"
+                            : "border-[#E9E9EC] hover:scale-105",
+                        )}
+                      >
+                        {isSelected && <Check className="size-3.5" aria-hidden="true" />}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="mt-1 flex items-center justify-end gap-2.5 border-t border-[#E9E9EC] pt-4">
+                <button
+                  type="button"
+                  onClick={closeEditSession}
+                  className="h-9 cursor-pointer rounded-[9px] border border-[#E9E9EC] bg-white px-4 text-xs font-semibold text-[#121212] transition-colors hover:bg-neutral-50"
+                >
+                  {tModal("cancel")}
+                </button>
+                <Button
+                  type="submit"
+                  variant="primary"
+                  className="h-9 rounded-[9px] px-4 text-xs font-bold shadow-none"
+                >
+                  {tModal("update")}
+                </Button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Delete confirmation */}
+      {pendingDeleteDay?.event && (
+        <div
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/50 p-4 backdrop-blur-[2px]"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="overview-delete-class-title"
+          onClick={() => setPendingDeleteDayId(null)}
+        >
+          <div
+            className="flex w-full max-w-sm flex-col gap-4 rounded-[16px] border border-[#E9E9EC] bg-white p-5 shadow-2xl sm:p-6"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex flex-col gap-1">
+              <h2
+                id="overview-delete-class-title"
+                className="font-manrope text-lg font-bold text-[#121212]"
+              >
+                {t("schedule.deleteTitle")}
+              </h2>
+              <p className="font-plus-jakarta-sans text-xs text-[#6D6F78] sm:text-[13px]">
+                {t("schedule.deleteMessage", {
+                  title:
+                    isBangla && pendingDeleteDay.event.titleBn
+                      ? pendingDeleteDay.event.titleBn
+                      : pendingDeleteDay.event.title,
+                })}
+              </p>
+            </div>
+
+            <div className="flex items-center justify-end gap-2.5">
+              <button
+                type="button"
+                onClick={() => setPendingDeleteDayId(null)}
+                className="h-9 cursor-pointer rounded-[9px] border border-[#E9E9EC] bg-white px-4 text-xs font-semibold text-[#121212] transition-colors hover:bg-neutral-50"
+              >
+                {t("schedule.cancel")}
+              </button>
+              <button
+                type="button"
+                onClick={confirmDeleteSession}
+                className="inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-[9px] bg-red-600 px-4 text-xs font-bold text-white transition-colors hover:bg-red-700"
+              >
+                <Trash2 className="size-3.5 shrink-0" aria-hidden="true" />
+                <span>{t("schedule.confirmDelete")}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

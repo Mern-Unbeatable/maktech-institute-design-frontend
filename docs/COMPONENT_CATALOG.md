@@ -2299,7 +2299,7 @@ Before creating any component, agents must consult this catalog to match existin
   2. Metrics Strip: 5-column responsive grid (`grid-cols-2 sm:grid-cols-3 lg:grid-cols-5`) of white rounded-[14px] cards with peach icon tiles (`bg-[#FFF3EB] text-[#FD640F]`) and large bold metric values.
   3. Assigned Courses Section: Section header with "View all" link + 3-column responsive grid of reused `ProductCard` (variant="enrolled") with lesson progress bars, badges, and black CTA buttons.
   4. Middle Row: 2:1 column grid on desktop: Left card "Upcoming classes" with calendar date tiles, live indicator with pulsing dot, and "Join class" / "Details" action links; Right card "Recent student activity" with dark avatar initials and activity feeds.
-  5. Bottom Row: 2:1 column grid on desktop: Left card "Weekly teaching schedule" with November 2026 month navigation and horizontal scrollable 10-day column timeline with color-coded event chips (`peach`, `lime`, `mint`); Right card "Course performance" with completion percentage badges and orange progress bars.
+  5. Bottom Row: 2:1 column grid on desktop: Left card "Weekly teaching schedule" with month label, Manage all link, horizontal scrollable day columns, and color-coded event chips (`peach`, `lime`, `mint`) each with inline `Edit`/`Delete` (or `Past` lock) matching My Classes behavior; Right card "Course performance" with completion percentage badges and orange progress bars.
 - Props / variants:
   | Prop                 | Type                               | Default                             | Description                                      |
   | :------------------- | :--------------------------------- | :---------------------------------- | :----------------------------------------------- |
