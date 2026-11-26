@@ -57,8 +57,15 @@ export function StudentCommunityPostDetailView({
     replyId?: string;
   } | null>(null);
   const [replyText, setReplyText] = useState<string>("");
-  const [expandedReplies, setExpandedReplies] = useState<Record<string, boolean>>({
-    "comm-1": true,
+  const [expandedReplies, setExpandedReplies] = useState<Record<string, boolean>>(() => {
+    // Deterministic SSR/CSR init — expand threads that already have replies
+    const initial: Record<string, boolean> = {};
+    for (const comment of post.comments ?? []) {
+      if ((comment.replies?.length ?? 0) > 0) {
+        initial[comment.id] = true;
+      }
+    }
+    return initial;
   });
 
   const openReplyToComment = (comment: CommunityCommentDto) => {
