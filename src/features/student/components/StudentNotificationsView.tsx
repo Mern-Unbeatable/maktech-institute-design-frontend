@@ -125,7 +125,7 @@ export function StudentNotificationsView({
           <button
             type="button"
             onClick={handleMarkAllAsRead}
-            className="inline-flex h-[38px] cursor-pointer items-center gap-1.5 self-start rounded-[10px] bg-white px-3.5 py-1.5 font-plus-jakarta-sans text-xs font-bold text-neutral-800 outline outline-1 outline-[#E8E6E2] -outline-offset-1 transition-colors hover:bg-neutral-50 hover:outline-neutral-300 shadow-2xs sm:self-center"
+            className="inline-flex h-[38px] cursor-pointer items-center gap-1.5 self-end rounded-[10px] bg-white px-3.5 py-1.5 font-plus-jakarta-sans text-xs font-bold text-neutral-800 outline outline-1 outline-[#E8E6E2] -outline-offset-1 transition-colors hover:bg-neutral-50 hover:outline-neutral-300 shadow-2xs sm:self-center"
           >
             <Check className="size-3.5 sm:size-4 text-neutral-700" />
             <span>{t("markAllAsRead")}</span>
