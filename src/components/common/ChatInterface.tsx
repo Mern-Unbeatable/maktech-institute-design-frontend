@@ -899,7 +899,7 @@ export function ChatInterface({
                       </p>
 
                       {conv.unreadCount > 0 && (
-                        <span className="min-w-[18px] h-[18px] px-1 bg-[#D81B70] text-white text-[10px] sm:text-[11px] font-inter font-bold rounded-full flex items-center justify-center shrink-0">
+                        <span className="inline-flex size-[18px] shrink-0 items-center justify-center rounded-full bg-[#D81B70] font-inter text-[10px] font-bold leading-none text-white sm:size-5 sm:text-[11px]">
                           {conv.unreadCount}
                         </span>
                       )}

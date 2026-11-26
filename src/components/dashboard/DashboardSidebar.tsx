@@ -175,8 +175,10 @@ export function DashboardSidebar({
                   {badgeLabel && (
                     <span
                       className={cn(
-                        "rounded-full px-2 py-0.5 text-[10px] font-bold text-white",
-                        isComingSoon ? "bg-neutral-600" : "bg-[#FD640F]",
+                        "inline-flex shrink-0 items-center justify-center text-[10px] font-bold leading-none text-white",
+                        isComingSoon
+                          ? "rounded-full bg-neutral-600 px-2 py-0.5"
+                          : "size-5 rounded-full bg-[#FD640F]",
                       )}
                     >
                       {badgeLabel}
