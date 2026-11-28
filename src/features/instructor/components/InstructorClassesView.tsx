@@ -192,7 +192,7 @@ interface TimelineDay {
   sessions: InstructorClassSessionDto[];
 }
 
-const PAGE_SIZE = 13;
+const PAGE_SIZE = 7;
 
 function buildDayLabels(date: Date): { dayLabel: string; dayLabelBn: string; monthLabel: string } {
   const weekday = date.getDay();
