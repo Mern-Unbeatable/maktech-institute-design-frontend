@@ -21,7 +21,7 @@ export const INSTRUCTOR_PAGE_FLAGS = {
   exams: true,
   resources: true,
   community: true,
-  chat: false,
+  chat: true,
   "affiliate-promo": false,
   earnings: false,
   notifications: false,
