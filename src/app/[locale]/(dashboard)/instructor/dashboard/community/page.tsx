@@ -45,7 +45,7 @@ export default async function InstructorCommunityPage({
 
   return (
     <NextIntlClientProvider locale={locale} messages={messages}>
-      <div className="w-full max-w-full min-h-screen bg-[#F7F7F5] px-3.5 py-4 sm:p-6 lg:p-8 overflow-x-hidden">
+      <div className="w-full max-w-full bg-[#F7F7F5] px-3.5 py-4 sm:p-6 lg:p-8 overflow-x-hidden">
         <DashboardComingSoonGate
           role="instructor"
           pageId="community"

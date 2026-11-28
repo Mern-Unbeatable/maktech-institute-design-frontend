@@ -114,24 +114,10 @@ export function StudentCommunityView({
     isLoadingMoreRef.current = false;
   }, [selectedCategory, activeTab]);
 
-  // Infinite scroll: observe sentinel against dashboard main (or viewport)
+  // Infinite scroll against the document viewport (single page scrollbar)
   useEffect(() => {
     const node = loadMoreRef.current;
     if (!node || !hasMore) return;
-
-    let root: Element | null = null;
-    let parent = node.parentElement;
-    while (parent) {
-      const { overflowY } = window.getComputedStyle(parent);
-      if (
-        (overflowY === "auto" || overflowY === "scroll") &&
-        parent.scrollHeight > parent.clientHeight + 1
-      ) {
-        root = parent;
-        break;
-      }
-      parent = parent.parentElement;
-    }
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -148,7 +134,7 @@ export function StudentCommunityView({
           isLoadingMoreRef.current = false;
         }, 850);
       },
-      { root, rootMargin: "240px 0px", threshold: 0 },
+      { root: null, rootMargin: "240px 0px", threshold: 0 },
     );
 
     observer.observe(node);
@@ -521,7 +507,7 @@ export function StudentCommunityView({
       </div>
 
       {/* Infinite-scroll helper: scroll to top */}
-      <CommunityFloatingActions anchorId="community-feed" />
+      <CommunityFloatingActions />
     </div>
   );
 }

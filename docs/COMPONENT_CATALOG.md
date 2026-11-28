@@ -773,17 +773,16 @@ Before creating any component, agents must consult this catalog to match existin
 
 - Path: `src/features/student/components/CommunityFloatingActions.tsx`
 - Type: feature
-- Purpose: Floating scroll-to-top button for infinite-scroll community feeds; targets the dashboard `main` overflow container.
-- LAYOUT SIGNATURE: Fixed bottom-right circular button (`fixed bottom-6 right-5 sm:bottom-8 sm:right-8 z-40 size-11 sm:size-12 rounded-full bg-[#121212]/90 border border-white/15 text-white shadow-2xl backdrop-blur-md hover:bg-[#FD640F]`): Lucide `ArrowUp` with hover lift; fades in after scroll threshold on the nearest scroll parent.
+- Purpose: Floating scroll-to-top button for infinite-scroll community feeds (document/window scroll).
+- LAYOUT SIGNATURE: Fixed bottom-right circular button (`fixed bottom-6 right-5 sm:bottom-8 sm:right-8 z-50 size-11 sm:size-12 rounded-full bg-[#121212]/90 border border-white/15 text-white shadow-2xl backdrop-blur-md hover:bg-[#FD640F]`): Lucide `ArrowUp` with hover lift; fades in after window scroll threshold.
 - Props / variants:
-  | Prop         | Type     | Default            | Description                                      |
-  | :----------- | :------- | :----------------- | :----------------------------------------------- |
-  | `anchorId`   | `string` | `"community-feed"` | DOM id used to resolve the scroll container      |
-  | `threshold`  | `number` | `240`              | Scroll offset before the button appears          |
-  | `className`  | `string` | `undefined`        | Custom outer styling overrides                   |
+  | Prop         | Type     | Default     | Description                                      |
+  | :----------- | :------- | :---------- | :----------------------------------------------- |
+  | `threshold`  | `number` | `200`       | Scroll offset before the button appears          |
+  | `className`  | `string` | `undefined` | Custom outer styling overrides                   |
 - Example usage:
   ```tsx
-  <CommunityFloatingActions anchorId="community-feed" />
+  <CommunityFloatingActions />
   ```
 - Used in: `src/features/student/components/StudentCommunityView.tsx`
 

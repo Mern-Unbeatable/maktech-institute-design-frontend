@@ -7,78 +7,38 @@ import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils/cn";
 
 export interface CommunityFloatingActionsProps {
-  /** Anchor element used to resolve a nested scroll container (if any) */
-  anchorId?: string;
   /** Pixel scroll offset before the button appears */
   threshold?: number;
   className?: string;
 }
 
-function getScrollParent(node: HTMLElement | null): HTMLElement | null {
-  let current = node?.parentElement ?? null;
-  while (current) {
-    const style = window.getComputedStyle(current);
-    const overflowY = style.overflowY;
-    const canScroll =
-      (overflowY === "auto" || overflowY === "scroll") &&
-      current.scrollHeight > current.clientHeight + 1;
-    if (canScroll) {
-      return current;
-    }
-    current = current.parentElement;
-  }
-  return null;
-}
-
-function readScrollTop(el: HTMLElement | null): number {
-  const fromEl = el?.scrollTop ?? 0;
-  const fromWindow =
-    window.scrollY ||
-    document.documentElement.scrollTop ||
-    document.body.scrollTop ||
-    0;
-  return Math.max(fromEl, fromWindow);
-}
-
 /**
- * Community feed scroll-to-top FAB for infinite-scroll pages.
- * Listens to both window and the nearest scrolling ancestor (dashboard `main`).
+ * Community feed scroll-to-top FAB for infinite-scroll pages (document scroll).
  */
 export function CommunityFloatingActions({
-  anchorId = "community-feed",
   threshold = 200,
   className,
 }: CommunityFloatingActionsProps) {
   const t = useTranslations("studentLearning.community");
   const [isVisible, setIsVisible] = useState(false);
-  const [scrollEl, setScrollEl] = useState<HTMLElement | null>(null);
 
   useEffect(() => {
-    const anchor = document.getElementById(anchorId);
-    const el = getScrollParent(anchor);
-    setScrollEl(el);
-
     const update = () => {
-      setIsVisible(readScrollTop(el) > threshold);
+      const y =
+        window.scrollY ||
+        document.documentElement.scrollTop ||
+        document.body.scrollTop ||
+        0;
+      setIsVisible(y > threshold);
     };
 
     update();
     window.addEventListener("scroll", update, { passive: true });
-    el?.addEventListener("scroll", update, { passive: true });
-    // Recheck after layout settles (images/fonts)
-    const raf = window.requestAnimationFrame(update);
-
-    return () => {
-      window.cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", update);
-      el?.removeEventListener("scroll", update);
-    };
-  }, [anchorId, threshold]);
+    return () => window.removeEventListener("scroll", update);
+  }, [threshold]);
 
   const handleScrollToTop = () => {
-    scrollEl?.scrollTo({ top: 0, behavior: "smooth" });
     window.scrollTo({ top: 0, behavior: "smooth" });
-    document.documentElement.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
