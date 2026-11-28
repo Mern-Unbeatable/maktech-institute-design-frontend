@@ -1152,6 +1152,9 @@
         "seoAds": "SEO & Google Ads"
       },
       "createPostPlaceholder": "Share an update with the laboratory community...",
+      "scrollToTop": "Back to top",
+      "loadingMore": "Loading more posts…",
+      "endOfFeed": "You’re all caught up",
       "createPostAction": "Create Post",
       "askQuestionAction": "Ask a Question",
       "filters": {
@@ -1209,6 +1212,9 @@
       "selectPostType": "Post type",
       "writeMessageAlert": "Please write a message first",
       "editPost": "Edit post",
+      "deletePost": "Delete post",
+      "deletePostConfirm": "Delete this post? This cannot be undone.",
+      "postDeletedToast": "Post deleted successfully",
       "save": "Save",
       "edited": "edited",
       "postUpdatedToast": "Post updated successfully!",

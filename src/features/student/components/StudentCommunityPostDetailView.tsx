@@ -6,7 +6,7 @@ import { useMemo, useRef, useState } from "react";
 
 import { useAuth } from "@/features/auth/context/AuthContext";
 import { DEMO_ACCOUNTS } from "@/features/auth/mocks/authMockData";
-import { Link } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils/cn";
 
 import type {
@@ -34,6 +34,7 @@ export function StudentCommunityPostDetailView({
 }: StudentCommunityPostDetailViewProps) {
   const t = useTranslations("studentLearning.community");
   const { user } = useAuth();
+  const router = useRouter();
   const commentInputRef = useRef<HTMLTextAreaElement>(null);
 
   const fallbackAccount =
@@ -265,6 +266,9 @@ export function StudentCommunityPostDetailView({
             postType: data.postType,
             attachment: data.attachment,
           }));
+        }}
+        onDelete={() => {
+          router.push(basePath);
         }}
         onCommentClick={() => commentInputRef.current?.focus()}
       />

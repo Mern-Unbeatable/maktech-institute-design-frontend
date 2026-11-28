@@ -3,6 +3,8 @@ export type { AssignmentWorkspaceViewProps } from "./components/AssignmentWorksp
 export { AssignmentWorkspaceView } from "./components/AssignmentWorkspaceView";
 export type { ClassroomVideoPlayerProps } from "./components/ClassroomVideoPlayer";
 export { ClassroomVideoPlayer } from "./components/ClassroomVideoPlayer";
+export type { CommunityFloatingActionsProps } from "./components/CommunityFloatingActions";
+export { CommunityFloatingActions } from "./components/CommunityFloatingActions";
 export type { CourseLearningViewProps } from "./components/CourseLearningView";
 export { CourseLearningView } from "./components/CourseLearningView";
 export type { StudentCertificateCardProps } from "./components/StudentCertificateCard";

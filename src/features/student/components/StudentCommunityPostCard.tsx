@@ -10,6 +10,7 @@ import {
   Paperclip,
   Pencil,
   Share2,
+  Trash2,
   X,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -37,6 +38,7 @@ export interface StudentCommunityPostCardProps {
   onLikeToggle?: (postId: string) => void;
   onCommentClick?: () => void;
   onEdit?: (postId: string, data: UpdatedCommunityPostData) => void;
+  onDelete?: (postId: string) => void;
   className?: string;
 }
 
@@ -47,6 +49,7 @@ export function StudentCommunityPostCard({
   onLikeToggle,
   onCommentClick,
   onEdit,
+  onDelete,
   className,
 }: StudentCommunityPostCardProps) {
   const t = useTranslations("studentLearning.community");
@@ -76,6 +79,7 @@ export function StudentCommunityPostCard({
     CommunityAttachmentDto | undefined
   >(displayAttachment);
   const [isEdited, setIsEdited] = useState<boolean>(false);
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState<boolean>(false);
 
   const editFileInputRef = useRef<HTMLInputElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
@@ -89,7 +93,8 @@ export function StudentCommunityPostCard({
     }
   };
 
-  const isEditable = post.isCurrentUser ?? true;
+  // Only the author can edit/delete — never default others' posts to editable
+  const isEditable = post.isCurrentUser === true;
 
   const handleLikeClick = () => {
     const nextState = !isLiked;
@@ -122,10 +127,18 @@ export function StudentCommunityPostCard({
   };
 
   const handleStartEdit = () => {
+    if (!isEditable) return;
+    setShowDeleteConfirm(false);
     setEditContent(displayContent);
     setEditType(displayType === "update" ? "post" : displayType);
     setEditAttachment(displayAttachment);
     setIsEditing(true);
+  };
+
+  const handleConfirmDelete = () => {
+    if (!isEditable) return;
+    setShowDeleteConfirm(false);
+    onDelete?.(post.id);
   };
 
   const handleCancelEdit = () => {
@@ -167,6 +180,7 @@ export function StudentCommunityPostCard({
 
   const handleSaveEdit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!isEditable) return;
     const trimmed = editContent.trim();
     if (!trimmed && !editAttachment) return;
 
@@ -222,6 +236,7 @@ export function StudentCommunityPostCard({
   const totalComments = post.comments?.length ?? post.commentsCount;
 
   return (
+    <>
     <article
       id={post.id}
       className={cn(
@@ -263,21 +278,33 @@ export function StudentCommunityPostCard({
           </div>
         </div>
 
-        {/* Edit Button for posts */}
+        {/* Own-post actions: Edit + Delete */}
         {isEditable && !isEditing && (
-          <button
-            type="button"
-            onClick={handleStartEdit}
-            title={t("editPost")}
-            className="p-1.5 rounded-full text-neutral-400 hover:text-neutral-700 hover:bg-neutral-100 transition-colors cursor-pointer shrink-0"
-          >
-            <Pencil className="size-3.5" />
-          </button>
+          <div className="flex shrink-0 items-center gap-0.5">
+            <button
+              type="button"
+              onClick={handleStartEdit}
+              title={t("editPost")}
+              aria-label={t("editPost")}
+              className="cursor-pointer rounded-full p-1.5 text-neutral-400 transition-colors hover:bg-neutral-100 hover:text-neutral-700"
+            >
+              <Pencil className="size-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowDeleteConfirm(true)}
+              title={t("deletePost")}
+              aria-label={t("deletePost")}
+              className="cursor-pointer rounded-full p-1.5 text-neutral-400 transition-colors hover:bg-red-50 hover:text-red-600"
+            >
+              <Trash2 className="size-3.5" />
+            </button>
+          </div>
         )}
       </div>
 
-      {/* 2. Post Content or Full In-place Editor */}
-      {isEditing ? (
+      {/* 2. Post Content or Full In-place Editor (own posts only) */}
+      {isEditing && isEditable ? (
         <form onSubmit={handleSaveEdit} className="pt-1 flex flex-col gap-3">
           {/* Post Type Selector Switcher (Students can only post or ask questions) */}
           <div className="flex flex-wrap items-center gap-2">
@@ -530,6 +557,53 @@ export function StudentCommunityPostCard({
         </button>
       </div>
     </article>
+
+      {/* Delete confirmation modal (own posts only) */}
+      {isEditable && showDeleteConfirm && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-[2px]"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby={`delete-post-modal-title-${post.id}`}
+          onClick={() => setShowDeleteConfirm(false)}
+        >
+          <div
+            className="flex w-full max-w-sm flex-col gap-4 rounded-[16px] border border-[#E9E9EC] bg-white p-5 shadow-2xl sm:p-6"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex flex-col gap-1">
+              <h2
+                id={`delete-post-modal-title-${post.id}`}
+                className="font-manrope text-lg font-bold text-[#121212]"
+              >
+                {t("deletePost")}
+              </h2>
+              <p className="font-plus-jakarta-sans text-xs text-[#6D6F78] sm:text-[13px]">
+                {t("deletePostConfirm")}
+              </p>
+            </div>
+
+            <div className="flex items-center justify-end gap-2.5">
+              <button
+                type="button"
+                onClick={() => setShowDeleteConfirm(false)}
+                className="h-9 cursor-pointer rounded-[9px] border border-[#E9E9EC] bg-white px-4 text-xs font-semibold text-[#121212] transition-colors hover:bg-neutral-50"
+              >
+                {t("cancel")}
+              </button>
+              <button
+                type="button"
+                onClick={handleConfirmDelete}
+                className="inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-[9px] bg-red-600 px-4 text-xs font-bold text-white transition-colors hover:bg-red-700"
+              >
+                <Trash2 className="size-3.5 shrink-0" aria-hidden="true" />
+                <span>{t("deletePost")}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 }
 export default StudentCommunityPostCard;

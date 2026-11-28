@@ -1152,6 +1152,9 @@
         "seoAds": "এসইও এবং গুগল অ্যাডস"
       },
       "createPostPlaceholder": "কমিউনিটির সাথে কোনো আপডেট শেয়ার করুন...",
+      "scrollToTop": "উপরে যান",
+      "loadingMore": "আরও পোস্ট লোড হচ্ছে…",
+      "endOfFeed": "সব পোস্ট দেখা হয়ে গেছে",
       "createPostAction": "পোস্ট তৈরি করুন",
       "askQuestionAction": "প্রশ্ন করুন",
       "filters": {
@@ -1209,6 +1212,9 @@
       "selectPostType": "পোস্টের ধরন",
       "writeMessageAlert": "প্রথমে কিছু লিখুন",
       "editPost": "পোস্ট সম্পাদনা করুন",
+      "deletePost": "পোস্ট মুছুন",
+      "deletePostConfirm": "এই পোস্টটি মুছবেন? এটি আর ফিরিয়ে আনা যাবে না।",
+      "postDeletedToast": "পোস্ট সফলভাবে মুছে ফেলা হয়েছে",
       "save": "সংরক্ষণ করুন",
       "edited": "সম্পাদিত",
       "postUpdatedToast": "পোস্ট সফলভাবে আপডেট করা হয়েছে!",

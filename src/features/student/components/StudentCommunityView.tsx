@@ -5,13 +5,14 @@ import {
   FileText,
   HelpCircle,
   ImageIcon,
+  Loader2,
   MessageSquarePlus,
   Paperclip,
   PenSquare,
   X,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { useAuth } from "@/features/auth/context/AuthContext";
 import { DEMO_ACCOUNTS } from "@/features/auth/mocks/authMockData";
@@ -19,6 +20,7 @@ import { cn } from "@/lib/utils/cn";
 
 import {
   COMMUNITY_CATEGORIES,
+  COMMUNITY_FEED_PAGE_SIZE,
   STUDENT_COMMUNITY_POSTS,
 } from "../mocks/studentCommunityMockData";
 import type {
@@ -26,6 +28,7 @@ import type {
   CommunityPostType,
   StudentCommunityPostDto,
 } from "../types";
+import { CommunityFloatingActions } from "./CommunityFloatingActions";
 import {
   StudentCommunityPostCard,
   type UpdatedCommunityPostData,
@@ -63,6 +66,8 @@ export function StudentCommunityView({
   const [selectedCategory, setSelectedCategory] = useState<string>("web-development");
   const [activeTab, setActiveTab] = useState<FilterTabKey>("all");
   const [posts, setPosts] = useState<StudentCommunityPostDto[]>(initialPosts);
+  const [visibleCount, setVisibleCount] = useState<number>(COMMUNITY_FEED_PAGE_SIZE);
+  const [isLoadingMore, setIsLoadingMore] = useState<boolean>(false);
 
   // In-place Composer State (No modal)
   const [postText, setPostText] = useState<string>("");
@@ -71,6 +76,8 @@ export function StudentCommunityView({
 
   const textInputRef = useRef<HTMLInputElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const loadMoreRef = useRef<HTMLDivElement>(null);
+  const isLoadingMoreRef = useRef<boolean>(false);
 
   const filteredPosts = useMemo(() => {
     return posts.filter((post) => {
@@ -94,6 +101,59 @@ export function StudentCommunityView({
       return true;
     });
   }, [posts, selectedCategory, activeTab]);
+
+  const visiblePosts = filteredPosts.slice(0, visibleCount);
+  const hasMore = visibleCount < filteredPosts.length;
+  const filteredCountRef = useRef(filteredPosts.length);
+  filteredCountRef.current = filteredPosts.length;
+
+  // Reset pagination when filters change
+  useEffect(() => {
+    setVisibleCount(COMMUNITY_FEED_PAGE_SIZE);
+    setIsLoadingMore(false);
+    isLoadingMoreRef.current = false;
+  }, [selectedCategory, activeTab]);
+
+  // Infinite scroll: observe sentinel against dashboard main (or viewport)
+  useEffect(() => {
+    const node = loadMoreRef.current;
+    if (!node || !hasMore) return;
+
+    let root: Element | null = null;
+    let parent = node.parentElement;
+    while (parent) {
+      const { overflowY } = window.getComputedStyle(parent);
+      if (
+        (overflowY === "auto" || overflowY === "scroll") &&
+        parent.scrollHeight > parent.clientHeight + 1
+      ) {
+        root = parent;
+        break;
+      }
+      parent = parent.parentElement;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries[0]?.isIntersecting || isLoadingMoreRef.current) return;
+
+        isLoadingMoreRef.current = true;
+        setIsLoadingMore(true);
+
+        window.setTimeout(() => {
+          setVisibleCount((prev) =>
+            Math.min(prev + COMMUNITY_FEED_PAGE_SIZE, filteredCountRef.current),
+          );
+          setIsLoadingMore(false);
+          isLoadingMoreRef.current = false;
+        }, 850);
+      },
+      { root, rootMargin: "240px 0px", threshold: 0 },
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [hasMore, visibleCount]);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -176,8 +236,15 @@ export function StudentCommunityView({
     );
   };
 
+  const handleDeletePost = (postId: string) => {
+    setPosts((prev) => prev.filter((p) => p.id !== postId));
+  };
+
   return (
-    <div className={cn("w-full max-w-full flex flex-col gap-4 sm:gap-6", className)}>
+    <div
+      id="community-feed"
+      className={cn("w-full max-w-full flex flex-col gap-4 sm:gap-6", className)}
+    >
       {/* 1. Header Row (Matching exact dashboard typography standard) */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
         <div>
@@ -395,17 +462,40 @@ export function StudentCommunityView({
         </button>
       </div>
 
-      {/* 4. Community Posts Feed */}
+      {/* 4. Community Posts Feed (paginated infinite scroll) */}
       <div className="flex flex-col gap-3.5 sm:gap-4">
         {filteredPosts.length > 0 ? (
-          filteredPosts.map((post) => (
-            <StudentCommunityPostCard
-              key={post.id}
-              post={post}
-              basePath={basePath}
-              onEdit={handleEditPost}
-            />
-          ))
+          <>
+            {visiblePosts.map((post) => (
+              <StudentCommunityPostCard
+                key={post.id}
+                post={post}
+                basePath={basePath}
+                onEdit={handleEditPost}
+                onDelete={handleDeletePost}
+              />
+            ))}
+
+            {/* Infinite-scroll sentinel + loading / end states */}
+            <div
+              ref={loadMoreRef}
+              className="flex w-full flex-col items-center justify-center gap-2 py-3 sm:py-4"
+              aria-live="polite"
+            >
+              {isLoadingMore ? (
+                <div className="inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-3.5 py-2 text-xs font-medium text-neutral-600 shadow-xs">
+                  <Loader2 className="size-3.5 animate-spin text-[#FD640F]" aria-hidden="true" />
+                  <span>{t("loadingMore")}</span>
+                </div>
+              ) : hasMore ? (
+                <span className="sr-only">{t("loadingMore")}</span>
+              ) : (
+                <p className="font-plus-jakarta-sans text-xs text-neutral-400">
+                  {t("endOfFeed")}
+                </p>
+              )}
+            </div>
+          </>
         ) : (
           <div className="w-full bg-white rounded-[12px] p-6 sm:p-8 border border-neutral-200 text-center flex flex-col items-center justify-center gap-3">
             <div className="size-12 rounded-full bg-orange-50 text-brand-action flex items-center justify-center">
@@ -429,6 +519,9 @@ export function StudentCommunityView({
           </div>
         )}
       </div>
+
+      {/* Infinite-scroll helper: scroll to top */}
+      <CommunityFloatingActions anchorId="community-feed" />
     </div>
   );
 }

@@ -35,7 +35,12 @@ function DashboardLayoutContent({ children, role: forcedRole, className }: Dashb
   }, [forcedRole, pathname, user?.role]);
 
   return (
-    <div className={cn("flex min-h-screen w-full bg-[#F7F7F5] antialiased", className)}>
+    <div
+      className={cn(
+        "flex h-dvh min-h-0 w-full overflow-hidden bg-[#F7F7F5] antialiased",
+        className,
+      )}
+    >
       {/* 1. Left Side Sidebar */}
       <DashboardSidebar
         currentRole={currentRole}
@@ -44,9 +49,9 @@ function DashboardLayoutContent({ children, role: forcedRole, className }: Dashb
       />
 
       {/* 2. Right Side Outlet Area */}
-      <div className="flex flex-1 flex-col min-w-0">
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col">
         {/* Mobile Top App Bar (visible on < lg) */}
-        <header className="sticky top-0 z-30 flex h-16 w-full items-center justify-between border-b border-neutral-200/80 bg-white px-4 lg:hidden">
+        <header className="sticky top-0 z-30 flex h-16 w-full shrink-0 items-center justify-between border-b border-neutral-200/80 bg-white px-4 lg:hidden">
           <div className="flex items-center gap-3">
             <button
               type="button"
@@ -69,8 +74,8 @@ function DashboardLayoutContent({ children, role: forcedRole, className }: Dashb
           </div>
         </header>
 
-        {/* Child Pages Outlet */}
-        <main className="flex-1 w-full bg-[#F7F7F5] overflow-y-auto">
+        {/* Child Pages Outlet — constrained height so overflow-y-auto actually scrolls */}
+        <main className="min-h-0 w-full flex-1 overflow-y-auto bg-[#F7F7F5]">
           {children}
         </main>
       </div>
