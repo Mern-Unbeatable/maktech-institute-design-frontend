@@ -105,10 +105,10 @@ export function StudentResourceCard({
         >
           {resource.title}
         </h3>
-        <p className="font-plus-jakarta-sans mt-1 text-[10px] font-normal leading-[15px] text-[#777777]">
+        <p className="font-plus-jakarta-sans mt-1 text-[10px] font-medium leading-[15px] text-[#4B5563]">
           {resource.courseName}
         </p>
-        <p className="font-plus-jakarta-sans text-[10px] font-normal leading-[15px] text-[#777777]">
+        <p className="font-plus-jakarta-sans text-[10px] font-medium leading-[15px] text-[#4B5563]">
           {resource.moduleAndLesson}
         </p>
       </div>
@@ -117,43 +117,44 @@ export function StudentResourceCard({
       <div className="mt-3.5 border-t border-[#E8E6E2] pt-2.5">
         <div className="flex items-center justify-between">
           <div>
-            <span className="font-plus-jakarta-sans block text-[8px] font-normal uppercase leading-[12px] text-[#999999]">
+            <span className="font-plus-jakarta-sans block text-[8px] font-semibold uppercase leading-[12px] tracking-[0.4px] text-[#6B7280]">
               {t("fileSize")}
             </span>
-            <span className="font-plus-jakarta-sans text-[10px] font-normal leading-[15px] text-[#121212]">
+            <span className="font-plus-jakarta-sans text-[10px] font-semibold leading-[15px] text-[#121212]">
               {resource.fileSize}
             </span>
           </div>
 
           <div className="text-right">
-            <span className="font-plus-jakarta-sans block text-[8px] font-normal uppercase leading-[12px] text-[#999999]">
+            <span className="font-plus-jakarta-sans block text-[8px] font-semibold uppercase leading-[12px] tracking-[0.4px] text-[#6B7280]">
               {t("uploaded")}
             </span>
-            <span className="font-plus-jakarta-sans text-[10px] font-normal leading-[15px] text-[#121212]">
+            <span className="font-plus-jakarta-sans text-[10px] font-semibold leading-[15px] text-[#121212]">
               {resource.uploadedDate}
             </span>
           </div>
         </div>
       </div>
 
-      {/* 4. Bottom Action Buttons: View & Download */}
-      <div className="mt-3.5 flex items-center justify-between gap-3 pt-1">
+      {/* 4. Bottom Action Buttons: View + icon-only Download */}
+      <div className="mt-3.5 flex items-center gap-2.5 pt-1">
         <button
           type="button"
           onClick={() => onView?.(resource)}
-          className="inline-flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-[10px] bg-white px-4 font-plus-jakarta-sans text-xs font-bold leading-[18px] text-[#222222] outline outline-1 outline-[#E8E6E2] -outline-offset-1 transition-all hover:bg-neutral-50 active:scale-98"
+          className="inline-flex h-10 min-w-0 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[10px] bg-white px-2.5 font-plus-jakarta-sans text-xs font-bold leading-[18px] text-[#222222] outline outline-1 outline-[#E8E6E2] -outline-offset-1 transition-all hover:bg-neutral-50 active:scale-98"
         >
-          <Eye className="size-3.5 text-neutral-500" />
-          <span>{t("view")}</span>
+          <Eye className="size-3.5 shrink-0 text-neutral-500" />
+          <span className="truncate">{t("view")}</span>
         </button>
 
         <button
           type="button"
           onClick={() => onDownload?.(resource)}
-          className="inline-flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-[10px] px-2 font-plus-jakarta-sans text-xs font-bold leading-[18px] text-[#FD640F] transition-all hover:text-[#e05508] active:scale-98"
+          aria-label={t("download")}
+          title={t("download")}
+          className="inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-[10px] bg-[#FFF4ED] text-[#FD640F] outline outline-1 outline-[#FD640F]/25 -outline-offset-1 transition-all hover:bg-[#FFE8D9] hover:text-[#e05508] active:scale-98"
         >
-          <Download className="size-4 stroke-[2]" />
-          <span>{t("download")}</span>
+          <Download className="size-4 stroke-[2]" aria-hidden="true" />
         </button>
       </div>
     </div>

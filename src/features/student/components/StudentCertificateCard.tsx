@@ -124,7 +124,7 @@ export function StudentCertificateCard({
           </h3>
 
           {/* Recipient Meta */}
-          <p className="font-plus-jakarta-sans mt-0.5 text-[10px] font-normal leading-[15px] text-[#888888]">
+          <p className="font-plus-jakarta-sans mt-0.5 text-[10px] font-medium leading-[15px] text-[#4B5563]">
             {t("issuedTo", {
               name: certificate.studentName,
               date: certificate.issueDateShort,
@@ -132,7 +132,7 @@ export function StudentCertificateCard({
           </p>
 
           {/* Certificate ID */}
-          <p className="font-plus-jakarta-sans text-[10px] font-normal leading-[15px] text-[#888888]">
+          <p className="font-plus-jakarta-sans text-[10px] font-medium leading-[15px] text-[#4B5563]">
             {t("certificateId", { id: certificate.certificateId })}
           </p>
         </div>

@@ -435,24 +435,24 @@ export function StudentClassroomPlayerView({
               </div>
             )}
 
-            {/* TAB 2: Bookmarks */}
+            {/* TAB 2: Bookmarks — stack on mobile so title + CTA don't crush */}
             {activeTab === "bookmarks" && (
-              <div className="flex flex-col gap-3 rounded-[14px] bg-[#FAF8F5] p-4 text-xs text-neutral-600 sm:text-sm">
-                <div className="flex items-center justify-between">
-                  <span className="font-manrope font-semibold text-neutral-800">
+              <div className="flex flex-col gap-3 rounded-[14px] bg-[#FAF8F5] p-4 text-xs text-neutral-600 sm:gap-3.5 sm:p-5 sm:text-sm">
+                <div className="flex flex-col gap-2.5 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
+                  <span className="min-w-0 font-manrope text-sm font-semibold leading-snug text-neutral-800 sm:text-[15px]">
                     {activeItem.title}
                   </span>
                   <button
                     type="button"
                     onClick={() => toggleBookmark(activeItem.id)}
                     className={cn(
-                      "inline-flex items-center gap-1 rounded-[6px] px-2.5 py-1 text-xs font-semibold transition-colors",
+                      "inline-flex h-9 w-full shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-[8px] px-3 text-xs font-semibold transition-colors sm:h-8 sm:w-auto sm:justify-start",
                       bookmarkedItems.includes(activeItem.id)
                         ? "bg-[#FD640F] text-white"
                         : "border border-neutral-300 bg-white text-neutral-700 hover:bg-neutral-50",
                     )}
                   >
-                    <Bookmark className="size-3" />
+                    <Bookmark className="size-3.5 shrink-0" />
                     <span>
                       {bookmarkedItems.includes(activeItem.id)
                         ? tnotes("bookmarked")
@@ -460,7 +460,9 @@ export function StudentClassroomPlayerView({
                     </span>
                   </button>
                 </div>
-                <p className="text-neutral-500">{tnotes("bookmarksEmpty")}</p>
+                <p className="font-plus-jakarta-sans text-xs leading-relaxed text-neutral-500 sm:text-sm">
+                  {tnotes("bookmarksEmpty")}
+                </p>
               </div>
             )}
 

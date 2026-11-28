@@ -234,7 +234,7 @@ export function StudentProgressView({
           </p>
         </div>
 
-        {/* Leaderboard Rows */}
+        {/* Leaderboard Rows — stack on mobile so name/courses/score stay fully visible */}
         <div className="flex flex-col divide-y divide-[#E8E6E2]/80">
           {activeMetrics.leaderboard.map((student, idx) => {
             const studentName = isBangla ? student.nameBn : student.name;
@@ -247,54 +247,53 @@ export function StudentProgressView({
               <div
                 key={`leaderboard-${student.rank}-${idx}`}
                 className={cn(
-                  "flex items-center gap-2.5 py-3 px-2.5 sm:gap-4 sm:px-4 rounded-[10px] transition-colors",
+                  "flex flex-col gap-2 rounded-[10px] px-2.5 py-3 transition-colors sm:flex-row sm:items-center sm:gap-4 sm:px-4",
                   student.isCurrentUser
-                    ? "bg-[#FFF1E8] border border-[#FFD6BD] my-1"
+                    ? "my-1 border border-[#FFD6BD] bg-[#FFF1E8]"
                     : "hover:bg-neutral-50/60",
                 )}
               >
-                {/* Rank */}
-                <span className="font-manrope w-5 shrink-0 text-xs font-bold text-neutral-900 sm:w-8 sm:text-sm">
-                  #{student.rank}
-                </span>
-
-                {/* Avatar */}
-                <div
-                  style={{
-                    backgroundColor: student.avatarBgColor ?? "#FFE3D2",
-                    color: student.avatarTextColor ?? "#9D3A00",
-                  }}
-                  className="flex size-8 shrink-0 items-center justify-center rounded-full font-plus-jakarta-sans text-xs font-bold sm:size-9"
-                >
-                  {student.initials}
-                </div>
-
-                {/* Name + courses — flex-1/min-w-0 keeps score from colliding */}
-                <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                  <div className="flex min-w-0 items-center gap-1.5">
-                    <span className="truncate font-plus-jakarta-sans text-sm font-bold text-neutral-900">
-                      {studentName}
-                    </span>
-                    {student.isCurrentUser && (
-                      <span className="shrink-0 rounded-[6px] border border-[#FFD6BD] bg-white/70 px-1.5 py-0.5 font-plus-jakarta-sans text-[10px] font-bold uppercase tracking-wide text-[#A64008]">
-                        {t("youBadge")}
-                      </span>
-                    )}
-                  </div>
-                  <span className="truncate font-plus-jakarta-sans text-xs font-normal text-neutral-500">
-                    {coursesLabel}
+                <div className="flex min-w-0 flex-1 items-start gap-2.5 sm:items-center sm:gap-4">
+                  {/* Rank */}
+                  <span className="font-manrope w-6 shrink-0 pt-1 text-xs font-bold text-neutral-900 sm:w-8 sm:pt-0 sm:text-sm">
+                    #{student.rank}
                   </span>
+
+                  {/* Avatar */}
+                  <div
+                    style={{
+                      backgroundColor: student.avatarBgColor ?? "#FFE3D2",
+                      color: student.avatarTextColor ?? "#9D3A00",
+                    }}
+                    className="flex size-8 shrink-0 items-center justify-center rounded-full font-plus-jakarta-sans text-xs font-bold sm:size-9"
+                  >
+                    {student.initials}
+                  </div>
+
+                  {/* Name + courses — wrap fully on mobile (no truncate) */}
+                  <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="break-words font-plus-jakarta-sans text-sm font-bold leading-snug text-neutral-900">
+                        {studentName}
+                      </span>
+                      {student.isCurrentUser && (
+                        <span className="shrink-0 rounded-[6px] border border-[#FFD6BD] bg-white/70 px-1.5 py-0.5 font-plus-jakarta-sans text-[10px] font-bold uppercase tracking-wide text-[#A64008]">
+                          {t("youBadge")}
+                        </span>
+                      )}
+                    </div>
+                    <span className="font-plus-jakarta-sans text-xs font-normal leading-snug text-neutral-500">
+                      {coursesLabel}
+                    </span>
+                  </div>
                 </div>
 
-                {/* Score */}
-                <div
-                  className="flex shrink-0 flex-col items-end"
-                  title={`${student.testPerformancePercentage}% ${performanceLabel}`}
-                >
+                {/* Score — full label on its own row on mobile */}
+                <div className="flex items-baseline justify-between gap-2 pl-[2.375rem] sm:flex-col sm:items-end sm:justify-center sm:pl-0">
                   <span className="font-manrope text-sm font-bold tabular-nums text-neutral-900">
                     {student.testPerformancePercentage}%
                   </span>
-                  <span className="max-w-[4.5rem] text-right font-plus-jakarta-sans text-[10px] leading-tight font-normal text-neutral-500 sm:max-w-none sm:text-xs">
+                  <span className="font-plus-jakarta-sans text-[11px] font-normal leading-tight text-neutral-500 sm:text-xs">
                     {performanceLabel}
                   </span>
                 </div>
