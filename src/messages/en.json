@@ -1236,6 +1236,7 @@
       "searchPlaceholder": "Search people or groups",
       "messagesTab": "Messages",
       "groupsTab": "Groups",
+      "loadingChats": "Loading conversations…",
       "categories": {
         "all": "All Categories",
         "webDev": "Web Development",
@@ -1399,6 +1400,7 @@
     "searchPlaceholder": "Search people or groups",
     "messagesTab": "Messages",
     "groupsTab": "Groups",
+    "loadingChats": "Loading conversations…",
     "categories": {
       "all": "All Categories",
       "webDev": "Web Development",

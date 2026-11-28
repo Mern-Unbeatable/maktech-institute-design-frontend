@@ -1236,6 +1236,7 @@
       "searchPlaceholder": "ব্যক্তি বা গ্রুপ খুঁজুন",
       "messagesTab": "মেসেজ",
       "groupsTab": "গ্রুপ",
+      "loadingChats": "কথোপকথন লোড হচ্ছে…",
       "categories": {
         "all": "সকল ক্যাটাগরি",
         "webDev": "ওয়েব ডেভেলপমেন্ট",
@@ -1399,6 +1400,7 @@
     "searchPlaceholder": "ব্যক্তি বা গ্রুপ খুঁজুন",
     "messagesTab": "মেসেজ",
     "groupsTab": "গ্রুপ",
+    "loadingChats": "কথোপকথন লোড হচ্ছে…",
     "categories": {
       "all": "সকল ক্যাটাগরি",
       "webDev": "ওয়েব ডেভেলপমেন্ট",

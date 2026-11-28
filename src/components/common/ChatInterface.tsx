@@ -18,7 +18,14 @@ import {
   X,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type FormEvent,
+} from "react";
 
 import {
   CHAT_CATEGORIES,
@@ -102,11 +109,57 @@ const FALLBACK_CHAT_STRINGS: Record<string, string> = {
   settingsSaved: "Group settings updated",
   emptyMessages: "No messages yet. Send a message to start the conversation!",
   noChatsFound: "No conversations found matching your search.",
+  loadingChats: "Loading conversations…",
   members: "{count} members",
   delivered: "Delivered",
   read: "Read",
   close: "Close",
 };
+
+function ChatListSkeleton() {
+  return (
+    <div className="flex flex-col" aria-hidden="true">
+      {Array.from({ length: 6 }, (_, index) => (
+        <div
+          key={`chat-skel-${index}`}
+          className="flex items-center gap-3 border-b border-[#F8FAFC] px-4 py-3.5"
+        >
+          <div className="size-11 shrink-0 animate-pulse rounded-full bg-[#E5E7EB]" />
+          <div className="flex min-w-0 flex-1 flex-col gap-2">
+            <div className="flex items-center justify-between gap-3">
+              <div className="h-3 w-28 animate-pulse rounded bg-[#E5E7EB] sm:w-32" />
+              <div className="h-2.5 w-10 animate-pulse rounded bg-[#EEF0F3]" />
+            </div>
+            <div className="h-2.5 w-[85%] animate-pulse rounded bg-[#EEF0F3]" />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function ChatThreadSkeleton() {
+  return (
+    <div className="flex h-full min-w-0 flex-1 flex-col bg-[#F8FAFC]" aria-hidden="true">
+      <div className="flex shrink-0 items-center gap-3 border-b border-[#E2E8F0] bg-white px-4 py-3 sm:px-5 sm:py-4">
+        <div className="size-10 animate-pulse rounded-full bg-[#E5E7EB]" />
+        <div className="flex flex-col gap-2">
+          <div className="h-3 w-36 animate-pulse rounded bg-[#E5E7EB]" />
+          <div className="h-2.5 w-48 animate-pulse rounded bg-[#EEF0F3]" />
+        </div>
+      </div>
+      <div className="flex flex-1 flex-col gap-3 px-4 py-5 sm:px-6">
+        <div className="h-12 w-[70%] animate-pulse rounded-[14px] rounded-tl-sm bg-white" />
+        <div className="ml-auto h-12 w-[55%] animate-pulse rounded-[14px] rounded-tr-sm bg-[#FFD8C2]/80" />
+        <div className="h-16 w-[65%] animate-pulse rounded-[14px] rounded-tl-sm bg-white" />
+        <div className="ml-auto h-10 w-[40%] animate-pulse rounded-[14px] rounded-tr-sm bg-[#FFD8C2]/80" />
+      </div>
+      <div className="shrink-0 border-t border-[#E2E8F0] bg-white px-4 py-3 sm:px-5">
+        <div className="h-11 w-full animate-pulse rounded-full bg-[#F3F4F6]" />
+      </div>
+    </div>
+  );
+}
 
 function buildGroupSubtitle(
   memberCount: number,
@@ -126,6 +179,65 @@ function getGroupInitials(name: string): string {
     return (parts[0] ?? "GP").slice(0, 2).toUpperCase();
   }
   return `${parts[0]?.[0] ?? ""}${parts[1]?.[0] ?? ""}`.toUpperCase();
+}
+
+const CHAT_SELECTION_STORAGE_KEY = "maktech.chat.selection";
+
+interface ChatSelectionState {
+  tab: ChatTabType;
+  conversationId: string;
+}
+
+function readChatSelection(): ChatSelectionState | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw =
+      window.localStorage.getItem(CHAT_SELECTION_STORAGE_KEY) ??
+      window.sessionStorage.getItem(CHAT_SELECTION_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as ChatSelectionState;
+    if (parsed.tab !== "messages" && parsed.tab !== "groups") return null;
+    if (typeof parsed.conversationId !== "string" || !parsed.conversationId) return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+function writeChatSelection(selection: ChatSelectionState): void {
+  if (typeof window === "undefined") return;
+  try {
+    const payload = JSON.stringify(selection);
+    window.localStorage.setItem(CHAT_SELECTION_STORAGE_KEY, payload);
+    window.sessionStorage.setItem(CHAT_SELECTION_STORAGE_KEY, payload);
+  } catch {
+    // Ignore quota / private-mode failures
+  }
+}
+
+/** Prefer saved tab; fall back to a seed conversation if the saved id is gone after reload. */
+function resolveStoredChatSelection(): ChatSelectionState {
+  const defaultDirectId = MOCK_DIRECT_CONVERSATIONS[0]?.id ?? "";
+  const defaultGroupId = MOCK_GROUP_CONVERSATIONS[0]?.id ?? "";
+  const saved = readChatSelection();
+
+  if (!saved) {
+    return { tab: "messages", conversationId: defaultDirectId };
+  }
+
+  if (saved.tab === "groups") {
+    const knownGroup = MOCK_GROUP_CONVERSATIONS.some((c) => c.id === saved.conversationId);
+    return {
+      tab: "groups",
+      conversationId: knownGroup ? saved.conversationId : defaultGroupId,
+    };
+  }
+
+  const knownDirect = MOCK_DIRECT_CONVERSATIONS.some((c) => c.id === saved.conversationId);
+  return {
+    tab: "messages",
+    conversationId: knownDirect ? saved.conversationId : defaultDirectId,
+  };
 }
 
 export function ChatInterface({
@@ -161,7 +273,7 @@ export function ChatInterface({
     return fallback;
   };
 
-  // State
+  // State — SSR/client first paint must match (no sessionStorage in initializers)
   const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory);
   const [activeTab, setActiveTab] = useState<ChatTabType>("messages");
   const [searchQuery, setSearchQuery] = useState<string>("");
@@ -176,6 +288,8 @@ export function ChatInterface({
   const [activeConversationId, setActiveConversationId] = useState<string>(
     MOCK_DIRECT_CONVERSATIONS[0]?.id ?? "",
   );
+  /** False until saved tab is restored — avoids Messages flash without hydration mismatch */
+  const [isSelectionReady, setIsSelectionReady] = useState(false);
   const [activeMobileView, setActiveMobileView] = useState<"list" | "chat">("list");
   const [isNewChatOpen, setIsNewChatOpen] = useState(false);
   const [newChatQuery, setNewChatQuery] = useState("");
@@ -222,20 +336,45 @@ export function ChatInterface({
     });
   }, [currentList, selectedCategory, searchQuery]);
 
-  // Active conversation object
+  // Active conversation object — fall back within the active tab, not always Messages
   const activeConversation = useMemo(() => {
     const all = [...directConversations, ...groupConversations];
-    return all.find((c) => c.id === activeConversationId) || directConversations[0];
-  }, [directConversations, groupConversations, activeConversationId]);
+    const found = all.find((c) => c.id === activeConversationId);
+    if (found) return found;
+    return activeTab === "groups" ? groupConversations[0] : directConversations[0];
+  }, [directConversations, groupConversations, activeConversationId, activeTab]);
+
+  // Restore after hydration, before paint; skeleton covers the brief unresolved state
+  useLayoutEffect(() => {
+    const saved = resolveStoredChatSelection();
+    setActiveTab(saved.tab);
+    setActiveConversationId(saved.conversationId);
+    setIsSelectionReady(true);
+  }, []);
 
   // Scroll to bottom when conversation messages change
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [activeConversation?.messages]);
 
+  const persistSelection = (tab: ChatTabType, conversationId: string) => {
+    if (!conversationId) return;
+    writeChatSelection({ tab, conversationId });
+  };
+
+  const handleTabChange = (tab: ChatTabType) => {
+    const list = tab === "messages" ? directConversations : groupConversations;
+    const stillVisible = list.some((c) => c.id === activeConversationId);
+    const nextId = stillVisible ? activeConversationId : (list[0]?.id ?? "");
+    setActiveTab(tab);
+    setActiveConversationId(nextId);
+    persistSelection(tab, nextId);
+  };
+
   const handleSelectConversation = (id: string) => {
     setActiveConversationId(id);
     setActiveMobileView("chat");
+    persistSelection(activeTab, id);
 
     // Mark as read in state
     if (activeTab === "messages") {
@@ -479,6 +618,8 @@ export function ChatInterface({
       setDirectConversations((prev) =>
         prev.map((c) => (c.id === existing.id ? { ...c, unreadCount: 0 } : c)),
       );
+      setActiveTab("messages");
+      persistSelection("messages", existing.id);
     } else {
       const newConversation: ChatConversationDto = {
         id: `conv-new-${contact.id}-${Date.now()}`,
@@ -499,9 +640,10 @@ export function ChatInterface({
 
       setDirectConversations((prev) => [newConversation, ...prev]);
       setActiveConversationId(newConversation.id);
+      setActiveTab("messages");
+      persistSelection("messages", newConversation.id);
     }
 
-    setActiveTab("messages");
     setActiveMobileView("chat");
     closeNewChatPicker();
     focusComposer();
@@ -514,6 +656,7 @@ export function ChatInterface({
     });
     setActiveConversationId(group.id);
     setActiveTab("groups");
+    persistSelection("groups", group.id);
     setActiveMobileView("chat");
     closeNewChatPicker();
     focusComposer();
@@ -530,6 +673,7 @@ export function ChatInterface({
         prev.map((c) => (c.id === existing.id ? { ...c, unreadCount: 0 } : c)),
       );
       setActiveTab("groups");
+      persistSelection("groups", existing.id);
       setActiveMobileView("chat");
       closeNewChatPicker();
       focusComposer();
@@ -568,6 +712,7 @@ export function ChatInterface({
     if (existing) {
       setActiveConversationId(existing.id);
       setActiveTab("groups");
+      persistSelection("groups", existing.id);
       setActiveMobileView("chat");
       closeNewChatPicker();
       focusComposer();
@@ -777,12 +922,13 @@ export function ChatInterface({
 
             <button
               type="button"
-              title={plusActionLabel}
-              aria-label={plusActionLabel}
+              title={isSelectionReady ? plusActionLabel : t("loadingChats")}
+              aria-label={isSelectionReady ? plusActionLabel : t("loadingChats")}
               aria-haspopup="dialog"
               aria-expanded={isNewChatOpen}
+              disabled={!isSelectionReady}
               onClick={openNewChatPicker}
-              className="size-[39px] rounded-full bg-[#F3F4F6] text-[#FD640F] hover:bg-orange-50 hover:text-[#ea580c] transition-colors flex items-center justify-center shrink-0 cursor-pointer shadow-2xs"
+              className="size-[39px] rounded-full bg-[#F3F4F6] text-[#FD640F] hover:bg-orange-50 hover:text-[#ea580c] transition-colors flex items-center justify-center shrink-0 cursor-pointer shadow-2xs disabled:cursor-default disabled:opacity-60"
             >
               <Plus className="size-5" />
             </button>
@@ -796,7 +942,8 @@ export function ChatInterface({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={t("searchPlaceholder")}
-              className="w-full text-xs sm:text-sm font-plus-jakarta-sans text-[#121212] placeholder:text-[#121212]/50 bg-transparent outline-none"
+              disabled={!isSelectionReady}
+              className="w-full text-xs sm:text-sm font-plus-jakarta-sans text-[#121212] placeholder:text-[#121212]/50 bg-transparent outline-none disabled:cursor-default"
             />
             {searchQuery && (
               <button
@@ -812,45 +959,61 @@ export function ChatInterface({
           {/* Row 3: Segmented Switcher Tabs (Messages vs Groups) */}
           <div
             role="tablist"
+            aria-busy={!isSelectionReady}
             className="h-[44px] p-1 bg-[#F3F4F6] rounded-[12px] flex items-center gap-1"
           >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === "messages"}
-              onClick={() => setActiveTab("messages")}
-              className={cn(
-                "flex-1 py-1.5 rounded-[8px] text-xs sm:text-sm font-inter font-medium flex items-center justify-center gap-1.5 transition-all cursor-pointer",
-                activeTab === "messages"
-                  ? "bg-white shadow-[0px_1px_3px_rgba(0,0,0,0.08)] text-[#0574BC]"
-                  : "text-[#64748B] hover:text-[#1A2240]",
-              )}
-            >
-              <MessageSquare className="size-4 shrink-0" />
-              <span>{t("messagesTab")}</span>
-            </button>
+            {!isSelectionReady ? (
+              <>
+                <div className="flex-1 h-full animate-pulse rounded-[8px] bg-[#E5E7EB]/80" />
+                <div className="flex-1 h-full animate-pulse rounded-[8px] bg-[#E5E7EB]/50" />
+              </>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={activeTab === "messages"}
+                  onClick={() => handleTabChange("messages")}
+                  className={cn(
+                    "flex-1 py-1.5 rounded-[8px] text-xs sm:text-sm font-inter font-medium flex items-center justify-center gap-1.5 transition-all cursor-pointer",
+                    activeTab === "messages"
+                      ? "bg-white shadow-[0px_1px_3px_rgba(0,0,0,0.08)] text-[#0574BC]"
+                      : "text-[#64748B] hover:text-[#1A2240]",
+                  )}
+                >
+                  <MessageSquare className="size-4 shrink-0" />
+                  <span>{t("messagesTab")}</span>
+                </button>
 
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === "groups"}
-              onClick={() => setActiveTab("groups")}
-              className={cn(
-                "flex-1 py-1.5 rounded-[8px] text-xs sm:text-sm font-inter font-medium flex items-center justify-center gap-1.5 transition-all cursor-pointer",
-                activeTab === "groups"
-                  ? "bg-white shadow-[0px_1px_3px_rgba(0,0,0,0.08)] text-[#0574BC]"
-                  : "text-[#64748B] hover:text-[#1A2240]",
-              )}
-            >
-              <Users className="size-4 shrink-0" />
-              <span>{t("groupsTab")}</span>
-            </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={activeTab === "groups"}
+                  onClick={() => handleTabChange("groups")}
+                  className={cn(
+                    "flex-1 py-1.5 rounded-[8px] text-xs sm:text-sm font-inter font-medium flex items-center justify-center gap-1.5 transition-all cursor-pointer",
+                    activeTab === "groups"
+                      ? "bg-white shadow-[0px_1px_3px_rgba(0,0,0,0.08)] text-[#0574BC]"
+                      : "text-[#64748B] hover:text-[#1A2240]",
+                  )}
+                >
+                  <Users className="size-4 shrink-0" />
+                  <span>{t("groupsTab")}</span>
+                </button>
+              </>
+            )}
           </div>
         </div>
 
         {/* Scrollable Conversation List */}
-        <div className="flex-1 overflow-y-auto divide-y divide-[#F8FAFC]">
-          {filteredConversations.length > 0 ? (
+        <div
+          className="flex-1 overflow-y-auto divide-y divide-[#F8FAFC]"
+          aria-busy={!isSelectionReady}
+          aria-label={isSelectionReady ? undefined : t("loadingChats")}
+        >
+          {!isSelectionReady ? (
+            <ChatListSkeleton />
+          ) : filteredConversations.length > 0 ? (
             filteredConversations.map((conv) => {
               const isActive = conv.id === activeConversation?.id;
               return (
@@ -921,12 +1084,15 @@ export function ChatInterface({
       ========================================================================== */}
       <section
         aria-label="Active conversation"
+        aria-busy={!isSelectionReady}
         className={cn(
           "flex-1 flex flex-col bg-[#F8FAFC] h-full min-w-0",
           activeMobileView === "list" ? "hidden md:flex" : "flex",
         )}
       >
-        {activeConversation ? (
+        {!isSelectionReady ? (
+          <ChatThreadSkeleton />
+        ) : activeConversation ? (
           <>
             {/* Conversation Header */}
             <div className="px-4 sm:px-5 py-3 sm:py-4 bg-white border-b border-[#E2E8F0] flex items-center justify-between shrink-0">
