@@ -1,4 +1,11 @@
-import { BarChart3, Briefcase, Layers, Users, Video, Zap } from "lucide-react";
+import {
+  BookOpen,
+  Briefcase,
+  CirclePlay,
+  Code2,
+  MessageCircle,
+  MonitorPlay,
+} from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Container } from "@/components/common/Container";
@@ -13,7 +20,7 @@ export interface LiveCoursesFeaturesSectionProps {
 interface FeatureItem {
   id: string;
   itemKey: string;
-  icon: typeof Users;
+  icon: typeof MonitorPlay;
   fallbackTitle: string;
   fallbackDescription: string;
 }
@@ -22,28 +29,28 @@ const FEATURE_ITEMS: FeatureItem[] = [
   {
     id: "live-classes",
     itemKey: "liveClasses",
-    icon: Users,
+    icon: MonitorPlay,
     fallbackTitle: "Interactive live classes",
     fallbackDescription: "Ask questions and get answers in real time.",
   },
   {
     id: "mentoring",
     itemKey: "mentoring",
-    icon: Zap,
+    icon: MessageCircle,
     fallbackTitle: "Expert mentoring",
     fallbackDescription: "Guidance from industry leaders throughout your journey.",
   },
   {
     id: "projects",
     itemKey: "projects",
-    icon: Layers,
+    icon: Code2,
     fallbackTitle: "Practical projects",
     fallbackDescription: "Build portfolio work as you learn, not just after.",
   },
   {
     id: "recordings",
     itemKey: "recordings",
-    icon: Video,
+    icon: CirclePlay,
     fallbackTitle: "Class recordings",
     fallbackDescription: "Rewatch every session whenever you need, with lifetime access.",
   },
@@ -57,7 +64,7 @@ const FEATURE_ITEMS: FeatureItem[] = [
   {
     id: "resources",
     itemKey: "resources",
-    icon: BarChart3,
+    icon: BookOpen,
     fallbackTitle: "Learning resources",
     fallbackDescription: "Notes, assignments and recommended curated eBooks.",
   },
@@ -69,10 +76,10 @@ const FEATURE_ITEMS: FeatureItem[] = [
  * LAYOUT ANATOMY:
  * - Surface: #F3F0EC background with 80px vertical padding (py-20).
  * - Header: Left-aligned 2-tier text with:
- *   - Eyebrow: #FF5722 Plus Jakarta Sans 12px bold uppercase (tracking 0.6px).
- *   - Title: Manrope 40px Extrabold (part 1: #121212, accent: #FF5722).
- * - Grid: 3-column responsive layout (gap-x-16 gap-y-12) containing 6 benefit items.
- * - Items: 40x40 #FF5722 icon, 18px bold title (#121212), 14px description (#2F2F2F).
+ *   - Eyebrow: brand-action Plus Jakarta Sans 12px bold uppercase.
+ *   - Title: Manrope 40px Extrabold (part 1: #121212, accent: brand-action).
+ * - Grid: 3-column responsive layout containing 6 benefit items.
+ * - Items: soft stroke icons in brand orange, medium title, normal description.
  */
 export function LiveCoursesFeaturesSection({
   id = "live-features-section",
@@ -85,12 +92,12 @@ export function LiveCoursesFeaturesSection({
       <Container>
         {/* Section Header */}
         <div className="max-w-3xl">
-          <span className="font-plus-jakarta-sans text-xs font-bold tracking-[0.05em] text-[#FF5722] uppercase">
+          <span className="font-plus-jakarta-sans text-xs font-bold tracking-[0.05em] text-brand-action uppercase">
             {t("eyebrow")}
           </span>
           <h2 className="font-manrope mt-2.5 text-3xl font-extrabold tracking-tight text-[#121212] sm:text-4xl lg:text-[40px] lg:leading-[48px]">
             <span>{t("titlePart1")}</span>
-            <span className="text-[#FF5722]">{t("titleAccent")}</span>
+            <span className="text-brand-action">{t("titleAccent")}</span>
           </h2>
         </div>
 
@@ -104,13 +111,17 @@ export function LiveCoursesFeaturesSection({
 
             return (
               <div key={item.id} className="flex flex-col items-start gap-3 text-left">
-                {/* 40x40 Icon Box */}
+                {/* Soft brand icon */}
                 <div className="flex size-10 items-center justify-start">
-                  <Icon className="size-7 text-[#FF5722]" strokeWidth={1.85} aria-hidden="true" />
+                  <Icon
+                    className="size-7 text-brand-action"
+                    strokeWidth={1.5}
+                    aria-hidden="true"
+                  />
                 </div>
 
-                {/* Title */}
-                <h3 className="font-plus-jakarta-sans text-lg leading-7 font-bold text-[#121212]">
+                {/* Title — medium weight to match calm editorial vibe */}
+                <h3 className="font-plus-jakarta-sans text-lg leading-7 font-medium text-[#121212]">
                   {title}
                 </h3>
 

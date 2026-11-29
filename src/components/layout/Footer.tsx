@@ -1,8 +1,8 @@
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 
 import { BrandLogo } from "@/components/common/BrandLogo";
 import { Container } from "@/components/common/Container";
+import { FooterBrandReveal } from "@/components/layout/FooterBrandReveal";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils/cn";
 
@@ -48,9 +48,6 @@ function FacebookIcon({ className }: { className?: string }) {
   );
 }
 
-/**
- * Course links definition for clean desktop / mobile rendering.
- */
 const COURSES_COL_1 = [
   { href: "/courses?category=web-development", labelKey: "courses.webDev" },
   { href: "/courses?category=mobile-app-development", labelKey: "courses.mobileApp" },
@@ -86,129 +83,89 @@ const LEGAL_LINKS = [
   { href: "/sub-processors", labelKey: "legal.subProcessors" },
 ] as const;
 
-/**
- * 16 Showcase Artwork items matching the 16 thumbnail placeholders in the Figma footer design.
- */
-interface ShowcaseItem {
-  id: string;
-  label: string;
-  src: string;
-}
-
-const SHOWCASE_ITEMS: ShowcaseItem[] = [
-  { id: "showcase-1", label: "Web Development Coding", src: "/showcase/showcase-1.jpg" },
-  { id: "showcase-2", label: "Student Team Collaboration", src: "/showcase/showcase-2.jpg" },
-  { id: "showcase-3", label: "Mobile App Development", src: "/showcase/showcase-3.jpg" },
-  { id: "showcase-4", label: "Digital Marketing Analytics", src: "/showcase/showcase-4.jpg" },
-  { id: "showcase-5", label: "Graphic & UI Design", src: "/showcase/showcase-5.jpg" },
-  { id: "showcase-6", label: "Video Editing Production", src: "/showcase/showcase-6.jpg" },
-  { id: "showcase-7", label: "Cyber Security Operations", src: "/showcase/showcase-7.jpg" },
-  { id: "showcase-8", label: "AI & Robotics Engineering", src: "/showcase/showcase-8.jpg" },
-  { id: "showcase-9", label: "Expert Mentor Guidance", src: "/showcase/showcase-9.jpg" },
-  { id: "showcase-10", label: "UI/UX Prototype Testing", src: "/showcase/showcase-10.jpg" },
-  { id: "showcase-11", label: "Data Science & Machine Learning", src: "/showcase/showcase-11.jpg" },
-  {
-    id: "showcase-12",
-    label: "Software Engineering Workstation",
-    src: "/showcase/showcase-12.jpg",
-  },
-  { id: "showcase-13", label: "Creative Media & Strategy", src: "/showcase/showcase-13.jpg" },
-  {
-    id: "showcase-14",
-    label: "Network Infrastructure & IT Support",
-    src: "/showcase/showcase-14.jpg",
-  },
-  { id: "showcase-15", label: "Student Presentation & Demo", src: "/showcase/showcase-15.jpg" },
-  { id: "showcase-16", label: "Industrial Automation Circuits", src: "/showcase/showcase-16.jpg" },
-];
+const headingClass =
+  "font-manrope text-sm font-medium text-white sm:text-base lg:text-xl";
+const linkClass =
+  "font-plus-jakarta-sans text-xs font-medium text-neutral-400 transition-colors hover:text-brand-action sm:text-sm lg:text-base";
+const socialTileClass =
+  "flex size-10 items-center justify-center rounded-lg border border-white/5 bg-brand-footer-icon text-white transition-all duration-200 hover:bg-brand-action";
 
 /**
- * Production Footer component translated directly from Figma specification.
+ * Production Footer — Institute link structure with MakTech dark + orange glow palette.
  *
  * LAYOUT ANATOMY:
- * - Outer: Background #F8F2E9 (`bg-brand-footer`), py-10, bounding content in standard Tailwind Container.
- * - Top Row:
- *   - Column 1: MAKTECH Institute Logo, tagline, and Social Links (LinkedIn, Instagram, Facebook).
- *   - Desktop Navigation (>= lg):
- *     - Courses Part 1 (5 items)
- *     - Courses Part 2 (4 items, visually aligned with Courses 1)
- *     - Company (4 items)
- *     - Support (2 items)
- *     - Legal (3 items)
- *   - Mobile/Tablet Navigation (< lg):
- *     - Column 1: Courses heading with all 9 courses.
- *     - Column 2: Company, Support, and Legal neatly stacked with equal vertical balance.
- * - Bottom Row:
- *   - 16-card responsive wrapping showcase strip with smooth hover scale and no horizontal overflow.
+ * - Outer: Dark `#1C1C1C` (`bg-brand-footer`), relative overflow-hidden.
+ * - Brand card: `#2A2A2A` surface with logo, social tiles, tagline + copyright.
+ * - Nav columns: white headings, neutral-400 links → brand-action hover.
+ * - Brand Reveal: GSAP "maktech institute" wordmark over bottom orange radial glow.
  */
 export function Footer({ className }: FooterProps) {
   const t = useTranslations("footer");
 
   return (
-    <footer className={cn("w-full bg-[#F8F2E9] py-10 transition-colors", className)}>
-      <Container className="flex flex-col gap-9">
-        {/* Top Navigation Row */}
+    <footer
+      className={cn(
+        "relative w-full overflow-hidden bg-brand-footer pt-10 transition-colors",
+        className,
+      )}
+    >
+      <Container className="relative z-10 flex flex-col gap-9 pb-4">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-start md:gap-4 lg:gap-8">
-          {/* Brand Info Column */}
-          <div className="flex w-full shrink-0 flex-col gap-4 sm:gap-5 md:w-44 md:gap-5 lg:w-64 lg:gap-7 xl:w-72">
-            <div className="flex flex-col items-start gap-3 sm:gap-4">
+          {/* Brand card */}
+          <div className="flex w-full shrink-0 flex-col md:w-52 lg:w-72 xl:w-80">
+            <div className="rounded-2xl border border-white/10 bg-brand-footer-card p-5 sm:p-6">
               <Link href="/" className="inline-flex" aria-label="MAKTECH Institute Home">
-                <BrandLogo className="h-12 w-auto sm:h-14 md:h-14 lg:h-20" />
+                <BrandLogo className="h-12 w-auto sm:h-14 lg:h-16" />
               </Link>
-              <p className="font-plus-jakarta-sans text-xs leading-5 text-zinc-800">
+
+              <div className="mt-5 flex items-center gap-3 sm:mt-6">
+                <a
+                  href="https://linkedin.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={t("social.linkedin")}
+                  className={socialTileClass}
+                >
+                  <LinkedInIcon className="size-4.5" />
+                </a>
+                <a
+                  href="https://instagram.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={t("social.instagram")}
+                  className={socialTileClass}
+                >
+                  <InstagramIcon className="size-4.5" />
+                </a>
+                <a
+                  href="https://facebook.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={t("social.facebook")}
+                  className={socialTileClass}
+                >
+                  <FacebookIcon className="size-4.5" />
+                </a>
+              </div>
+
+              <p className="font-plus-jakarta-sans mt-5 text-sm leading-relaxed text-neutral-400">
                 {t("tagline")}
               </p>
             </div>
-
-            {/* Social Icons */}
-            <div className="flex items-center gap-4 sm:gap-5 md:gap-4 lg:gap-6">
-              <a
-                href="https://linkedin.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={t("social.linkedin")}
-                className="hover:text-brand-action text-zinc-800 transition-colors"
-              >
-                <LinkedInIcon className="size-4.5 lg:size-5" />
-              </a>
-              <a
-                href="https://instagram.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={t("social.instagram")}
-                className="hover:text-brand-action text-zinc-800 transition-colors"
-              >
-                <InstagramIcon className="size-4.5 lg:size-5" />
-              </a>
-              <a
-                href="https://facebook.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={t("social.facebook")}
-                className="hover:text-brand-action text-zinc-800 transition-colors"
-              >
-                <FacebookIcon className="size-4.5 lg:size-5" />
-              </a>
-            </div>
+            <p className="font-plus-jakarta-sans mt-4 text-sm text-neutral-400">{t("copyright")}</p>
           </div>
 
-          {/* Mobile Navigation Layout (< md): 2 balanced, readable columns */}
+          {/* Mobile Navigation */}
           <div
             className="grid grid-cols-2 gap-x-6 gap-y-6 sm:gap-x-10 md:hidden"
             aria-label="Mobile Footer Navigation"
           >
-            {/* Left Column: All Courses under a single clear heading */}
             <div className="flex flex-col gap-3">
-              <h3 className="font-manrope text-sm font-bold text-neutral-700 sm:text-base">
-                {t("coursesHeading")}
-              </h3>
-              <ul className="m-0 flex list-none flex-col gap-2 p-0 sm:gap-2.5">
+              <h3 className={headingClass}>{t("coursesHeading")}</h3>
+              <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
                 {ALL_COURSES.map((course) => (
                   <li key={course.href}>
-                    <Link
-                      href={course.href}
-                      className="font-plus-jakarta-sans hover:text-brand-action text-xs font-medium text-neutral-800 transition-colors sm:text-sm"
-                    >
+                    <Link href={course.href} className={linkClass}>
                       {t(course.labelKey)}
                     </Link>
                   </li>
@@ -216,20 +173,13 @@ export function Footer({ className }: FooterProps) {
               </ul>
             </div>
 
-            {/* Right Column: Company, Support, and Legal vertically balanced */}
             <div className="flex flex-col gap-5 sm:gap-6">
-              {/* Company */}
               <div className="flex flex-col gap-2.5 sm:gap-3">
-                <h3 className="font-manrope text-sm font-bold text-neutral-700 sm:text-base">
-                  {t("companyHeading")}
-                </h3>
-                <ul className="m-0 flex list-none flex-col gap-2 p-0 sm:gap-2.5">
+                <h3 className={headingClass}>{t("companyHeading")}</h3>
+                <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
                   {COMPANY_LINKS.map((link) => (
                     <li key={link.href}>
-                      <Link
-                        href={link.href}
-                        className="font-plus-jakarta-sans hover:text-brand-action text-xs font-medium text-neutral-800 transition-colors sm:text-sm"
-                      >
+                      <Link href={link.href} className={linkClass}>
                         {t(link.labelKey)}
                       </Link>
                     </li>
@@ -237,18 +187,12 @@ export function Footer({ className }: FooterProps) {
                 </ul>
               </div>
 
-              {/* Support */}
               <div className="flex flex-col gap-2.5 sm:gap-3">
-                <h3 className="font-manrope text-sm font-bold text-neutral-700 sm:text-base">
-                  {t("supportHeading")}
-                </h3>
-                <ul className="m-0 flex list-none flex-col gap-2 p-0 sm:gap-2.5">
+                <h3 className={headingClass}>{t("supportHeading")}</h3>
+                <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
                   {SUPPORT_LINKS.map((link) => (
                     <li key={link.href}>
-                      <Link
-                        href={link.href}
-                        className="font-plus-jakarta-sans hover:text-brand-action text-xs font-medium text-neutral-800 transition-colors sm:text-sm"
-                      >
+                      <Link href={link.href} className={linkClass}>
                         {t(link.labelKey)}
                       </Link>
                     </li>
@@ -256,18 +200,12 @@ export function Footer({ className }: FooterProps) {
                 </ul>
               </div>
 
-              {/* Legal */}
               <div className="flex flex-col gap-2.5 sm:gap-3">
-                <h3 className="font-manrope text-sm font-bold text-neutral-700 sm:text-base">
-                  {t("legalHeading")}
-                </h3>
-                <ul className="m-0 flex list-none flex-col gap-2 p-0 sm:gap-2.5">
+                <h3 className={headingClass}>{t("legalHeading")}</h3>
+                <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
                   {LEGAL_LINKS.map((link) => (
                     <li key={link.href}>
-                      <Link
-                        href={link.href}
-                        className="font-plus-jakarta-sans hover:text-brand-action text-xs font-medium text-zinc-800 transition-colors sm:text-sm"
-                      >
+                      <Link href={link.href} className={linkClass}>
                         {t(link.labelKey)}
                       </Link>
                     </li>
@@ -277,23 +215,17 @@ export function Footer({ className }: FooterProps) {
             </div>
           </div>
 
-          {/* Tablet & Desktop Navigation Layout (>= md): Exact 5-column Figma specification */}
+          {/* Desktop Navigation */}
           <div
             className="hidden flex-1 justify-between gap-2.5 md:flex lg:gap-6"
             aria-label="Footer Navigation"
           >
-            {/* Courses: Column 1 */}
             <div className="flex flex-col gap-2.5 lg:gap-4">
-              <h3 className="font-manrope text-sm font-bold text-neutral-700 md:text-sm lg:text-xl lg:font-medium">
-                {t("coursesHeading")}
-              </h3>
+              <h3 className={headingClass}>{t("coursesHeading")}</h3>
               <ul className="m-0 flex list-none flex-col gap-2 p-0 md:gap-2 lg:gap-3.5">
                 {COURSES_COL_1.map((course) => (
                   <li key={course.href}>
-                    <Link
-                      href={course.href}
-                      className="font-plus-jakarta-sans hover:text-brand-action text-xs leading-snug font-medium text-neutral-800 transition-colors lg:text-base"
-                    >
+                    <Link href={course.href} className={cn(linkClass, "leading-snug")}>
                       {t(course.labelKey)}
                     </Link>
                   </li>
@@ -301,16 +233,12 @@ export function Footer({ className }: FooterProps) {
               </ul>
             </div>
 
-            {/* Courses: Column 2 (Continued) */}
             <div className="flex flex-col gap-2.5 lg:gap-4">
-              <div className="h-5 md:h-5 lg:h-7" aria-hidden="true" />
+              <div className="h-5 lg:h-7" aria-hidden="true" />
               <ul className="m-0 flex list-none flex-col gap-2 p-0 md:gap-2 lg:gap-3.5">
                 {COURSES_COL_2.map((course) => (
                   <li key={course.href}>
-                    <Link
-                      href={course.href}
-                      className="font-plus-jakarta-sans hover:text-brand-action text-xs leading-snug font-medium text-neutral-800 transition-colors lg:text-base"
-                    >
+                    <Link href={course.href} className={cn(linkClass, "leading-snug")}>
                       {t(course.labelKey)}
                     </Link>
                   </li>
@@ -318,18 +246,12 @@ export function Footer({ className }: FooterProps) {
               </ul>
             </div>
 
-            {/* Company */}
             <div className="flex flex-col gap-2.5 lg:gap-4">
-              <h3 className="font-manrope text-sm font-bold text-neutral-700 md:text-sm lg:text-xl lg:font-medium">
-                {t("companyHeading")}
-              </h3>
+              <h3 className={headingClass}>{t("companyHeading")}</h3>
               <ul className="m-0 flex list-none flex-col gap-2 p-0 md:gap-2 lg:gap-3.5">
                 {COMPANY_LINKS.map((link) => (
                   <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      className="font-plus-jakarta-sans hover:text-brand-action text-xs leading-snug font-medium text-neutral-800 transition-colors lg:text-base"
-                    >
+                    <Link href={link.href} className={cn(linkClass, "leading-snug")}>
                       {t(link.labelKey)}
                     </Link>
                   </li>
@@ -337,18 +259,12 @@ export function Footer({ className }: FooterProps) {
               </ul>
             </div>
 
-            {/* Support */}
             <div className="flex flex-col gap-2.5 lg:gap-4">
-              <h3 className="font-manrope text-sm font-bold text-neutral-700 md:text-sm lg:text-xl lg:font-medium">
-                {t("supportHeading")}
-              </h3>
+              <h3 className={headingClass}>{t("supportHeading")}</h3>
               <ul className="m-0 flex list-none flex-col gap-2 p-0 md:gap-2 lg:gap-3.5">
                 {SUPPORT_LINKS.map((link) => (
                   <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      className="font-plus-jakarta-sans hover:text-brand-action text-xs leading-snug font-medium text-neutral-800 transition-colors lg:text-base"
-                    >
+                    <Link href={link.href} className={cn(linkClass, "leading-snug")}>
                       {t(link.labelKey)}
                     </Link>
                   </li>
@@ -356,18 +272,12 @@ export function Footer({ className }: FooterProps) {
               </ul>
             </div>
 
-            {/* Legal */}
             <div className="flex flex-col gap-2.5 lg:gap-4">
-              <h3 className="font-manrope text-sm font-bold text-neutral-700 md:text-sm lg:text-xl lg:font-medium">
-                {t("legalHeading")}
-              </h3>
+              <h3 className={headingClass}>{t("legalHeading")}</h3>
               <ul className="m-0 flex list-none flex-col gap-2 p-0 md:gap-2 lg:gap-3.5">
                 {LEGAL_LINKS.map((link) => (
                   <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      className="font-plus-jakarta-sans hover:text-brand-action text-xs leading-snug font-medium text-zinc-800 transition-colors lg:text-base"
-                    >
+                    <Link href={link.href} className={cn(linkClass, "leading-snug")}>
                       {t(link.labelKey)}
                     </Link>
                   </li>
@@ -376,35 +286,9 @@ export function Footer({ className }: FooterProps) {
             </div>
           </div>
         </div>
-
       </Container>
 
-      {/* Full-bleed marquee outside Container so w-max track cannot widen page layout */}
-      <div
-        role="region"
-        aria-label="Student and partner project showcase"
-        className="relative mt-9 w-full overflow-x-clip py-3 [overflow-anchor:none]"
-      >
-        <div className="animate-marquee flex w-max max-w-none flex-nowrap items-center gap-3 will-change-transform hover:[animation-play-state:paused] motion-reduce:animate-none">
-          {[...SHOWCASE_ITEMS, ...SHOWCASE_ITEMS, ...SHOWCASE_ITEMS, ...SHOWCASE_ITEMS].map(
-            (item, index) => (
-              <div
-                key={`${item.id}-${index}`}
-                className="relative size-20 shrink-0 overflow-hidden rounded-[8px] bg-neutral-200 shadow-sm transition-transform duration-200 hover:scale-105 sm:size-24"
-              >
-                <Image
-                  src={item.src}
-                  alt={item.label}
-                  width={96}
-                  height={96}
-                  loading="lazy"
-                  className="size-full object-cover"
-                />
-              </div>
-            ),
-          )}
-        </div>
-      </div>
+      <FooterBrandReveal />
     </footer>
   );
 }

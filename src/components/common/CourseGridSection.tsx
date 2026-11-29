@@ -27,6 +27,8 @@ import {
 import type { CourseCategoryDto, CourseDto } from "@/features/courses/types";
 import { cn } from "@/lib/utils/cn";
 
+export type CourseDeliveryMode = "online" | "offline" | "free";
+
 export interface CourseGridSectionProps {
   id?: string;
   title?: string;
@@ -36,12 +38,31 @@ export interface CourseGridSectionProps {
   initialCategoryId?: string;
   courses?: CourseDto[];
   showCategories?: boolean;
+  /** Shows Online / Offline / Free class tabs between header and category pills. */
+  showDeliveryTabs?: boolean;
+  initialDeliveryMode?: CourseDeliveryMode;
   paddingTop?: "none" | "sm" | "md" | "lg" | string;
   paddingBottom?: "none" | "sm" | "md" | "lg" | string;
   defaultCourseVariant?: "live" | "recorded" | "free" | "enrolled";
   align?: "center" | "left";
   disableContainer?: boolean;
   className?: string;
+}
+
+const DELIVERY_MODES: CourseDeliveryMode[] = ["online", "offline", "free"];
+const HIDDEN_CATEGORY_IDS_WITH_DELIVERY = new Set(["free-courses", "recorded-courses"]);
+
+function matchesDeliveryMode(course: CourseDto, mode: CourseDeliveryMode): boolean {
+  if (mode === "free") {
+    return course.variant === "free";
+  }
+
+  if (course.variant === "free") {
+    return false;
+  }
+
+  const badgeType = (course.badgeType ?? "Online").toLowerCase();
+  return mode === "online" ? badgeType === "online" : badgeType === "offline";
 }
 
 /**
@@ -131,6 +152,8 @@ export function CourseGridSection({
   initialCategoryId = "digital-marketing",
   courses,
   showCategories = true,
+  showDeliveryTabs = false,
+  initialDeliveryMode = "online",
   paddingTop = "none",
   paddingBottom = "lg",
   defaultCourseVariant,
@@ -142,6 +165,7 @@ export function CourseGridSection({
   const tMega = useTranslations("megaMenu");
 
   const [activeCategoryId, setActiveCategoryId] = useState<string>(initialCategoryId);
+  const [deliveryMode, setDeliveryMode] = useState<CourseDeliveryMode>(initialDeliveryMode);
   const scrollRef = useRef<HTMLDivElement>(null);
 
   // Scroll categories horizontally via left/right arrow buttons
@@ -156,8 +180,23 @@ export function CourseGridSection({
   const resolvedTitle = title ?? tFeatured("heading");
   const resolvedSubtitle = subtitle ?? tFeatured("description");
 
+  const visibleCategories = showDeliveryTabs
+    ? categories.filter((cat) => !HIDDEN_CATEGORY_IDS_WITH_DELIVERY.has(cat.id))
+    : categories;
+
   // Determine which list of courses to display
-  const activeCourses = courses ?? coursesByCategory[activeCategoryId] ?? [];
+  const sourceCourses =
+    courses ??
+    (showDeliveryTabs && deliveryMode === "free"
+      ? (coursesByCategory["free-courses"] ?? [])
+      : (coursesByCategory[activeCategoryId] ?? []));
+
+  const activeCourses = showDeliveryTabs
+    ? sourceCourses.filter((course) => matchesDeliveryMode(course, deliveryMode))
+    : sourceCourses;
+
+  const showCategoryRow =
+    showCategories && visibleCategories.length > 0 && !(showDeliveryTabs && deliveryMode === "free");
 
   return (
     <Section
@@ -197,9 +236,55 @@ export function CourseGridSection({
           )}
         </div>
 
+        {/* Delivery Mode Tabs: Online / Offline / Free */}
+        {showDeliveryTabs && (
+          <div
+            className={cn(
+              "flex flex-wrap gap-2",
+              align === "left"
+                ? "mt-4 justify-start sm:mt-5"
+                : "mt-6 justify-center sm:mt-8",
+            )}
+            role="tablist"
+            aria-label={tFeatured("deliveryTabsAria")}
+          >
+            {DELIVERY_MODES.map((mode) => {
+              const isActive = deliveryMode === mode;
+              return (
+                <button
+                  key={mode}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setDeliveryMode(mode)}
+                  className={cn(
+                    "cursor-pointer shrink-0 whitespace-nowrap rounded-[10px] px-4 py-2 text-sm font-semibold transition-all sm:rounded-[12px] sm:px-5 sm:py-2.5",
+                    isActive
+                      ? "bg-[#FD640F] text-white shadow-xs"
+                      : "border border-neutral-200/90 bg-white text-neutral-700 hover:border-neutral-300 hover:bg-neutral-50/60 hover:text-neutral-900",
+                  )}
+                >
+                  {tFeatured(`deliveryTabs.${mode}`)}
+                </button>
+              );
+            })}
+          </div>
+        )}
+
         {/* Category Filter Pills Row with Arrow Navigation and Hidden Browser Scrollbar */}
-        {showCategories && categories.length > 0 && (
-          <div className={cn("relative", align === "left" ? "mt-4 sm:mt-6" : "mt-9 sm:mt-11")}>
+        {showCategoryRow && (
+          <div
+            className={cn(
+              "relative",
+              showDeliveryTabs
+                ? align === "left"
+                  ? "mt-4 sm:mt-5"
+                  : "mt-5 sm:mt-6"
+                : align === "left"
+                  ? "mt-4 sm:mt-6"
+                  : "mt-9 sm:mt-11",
+            )}
+          >
             <div className="flex items-center gap-2 sm:gap-3">
               {/* Left Arrow Button */}
               <button
@@ -218,7 +303,7 @@ export function CourseGridSection({
                 role="tablist"
                 aria-label="Course categories"
               >
-                {categories.map((cat) => {
+                {visibleCategories.map((cat) => {
                   const isActive = cat.id === activeCategoryId;
                   const catName = tMega(cat.nameKey as never) || cat.fallbackName;
                   const catCourseCount = tMega("courseCount", { count: cat.courseCount });
@@ -282,51 +367,66 @@ export function CourseGridSection({
         )}
 
         {/* 3-Column Courses Grid */}
-        <div
-          className={cn(
-            "grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-7 lg:grid-cols-3 lg:gap-8",
-            align === "left" ? "mt-6 sm:mt-7" : "mt-8 sm:mt-10",
-          )}
-        >
-          {activeCourses.map((course) => {
-            const cardVariant = course.variant ?? defaultCourseVariant ?? "live";
-            const isRecorded = cardVariant === "recorded";
-            const isFree = cardVariant === "free";
+        {activeCourses.length > 0 ? (
+          <div
+            className={cn(
+              "grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-7 lg:grid-cols-3 lg:gap-8",
+              align === "left" ? "mt-6 sm:mt-7" : "mt-8 sm:mt-10",
+            )}
+          >
+            {activeCourses.map((course) => {
+              const cardVariant =
+                course.variant ??
+                (showDeliveryTabs && deliveryMode === "free"
+                  ? "free"
+                  : (defaultCourseVariant ?? "live"));
+              const isRecorded = cardVariant === "recorded";
+              const isFree = cardVariant === "free";
 
-            return (
-              <ProductCard
-                key={course.id}
-                id={course.id}
-                title={course.title}
-                description={
-                  course.description ??
-                  "Learn industry-relevant skills with practical projects and expert mentor guidance."
-                }
-                thumbnail={course.thumbnail}
-                href={course.href}
-                variant={cardVariant}
-                badges={
-                  course.badges ??
-                  (isRecorded || isFree
-                    ? undefined
-                    : course.badgeLive
-                      ? [course.badgeLive, course.badgeType ?? "Online"]
-                      : undefined)
-                }
-                startDate={isRecorded || isFree ? undefined : course.startDate}
-                availableSeats={isRecorded || isFree ? undefined : course.seatsAvailable}
-                totalSeats={course.totalSeats ?? 20}
-                videoLessonsCount={course.videoLessonsCount ?? "200+ Video lesson"}
-                lifetimeAccess={course.lifetimeAccess ?? true}
-                certificateIncluded={course.certificateIncluded ?? true}
-                price={isFree ? undefined : (course.price ?? 4680)}
-                originalPrice={isFree ? undefined : course.originalPrice}
-                discountText={isFree ? undefined : course.discountText}
-                offerDeadlineText={isFree ? undefined : course.offerDeadlineText}
-              />
-            );
-          })}
-        </div>
+              return (
+                <ProductCard
+                  key={course.id}
+                  id={course.id}
+                  title={course.title}
+                  description={
+                    course.description ??
+                    "Learn industry-relevant skills with practical projects and expert mentor guidance."
+                  }
+                  thumbnail={course.thumbnail}
+                  href={course.href}
+                  variant={cardVariant}
+                  badges={
+                    course.badges ??
+                    (isRecorded || isFree
+                      ? undefined
+                      : course.badgeLive
+                        ? [course.badgeLive, course.badgeType ?? "Online"]
+                        : undefined)
+                  }
+                  startDate={isRecorded || isFree ? undefined : course.startDate}
+                  availableSeats={isRecorded || isFree ? undefined : course.seatsAvailable}
+                  totalSeats={course.totalSeats ?? 20}
+                  videoLessonsCount={course.videoLessonsCount ?? "200+ Video lesson"}
+                  lifetimeAccess={course.lifetimeAccess ?? true}
+                  certificateIncluded={course.certificateIncluded ?? true}
+                  price={isFree ? undefined : (course.price ?? 4680)}
+                  originalPrice={isFree ? undefined : course.originalPrice}
+                  discountText={isFree ? undefined : course.discountText}
+                  offerDeadlineText={isFree ? undefined : course.offerDeadlineText}
+                />
+              );
+            })}
+          </div>
+        ) : (
+          <p
+            className={cn(
+              "font-plus-jakarta-sans text-center text-sm text-neutral-500 sm:text-base",
+              align === "left" ? "mt-6 text-left sm:mt-7" : "mt-8 sm:mt-10",
+            )}
+          >
+            {tFeatured("emptyDelivery")}
+          </p>
+        )}
       </Container>
     </Section>
   );

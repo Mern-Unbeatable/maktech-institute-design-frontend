@@ -17,7 +17,10 @@ This document maps raw Figma values, variables, and styles directly into CSS cus
 | `#F4D2C3`                 | `--color-brand-surface`       | `bg-brand-surface`                               | Search bar inside fill & language pill background                                 |
 | `#FAB799`                 | `--color-brand-border`        | `border-brand-border`, `outline-brand-border`    | 1px border/outline for search pill & language switcher                            |
 | `#F4D5C7`                 | `--color-brand-border-header` | `border-brand-border-header`                     | 1px bottom border of the top header bar                                           |
-| `#F8F2E9`                 | `--color-brand-footer`        | `bg-brand-footer`                                | Global footer background (Figma: #F8F2E9)                                         |
+| `#1C1C1C`                 | `--color-brand-footer`        | `bg-brand-footer`                                | Global dark footer background (MakTech group palette)                             |
+| `#2A2A2A`                 | `--color-brand-footer-card`   | `bg-brand-footer-card`                           | Footer brand/social card surface                                                  |
+| `#3A3A3A`                 | `--color-brand-footer-icon`   | `bg-brand-footer-icon`                           | Footer social icon tile                                                           |
+| `#FF6533`                 | `--color-brand-footer-glow`   | `bg-brand-footer-glow`                           | Footer bottom orange radial glow                                                  |
 | `#651F00`                 | `--color-brand-primary`       | `text-brand-primary`, `bg-brand-primary`         | Deep warm brown for header text ("Log In", "English"), icons, search placeholder  |
 | `#FD640F` (`orange-500`)  | `--color-brand-action`        | `bg-brand-action`, `hover:bg-brand-action-hover` | Primary CTA background ("Sign Up Free")                                           |
 | `#FFFFFF`                 | `--color-brand-white`         | `text-brand-white`                               | CTA button text ("Sign Up Free")                                                  |

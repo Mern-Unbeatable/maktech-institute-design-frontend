@@ -9,6 +9,7 @@ import {
 import {
   HeroSection,
   LiveCoursesFeaturesSection,
+  PartnershipSection,
   StudentPortalSection,
   TestimonialsSection,
 } from "@/features/home";
@@ -40,31 +41,32 @@ export default async function HomePage({ params }: HomePageProps) {
     <main className="flex-1">
       <HeroSection />
       <StatsSection />
-      <CourseGridSection paddingTop="none" />
+      <CourseGridSection paddingTop="none" showDeliveryTabs />
       <LiveCoursesFeaturesSection />
-      <CourseGridSection
+      {/* <CourseGridSection
         id="recorded-courses"
         title={tRecorded("heading")}
         subtitle={tRecorded("description")}
         defaultCourseVariant="recorded"
         paddingTop="lg"
         paddingBottom="lg"
-      />
+      /> */}
       <SingleVideoSection
         id="video-showcase"
         videoSrc="/institute-showcase.mp4"
-        paddingTop="none"
+        paddingTop="lg"
         paddingBottom="lg"
       />
       <StudentPortalSection />
-      <CourseGridSection
+      {/* <CourseGridSection
         id="free-courses"
         title={tFree("heading")}
         subtitle={tFree("description")}
         defaultCourseVariant="free"
         paddingTop="lg"
         paddingBottom="lg"
-      />
+      /> */}
+      <PartnershipSection />
       <TestimonialsSection />
     </main>
   );
