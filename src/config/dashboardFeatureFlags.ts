@@ -22,9 +22,9 @@ export const INSTRUCTOR_PAGE_FLAGS = {
   resources: true,
   community: true,
   chat: true,
-  "affiliate-promo": false,
-  earnings: false,
-  notifications: false,
+  "affiliate-promo": true,
+  earnings: true,
+  notifications: true,
   profile: false,
 } as const;
 
