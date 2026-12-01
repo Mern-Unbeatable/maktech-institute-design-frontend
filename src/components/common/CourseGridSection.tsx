@@ -198,6 +198,15 @@ export function CourseGridSection({
   const showCategoryRow =
     showCategories && visibleCategories.length > 0 && !(showDeliveryTabs && deliveryMode === "free");
 
+  /** Category pill count must match the active delivery filter (Online/Offline/Free). */
+  const getCategoryCourseCount = (categoryId: string): number => {
+    const list = coursesByCategory[categoryId] ?? [];
+    if (!showDeliveryTabs) {
+      return list.length || (categories.find((c) => c.id === categoryId)?.courseCount ?? 0);
+    }
+    return list.filter((course) => matchesDeliveryMode(course, deliveryMode)).length;
+  };
+
   return (
     <Section
       id={id}
@@ -306,7 +315,8 @@ export function CourseGridSection({
                 {visibleCategories.map((cat) => {
                   const isActive = cat.id === activeCategoryId;
                   const catName = tMega(cat.nameKey as never) || cat.fallbackName;
-                  const catCourseCount = tMega("courseCount", { count: cat.courseCount });
+                  const filteredCount = getCategoryCourseCount(cat.id);
+                  const catCourseCount = tMega("courseCount", { count: filteredCount });
 
                   return (
                     <button
