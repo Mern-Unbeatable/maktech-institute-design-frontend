@@ -210,10 +210,11 @@
   --color-brand-surface: var(--color-brand-surface);
   --color-brand-border: var(--color-brand-border);
   --color-brand-border-header: var(--color-brand-border-header);
-  --color-brand-footer: var(--color-brand-footer);
-  --color-brand-footer-card: var(--color-brand-footer-card);
-  --color-brand-footer-icon: var(--color-brand-footer-icon);
-  --color-brand-footer-glow: var(--color-brand-footer-glow);
+  /* Literal hex — avoid circular var(--color-brand-footer) which can drop the dark surface */
+  --color-brand-footer: #1c1c1c;
+  --color-brand-footer-card: #2a2a2a;
+  --color-brand-footer-icon: #3a3a3a;
+  --color-brand-footer-glow: #ff6533;
   --color-brand-action: var(--color-brand-action);
   --color-brand-action-hover: var(--color-brand-action-hover);
   --color-brand-white: var(--color-brand-white);

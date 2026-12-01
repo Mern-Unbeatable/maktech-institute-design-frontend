@@ -88,7 +88,7 @@ const headingClass =
 const linkClass =
   "font-plus-jakarta-sans text-xs font-medium text-neutral-400 transition-colors hover:text-brand-action sm:text-sm lg:text-base";
 const socialTileClass =
-  "flex size-10 items-center justify-center rounded-lg border border-white/5 bg-brand-footer-icon text-white transition-all duration-200 hover:bg-brand-action";
+  "flex size-10 items-center justify-center rounded-lg border border-white/5 bg-[#3a3a3a] text-white transition-all duration-200 hover:bg-brand-action";
 
 /**
  * Production Footer — Institute link structure with MakTech dark + orange glow palette.
@@ -105,7 +105,7 @@ export function Footer({ className }: FooterProps) {
   return (
     <footer
       className={cn(
-        "relative w-full overflow-hidden bg-brand-footer pt-10 transition-colors",
+        "relative w-full overflow-hidden bg-[#1c1c1c] pt-10 transition-colors",
         className,
       )}
     >
@@ -113,7 +113,7 @@ export function Footer({ className }: FooterProps) {
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-start md:gap-4 lg:gap-8">
           {/* Brand card */}
           <div className="flex w-full shrink-0 flex-col md:w-52 lg:w-72 xl:w-80">
-            <div className="rounded-2xl border border-white/10 bg-brand-footer-card p-5 sm:p-6">
+            <div className="rounded-2xl border border-white/10 bg-[#2a2a2a] p-5 sm:p-6">
               <Link href="/" className="inline-flex" aria-label="MAKTECH Institute Home">
                 <BrandLogo className="h-12 w-auto sm:h-14 lg:h-16" />
               </Link>
