@@ -11,7 +11,7 @@ export interface FooterBrandRevealProps {
 
 /**
  * Scroll-triggered footer wordmark: rises from below when near page bottom.
- * Text: "maktech institute" — sits over the bottom orange radial glow.
+ * Text: "MAKTECH INSTITUTE" — sits over the bottom orange radial glow.
  */
 export function FooterBrandReveal({ className }: FooterBrandRevealProps) {
   const desktopBrandRef = useRef<HTMLDivElement>(null);
@@ -82,7 +82,7 @@ export function FooterBrandReveal({ className }: FooterBrandRevealProps) {
         className="absolute inset-x-0 top-6 z-10 hidden justify-center px-4 will-change-transform md:flex"
       >
         <p className="font-manrope select-none whitespace-nowrap text-center text-[clamp(2.75rem,8.5vw,7.5rem)] leading-none font-extrabold tracking-[0.02em] text-brand-action/45">
-          maktech institute
+          MAKTECH INSTITUTE
         </p>
       </div>
 
@@ -92,7 +92,7 @@ export function FooterBrandReveal({ className }: FooterBrandRevealProps) {
         className="pointer-events-none absolute inset-x-0 top-8 z-10 flex justify-center px-2 will-change-transform md:hidden"
       >
         <p className="font-manrope w-full select-none whitespace-nowrap text-center text-[clamp(1.85rem,10.8vw,3.5rem)] leading-none font-extrabold tracking-[-0.01em] text-brand-action/40">
-          maktech institute
+          MAKTECH INSTITUTE
         </p>
       </div>
     </div>
