@@ -97,7 +97,7 @@ const socialTileClass =
  * - Outer: Dark `#1C1C1C` (`bg-brand-footer`), relative overflow-hidden.
  * - Brand card: `#2A2A2A` surface with logo, social tiles, tagline + copyright.
  * - Nav columns: white headings, neutral-400 links → brand-action hover.
- * - Brand Reveal: GSAP "maktech institute" wordmark over bottom orange radial glow.
+ * - Brand Reveal: GSAP "MAKTECH INSTITUTE" wordmark over bottom orange radial glow.
  */
 export function Footer({ className }: FooterProps) {
   const t = useTranslations("footer");
