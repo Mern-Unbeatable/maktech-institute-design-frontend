@@ -32,7 +32,7 @@ export async function generateMetadata({
  * About Us Page:
  * - 1. Hero: "Empowering Minds Through Learning and Turning Skills into Opportunities." with 98% / 500+ metrics
  * - 2. Mission statement + 5-photo asymmetric collage grid
- * - 3. Common StatsSection: 38,000+ Students, 120+ Mentors, 92% Placement, 18 Programs
+ * - 3. Common StatsSection: Live classes, mentor feedback, career guidance, portfolio projects
  * - 4. Our Team: Faculty campus showcase with interactive carousel thumbnails
  * - 5. Pedagogical Edge: 6-card learning approach grid
  * - 6. Our Story: Mentorship coding setup, "Built for Real Comprehension" badge, and Founder vision quote

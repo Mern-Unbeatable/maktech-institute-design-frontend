@@ -1,4 +1,11 @@
-import { CheckCircle2, GraduationCap } from "lucide-react";
+import {
+  Briefcase,
+  CheckCircle2,
+  Code2,
+  MessageCircle,
+  MonitorPlay,
+  type LucideIcon,
+} from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { cn } from "@/lib/utils/cn";
@@ -18,6 +25,14 @@ export interface StatCardProps {
   stagger?: boolean;
   className?: string;
 }
+
+/** Icon matched to each solution-card topic (not a generic graduation mark). */
+const STAT_ICONS: Record<string, LucideIcon> = {
+  students: MonitorPlay,
+  mentors: MessageCircle,
+  placement: Briefcase,
+  programs: Code2,
+};
 
 function ChamferBackground({ fill }: { fill: string }) {
   return (
@@ -43,6 +58,7 @@ function ChamferBackground({ fill }: { fill: string }) {
  */
 export function StatCard({ item, stagger = false, className }: StatCardProps) {
   const t = useTranslations("stats.items");
+  const Icon = STAT_ICONS[item.itemKey] ?? MonitorPlay;
 
   const val = t(`${item.itemKey}.value` as never) || item.fallbackValue;
   const lbl = t(`${item.itemKey}.label` as never) || item.fallbackLabel;
@@ -59,6 +75,13 @@ export function StatCard({ item, stagger = false, className }: StatCardProps) {
       ? (rawHoverPoints as string[])
       : (item.fallbackHoverPoints ?? [])
   ).filter(Boolean);
+
+  // Bullet-separated copy (e.g. Career card) stacks as clean lines, not one cramped paragraph
+  const descriptionLines = desc
+    .split("•")
+    .map((line) => line.trim())
+    .filter(Boolean);
+  const isStackedDescription = descriptionLines.length > 1;
 
   return (
     <div
@@ -91,13 +114,14 @@ export function StatCard({ item, stagger = false, className }: StatCardProps) {
 
           <div className="relative z-10 flex flex-col">
             <div className="inline-flex size-7 items-center justify-center rounded-[6px] bg-[#FBD8BE] text-[#FD640F] sm:size-8 sm:rounded-[8px] lg:size-10">
-              <GraduationCap
+              <Icon
                 className="size-4 text-[#FD640F] sm:size-4.5 lg:size-5.5"
+                strokeWidth={1.75}
                 aria-hidden="true"
               />
             </div>
 
-            <span className="font-manrope mt-3 text-xl font-extrabold tracking-tight text-[#FD640F] sm:mt-4 sm:text-2xl md:text-[28px] lg:mt-7 lg:text-[42px] lg:leading-none">
+            <span className="font-manrope mt-3 text-xl font-extrabold tracking-tight text-[#FD640F] sm:mt-4 sm:text-2xl md:text-[26px] lg:mt-7 lg:text-[36px] lg:leading-none xl:text-[40px]">
               {val}
             </span>
 
@@ -107,9 +131,23 @@ export function StatCard({ item, stagger = false, className }: StatCardProps) {
           </div>
 
           <div className="relative z-10 mt-3 flex justify-end pb-2 sm:mt-4 sm:pb-3 lg:mt-8 lg:pb-1">
-            <p className="font-plus-jakarta-sans max-w-[125px] text-right text-[12px] leading-snug font-normal text-[#E85402] sm:max-w-[140px] sm:text-[11px] md:max-w-[155px] md:text-xs md:leading-relaxed lg:max-w-[210px] lg:text-[14px]">
-              {desc}
-            </p>
+            {isStackedDescription ? (
+              <ul className="font-plus-jakarta-sans flex max-w-[200px] flex-col items-start gap-1.5 text-left text-[12px] leading-snug font-normal text-[#E85402] sm:max-w-[220px] sm:gap-2 sm:text-[11px] md:max-w-[240px] md:text-xs md:leading-relaxed lg:max-w-[260px] lg:text-[14px]">
+                {descriptionLines.map((line) => (
+                  <li key={line} className="flex items-center gap-2">
+                    <span
+                      className="size-1 shrink-0 rounded-full bg-[#E85402]"
+                      aria-hidden="true"
+                    />
+                    <span>{line}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="font-plus-jakarta-sans max-w-[150px] text-right text-[12px] leading-snug font-normal text-[#E85402] sm:max-w-[170px] sm:text-[11px] md:max-w-[185px] md:text-xs md:leading-relaxed lg:max-w-[230px] lg:text-[14px]">
+                {desc}
+              </p>
+            )}
           </div>
         </div>
 
@@ -125,8 +163,9 @@ export function StatCard({ item, stagger = false, className }: StatCardProps) {
 
           <div className="relative z-10 flex min-h-full flex-col gap-2.5 sm:gap-4">
             <div className="inline-flex size-7 shrink-0 items-center justify-center rounded-[6px] bg-white/20 text-white sm:size-9 sm:rounded-[8px] lg:size-10">
-              <GraduationCap
+              <Icon
                 className="size-4 text-white sm:size-5 lg:size-5.5"
+                strokeWidth={1.75}
                 aria-hidden="true"
               />
             </div>

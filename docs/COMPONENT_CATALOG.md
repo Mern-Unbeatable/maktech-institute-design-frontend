@@ -883,7 +883,7 @@ Before creating any component, agents must consult this catalog to match existin
 - Path: `src/components/common/StatsSection.tsx`
 - Type: common
 - Purpose: Impact statistics showcase placed below hero sections on homepage and about page.
-- LAYOUT SIGNATURE: Full-width background (`bg-[#FAF8F5]`), centered section header stack (`mx-auto max-w-3xl text-center`: 2-line Manrope H2 with brand-orange accents on “Next Generation” / “Leaders”, then Plus Jakarta Sans subtitle), bottom row with responsive grid (`grid-cols-2` mobile/tablet, `lg:grid-cols-4` desktop) displaying `StatCard` items with alternating downward stagger on even items (`lg:translate-y-8`).
+- LAYOUT SIGNATURE: Full-width background (`bg-[#FAF8F5]`), centered section header stack (`mx-auto max-w-3xl text-center`: 2-line Manrope H2 with brand-orange accents on “Skills” / “Work”, then Plus Jakarta Sans subtitle), bottom row with responsive grid (`grid-cols-2` mobile/tablet, `lg:grid-cols-4` desktop) displaying `StatCard` items with alternating downward stagger on even items (`lg:translate-y-8`).
 - Props / variants:
   | Prop          | Type            | Default              | Description                  |
   | :------------ | :-------------- | :------------------- | :--------------------------- |
@@ -904,14 +904,14 @@ Before creating any component, agents must consult this catalog to match existin
 - Type: common
 - Type: feature
 - Purpose: Atomic impact stat card primitive matching exact Figma vector geometry.
-- LAYOUT SIGNATURE: Outer wrapper with `group h-full [perspective:1400px]`; dual-face flip card (`preserve-3d`, `group-hover/focus-within:rotateY(180deg)`, 700ms). Front: peach chamfer fill (`#FD640F1A`), GraduationCap badge (`#FBD8BE`/`#FD640F`), bold value + label (`#FD640F`), right-aligned description (`#E85402`). Back: solid brand orange chamfer (`#FD640F`), white icon badge, hover title + 3 proof-point checklist (`CheckCircle2`) with outcome copy from i18n `hoverTitle` / `hoverPoints`.
+- LAYOUT SIGNATURE: Outer wrapper with `group h-full [perspective:1400px]`; dual-face flip card (`preserve-3d`, `group-hover/focus-within:rotateY(180deg)`, 700ms). Front: peach chamfer fill (`#FD640F1A`), topic icon badge (`#FBD8BE`/`#FD640F` — `MonitorPlay` live, `MessageCircle` mentor, `Briefcase` career, `Code2` projects), bold value + label (`#FD640F`), description block right-justified in card (`#E85402`: single paragraph, or `•`-split stacked list with leading dots + LTR text). Back: solid brand orange chamfer (`#FD640F`), matching white icon badge, hover title + 3 proof-point checklist (`CheckCircle2`) with outcome copy from i18n `hoverTitle` / `hoverPoints`.
 - Props / variants:
   | Prop        | Type          | Default     | Description                            |
   | :---------- | :------------ | :---------- | :------------------------------------- |
   | `item`      | `StatItemDto` | required    | Stat item data (id, values, i18n keys) |
   | `stagger`   | `boolean`     | `false`     | Alternating vertical offset on desktop |
   | `className` | `string`      | `undefined` | Custom outer styling overrides         |
-- Slots / composition: SVG dual-chamfer background, GraduationCap icon, stat text elements.
+- Slots / composition: SVG dual-chamfer background, topic Lucide icon by `itemKey`, stat text elements.
 - Example usage:
   ```tsx
   <StatCard item={stat} stagger={true} />

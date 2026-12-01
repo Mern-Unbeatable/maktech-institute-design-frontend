@@ -55,55 +55,55 @@
     "currentLocale": "Current Locale: {locale}"
   },
   "stats": {
-    "heading": "Empowering the Next Generation of Tech Leaders",
-    "headingLine1Prefix": "Empowering the ",
-    "headingLine1Accent": "Next Generation",
-    "headingLine2Prefix": "of Tech ",
-    "headingLine2Accent": "Leaders",
-    "description": "We provide industry-ready IT courses, practical projects, and mentorship to turn your career goals into real success.",
+    "heading": "Build Skills You Can Put to Work",
+    "headingLine1Prefix": "Build ",
+    "headingLine1Accent": "Skills",
+    "headingLine2Prefix": "You Can Put to ",
+    "headingLine2Accent": "Work",
+    "description": "Learn the fundamentals, get feedback as you practise, and create work you can share when applying for jobs or pitching freelance clients.",
     "items": {
       "students": {
-        "value": "38,000+",
-        "label": "Students Trained",
-        "description": "Enrolled in top IT & skill-focused courses",
-        "hoverTitle": "A growing community of builders",
+        "value": "Live",
+        "label": "Instructor-Led Classes",
+        "description": "Ask questions and get help while you practise.",
+        "hoverTitle": "Learn with live guidance",
         "hoverPoints": [
-          "Live + recorded learning paths",
-          "Project-based skill practice",
-          "Peer support across batches"
+          "Ask questions in class",
+          "Get help while you practise",
+          "Stay accountable with live sessions"
         ]
       },
       "mentors": {
-        "value": "120+",
-        "label": "Industry Mentors",
-        "description": "Learn directly from expert tech professionals",
-        "hoverTitle": "Guidance from working professionals",
+        "value": "Mentor",
+        "label": "Project Feedback",
+        "description": "Find out what's working and what to improve.",
+        "hoverTitle": "Clear feedback on your work",
         "hoverPoints": [
-          "Weekly live mentor sessions",
-          "Code reviews & feedback loops",
-          "Career and portfolio coaching"
+          "See what's working",
+          "Learn what to improve",
+          "Iterate with mentor guidance"
         ]
       },
       "placement": {
-        "value": "92%",
-        "label": "Placement Support Rate",
-        "description": "Students placed in top companies & freelancing",
-        "hoverTitle": "Outcomes that move careers forward",
+        "value": "Career",
+        "label": "Guidance for Your Next Step",
+        "description": "Portfolio and CV feedback • Interview practice • Freelance client outreach",
+        "hoverTitle": "Support for your next step",
         "hoverPoints": [
-          "Interview prep & mock sessions",
-          "Job and freelance referrals",
-          "Alumni hiring network access"
+          "Portfolio and CV feedback",
+          "Interview practice",
+          "Freelance client outreach"
         ]
       },
       "programs": {
-        "value": "18",
-        "label": "Career-Ready Programs",
-        "description": "Specialized courses designed for modern job market",
-        "hoverTitle": "Programs built for real job roles",
+        "value": "Projects",
+        "label": "Work for Your Portfolio",
+        "description": "Turn course assignments into work samples you can share.",
+        "hoverTitle": "Portfolio-ready project work",
         "hoverPoints": [
-          "Role-based curriculum tracks",
-          "Capstone & portfolio projects",
-          "Updated for modern tool stacks"
+          "Build from course assignments",
+          "Create shareable work samples",
+          "Show employers and clients what you can do"
         ]
       }
     }
