@@ -18,7 +18,7 @@ export interface SingleVideoSectionProps extends SingleVideoPlayerProps {
  *
  * LAYOUT:
  * - Surface: #FAF8F5 background with responsive container
- * - Video Card: Full-width containerized rounded video player with poster and play overlay
+ * - Video Card: centered player — full-width on mobile/tablet, viewport-capped on lg+
  */
 export function SingleVideoSection({
   id = "video-showcase-section",
@@ -28,7 +28,7 @@ export function SingleVideoSection({
   loop = false,
   muted = false,
   aspectRatio = "2/1",
-  paddingTop = "none",
+  paddingTop = "lg",
   paddingBottom = "lg",
   sectionClassName,
   className,
@@ -61,7 +61,7 @@ export function SingleVideoSection({
       as="section"
       className={cn("bg-[#FAF8F5]", ptClass, pbClass, sectionClassName)}
     >
-      <Container>
+      <Container className="flex justify-center">
         <SingleVideoPlayer
           videoSrc={videoSrc}
           posterSrc={posterSrc}

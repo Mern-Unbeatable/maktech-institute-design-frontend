@@ -16,7 +16,10 @@
   --color-brand-surface: #f4d2c3; /* Figma: F4D2C3 (Search Bar & Language Pill fill) */
   --color-brand-border: #fab799; /* Figma: FAB799 (Search & Switcher Outline) */
   --color-brand-border-header: #f4d5c7; /* Header bar bottom border */
-  --color-brand-footer: #f8f2e9; /* Figma: #F8F2E9 (Footer background) */
+  --color-brand-footer: #1c1c1c; /* Dark footer surface (MakTech group palette) */
+  --color-brand-footer-card: #2a2a2a; /* Footer brand/social card */
+  --color-brand-footer-icon: #3a3a3a; /* Footer social icon tile */
+  --color-brand-footer-glow: #ff6533; /* Footer bottom orange glow */
   --color-brand-action: #fd640f; /* Figma: bg-orange-500 CTA (exact sampled #FD640F) */
   --color-brand-action-hover: #ea580c;
   --color-brand-white: #ffffff; /* Figma: FFFFFF */
@@ -208,6 +211,9 @@
   --color-brand-border: var(--color-brand-border);
   --color-brand-border-header: var(--color-brand-border-header);
   --color-brand-footer: var(--color-brand-footer);
+  --color-brand-footer-card: var(--color-brand-footer-card);
+  --color-brand-footer-icon: var(--color-brand-footer-icon);
+  --color-brand-footer-glow: var(--color-brand-footer-glow);
   --color-brand-action: var(--color-brand-action);
   --color-brand-action-hover: var(--color-brand-action-hover);
   --color-brand-white: var(--color-brand-white);

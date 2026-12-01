@@ -28,18 +28,34 @@ Before creating any component, agents must consult this catalog to match existin
 
 - Path: `src/components/layout/Footer.tsx`
 - Type: layout
-- Purpose: Primary application site footer with brand info, multi-column navigation links, social icons, and student artwork showcase strip.
-- LAYOUT SIGNATURE: Full-width container (`bg-brand-footer`, `py-10`), top row with Brand column (Logo, tagline, LinkedIn/Instagram/Facebook icons) + 5-column navigation layout (Courses in 2 columns, Company, Support, Legal) side-by-side on tablet (`md`) and desktop (`lg`), balanced 2-column grid on mobile (`< md`); bottom row with single-line infinite continuous sliding marquee ticker of 16 real project and course imagery thumbnails (`size-20 sm:size-24 rounded-[8px]` with clean edges and pause on hover). All navigation and social links highlight with `hover:text-brand-action` (#FD640F).
+- Purpose: Primary application site footer with brand info, multi-column navigation links, social icons, and GSAP brand wordmark reveal.
+- LAYOUT SIGNATURE: Full-width dark surface (`bg-brand-footer` / `#1C1C1C`), brand card (`bg-brand-footer-card` / `#2A2A2A`, `border-white/10`, rounded-2xl) with logo + social tiles (`bg-brand-footer-icon` / `#3A3A3A`, hover `bg-brand-action`) + tagline + copyright; white column headings and `text-neutral-400` links with `hover:text-brand-action`; 5-column desktop nav (Courses x2, Company, Support, Legal) / 2-column mobile; bottom GSAP `maktech institute` wordmark over orange radial glow (`#FF6533`).
 - Props / variants:
   | Prop        | Type     | Default     | Description                    |
   | :---------- | :------- | :---------- | :----------------------------- |
   | `className` | `string` | `undefined` | Custom outer styling overrides |
-- Slots / composition: BrandLogo, social links, categorized navigation links, and showcase cards.
+- Slots / composition: BrandLogo, social links, categorized navigation links, FooterBrandReveal.
 - Example usage:
   ```tsx
   <Footer />
   ```
 - Used in: `src/app/[locale]/(marketing)/layout.tsx`
+
+### FooterBrandReveal
+
+- Path: `src/components/layout/FooterBrandReveal.tsx`
+- Type: layout
+- Purpose: Client-only GSAP scroll animation that reveals the oversized `maktech institute` footer wordmark when the user reaches near the page bottom.
+- LAYOUT SIGNATURE: Relative overflow-hidden band (`h-56 md:h-[25rem]`) with bottom orange radial glow (`rgba(255,101,51,…)`); absolute centered Manrope extrabold wordmark (`maktech institute`, `whitespace-nowrap`, fluid `clamp` type sizes so it fits one line on mobile/desktop; `text-brand-action/45` desktop, `/40` mobile) starts at `y: 600` opacity 0 and animates to `y: 0` over 2s `power4.out` when `scrollY + innerHeight >= scrollHeight - 120`; reverses quickly on scroll up.
+- Props / variants:
+  | Prop        | Type     | Default     | Description                    |
+  | :---------- | :------- | :---------- | :----------------------------- |
+  | `className` | `string` | `undefined` | Custom outer styling overrides |
+- Example usage:
+  ```tsx
+  <FooterBrandReveal />
+  ```
+- Used in: `src/components/layout/Footer.tsx`
 
 ### Header
 
@@ -501,7 +517,7 @@ Before creating any component, agents must consult this catalog to match existin
 - Path: `src/components/common/CourseGridSection.tsx`
 - Type: common
 - Purpose: Universal common category-filtered courses grid section matching Figma specification.
-- LAYOUT SIGNATURE: Full-width surface (`bg-[#FAF8F5]`), centered 2-tier header (Manrope bold title, Plus Jakarta Sans subtitle max-w-640), horizontally scrollable category pill button row with active/inactive state styling (active: `#FD640F`, inactive: `bg-white border-neutral-200/90`), and 3-column responsive grid (`grid-cols-1 sm:grid-cols-2 lg:grid-cols-3`) of `ProductCard` components.
+- LAYOUT SIGNATURE: Full-width surface (`bg-[#FAF8F5]`), centered 2-tier header (Manrope bold title, Plus Jakarta Sans subtitle max-w-640), optional centered delivery-mode tabs (`Online Class` / `Offline Class` / `Free Class`, active `#FD640F`), horizontally scrollable category pill button row with active/inactive state styling (active: `#FD640F`, inactive: `bg-white border-neutral-200/90`; hidden when Free Class is active), and 3-column responsive grid (`grid-cols-1 sm:grid-cols-2 lg:grid-cols-3`) of `ProductCard` components.
 - Props / variants:
   | Prop                   | Type                                           | Default                    | Description                              |
   | :--------------------- | :--------------------------------------------- | :------------------------- | :--------------------------------------- |
@@ -513,6 +529,8 @@ Before creating any component, agents must consult this catalog to match existin
   | `initialCategoryId`    | `string`                                       | `"digital-marketing"`      | Initial active category tab              |
   | `courses`              | `CourseDto[]`                                  | `undefined`                | Static list of courses override          |
   | `showCategories`       | `boolean`                                      | `true`                     | Toggle category tab bar visibility       |
+  | `showDeliveryTabs`     | `boolean`                                      | `false`                    | Toggle Online/Offline/Free class tabs    |
+  | `initialDeliveryMode`  | `"online" \| "offline" \| "free"`              | `"online"`                 | Initial delivery-mode tab                |
   | `defaultCourseVariant` | `"live" \| "recorded" \| "free" \| "enrolled"` | `undefined`                | Default presentation mode for cards      |
   | `align`                | `"center" \| "left"`                           | `"center"`                 | Header text alignment                    |
   | `disableContainer`     | `boolean`                                      | `false`                    | Remove container padding/max-width       |
@@ -521,7 +539,7 @@ Before creating any component, agents must consult this catalog to match existin
   | `className`            | `string`                                       | `undefined`                | Custom outer styling overrides           |
 - Example usage:
   ```tsx
-  <CourseGridSection />
+  <CourseGridSection paddingTop="none" showDeliveryTabs />
   ```
 - Used in: `src/app/[locale]/(marketing)/page.tsx`, `src/app/[locale]/(dashboard)/student/dashboard/page.tsx`
 
@@ -865,7 +883,7 @@ Before creating any component, agents must consult this catalog to match existin
 - Path: `src/components/common/StatsSection.tsx`
 - Type: common
 - Purpose: Impact statistics showcase placed below hero sections on homepage and about page.
-- LAYOUT SIGNATURE: Full-width background (`bg-[#FAF8F5]`), top row with 2-column header (left-aligned Manrope H2 title, right-aligned Plus Jakarta Sans description), bottom row with 4-column responsive grid (`grid-cols-2 md:grid-cols-4 lg:grid-cols-4`) displaying `StatCard` items with alternating downward stagger on even items (`lg:translate-y-8`).
+- LAYOUT SIGNATURE: Full-width background (`bg-[#FAF8F5]`), centered section header stack (`mx-auto max-w-3xl text-center`: 2-line Manrope H2 with brand-orange accents on “Next Generation” / “Leaders”, then Plus Jakarta Sans subtitle), bottom row with 4-column responsive grid (`grid-cols-2 md:grid-cols-4 lg:grid-cols-4`) displaying `StatCard` items with alternating downward stagger on even items (`lg:translate-y-8`).
 - Props / variants:
   | Prop          | Type            | Default              | Description                  |
   | :------------ | :-------------- | :------------------- | :--------------------------- |
@@ -886,7 +904,7 @@ Before creating any component, agents must consult this catalog to match existin
 - Type: common
 - Type: feature
 - Purpose: Atomic impact stat card primitive matching exact Figma vector geometry.
-- LAYOUT SIGNATURE: Outer wrapper with `group h-full [perspective:1400px]`, inner article with peach/orange-tinted background (`#FD640F1A`, 10% opacity orange) with dual-chamfer vector shape (top-right and bottom-left 45-degree diagonal cuts, subtle top-left and bottom-right rounded corners r=10), top-left GraduationCap icon badge in solid peach square (`#FBD8BE`, `bg-[#FBD8BE]`) with `#FD640F` icon, bold stat number in brand orange (`#FD640F`, 36-42px), bold stat label (`#FD640F`), and right-aligned description paragraph (`#E85402`). On hover, smoothly executes a refined, butter-smooth 360° 3D Y-axis rotation (`group-hover:[transform:rotateY(360deg)]`, `transition-transform duration-[1200ms] [transition-timing-function:cubic-bezier(0.45,0.05,0.55,0.95)]`, `[transform-style:preserve-3d] [transform-origin:center] will-change-transform`) with flicker-free outer trigger bounds and `motion-reduce` support.
+- LAYOUT SIGNATURE: Outer wrapper with `group h-full [perspective:1400px]`; dual-face flip card (`preserve-3d`, `group-hover/focus-within:rotateY(180deg)`, 700ms). Front: peach chamfer fill (`#FD640F1A`), GraduationCap badge (`#FBD8BE`/`#FD640F`), bold value + label (`#FD640F`), right-aligned description (`#E85402`). Back: solid brand orange chamfer (`#FD640F`), white icon badge, hover title + 3 proof-point checklist (`CheckCircle2`) with outcome copy from i18n `hoverTitle` / `hoverPoints`.
 - Props / variants:
   | Prop        | Type          | Default     | Description                            |
   | :---------- | :------------ | :---------- | :------------------------------------- |
@@ -905,13 +923,13 @@ Before creating any component, agents must consult this catalog to match existin
 - Path: `src/features/home/components/LiveCoursesFeaturesSection.tsx`
 - Type: feature
 - Purpose: Value proposition section showcasing 6 core benefits of live courses on `#F3F0EC` surface.
-- LAYOUT SIGNATURE: Full-width surface (`bg-[#F3F0EC]`), vertical padding 80px (`py-20`), left-aligned header (Plus Jakarta Sans uppercase `#FF5722` eyebrow, Manrope 40px dual-tone title with `#121212` and `#FF5722` accent), followed by a 3-column responsive grid (`grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-16 gap-y-12`) containing 6 feature items (40x40 `#FF5722` icon, Plus Jakarta Sans 18px bold title `#121212`, and 14px description `#2F2F2F`).
+- LAYOUT SIGNATURE: Full-width surface (`bg-[#F3F0EC]`), vertical padding 80px (`py-20`), left-aligned header (Plus Jakarta Sans uppercase brand-action eyebrow, Manrope 40px dual-tone title with `#121212` and brand-action accent), followed by a 3-column responsive grid (`grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-16 gap-y-12`) containing 6 feature items (soft-stroke brand-action icons `strokeWidth={1.5}`, Plus Jakarta Sans 18px medium title `#121212`, and 14px description `#2F2F2F`).
 - Props / variants:
   | Prop        | Type     | Default                   | Description                    |
   | :---------- | :------- | :------------------------ | :----------------------------- |
   | `id`        | `string` | `"live-features-section"` | Section HTML id attribute      |
   | `className` | `string` | `undefined`               | Custom outer styling overrides |
-- Slots / composition: Section, Container, Lucide Icons (`Users`, `Zap`, `Layers`, `Video`, `Briefcase`, `BarChart3`).
+- Slots / composition: Section, Container, Lucide Icons (`MonitorPlay`, `MessageCircle`, `Code2`, `CirclePlay`, `Briefcase`, `BookOpen`).
 - Example usage:
   ```tsx
   <LiveCoursesFeaturesSection />
@@ -923,7 +941,7 @@ Before creating any component, agents must consult this catalog to match existin
 - Path: `src/components/common/SingleVideoSection.tsx`
 - Type: common
 - Purpose: Universal full-width containerized single video showcase section matching Figma specification.
-- LAYOUT SIGNATURE: Container on light background (`bg-[#FAF8F5]`), responsive vertical spacing, containing `SingleVideoPlayer` with rounded corners (`rounded-[16px] sm:rounded-[20px] lg:rounded-[24px]`).
+- LAYOUT SIGNATURE: Container on light background (`bg-[#FAF8F5]`), responsive vertical spacing, centered `SingleVideoPlayer` with rounded corners (`rounded-[16px] sm:rounded-[20px] lg:rounded-[24px]`); mobile/tablet full-width aspect box; lg+ height capped to upper viewport with width derived from aspect ratio.
 - Props / variants:
   | Prop               | Type                                       | Default                     | Description                         |
   | :----------------- | :----------------------------------------- | :-------------------------- | :---------------------------------- |
@@ -931,7 +949,7 @@ Before creating any component, agents must consult this catalog to match existin
   | `videoSrc`         | `string`                                   | `"/institute-showcase.mp4"` | Video source path or URL            |
   | `posterSrc`        | `string`                                   | `"/video-poster.jpg"`       | Static preview poster image         |
   | `aspectRatio`      | `"16/9" \| "2/1" \| "21/9" \| "auto"`      | `"2/1"`                     | Player aspect ratio                 |
-  | `paddingTop`       | `"none" \| "sm" \| "md" \| "lg" \| string` | `"none"`                    | Top vertical padding                |
+  | `paddingTop`       | `"none" \| "sm" \| "md" \| "lg" \| string` | `"lg"`                      | Top vertical padding                |
   | `paddingBottom`    | `"none" \| "sm" \| "md" \| "lg" \| string` | `"lg"`                      | Bottom vertical padding             |
   | `sectionClassName` | `string`                                   | `undefined`                 | Custom section wrapper styles       |
   | `className`        | `string`                                   | `undefined`                 | Custom video player container class |
@@ -951,7 +969,7 @@ Before creating any component, agents must consult this catalog to match existin
 - Path: `src/components/common/SingleVideoPlayer.tsx`
 - Type: common
 - Purpose: Interactive client component for responsive HTML5 video playback rendering video directly in paused state with native controls.
-- LAYOUT SIGNATURE: Container with rounded corners (`rounded-[16px] sm:rounded-[20px] lg:rounded-[24px]`), direct video presentation loaded at first frame (`#t=0.001`, `preload="auto"`) in paused state without poster/thumbnail or overlay, native browser controls (`controls`), and full-bleed `size-full object-cover`.
+- LAYOUT SIGNATURE: Centered container with rounded corners (`rounded-[16px] sm:rounded-[20px] lg:rounded-[24px]`), direct video at first frame (`#t=0.001`), native controls, `size-full object-cover`; viewport-fit max-height on lg/xl/2xl with matching `w-[min(100%,calc(max-height*ratio))]` so the player stays in the upper screen.
 - Props / variants:
   | Prop          | Type                                  | Default                     | Description                   |
   | :------------ | :------------------------------------ | :-------------------------- | :---------------------------- |
@@ -988,19 +1006,38 @@ Before creating any component, agents must consult this catalog to match existin
   ```
 - Used in: `src/app/[locale]/(marketing)/page.tsx`
 
+### PartnershipSection
+
+- Path: `src/features/home/components/PartnershipSection.tsx`
+- Type: feature
+- Purpose: Partnership / clients trust section showing partner organization names in a responsive tile grid (placeholder names until real logos arrive).
+- LAYOUT SIGNATURE: Full-width cream surface (`bg-brand-live-features-bg` / `#F3F0EC`), centered 3-tier header (Plus Jakarta Sans uppercase `text-brand-action` eyebrow, Manrope bold `text-brand-hero-dark` title, Plus Jakarta Sans `text-brand-hero-text` description), then 2/3/4-column grid of white bordered partner name tiles (`rounded-[12px] sm:rounded-[14px] border-brand-border-subtle bg-brand-white`, Manrope semibold muted names).
+- Props / variants:
+  | Prop        | Type           | Default               | Description                    |
+  | :---------- | :------------- | :-------------------- | :----------------------------- |
+  | `id`        | `string`       | `"partnership-section"` | Section HTML element ID      |
+  | `partners`  | `PartnerDto[]` | `MOCK_PARTNERS`       | Partner name list              |
+  | `className` | `string`       | `undefined`           | Custom outer styling overrides |
+- Slots / composition: Section, Container, partner name tiles.
+- Example usage:
+  ```tsx
+  <PartnershipSection />
+  ```
+- Used in: `src/app/[locale]/(marketing)/page.tsx`
+
 ### TestimonialsSection
 
 - Path: `src/features/home/components/TestimonialsSection.tsx`
 - Type: feature
-- Purpose: Social proof testimonials showcase with 3-column continuous infinite vertical marquee on dark luxury `#0F0E13` background.
-- LAYOUT SIGNATURE: Full-width dark surface (`#0F0E13`), 80px vertical padding, ambient orange radial glow orbs (`#f97316/40`, 151.75px blur), centered 2-tier header (Plus Jakarta Sans 20px `#D8D8D8` tracking 2.4px uppercase eyebrow, Manrope 40px semibold white title), followed by a 682px fixed height stage with top and bottom fade gradient masks and 3-column continuous vertical marquee of `TestimonialCard` components.
+- Purpose: Social proof testimonials showcase as a horizontal scroll carousel on dark luxury `#0F0E13` background.
+- LAYOUT SIGNATURE: Full-width dark surface (`#0F0E13`), 80px vertical padding, ambient orange radial glow orbs (`#f97316/40`, 151.75px blur), centered 2-tier header (Plus Jakarta Sans 20px `#D8D8D8` tracking 2.4px uppercase eyebrow, Manrope 40px semibold white title), horizontal carousel track (1/2/3 cards visible on mobile/tablet/desktop) of `TestimonialCard` with 8s one-card GSAP autoplay (`power2.inOut`, ~1.35s; loops; pauses on hover/focus), prev/next circular controls, and progress dots.
 - Props / variants:
   | Prop           | Type               | Default                  | Description                    |
   | :------------- | :----------------- | :----------------------- | :----------------------------- |
   | `id`           | `string`           | `"testimonials-section"` | Section HTML element ID        |
   | `testimonials` | `TestimonialDto[]` | `MOCK_TESTIMONIALS`      | Custom testimonials data list  |
   | `className`    | `string`           | `undefined`              | Custom outer styling overrides |
-- Slots / composition: Section, Container, TestimonialCard, Top/Bottom Gradient Overlays.
+- Slots / composition: Section, Container, TestimonialCard, carousel controls.
 - Example usage:
   ```tsx
   <TestimonialsSection />

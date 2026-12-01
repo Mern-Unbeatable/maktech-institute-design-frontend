@@ -93,7 +93,7 @@ export function HeroSection({ className }: HeroSectionProps) {
                 </Button>
               </Link>
 
-              <Link href="/courses" className="inline-flex shrink-0">
+              <Link href="/courses?type=free" className="inline-flex shrink-0">
                 <Button
                   variant="actionPill"
                   size="heroSm"

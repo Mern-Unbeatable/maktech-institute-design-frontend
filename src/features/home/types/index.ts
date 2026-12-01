@@ -10,4 +10,5 @@ export interface StatsSectionData {
   items: StatItemDto[];
 }
 
+export * from "./partnership";
 export * from "./testimonials";
