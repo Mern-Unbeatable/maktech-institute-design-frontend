@@ -50,8 +50,8 @@
     "bn": "বাংলা"
   },
   "home": {
-    "title": "MAKTECH Institute - Stop Scrolling. Start Building Your Future.",
-    "subtitle": "From your first skill to your next career milestone, learn with expert mentors, practical projects, and flexible online courses.",
+    "title": "MAKTECH Institute - Learn Digital Skills. Build Projects You Can Show.",
+    "subtitle": "Jumping between tutorials can make it hard to finish a project. At MakTech Institute, learn web development, digital marketing or design with mentor guidance and build work you can share with employers or clients.",
     "currentLocale": "Current Locale: {locale}"
   },
   "stats": {
@@ -261,20 +261,20 @@
   },
   "hero": {
     "eyebrow": "YOUR NEXT SKILL STARTS HERE",
-    "titlePart1": "Stop",
-    "titleAccent1": "Scrolling.",
-    "titlePart2": "Start Building",
-    "titleAccent2": "Your Future.",
-    "description": "From your first skill to your next career milestone, learn with expert mentors, practical projects, and flexible online courses.",
+    "titlePart1": "Learn",
+    "titleAccent1": "Digital Skills.",
+    "titlePart2": "Build Projects",
+    "titleAccent2": "You Can Show.",
+    "description": "Jumping between tutorials can make it hard to finish a project. At MakTech Institute, learn web development, digital marketing or design with mentor guidance and build work you can share with employers or clients.",
     "findCourse": "Find Your Course",
     "exploreFreeCourses": "Explore Free Courses",
-    "studentsCount": "100+",
-    "studentsLabelLine1": "Students",
-    "studentsLabelLine2": "Learning",
+    "studentsCount": "",
+    "studentsLabelLine1": "Learn with",
+    "studentsLabelLine2": "Mentors",
     "projectsLine1": "Build",
     "projectsLine2": "Real Projects",
-    "futureLine1": "Your Future",
-    "futureLine2": "Starts Here",
+    "futureLine1": "Find Your",
+    "futureLine2": "Course",
     "imageAlt": "MAKTECH Institute student learning on laptop with course curriculum"
   },
   "products": {

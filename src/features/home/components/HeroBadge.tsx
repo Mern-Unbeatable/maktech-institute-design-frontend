@@ -102,10 +102,19 @@ export function HeroBadge({ className, variant, count, line1, line2 }: HeroBadge
       >
         <StudentsIcon className="text-brand-action size-8 shrink-0 transition-colors duration-300 ease-out group-hover:text-white md:size-6 lg:size-9 xl:size-11" />
         <div className="flex flex-col">
-          <span className="font-manrope text-brand-action text-lg leading-tight font-extrabold transition-colors duration-300 ease-out group-hover:text-white sm:text-xl md:text-lg lg:text-2xl xl:text-[36px]">
-            {count || "100+"}
-          </span>
-          <span className="font-manrope mt-0.5 text-[10px] leading-tight font-medium text-[#242424] transition-colors duration-300 ease-out group-hover:text-white sm:text-[11px] md:text-[10px] lg:text-xs xl:text-base">
+          {count ? (
+            <span className="font-manrope text-brand-action text-lg leading-tight font-extrabold transition-colors duration-300 ease-out group-hover:text-white sm:text-xl md:text-lg lg:text-2xl xl:text-[36px]">
+              {count}
+            </span>
+          ) : null}
+          <span
+            className={cn(
+              "font-manrope leading-tight font-medium text-[#242424] transition-colors duration-300 ease-out group-hover:text-white",
+              count
+                ? "mt-0.5 text-[10px] sm:text-[11px] md:text-[10px] lg:text-xs xl:text-base"
+                : "text-brand-hero-dark text-[10px] sm:text-[11px] md:text-[10px] lg:text-xs xl:text-base",
+            )}
+          >
             {line1}
             <br />
             {line2}
