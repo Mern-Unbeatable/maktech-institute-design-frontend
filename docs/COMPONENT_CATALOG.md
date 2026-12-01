@@ -1029,15 +1029,15 @@ Before creating any component, agents must consult this catalog to match existin
 
 - Path: `src/features/home/components/TestimonialsSection.tsx`
 - Type: feature
-- Purpose: Social proof testimonials showcase with 3-column continuous infinite vertical marquee on dark luxury `#0F0E13` background.
-- LAYOUT SIGNATURE: Full-width dark surface (`#0F0E13`), 80px vertical padding, ambient orange radial glow orbs (`#f97316/40`, 151.75px blur), centered 2-tier header (Plus Jakarta Sans 20px `#D8D8D8` tracking 2.4px uppercase eyebrow, Manrope 40px semibold white title), followed by a 682px fixed height stage with top and bottom fade gradient masks and 3-column continuous vertical marquee of `TestimonialCard` components.
+- Purpose: Social proof testimonials showcase as a horizontal scroll carousel on dark luxury `#0F0E13` background.
+- LAYOUT SIGNATURE: Full-width dark surface (`#0F0E13`), 80px vertical padding, ambient orange radial glow orbs (`#f97316/40`, 151.75px blur), centered 2-tier header (Plus Jakarta Sans 20px `#D8D8D8` tracking 2.4px uppercase eyebrow, Manrope 40px semibold white title), horizontal carousel track (1/2/3 cards visible on mobile/tablet/desktop) of `TestimonialCard` with 8s one-card GSAP autoplay (`power2.inOut`, ~1.35s; loops; pauses on hover/focus), prev/next circular controls, and progress dots.
 - Props / variants:
   | Prop           | Type               | Default                  | Description                    |
   | :------------- | :----------------- | :----------------------- | :----------------------------- |
   | `id`           | `string`           | `"testimonials-section"` | Section HTML element ID        |
   | `testimonials` | `TestimonialDto[]` | `MOCK_TESTIMONIALS`      | Custom testimonials data list  |
   | `className`    | `string`           | `undefined`              | Custom outer styling overrides |
-- Slots / composition: Section, Container, TestimonialCard, Top/Bottom Gradient Overlays.
+- Slots / composition: Section, Container, TestimonialCard, carousel controls.
 - Example usage:
   ```tsx
   <TestimonialsSection />
