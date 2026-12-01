@@ -47,9 +47,9 @@ export function HeroSection({ className }: HeroSectionProps) {
       <HeroBackground />
 
       <Container className="relative z-10">
-        <div className="grid grid-cols-1 items-end gap-6 sm:gap-8 md:grid-cols-12 md:gap-4 lg:grid-cols-12 lg:gap-4 xl:gap-6">
+        <div className="grid grid-cols-1 items-end gap-6 sm:gap-8 md:grid-cols-12 md:gap-2 lg:grid-cols-12 lg:gap-3 xl:gap-4">
           {/* Left Column: Headline, Description, and Action CTAs (Layered above with z-20) */}
-          <div className="relative z-20 order-1 flex flex-col items-start gap-3 pb-0 sm:gap-4 md:col-span-5 md:gap-2 md:pb-2 lg:col-span-5 lg:gap-4 lg:pb-6 xl:col-span-5 xl:gap-6 xl:pb-12">
+          <div className="relative z-20 order-1 flex flex-col items-start gap-3 pb-0 sm:gap-4 md:col-span-6 md:gap-2 md:pb-2 lg:col-span-5 lg:gap-4 lg:pb-6 xl:col-span-5 xl:gap-6 xl:pb-12">
             {/* Eyebrow Pill: Responsive scale across mobile, tablet, laptop, and desktop */}
             <Badge
               variant="hero"
@@ -73,7 +73,7 @@ export function HeroSection({ className }: HeroSectionProps) {
             />
 
             {/* Subtitle / Paragraph */}
-            <p className="text-brand-hero-text max-w-xl font-sans text-base leading-[26px] font-medium sm:text-lg sm:leading-[28px] md:text-[13px] md:leading-[19px] lg:text-base lg:leading-[25px] xl:text-lg xl:leading-[28px]">
+            <p className="text-brand-hero-text max-w-lg font-sans text-base leading-[26px] font-medium sm:text-lg sm:leading-[28px] md:text-[13px] md:leading-[19px] lg:text-base lg:leading-[25px] xl:text-lg xl:leading-[28px]">
               {t("description")}
             </p>
 
@@ -105,22 +105,22 @@ export function HeroSection({ className }: HeroSectionProps) {
             </div>
           </div>
 
-          {/* Right Column: Hero Visual Cutout & Floating Badges (Side-by-Side on md, lg, xl) */}
-          <div className="relative z-10 order-2 hidden flex-col items-center justify-end md:col-span-7 md:flex md:items-end lg:col-span-7 xl:col-span-7">
-            <div className="relative w-full max-w-[580px] sm:max-w-[620px] md:-mr-3 md:w-[108%] md:max-w-none lg:mr-0 lg:w-full lg:max-w-none xl:-mr-8 xl:w-[120%] 2xl:-mr-16 2xl:w-[132%]">
+          {/* Right Column: Hero Visual — pulled left toward copy so composition fills the middle */}
+          <div className="relative z-10 order-2 hidden flex-col justify-end md:col-span-6 md:flex lg:col-span-7 xl:col-span-7">
+            <div className="relative w-full max-w-none -translate-x-8 md:-translate-x-24 lg:-translate-x-36 xl:-translate-x-40 2xl:-translate-x-48">
               {/* LCP Cutout Image: Desk sits flush at the bottom edge */}
               <Image
-                src="/homepage_hero.webp"
+                src="/hero.png"
                 alt={t("imageAlt")}
                 width={1225}
                 height={686}
                 priority
-                className="pointer-events-none relative z-10 h-auto w-full object-contain object-bottom drop-shadow-sm select-none"
+                className="pointer-events-none relative z-10 h-auto w-full scale-[1.02] object-contain object-left-bottom drop-shadow-sm select-none md:scale-105 lg:scale-100"
               />
 
               {/* Floating Badges: Calibrated breakpoint-wise across md, lg, xl */}
               {/* Badge 1: 100+ Students Learning (positioned directly above laptop & desk) */}
-              <div className="absolute z-20 hidden md:top-[-8%] md:left-[78%] md:block lg:top-[-13%] lg:left-[78%] xl:top-[-4%] xl:left-[78.5%] 2xl:top-[-5%] 2xl:left-[78.5%]">
+              <div className="absolute z-20 hidden md:top-[-15%] md:left-[100%] md:block lg:top-[-13%] lg:left-[100%] xl:top-[-14%] xl:left-[100%] 2xl:top-[-5%] 2xl:left-[100%]">
                 <HeroBadge
                   variant="students"
                   count={t("studentsCount")}
@@ -130,7 +130,7 @@ export function HeroSection({ className }: HeroSectionProps) {
               </div>
 
               {/* Badge 2: Build Real Projects (indented inward towards code window) */}
-              <div className="absolute z-20 hidden md:top-[39.1%] md:left-[70%] md:block lg:top-[39.1%] lg:left-[70%] xl:top-[39.1%] xl:left-[71.2%] 2xl:top-[39.1%] 2xl:left-[71.2%]">
+              <div className="absolute z-20 hidden md:top-[35.1%] md:left-[92.2%] md:block lg:top-[35.1%] lg:left-[92.2%] xl:top-[35.1%] xl:left-[92.2%] 2xl:top-[35.1%] 2xl:left-[92.2%]">
                 <HeroBadge
                   variant="projects"
                   line1={t("projectsLine1")}
@@ -139,7 +139,7 @@ export function HeroSection({ className }: HeroSectionProps) {
               </div>
 
               {/* Badge 3: Your Future Starts Here (at desk next to mug) */}
-              <div className="absolute z-20 hidden md:top-[76.1%] md:left-[79%] md:block lg:top-[76.1%] lg:left-[80%] xl:top-[76.1%] xl:left-[80.8%] 2xl:top-[76.1%] 2xl:left-[80.8%]">
+              <div className="absolute z-20 hidden md:top-[76.1%] md:left-[88.2%] md:block lg:top-[76.1%] lg:left-[88.2%]xl:top-[76.1%] xl:left-[88.2%] 2xl:top-[76.1%] 2xl:left-[88.2%]">
                 <HeroBadge variant="future" line1={t("futureLine1")} line2={t("futureLine2")} />
               </div>
             </div>
