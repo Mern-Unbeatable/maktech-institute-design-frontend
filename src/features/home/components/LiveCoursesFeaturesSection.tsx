@@ -30,43 +30,47 @@ const FEATURE_ITEMS: FeatureItem[] = [
     id: "live-classes",
     itemKey: "liveClasses",
     icon: MonitorPlay,
-    fallbackTitle: "Interactive live classes",
-    fallbackDescription: "Ask questions and get answers in real time.",
+    fallbackTitle: "Interactive Live Classes",
+    fallbackDescription:
+      "Ask questions as they come up and work through examples with your instructor.",
   },
   {
     id: "mentoring",
     itemKey: "mentoring",
     icon: MessageCircle,
-    fallbackTitle: "Expert mentoring",
-    fallbackDescription: "Guidance from industry leaders throughout your journey.",
+    fallbackTitle: "Mentor Feedback",
+    fallbackDescription:
+      "Get feedback on assignments so you know what to improve before moving on.",
   },
   {
     id: "projects",
     itemKey: "projects",
     icon: Code2,
-    fallbackTitle: "Practical projects",
-    fallbackDescription: "Build portfolio work as you learn, not just after.",
+    fallbackTitle: "Practical Projects",
+    fallbackDescription: "Apply each lesson to work you can include in your portfolio.",
   },
   {
     id: "recordings",
     itemKey: "recordings",
     icon: CirclePlay,
-    fallbackTitle: "Class recordings",
-    fallbackDescription: "Rewatch every session whenever you need, with lifetime access.",
+    fallbackTitle: "Class Recordings",
+    fallbackDescription: "Revisit a difficult topic or catch up on a session you missed.",
   },
   {
     id: "career",
     itemKey: "career",
     icon: Briefcase,
-    fallbackTitle: "Career guidance",
-    fallbackDescription: "Advice on portfolios, CVs and freelance client acquisition.",
+    fallbackTitle: "Career Guidance",
+    fallbackDescription:
+      "Improve your CV and portfolio, prepare for interviews, or learn how to approach freelance clients.",
   },
   {
     id: "resources",
     itemKey: "resources",
     icon: BookOpen,
-    fallbackTitle: "Learning resources",
-    fallbackDescription: "Notes, assignments and recommended curated eBooks.",
+    fallbackTitle: "Learning Resources",
+    fallbackDescription:
+      "Use course notes, assignments and recommended eBooks to practise between classes.",
   },
 ];
 

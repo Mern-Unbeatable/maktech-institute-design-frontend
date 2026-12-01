@@ -109,44 +109,44 @@
     }
   },
   "featuredCourses": {
-    "heading": "Live Classes. Real Skills. Real Growth.",
-    "description": "Explore live courses designed to help you learn smarter, practice confidently, and grow professionally.",
+    "heading": "Find a Course That Fits Your Career Goal",
+    "description": "Explore online, offline and free courses. Compare what you'll learn, when classes start and what each course costs before you enrol.",
     "deliveryTabs": {
-      "online": "Online Class",
-      "offline": "Offline Class",
-      "free": "Free Class"
+      "online": "Online Classes",
+      "offline": "Offline Classes",
+      "free": "Free Classes"
     },
     "deliveryTabsAria": "Class delivery type",
     "emptyDelivery": "No courses found for this class type."
   },
   "liveFeatures": {
     "eyebrow": "WHAT YOU GET WITH LIVE COURSES",
-    "titlePart1": "More than videos. ",
-    "titleAccent": "Real guidance.",
+    "titlePart1": "Get Guidance While You ",
+    "titleAccent": "Practise",
     "items": {
       "liveClasses": {
-        "title": "Interactive live classes",
-        "description": "Ask questions and get answers in real time."
+        "title": "Interactive Live Classes",
+        "description": "Ask questions as they come up and work through examples with your instructor."
       },
       "mentoring": {
-        "title": "Expert mentoring",
-        "description": "Guidance from industry leaders throughout your journey."
+        "title": "Mentor Feedback",
+        "description": "Get feedback on assignments so you know what to improve before moving on."
       },
       "projects": {
-        "title": "Practical projects",
-        "description": "Build portfolio work as you learn, not just after."
+        "title": "Practical Projects",
+        "description": "Apply each lesson to work you can include in your portfolio."
       },
       "recordings": {
-        "title": "Class recordings",
-        "description": "Rewatch every session whenever you need, with lifetime access."
+        "title": "Class Recordings",
+        "description": "Revisit a difficult topic or catch up on a session you missed."
       },
       "career": {
-        "title": "Career guidance",
-        "description": "Advice on portfolios, CVs and freelance client acquisition."
+        "title": "Career Guidance",
+        "description": "Improve your CV and portfolio, prepare for interviews, or learn how to approach freelance clients."
       },
       "resources": {
-        "title": "Learning resources",
-        "description": "Notes, assignments and recommended curated eBooks."
+        "title": "Learning Resources",
+        "description": "Use course notes, assignments and recommended eBooks to practise between classes."
       }
     }
   },
@@ -328,11 +328,11 @@
     "copyright": "© 2026, MakTech Institute, All Rights Reserved"
   },
   "productCard": {
-    "viewDetails": "View Details",
+    "viewDetails": "View Course Details",
     "enrollNow": "Enroll Now",
     "continueLearning": "Continue learning",
-    "classStart": "Class Start {date}",
-    "availableSeat": "Available Seat {count}",
+    "classStart": "Starts {date}",
+    "availableSeat": "{count} Seats Left",
     "lessonsProgress": "{completed} of {total} lessons",
     "free": "Free",
     "freeCourseBadge": "Free Course",
@@ -343,7 +343,7 @@
   "videoShowcase": {
     "playVideo": "Play Video",
     "pauseVideo": "Pause Video",
-    "videoAriaLabel": "Maktech Institute showcase video"
+    "videoAriaLabel": "MakTech Institute Video"
   },
   "studentPortal": {
     "eyebrow": "STUDENT PORTAL",
