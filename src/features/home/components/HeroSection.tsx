@@ -110,7 +110,7 @@ export function HeroSection({ className }: HeroSectionProps) {
             <div className="relative w-full max-w-none -translate-x-8 md:-translate-x-24 lg:-translate-x-36 xl:-translate-x-40 2xl:-translate-x-48">
               {/* LCP Cutout Image: Desk sits flush at the bottom edge */}
               <Image
-                src="/hero.png"
+                src="/hero_cleanup.png"
                 alt={t("imageAlt")}
                 width={1225}
                 height={686}
