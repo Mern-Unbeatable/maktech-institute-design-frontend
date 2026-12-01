@@ -359,7 +359,10 @@
   },
   "testimonials": {
     "eyebrow": "TESTIMONIALS",
-    "title": "What Our Student Says About Us"
+    "title": "What Our Student Says About Us",
+    "carouselAria": "Student testimonials",
+    "prevAria": "Previous testimonials",
+    "nextAria": "Next testimonials"
   },
   "partnership": {
     "eyebrow": "OUR PARTNERS",
