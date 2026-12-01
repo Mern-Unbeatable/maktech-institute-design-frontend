@@ -25,7 +25,7 @@ export const INSTRUCTOR_PAGE_FLAGS = {
   "affiliate-promo": true,
   earnings: true,
   notifications: true,
-  profile: false,
+  profile: true,
 } as const;
 
 export const STUDENT_PAGE_FLAGS = {

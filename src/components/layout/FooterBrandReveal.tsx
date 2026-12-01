@@ -81,17 +81,17 @@ export function FooterBrandReveal({ className }: FooterBrandRevealProps) {
         ref={desktopBrandRef}
         className="absolute inset-x-0 top-6 z-10 hidden justify-center px-4 will-change-transform md:flex"
       >
-        <p className="font-manrope select-none whitespace-nowrap text-center text-[clamp(2.75rem,8.5vw,7.5rem)] leading-none font-extrabold tracking-[0.02em] text-brand-action/45">
+        <p className="font-manrope max-w-full select-none whitespace-nowrap text-center text-[clamp(2rem,6.8vw,6.5rem)] leading-none font-extrabold tracking-[0.01em] text-brand-action/45">
           MAKTECH INSTITUTE
         </p>
       </div>
 
-      {/* Mobile Brand Text — fluid size so both words stay on one centered line */}
+      {/* Mobile — fill width without clipping; slightly stronger opacity for readability */}
       <div
         ref={mobileBrandRef}
-        className="pointer-events-none absolute inset-x-0 top-8 z-10 flex justify-center px-2 will-change-transform md:hidden"
+        className="pointer-events-none absolute inset-x-0 top-8 z-10 flex justify-center px-2.5 will-change-transform md:hidden"
       >
-        <p className="font-manrope w-full select-none whitespace-nowrap text-center text-[clamp(1.85rem,10.8vw,3.5rem)] leading-none font-extrabold tracking-[-0.01em] text-brand-action/40">
+        <p className="font-manrope w-full max-w-full select-none whitespace-nowrap text-center text-[clamp(1.35rem,8.6vw,2.25rem)] leading-none font-extrabold tracking-[-0.035em] text-brand-action/55">
           MAKTECH INSTITUTE
         </p>
       </div>

@@ -883,7 +883,7 @@ Before creating any component, agents must consult this catalog to match existin
 - Path: `src/components/common/StatsSection.tsx`
 - Type: common
 - Purpose: Impact statistics showcase placed below hero sections on homepage and about page.
-- LAYOUT SIGNATURE: Full-width background (`bg-[#FAF8F5]`), centered section header stack (`mx-auto max-w-3xl text-center`: 2-line Manrope H2 with brand-orange accents on “Next Generation” / “Leaders”, then Plus Jakarta Sans subtitle), bottom row with 4-column responsive grid (`grid-cols-2 md:grid-cols-4 lg:grid-cols-4`) displaying `StatCard` items with alternating downward stagger on even items (`lg:translate-y-8`).
+- LAYOUT SIGNATURE: Full-width background (`bg-[#FAF8F5]`), centered section header stack (`mx-auto max-w-3xl text-center`: 2-line Manrope H2 with brand-orange accents on “Next Generation” / “Leaders”, then Plus Jakarta Sans subtitle), bottom row with responsive grid (`grid-cols-2` mobile/tablet, `lg:grid-cols-4` desktop) displaying `StatCard` items with alternating downward stagger on even items (`lg:translate-y-8`).
 - Props / variants:
   | Prop          | Type            | Default              | Description                  |
   | :------------ | :-------------- | :------------------- | :--------------------------- |

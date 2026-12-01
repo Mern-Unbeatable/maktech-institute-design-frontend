@@ -118,8 +118,8 @@ export function StatsSection({
           </p>
         </div>
 
-        {/* 4-Card Responsive Staggered Grid (2 cards per row on mobile) */}
-        <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-16 sm:gap-6 md:grid-cols-4 lg:mt-20 lg:grid-cols-4 lg:gap-6">
+        {/* Stats grid: 2 cols mobile/tablet, 4 cols desktop */}
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-16 sm:gap-5 md:gap-6 lg:mt-20 lg:grid-cols-4 lg:gap-6">
           {statsList.map((stat, index) => (
             <StatCard key={stat.id} item={stat} stagger={index % 2 === 1} />
           ))}

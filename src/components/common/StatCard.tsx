@@ -72,7 +72,8 @@ export function StatCard({ item, stagger = false, className }: StatCardProps) {
         tabIndex={0}
         aria-label={`${val} ${lbl}`}
         className={cn(
-          "relative h-full min-h-[200px] sm:min-h-[280px] lg:min-h-[360px] xl:min-h-[380px]",
+          // Taller on mobile/tablet so front description + back bullets aren't clipped
+          "relative h-full min-h-[280px] sm:min-h-[360px] md:min-h-[400px] lg:min-h-[420px] xl:min-h-[440px]",
           "cursor-pointer [transform-style:preserve-3d]",
           "transition-transform duration-700 [transition-timing-function:cubic-bezier(0.4,0.0,0.2,1)]",
           "group-hover:[transform:rotateY(180deg)] group-focus-within:[transform:rotateY(180deg)]",
@@ -82,31 +83,31 @@ export function StatCard({ item, stagger = false, className }: StatCardProps) {
         {/* FRONT FACE — summary metric */}
         <div
           className={cn(
-            "absolute inset-0 flex flex-col justify-between overflow-hidden p-3.5 sm:p-6 lg:p-7",
+            "absolute inset-0 flex flex-col justify-between overflow-hidden p-3.5 sm:p-4 md:p-5 lg:p-7",
             "[backface-visibility:hidden]",
           )}
         >
           <ChamferBackground fill="#FD640F1A" />
 
           <div className="relative z-10 flex flex-col">
-            <div className="inline-flex size-7 items-center justify-center rounded-[6px] bg-[#FBD8BE] text-[#FD640F] sm:size-9 sm:rounded-[8px] lg:size-10">
+            <div className="inline-flex size-7 items-center justify-center rounded-[6px] bg-[#FBD8BE] text-[#FD640F] sm:size-8 sm:rounded-[8px] lg:size-10">
               <GraduationCap
-                className="size-4 text-[#FD640F] sm:size-5 lg:size-5.5"
+                className="size-4 text-[#FD640F] sm:size-4.5 lg:size-5.5"
                 aria-hidden="true"
               />
             </div>
 
-            <span className="font-manrope mt-3 text-xl font-extrabold tracking-tight text-[#FD640F] sm:mt-6 sm:text-3xl lg:mt-7 lg:text-[42px] lg:leading-none">
+            <span className="font-manrope mt-3 text-xl font-extrabold tracking-tight text-[#FD640F] sm:mt-4 sm:text-2xl md:text-[28px] lg:mt-7 lg:text-[42px] lg:leading-none">
               {val}
             </span>
 
-            <span className="font-manrope mt-1 text-xs font-semibold text-[#FD640F] sm:mt-2 sm:text-sm lg:text-base">
+            <span className="font-manrope mt-1 text-xs font-semibold text-[#FD640F] sm:mt-1.5 sm:text-sm lg:mt-2 lg:text-base">
               {lbl}
             </span>
           </div>
 
-          <div className="relative z-10 mt-3 flex justify-end sm:mt-6 lg:mt-8">
-            <p className="font-plus-jakarta-sans max-w-[125px] text-right text-[12px] leading-tight font-normal text-[#E85402] sm:max-w-[170px] sm:text-xs sm:leading-relaxed lg:max-w-[210px] lg:text-[14px]">
+          <div className="relative z-10 mt-3 flex justify-end pb-2 sm:mt-4 sm:pb-3 lg:mt-8 lg:pb-1">
+            <p className="font-plus-jakarta-sans max-w-[125px] text-right text-[12px] leading-snug font-normal text-[#E85402] sm:max-w-[140px] sm:text-[11px] md:max-w-[155px] md:text-xs md:leading-relaxed lg:max-w-[210px] lg:text-[14px]">
               {desc}
             </p>
           </div>
@@ -115,32 +116,32 @@ export function StatCard({ item, stagger = false, className }: StatCardProps) {
         {/* BACK FACE — valuable hover insight */}
         <div
           className={cn(
-            "absolute inset-0 flex flex-col justify-between overflow-hidden p-3.5 sm:p-6 lg:p-7",
+            "absolute inset-0 flex flex-col overflow-y-auto overflow-x-hidden p-3.5 sm:p-4 md:p-5 lg:p-7",
             "[backface-visibility:hidden] [transform:rotateY(180deg)]",
             "motion-reduce:hidden",
           )}
         >
           <ChamferBackground fill="#FD640F" />
 
-          <div className="relative z-10 flex flex-col gap-3 sm:gap-4">
-            <div className="inline-flex size-7 items-center justify-center rounded-[6px] bg-white/20 text-white sm:size-9 sm:rounded-[8px] lg:size-10">
+          <div className="relative z-10 flex min-h-full flex-col gap-2.5 sm:gap-4">
+            <div className="inline-flex size-7 shrink-0 items-center justify-center rounded-[6px] bg-white/20 text-white sm:size-9 sm:rounded-[8px] lg:size-10">
               <GraduationCap
                 className="size-4 text-white sm:size-5 lg:size-5.5"
                 aria-hidden="true"
               />
             </div>
 
-            <div>
-              <p className="font-manrope text-[11px] font-bold tracking-[0.08em] text-white/80 uppercase sm:text-xs">
+            <div className="shrink-0">
+              <p className="font-manrope text-[10px] font-bold tracking-[0.08em] text-white/80 uppercase sm:text-xs">
                 {val} · {lbl}
               </p>
-              <h3 className="font-manrope mt-1.5 text-sm font-bold leading-snug text-white sm:mt-2 sm:text-base lg:text-lg">
+              <h3 className="font-manrope mt-1 text-sm font-bold leading-snug text-white sm:mt-2 sm:text-base lg:text-lg">
                 {hoverTitle}
               </h3>
             </div>
 
             {hoverPoints.length > 0 && (
-              <ul className="flex flex-col gap-1.5 sm:gap-2">
+              <ul className="flex flex-col gap-1.5 pb-1 sm:gap-2">
                 {hoverPoints.map((point) => (
                   <li
                     key={point}
