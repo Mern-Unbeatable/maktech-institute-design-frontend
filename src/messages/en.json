@@ -34,7 +34,7 @@
   "header": {
     "allCourses": "All Courses",
     "store": "Store",
-    "searchPlaceholder": "Search courses, skills, eBooks...",
+    "searchPlaceholder": "Search courses, skills or eBooks…",
     "login": "Log In",
     "signUp": "Sign Up Free",
     "dashboard": "Dashboard",
@@ -289,7 +289,7 @@
     "description": "Description"
   },
   "footer": {
-    "tagline": "Practical, expert-led learning for every learner in Bangladesh.",
+    "tagline": "Learn practical digital skills with instructor-led courses, hands-on projects and mentor feedback at MakTech Institute.",
     "coursesHeading": "Courses",
     "companyHeading": "Company",
     "supportHeading": "Support",
@@ -308,17 +308,17 @@
     "company": {
       "aboutUs": "About Us",
       "becomeInstructor": "Become an instructor",
-      "contacts": "Contacts",
-      "affiliate": "Affiliate"
+      "contacts": "Contact Us",
+      "affiliate": "Affiliate Program"
     },
     "support": {
-      "verifyCertificate": "Verify Certificate",
-      "helpCenter": "Help Center"
+      "verifyCertificate": "Verify a Certificate",
+      "helpCenter": "Help Centre"
     },
     "legal": {
       "terms": "Terms & Conditions",
       "privacy": "Privacy policy",
-      "subProcessors": "Sub processors"
+      "subProcessors": "Subprocessors"
     },
     "social": {
       "linkedin": "LinkedIn",
