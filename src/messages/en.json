@@ -347,28 +347,28 @@
   },
   "studentPortal": {
     "eyebrow": "STUDENT PORTAL",
-    "titlePart1": "Your entire learning journey,",
-    "titlePart2": "in one place.",
-    "description": "Join live classes, pick up where you left off, track progress and access every resource from a single dashboard.",
+    "titlePart1": "Your Classes, Progress and Resources",
+    "titlePart2": "in One Place",
+    "description": "Open your dashboard to join your next class, pick up where you left off, or find the materials you need to study.",
     "features": {
-      "liveClasses": "One-click access to live classes",
-      "progressTracking": "Progress tracking for every course",
-      "resources": "Certificates and resources library"
+      "liveClasses": "Join live classes from your dashboard",
+      "progressTracking": "Track your progress course by course",
+      "resources": "Find your certificates and learning resources"
     },
     "imageAlt": "Student Portal LMS Dashboard on Tablet"
   },
   "testimonials": {
-    "eyebrow": "TESTIMONIALS",
-    "title": "What Our Student Says About Us",
-    "carouselAria": "Student testimonials",
-    "prevAria": "Previous testimonials",
-    "nextAria": "Next testimonials"
+    "eyebrow": "STUDENT STORIES",
+    "title": "What Students Built and Learned at MakTech",
+    "carouselAria": "Student stories",
+    "prevAria": "Previous student stories",
+    "nextAria": "Next student stories"
   },
   "partnership": {
     "eyebrow": "OUR PARTNERS",
-    "title": "Trusted by leading partners.",
-    "description": "We collaborate with organizations that share our mission to build real skills and career-ready talent.",
-    "listAria": "Partner organizations"
+    "title": "Working Together to Help Learners Build Practical Skills",
+    "description": "Meet the organisations that work with MakTech Institute to support practical learning and career development.",
+    "listAria": "Partner organisations"
   },
   "storePage": {
     "metaTitle": "E-Book Store | MAKTECH Institute",

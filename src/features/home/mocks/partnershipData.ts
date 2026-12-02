@@ -1,7 +1,7 @@
 import type { PartnerDto } from "../types/partnership";
 
 /**
- * Placeholder partners until real names/logos are provided.
+ * Partner tiles — use approved organisation names (or logos) in these slots.
  * // FIGMA-DEVIATION: No Figma or brand assets yet — text tiles only.
  */
 export const MOCK_PARTNERS: PartnerDto[] = [

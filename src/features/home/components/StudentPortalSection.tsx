@@ -21,17 +21,17 @@ const PORTAL_FEATURES: PortalFeatureItem[] = [
   {
     id: "live-classes",
     key: "liveClasses",
-    fallback: "One-click access to live classes",
+    fallback: "Join live classes from your dashboard",
   },
   {
     id: "progress-tracking",
     key: "progressTracking",
-    fallback: "Progress tracking for every course",
+    fallback: "Track your progress course by course",
   },
   {
     id: "resources",
     key: "resources",
-    fallback: "Certificates and resources library",
+    fallback: "Find your certificates and learning resources",
   },
 ];
 

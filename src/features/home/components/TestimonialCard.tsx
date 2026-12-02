@@ -21,17 +21,25 @@ export interface TestimonialCardProps {
  * - Author: Name #D8D8D8 (400), Role #FFFFFF (500), Company #D8D8D8 (400)
  */
 export function TestimonialCard({ testimonial, className }: TestimonialCardProps) {
-  const { quote, name, role, company, avatar } = testimonial;
+  const { quote, name, role, company, message, avatar } = testimonial;
 
   return (
     <article
       className={cn(
-        "flex w-full flex-col justify-between gap-5 rounded-[20px] bg-[#2A2A2A] p-5 text-left transition-transform duration-300 hover:scale-[1.01]",
+        "flex h-full w-full flex-col justify-between gap-5 rounded-[20px] bg-[#2A2A2A] p-5 text-left transition-transform duration-300 hover:scale-[1.01]",
         className,
       )}
     >
-      {/* Quote */}
-      <p className="text-base leading-6 font-normal text-[#D8D8D8]">{quote}</p>
+      <div className="flex flex-col gap-3">
+        {/* Quote */}
+        <p className="text-base leading-6 font-normal text-[#D8D8D8]">{quote}</p>
+
+        {message ? (
+          <p className="font-plus-jakarta-sans text-sm font-medium tracking-wide text-brand-action">
+            {message}
+          </p>
+        ) : null}
+      </div>
 
       {/* Author Info */}
       <div className="flex items-center gap-5">
@@ -44,9 +52,11 @@ export function TestimonialCard({ testimonial, className }: TestimonialCardProps
         />
         <div className="flex flex-col items-start leading-6">
           <span className="text-base font-normal text-[#D8D8D8] capitalize">{name}</span>
-          <div className="text-base capitalize">
-            <span className="font-medium text-white">{role}</span>
-            {company && <span className="font-normal text-[#D8D8D8]">, {company}</span>}
+          <div className="text-base">
+            <span className="font-medium text-white capitalize">{role}</span>
+            {company ? (
+              <span className="font-normal text-[#D8D8D8]">, {company}</span>
+            ) : null}
           </div>
         </div>
       </div>
