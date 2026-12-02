@@ -94,7 +94,7 @@ export default async function BookDetailsPage({ params }: BookDetailsPageProps) 
       <BookDetailsHero book={book} locale={locale} />
 
       {/* 2. "Why this book?" Features Section */}
-      <BookWhySection book={book} locale={locale} />
+      {/* <BookWhySection book={book} locale={locale} /> */}
 
       {/* 3. Book Information & "AT A GLANCE" Specs */}
       <BookInfoSection book={book} locale={locale} />
