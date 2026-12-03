@@ -13,7 +13,6 @@ interface AdminSubpageProps {
 
 export function generateStaticParams() {
   const slugs = [
-    "students",
     "instructors",
     "affiliates",
     "promo-codes",

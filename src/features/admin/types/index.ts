@@ -106,3 +106,36 @@ export interface AdminEnrolledStudentDto {
   attendancePercent: number;
   statusTone: AdminEnrolledStudentStatusTone;
 }
+
+export type AdminStudentDeliveryType = "live" | "offline" | "recorded" | "free";
+
+export interface AdminStudentCourseOptionDto {
+  id: string;
+  label: string;
+  labelBn?: string;
+}
+
+export interface AdminManagedStudentDto {
+  id: string;
+  name: string;
+  nameBn?: string;
+  email: string;
+  phone?: string;
+  courseId: string;
+  courseTitle: string;
+  courseTitleBn?: string;
+  deliveryType: AdminStudentDeliveryType;
+  enrolledDate: string;
+  enrolledDateBn?: string;
+  progressPercent: number;
+  attendancePercent: number;
+  statusTone: AdminEnrolledStudentStatusTone;
+  completedLessons: number;
+  totalLessons: number;
+}
+
+export interface AdminStudentManagementDto {
+  stats: AdminCourseStatDto[];
+  courseOptions: AdminStudentCourseOptionDto[];
+  students: AdminManagedStudentDto[];
+}

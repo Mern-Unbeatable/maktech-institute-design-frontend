@@ -2556,6 +2556,20 @@ Before creating any component, agents must consult this catalog to match existin
   | `onDraft`    | `() => void`                      | —       | Save as draft / exit wizard                      |
 - Used in: `src/features/admin/components/AdminCourseFormView.tsx`
 
+### AdminStudentManagementView
+
+- Path: `src/features/admin/components/AdminStudentManagementView.tsx`
+- Type: feature
+- Purpose: Admin Student Management — KPI strip, top search + course/status filters, peach-header roster table, common `<Pagination />`, and student detail modal.
+- LAYOUT SIGNATURE: Full-width stack (`flex flex-col gap-6 sm:gap-7`) on `#F7F7F5`: (1) Manrope `text-xl sm:text-2xl font-bold` heading + Plus Jakarta subtitle; (2) 4 KPI cards (`grid-cols-2 sm:grid-cols-4`, `rounded-[13px] border-[#E8E9ED]`); (3) filter bar — search + course select + status select + Reset; (4) white table (`#FFF2EB` header, `#E4E4E4` dividers) with View CTA; (5) `#F2F0ED` footer with showing-results + common `<Pagination />` (6/page); (6) detail modal (email/phone/progress).
+- Props / variants:
+  | Prop        | Type                         | Default                      | Description             |
+  | :---------- | :--------------------------- | :--------------------------- | :---------------------- |
+  | `data`      | `AdminStudentManagementDto`  | `ADMIN_STUDENTS_MOCK_DATA`   | Stats + roster          |
+  | `className` | `string`                     | `undefined`                  | Outer styling overrides |
+- Slots / composition: common `Pagination`, `Badge`, Lucide `Search`/`Eye`/`Users`.
+- Used in: `src/app/[locale]/(dashboard)/admin/dashboard/students/page.tsx`
+
 ### AdminCourseManagementView
 
 - Path: `src/features/admin/components/AdminCourseManagementView.tsx`

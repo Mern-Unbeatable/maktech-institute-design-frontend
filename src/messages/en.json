@@ -2371,5 +2371,54 @@
       "upcoming": "Upcoming",
       "draft": "Draft"
     }
+  },
+  "adminStudents": {
+    "metaTitle": "Student Management — Admin Dashboard",
+    "metaDescription": "Search, filter, and monitor every enrolled student across Maktech courses.",
+    "heading": "Student management",
+    "subtitle": "Search, filter, and monitor every enrolled student across all courses",
+    "searchLabel": "Search students",
+    "searchPlaceholder": "Search by name, email, or course...",
+    "courseLabel": "Course",
+    "statusLabel": "Student status",
+    "statusAll": "All Status",
+    "statusActive": "Active",
+    "statusInactive": "Inactive",
+    "reset": "Reset",
+    "view": "View",
+    "emptyTitle": "No students found",
+    "emptyDescription": "Try adjusting your search or filters.",
+    "showingResults": "Showing {start}–{end} of {total} students",
+    "stats": {
+      "totalStudents": "Total students",
+      "activeStudents": "Active",
+      "inactiveStudents": "Inactive",
+      "newThisMonth": "New this month"
+    },
+    "columns": {
+      "student": "Student",
+      "course": "Course",
+      "enrolled": "Enrolled",
+      "progress": "Progress",
+      "attendance": "Attendance",
+      "status": "Status",
+      "action": "Action"
+    },
+    "badges": {
+      "live": "Live",
+      "offline": "Offline",
+      "recorded": "Recorded",
+      "free": "Free"
+    },
+    "modal": {
+      "course": "Course",
+      "enrolledDate": "Enrolled date",
+      "email": "Email",
+      "phone": "Phone",
+      "progress": "Progress",
+      "attendance": "Attendance",
+      "lessonsCompleted": "{completed}/{total} lessons completed",
+      "close": "Close"
+    }
   }
 }

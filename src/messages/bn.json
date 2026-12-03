@@ -2371,5 +2371,54 @@
       "upcoming": "আসন্ন",
       "draft": "ড্রাফট"
     }
+  },
+  "adminStudents": {
+    "metaTitle": "স্টুডেন্ট ম্যানেজমেন্ট — অ্যাডমিন ড্যাশবোর্ড",
+    "metaDescription": "ম্যাকটেকের সব কোর্সে ভর্তি শিক্ষার্থীদের খুঁজুন, ফিল্টার করুন এবং মনিটর করুন।",
+    "heading": "স্টুডেন্ট ম্যানেজমেন্ট",
+    "subtitle": "সব কোর্সে ভর্তি শিক্ষার্থীদের খুঁজুন, ফিল্টার করুন এবং মনিটর করুন",
+    "searchLabel": "শিক্ষার্থী খুঁজুন",
+    "searchPlaceholder": "নাম, ইমেইল বা কোর্স দিয়ে খুঁজুন...",
+    "courseLabel": "কোর্স",
+    "statusLabel": "শিক্ষার্থীর স্ট্যাটাস",
+    "statusAll": "সব স্ট্যাটাস",
+    "statusActive": "সক্রিয়",
+    "statusInactive": "নিষ্ক্রিয়",
+    "reset": "রিসেট",
+    "view": "দেখুন",
+    "emptyTitle": "কোনো শিক্ষার্থী পাওয়া যায়নি",
+    "emptyDescription": "সার্চ বা ফিল্টার পরিবর্তন করে আবার চেষ্টা করুন।",
+    "showingResults": "{total} জন শিক্ষার্থীর মধ্যে {start}–{end} দেখানো হচ্ছে",
+    "stats": {
+      "totalStudents": "মোট শিক্ষার্থী",
+      "activeStudents": "সক্রিয়",
+      "inactiveStudents": "নিষ্ক্রিয়",
+      "newThisMonth": "এই মাসে নতুন"
+    },
+    "columns": {
+      "student": "শিক্ষার্থী",
+      "course": "কোর্স",
+      "enrolled": "ভর্তি",
+      "progress": "প্রগ্রেস",
+      "attendance": "উপস্থিতি",
+      "status": "স্ট্যাটাস",
+      "action": "অ্যাকশন"
+    },
+    "badges": {
+      "live": "লাইভ",
+      "offline": "অফলাইন",
+      "recorded": "রেকর্ডেড",
+      "free": "ফ্রি"
+    },
+    "modal": {
+      "course": "কোর্স",
+      "enrolledDate": "ভর্তির তারিখ",
+      "email": "ইমেইল",
+      "phone": "ফোন",
+      "progress": "প্রগ্রেস",
+      "attendance": "উপস্থিতি",
+      "lessonsCompleted": "{completed}/{total} লেসন সম্পন্ন",
+      "close": "বন্ধ"
+    }
   }
 }
