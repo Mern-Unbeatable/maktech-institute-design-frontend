@@ -9,6 +9,8 @@ import {
   useState,
   type MouseEvent as ReactMouseEvent,
 } from "react";
+import Swal from "sweetalert2";
+import "sweetalert2/dist/sweetalert2.min.css";
 
 import { Pagination } from "@/components/common/Pagination";
 import { Badge } from "@/components/ui/Badge";
@@ -21,6 +23,10 @@ import type {
   AdminInstructorStatus,
   AdminManagedInstructorDto,
 } from "../types";
+import {
+  AdminAddInstructorModal,
+  type AdminAddInstructorFormValues,
+} from "./AdminAddInstructorModal";
 
 export type AdminInstructorStatusFilter = "all" | AdminInstructorStatus;
 
@@ -51,6 +57,7 @@ export function AdminInstructorManagementView({
     useState<AdminInstructorStatusFilter>("all");
   const [currentPage, setCurrentPage] = useState(1);
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
+  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -143,9 +150,49 @@ export function AdminInstructorManagementView({
     setOpenMenuId(null);
   };
 
-  const handleDelete = (id: string) => {
-    setInstructors((prev) => prev.filter((instructor) => instructor.id !== id));
+  const handleDelete = async (id: string, name: string) => {
     setOpenMenuId(null);
+
+    const result = await Swal.fire({
+      title: t("actions.deleteConfirmTitle"),
+      text: t("actions.deleteConfirmText", { name }),
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#DC2626",
+      cancelButtonColor: "#6B7280",
+      confirmButtonText: t("actions.deleteConfirm"),
+      cancelButtonText: t("actions.deleteCancel"),
+      reverseButtons: true,
+      focusCancel: true,
+    });
+
+    if (!result.isConfirmed) return;
+
+    setInstructors((prev) => prev.filter((instructor) => instructor.id !== id));
+    setCurrentPage(1);
+
+    await Swal.fire({
+      title: t("actions.deleteSuccessTitle"),
+      text: t("actions.deleteSuccessText", { name }),
+      icon: "success",
+      confirmButtonColor: "#FD640F",
+      timer: 1800,
+      showConfirmButton: false,
+    });
+  };
+
+  const handleAddInstructor = (values: AdminAddInstructorFormValues) => {
+    const nextInstructor: AdminManagedInstructorDto = {
+      id: `instructor-new-${Date.now()}`,
+      name: values.name,
+      email: values.email,
+      phone: values.phone,
+      assignedCourseCount: 0,
+      status: "active",
+    };
+    setInstructors((prev) => [nextInstructor, ...prev]);
+    setSearch("");
+    setStatusFilter("all");
     setCurrentPage(1);
   };
 
@@ -168,6 +215,7 @@ export function AdminInstructorManagementView({
 
         <button
           type="button"
+          onClick={() => setIsAddModalOpen(true)}
           className="font-plus-jakarta-sans inline-flex h-11 shrink-0 cursor-pointer items-center justify-center gap-2.5 rounded-[8px] bg-[#FD640F] px-5 text-sm font-medium text-white shadow-[inset_0px_4px_4px_rgba(0,0,0,0.25)] transition-colors hover:bg-[#ea580c] active:scale-98"
         >
           <Plus className="size-5 shrink-0" aria-hidden="true" />
@@ -364,7 +412,12 @@ export function AdminInstructorManagementView({
                               <button
                                 type="button"
                                 role="menuitem"
-                                onClick={() => handleDelete(instructor.id)}
+                                onClick={() =>
+                                  void handleDelete(
+                                    instructor.id,
+                                    getName(instructor),
+                                  )
+                                }
                                 className="font-plus-jakarta-sans block w-full cursor-pointer px-3 py-2 text-left text-xs font-medium text-[#121212] transition-colors hover:bg-[#FD640F] hover:text-white"
                               >
                                 {t("actions.delete")}
@@ -412,6 +465,12 @@ export function AdminInstructorManagementView({
           </div>
         ) : null}
       </div>
+
+      <AdminAddInstructorModal
+        isOpen={isAddModalOpen}
+        onClose={() => setIsAddModalOpen(false)}
+        onSave={handleAddInstructor}
+      />
     </div>
   );
 }

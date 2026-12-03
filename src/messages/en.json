@@ -2355,6 +2355,12 @@
     "discountBadge": "{percent}% Discount",
     "editCourse": "Edit {title}",
     "deleteCourse": "Delete {title}",
+    "deleteConfirmTitle": "Delete course?",
+    "deleteConfirmText": "Are you sure you want to delete {title}? This action cannot be undone.",
+    "deleteConfirm": "Yes, delete",
+    "deleteCancel": "Cancel",
+    "deleteSuccessTitle": "Deleted",
+    "deleteSuccessText": "{title} has been removed from the catalog.",
     "emptyTitle": "No courses found",
     "emptyDescription": "Try adjusting your search or filters.",
     "stats": {
@@ -2465,7 +2471,13 @@
       "seeDetails": "See Details",
       "suspend": "Suspend",
       "activate": "Activate",
-      "delete": "Delete"
+      "delete": "Delete",
+      "deleteConfirmTitle": "Delete instructor?",
+      "deleteConfirmText": "Are you sure you want to delete {name}? This action cannot be undone.",
+      "deleteConfirm": "Yes, delete",
+      "deleteCancel": "Cancel",
+      "deleteSuccessTitle": "Deleted",
+      "deleteSuccessText": "{name} has been removed from the roster."
     },
     "details": {
       "metaTitle": "Instructor Details — Admin Dashboard",
@@ -2511,6 +2523,23 @@
       "empty": "No courses found",
       "cancel": "Cancel",
       "confirm": "Confirm Assign"
+    },
+    "addModal": {
+      "title": "Add New Instructor",
+      "close": "Close",
+      "nameLabel": "Name",
+      "namePlaceholder": "e.g., Julian Vance RTX",
+      "imageLabel": "Instructor Image",
+      "chooseFile": "Choose File",
+      "noFileChosen": "No file chosen",
+      "phoneLabel": "Phone Number",
+      "phonePlaceholder": "+1 (917) 555-0140",
+      "emailLabel": "Email Address",
+      "emailPlaceholder": "driver@sableride-fleet.com",
+      "specialityLabel": "Speciality",
+      "specialityPlaceholder": "write speciality",
+      "cancel": "Cancel",
+      "save": "Save"
     }
   }
 }

@@ -3,6 +3,8 @@
 import { Plus, Search } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
+import Swal from "sweetalert2";
+import "sweetalert2/dist/sweetalert2.min.css";
 
 import { Pagination } from "@/components/common/Pagination";
 import { ProductCard } from "@/components/common/ProductCard";
@@ -40,20 +42,23 @@ export function AdminCourseManagementView({
   const isBangla = locale === "bn";
   const router = useRouter();
 
+  const [courses, setCourses] = useState(data.courses);
   const [search, setSearch] = useState("");
   const [period, setPeriod] = useState<AdminCoursePeriodFilter>("30d");
-  const [statusFilter, setStatusFilter] = useState<AdminCourseStatusFilter>("all");
+  const [statusFilter, setStatusFilter] =
+    useState<AdminCourseStatusFilter>("all");
   const [currentPage, setCurrentPage] = useState(1);
-
-  const courses = data.courses;
 
   const filteredCourses = useMemo(() => {
     const query = search.trim().toLowerCase();
 
     return courses.filter((course) => {
-      const title = (isBangla && course.titleBn ? course.titleBn : course.title).toLowerCase();
+      const title = (
+        isBangla && course.titleBn ? course.titleBn : course.title
+      ).toLowerCase();
       const matchesSearch = query.length === 0 || title.includes(query);
-      const matchesStatus = statusFilter === "all" || course.status === statusFilter;
+      const matchesStatus =
+        statusFilter === "all" || course.status === statusFilter;
       // Period filter is visual/UI-parity for now; mock dataset is static.
       void period;
       return matchesSearch && matchesStatus;
@@ -83,6 +88,35 @@ export function AdminCourseManagementView({
   const discountTextFor = (course: AdminManagedCourseDto) => {
     if (!course.discountPercent) return undefined;
     return t("discountBadge", { percent: course.discountPercent });
+  };
+
+  const handleDelete = async (id: string, title: string) => {
+    const result = await Swal.fire({
+      title: t("deleteConfirmTitle"),
+      text: t("deleteConfirmText", { title }),
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#DC2626",
+      cancelButtonColor: "#6B7280",
+      confirmButtonText: t("deleteConfirm"),
+      cancelButtonText: t("deleteCancel"),
+      reverseButtons: true,
+      focusCancel: true,
+    });
+
+    if (!result.isConfirmed) return;
+
+    setCourses((prev) => prev.filter((course) => course.id !== id));
+    setCurrentPage(1);
+
+    await Swal.fire({
+      title: t("deleteSuccessTitle"),
+      text: t("deleteSuccessText", { title }),
+      icon: "success",
+      confirmButtonColor: "#FD640F",
+      timer: 1800,
+      showConfirmButton: false,
+    });
   };
 
   return (
@@ -234,7 +268,9 @@ export function AdminCourseManagementView({
                       course.href.split("/").filter(Boolean).pop() ?? course.id;
                     router.push(`/admin/dashboard/courses/${editSlug}/edit`);
                   }}
-                  onDelete={() => undefined}
+                  onDelete={() => {
+                    void handleDelete(course.id, title);
+                  }}
                   editAriaLabel={t("editCourse", { title })}
                   deleteAriaLabel={t("deleteCourse", { title })}
                 />

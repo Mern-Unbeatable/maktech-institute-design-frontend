@@ -2576,15 +2576,30 @@ Before creating any component, agents must consult this catalog to match existin
 
 - Path: `src/features/admin/components/AdminInstructorManagementView.tsx`
 - Type: feature
-- Purpose: Admin Instructor Management — header + Add Instructor CTA, KPI strip, All Name / All Status filters, peach-header roster table with Active/Suspend badges, ⋮ action menu (See Details / Suspend / Delete), common `<Pagination />` (6/page).
-- LAYOUT SIGNATURE: Full-width stack (`flex flex-col gap-6 sm:gap-7`) on `#F7F7F5`: (1) header row — Manrope `text-xl sm:text-2xl font-bold` title + Plus Jakarta subtitle + orange Add Instructor CTA (`#FD640F`, inset shadow); (2) 4 KPI cards (`grid-cols-2 sm:grid-cols-4`, `rounded-[13px] border-[#E8E9ED]`) — Total / Active / Suspended / New this month; (3) filter bar — search (name/email/phone) + status select + Reset; (4) white table (`#FFF2EB` header) columns Name / Email / Phone / Assigned Course / Status / Action; (5) Action = `MoreVertical` menu — See Details (orange) → `/admin/dashboard/instructors/[id]`, Suspend toggles status, Delete removes row; (6) `#F2F0ED` footer with showing-results + common `<Pagination />`.
+- Purpose: Admin Instructor Management — header + Add Instructor CTA (opens Add New Instructor modal), KPI strip, search + status filters, peach-header roster table with Active/Suspend badges, ⋮ action menu (See Details / Suspend / Delete), common `<Pagination />` (6/page).
+- LAYOUT SIGNATURE: Full-width stack (`flex flex-col gap-6 sm:gap-7`) on `#F7F7F5`: (1) header row — Manrope `text-xl sm:text-2xl font-bold` title + Plus Jakarta subtitle + orange Add Instructor CTA (`#FD640F`, inset shadow) → `AdminAddInstructorModal`; (2) 4 KPI cards (`grid-cols-2 sm:grid-cols-4`, `rounded-[13px] border-[#E8E9ED]`) — Total / Active / Suspended / New this month; (3) filter bar — search (name/email/phone) + status select + Reset; (4) white table (`#FFF2EB` header) columns Name / Email / Phone / Assigned Course / Status / Action; (5) Action = `MoreVertical` menu — See Details (orange) → `/admin/dashboard/instructors/[id]`, Suspend toggles status, Delete opens SweetAlert2 confirm then removes row; (6) `#F2F0ED` footer with showing-results + common `<Pagination />`.
 - Props / variants:
   | Prop        | Type                            | Default                         | Description             |
   | :---------- | :------------------------------ | :------------------------------ | :---------------------- |
   | `data`      | `AdminInstructorManagementDto`  | `ADMIN_INSTRUCTORS_MOCK_DATA`   | Stats + instructor roster |
   | `className` | `string`                        | `undefined`                     | Outer styling overrides |
-- Slots / composition: common `Pagination`, `Badge` (`success`/`danger`), Lucide `Plus`/`MoreVertical`/`Users`.
+- Slots / composition: `AdminAddInstructorModal`, SweetAlert2 delete confirm, common `Pagination`, `Badge` (`success`/`danger`), Lucide `Plus`/`MoreVertical`/`Users`.
 - Used in: `src/app/[locale]/(dashboard)/admin/dashboard/instructors/page.tsx`
+
+### AdminAddInstructorModal
+
+- Path: `src/features/admin/components/AdminAddInstructorModal.tsx`
+- Type: feature
+- Purpose: Modal to create a new instructor from Instructor Management (name, image file, phone, email, speciality).
+- LAYOUT SIGNATURE: Fixed overlay (`bg-[rgba(17,24,39,0.64)] backdrop-blur-[3px]`) → white card `max-w-[800px] rounded-[8px] border-[#E5E7EB]`: (1) header — uppercase Manrope title + close; (2) required Name text input; (3) Instructor Image — native Choose File + filename label; (4) Phone + Email side-by-side (`sm:grid-cols-2`); (5) Speciality text input; (6) footer Cancel (outline) + Save (`#FD640F`).
+- Props / variants:
+  | Prop        | Type                                      | Default  | Description              |
+  | :---------- | :---------------------------------------- | :------- | :----------------------- |
+  | `isOpen`    | `boolean`                                 | required | Visibility               |
+  | `onClose`   | `() => void`                              | required | Dismiss handler          |
+  | `onSave`    | `(values: AdminAddInstructorFormValues) => void` | required | Persist new instructor |
+  | `className` | `string`                                  | `undefined` | Outer overlay overrides |
+- Used in: `AdminInstructorManagementView`
 
 ### AdminInstructorDetailsView
 
@@ -2621,13 +2636,13 @@ Before creating any component, agents must consult this catalog to match existin
 - Path: `src/features/admin/components/AdminCourseManagementView.tsx`
 - Type: feature
 - Purpose: Admin Course Management page — KPI strip, search/period/status filters, and a 3-column grid of managed courses with status pills plus edit/delete actions.
-- LAYOUT SIGNATURE: Full-width stack (`flex flex-col gap-6 sm:gap-7`) on `#F7F7F5`: (1) header row — Manrope `text-xl sm:text-2xl font-bold` title + Plus Jakarta subtitle + orange Create Course CTA; (2) 6 white KPI cards (`grid-cols-2 sm:grid-cols-3 xl:grid-cols-6`, `rounded-[13px] border-[#E8E9ED]`); (3) filter bar — search input + period select + status select + Reset; (4) responsive course grid (`grid-cols-1 md:grid-cols-2 xl:grid-cols-3`) of extended `ProductCard` (`variant="live"`) with `statusLabel`/`statusTone`, `seatLabel`, and `onEdit`/`onDelete`; (5) centered common `<Pagination />` when filtered count exceeds 6 (2 rows × 3).
+- LAYOUT SIGNATURE: Full-width stack (`flex flex-col gap-6 sm:gap-7`) on `#F7F7F5`: (1) header row — Manrope `text-xl sm:text-2xl font-bold` title + Plus Jakarta subtitle + orange Create Course CTA; (2) 6 white KPI cards (`grid-cols-2 sm:grid-cols-3 xl:grid-cols-6`, `rounded-[13px] border-[#E8E9ED]`); (3) filter bar — search input + period select + status select + Reset; (4) responsive course grid (`grid-cols-1 md:grid-cols-2 xl:grid-cols-3`) of extended `ProductCard` (`variant="live"`) with `statusLabel`/`statusTone`, `seatLabel`, and `onEdit`/`onDelete` (SweetAlert2 confirm then remove); (5) centered common `<Pagination />` when filtered count exceeds 6 (2 rows × 3).
 - Props / variants:
   | Prop        | Type                        | Default                     | Description             |
   | :---------- | :-------------------------- | :-------------------------- | :---------------------- |
   | `data`      | `AdminCourseManagementDto`  | `ADMIN_COURSES_MOCK_DATA`   | Stats + course list     |
   | `className` | `string`                    | `undefined`                 | Outer styling overrides |
-- Slots / composition: Extended `ProductCard`, common `Pagination`, Lucide `Plus`/`Search`. Create Course links to `/admin/dashboard/courses/new`; Edit navigates to `/admin/dashboard/courses/[slug]/edit`.
+- Slots / composition: Extended `ProductCard`, SweetAlert2 delete confirm, common `Pagination`, Lucide `Plus`/`Search`. Create Course links to `/admin/dashboard/courses/new`; Edit navigates to `/admin/dashboard/courses/[slug]/edit`.
 - Used in: `src/app/[locale]/(dashboard)/admin/dashboard/courses/page.tsx`
 
 ### InstructorDashboardOverviewView

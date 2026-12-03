@@ -2355,6 +2355,12 @@
     "discountBadge": "{percent}% ছাড়",
     "editCourse": "{title} সম্পাদনা",
     "deleteCourse": "{title} মুছুন",
+    "deleteConfirmTitle": "কোর্স মুছবেন?",
+    "deleteConfirmText": "আপনি কি নিশ্চিত যে {title} মুছতে চান? এই কাজটি পূর্বাবস্থায় ফেরানো যাবে না।",
+    "deleteConfirm": "হ্যাঁ, মুছুন",
+    "deleteCancel": "বাতিল",
+    "deleteSuccessTitle": "মুছে ফেলা হয়েছে",
+    "deleteSuccessText": "{title}-কে ক্যাটালগ থেকে সরিয়ে দেওয়া হয়েছে।",
     "emptyTitle": "কোনো কোর্স পাওয়া যায়নি",
     "emptyDescription": "আপনার সার্চ বা ফিল্টার পরিবর্তন করে দেখুন।",
     "stats": {
@@ -2465,7 +2471,13 @@
       "seeDetails": "বিস্তারিত দেখুন",
       "suspend": "সাসপেন্ড",
       "activate": "সক্রিয় করুন",
-      "delete": "মুছুন"
+      "delete": "মুছুন",
+      "deleteConfirmTitle": "ইনস্ট্রাক্টর মুছবেন?",
+      "deleteConfirmText": "আপনি কি নিশ্চিত যে {name}-কে মুছতে চান? এই কাজটি পূর্বাবস্থায় ফেরানো যাবে না।",
+      "deleteConfirm": "হ্যাঁ, মুছুন",
+      "deleteCancel": "বাতিল",
+      "deleteSuccessTitle": "মুছে ফেলা হয়েছে",
+      "deleteSuccessText": "{name}-কে রোস্টার থেকে সরিয়ে দেওয়া হয়েছে।"
     },
     "details": {
       "metaTitle": "ইনস্ট্রাক্টর ডিটেইলস — অ্যাডমিন ড্যাশবোর্ড",
@@ -2511,6 +2523,23 @@
       "empty": "কোনো কোর্স পাওয়া যায়নি",
       "cancel": "বাতিল",
       "confirm": "অ্যাসাইন নিশ্চিত করুন"
+    },
+    "addModal": {
+      "title": "নতুন ইনস্ট্রাক্টর যোগ করুন",
+      "close": "বন্ধ",
+      "nameLabel": "নাম",
+      "namePlaceholder": "যেমন, জুলিয়ান ভ্যান্স আরটিএক্স",
+      "imageLabel": "ইনস্ট্রাক্টর ছবি",
+      "chooseFile": "ফাইল বেছে নিন",
+      "noFileChosen": "কোনো ফাইল বেছে নেওয়া হয়নি",
+      "phoneLabel": "ফোন নম্বর",
+      "phonePlaceholder": "+১ (৯১৭) ৫৫৫-০১৪০",
+      "emailLabel": "ইমেইল ঠিকানা",
+      "emailPlaceholder": "driver@sableride-fleet.com",
+      "specialityLabel": "বিশেষত্ব",
+      "specialityPlaceholder": "বিশেষত্ব লিখুন",
+      "cancel": "বাতিল",
+      "save": "সেভ"
     }
   }
 }
