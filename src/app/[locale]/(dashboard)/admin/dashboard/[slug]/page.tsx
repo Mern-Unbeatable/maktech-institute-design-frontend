@@ -13,13 +13,23 @@ interface AdminSubpageProps {
 
 export function generateStaticParams() {
   const slugs = [
-    "courses",
-    "batches",
-    "faculty",
     "students",
+    "instructors",
+    "affiliates",
+    "promo-codes",
+    "categories",
+    "community",
+    "chat",
     "certificates",
-    "finance",
-    "audit",
+    "store",
+    "book-orders",
+    "analytics",
+    "payouts",
+    "help-center",
+    "instructor-requests",
+    "faq",
+    "settings",
+    "notifications",
     "profile",
   ];
 
@@ -33,8 +43,8 @@ export async function generateMetadata({ params }: AdminSubpageProps): Promise<M
   const formattedSlug = slug.charAt(0).toUpperCase() + slug.slice(1);
 
   return buildMetadata({
-    title: `${formattedSlug} — Institution HQ`,
-    description: `Manage administrative ${slug} on MakTech Institute HQ console.`,
+    title: `${formattedSlug} — Admin Dashboard`,
+    description: `Manage administrative ${slug} on the MakTech Institute admin dashboard.`,
     pathname: `/admin/dashboard/${slug}`,
     locale,
   });
@@ -51,7 +61,7 @@ export default async function AdminDashboardSubpage({ params }: AdminSubpageProp
       <div className="flex items-center justify-between border-b border-neutral-200/80 pb-4">
         <div className="flex items-center gap-2 text-xs font-medium text-neutral-500 font-plus-jakarta-sans">
           <Link href="/admin/dashboard" className="hover:text-neutral-900 transition-colors">
-            <span>Institution HQ</span>
+            <span>Admin Dashboard</span>
           </Link>
           <span>/</span>
           <span className="text-neutral-900 font-bold capitalize">{slug}</span>

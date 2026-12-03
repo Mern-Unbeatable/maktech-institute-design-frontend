@@ -929,6 +929,20 @@ export const FLAGSHIP_COURSE_DETAILS: CourseDetailsDto = {
     bio: "Chief Growth Architect at BizPartner 360 | Digital Marketing Assessor at Bangladesh Technical Education Board | Former Digital Marketing Manager at Fingerprint Information Technology Limited | Former Digital Marketing Strategist at BBC Media Action | Former Affiliate Marketing Specialist at Impact | Former Digital Marketing Specialist at PIXELESEO | Former Digital Marketing Specialist at Upwork",
     avatar: "/courses/instructor-alamgir.jpg",
   },
+  instructors: [
+    {
+      name: "Mohammad Alamgir Kabir",
+      role: "Chief Growth Architect at BizPartner 360",
+      bio: "Chief Growth Architect at BizPartner 360 | Digital Marketing Assessor at Bangladesh Technical Education Board | Former Digital Marketing Manager at Fingerprint Information Technology Limited | Former Digital Marketing Strategist at BBC Media Action | Former Affiliate Marketing Specialist at Impact | Former Digital Marketing Specialist at PIXELESEO | Former Digital Marketing Specialist at Upwork",
+      avatar: "/courses/instructor-alamgir.jpg",
+    },
+    {
+      name: "Sadia Rahman",
+      role: "Lead SEO Strategist at MakTech Institute",
+      bio: "Lead SEO Strategist at MakTech Institute | Former SEO Manager at Daraz | Content & Technical SEO Consultant | Google Analytics & Search Console Specialist | Helped 80+ local brands grow organic traffic across e-commerce and ed-tech",
+      avatar: "/courses/instructor-alamgir.jpg",
+    },
+  ],
   certificateImage: "/courses/course-certificate.svg",
   reviews: [
     {

@@ -481,7 +481,7 @@ Before creating any component, agents must consult this catalog to match existin
 - Path: `src/components/common/ProductCard.tsx`
 - Type: common
 - Purpose: Universal common product / course card matching Figma specification across Live, Recorded, Free, and In-Progress variants.
-- LAYOUT SIGNATURE: Container with background `#F8F1E8`, border-radius 12px (`rounded-[12px]`), `cursor-pointer`, top 16:9 thumbnail image banner, content body with peach pill badge tags (`#FD640F/15`), class start date with calendar icon, Manrope bold title, Plus Jakarta Sans subtitle, variant-specific middle slot (progress bar with seat count / 3-feature bullet chips / lesson progress bar), bottom price row with Bengali currency `৳`, coupon discount cutout ticket, and full-width black action CTA button with arrow icon. Interactive hover effects: cursor becomes pointer (`cursor-pointer`), card smoothly lifts 8px (`hover:-translate-y-2`) with warm brand-tinted drop-shadow (`hover:shadow-[0_20px_40px_-15px_rgba(253,100,15,0.2)]`) and subtle orange border accent (`hover:border-[#FD640F]/40`), image smoothly zooms (`group-hover:scale-105`), title shifts to brand orange (`group-hover:text-[#FD640F]`), CTA button turns into brand action orange (`group-hover:bg-[#FD640F]`) with orange glow, and arrow slides forward (`group-hover:translate-x-1.5`).
+- LAYOUT SIGNATURE: Container with background `#F8F1E8`, border-radius 12px (`rounded-[12px]`), `cursor-pointer`, top 16:9 thumbnail image banner (optional admin status pill overlay), content body with peach pill badge tags (`#FD640F/15`), class start date with calendar icon, Manrope bold title, Plus Jakarta Sans subtitle, variant-specific middle slot (progress bar with seat count / 3-feature bullet chips / lesson progress bar), bottom price row with Bengali currency `৳`, coupon discount cutout ticket, and full-width black action CTA button with arrow icon — optionally flanked by admin edit/delete icon buttons (`bg-[#E9D5BB]`). Interactive hover effects: cursor becomes pointer (`cursor-pointer`), card smoothly lifts 8px (`hover:-translate-y-2`) with warm brand-tinted drop-shadow (`hover:shadow-[0_20px_40px_-15px_rgba(253,100,15,0.2)]`) and subtle orange border accent (`hover:border-[#FD640F]/40`), image smoothly zooms (`group-hover:scale-105`), title shifts to brand orange (`group-hover:text-[#FD640F]`), CTA button turns into brand action orange (`group-hover:bg-[#FD640F]`) with orange glow, and arrow slides forward (`group-hover:translate-x-1.5`).
 - Props / variants:
   | Prop             | Type                                           | Default     | Description                                   |
   | :--------------- | :--------------------------------------------- | :---------- | :-------------------------------------------- |
@@ -493,10 +493,15 @@ Before creating any component, agents must consult this catalog to match existin
   | `badges`         | `string[]`                                     | auto        | Tags array (e.g. `["Live Course", "Online"]`) |
   | `startDate`      | `string`                                       | `undefined` | Date string (e.g. `"31 Oct"`)                 |
   | `availableSeats` | `number`                                       | `undefined` | Seats count for live courses                  |
+  | `seatLabel`      | `string`                                       | `undefined` | Overrides default available-seat label        |
   | `price`          | `number \| string`                             | `undefined` | Current course price in ৳                     |
   | `originalPrice`  | `number \| string`                             | `undefined` | Regular price strikethrough                   |
   | `discountText`   | `string`                                       | `undefined` | Cutout ticket badge text                      |
   | `ctaText`        | `string`                                       | auto        | Button text override                          |
+  | `statusLabel`    | `string`                                       | `undefined` | Admin status pill on thumbnail                |
+  | `statusTone`     | `"active" \| "completed" \| "upcoming" \| "draft"` | `"active"` | Status pill color tone                    |
+  | `onEdit`         | `() => void`                                   | `undefined` | Shows edit icon button beside CTA             |
+  | `onDelete`       | `() => void`                                   | `undefined` | Shows delete icon button beside CTA           |
 - Example usage:
   ```tsx
   <ProductCard
@@ -1098,10 +1103,12 @@ Before creating any component, agents must consult this catalog to match existin
 - Purpose: Primary hero banner for the Course Details page matching Figma specification.
 - LAYOUT SIGNATURE: 2-column layout (`grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12`): Left Column (Col 7: pill badges for Live/Online, 5-star rating `4.9 (312)`, Manrope 40px bold title, Plus Jakarta Sans description, pricing row with ৳ currency and green promo pill `Ismail`, 4-item icon highlights row for classes/modules/certificate/projects, 3-column batch schedule card, and dual CTAs: orange "Get Admitted To The Batch ->" and black "Add to cart ->"); Right Column (Col 5: dark frame video preview card with course poster, central circular orange play button, and bottom feature pills).
 - Props / variants:
-  | Prop        | Type               | Default     | Description                   |
-  | :---------- | :----------------- | :---------- | :---------------------------- |
-  | `course`    | `CourseDetailsDto` | required    | Detailed course data object   |
-  | `className` | `string`           | `undefined` | Custom outer styling overrides |
+  | Prop                     | Type               | Default     | Description                                      |
+  | :----------------------- | :----------------- | :---------- | :----------------------------------------------- |
+  | `course`                 | `CourseDetailsDto` | required    | Detailed course data object                      |
+  | `showEnrollmentActions`  | `boolean`          | `true`      | Hide Get Admitted / Add to cart when `false`     |
+  | `batchLabel`             | `string`           | `undefined` | Optional batch pill next to Live/Online badges   |
+  | `className`              | `string`           | `undefined` | Custom outer styling overrides                   |
 - Slots / composition: Badges, Typography, Video player preview, Buttons.
 - Example usage:
   ```tsx
@@ -1170,19 +1177,20 @@ Before creating any component, agents must consult this catalog to match existin
 
 - Path: `src/features/courses/components/CourseInstructorCard.tsx`
 - Type: feature
-- Purpose: Instructor profile showcase card matching Figma specification.
-- LAYOUT SIGNATURE: Heading ("Instructor") followed by a responsive card (`rounded-[16px] bg-[#F2F0ED] p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-8`): Left text area with instructor name ("Mohammad Alamgir Kabir") and rich multi-line career bio; Right square image frame (`size-36 sm:size-44 rounded-[12px] overflow-hidden`) with high-resolution photo.
+- Purpose: Instructor profile showcase card matching Figma specification; carousel when multiple instructors.
+- LAYOUT SIGNATURE: Heading ("Instructor") followed by optional L/R circular chevron buttons flanking a responsive card (`rounded-[16px] bg-[#F2F0ED] p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-8`): Left text area with instructor name + bio; Right square image frame (`size-36 sm:size-44 rounded-[12px] overflow-hidden`). Arrows render only when `instructors.length > 1`.
 - Props / variants:
-  | Prop         | Type                   | Default     | Description                   |
-  | :----------- | :--------------------- | :---------- | :---------------------------- |
-  | `instructor` | `CourseInstructorDto`  | mock        | Instructor profile data       |
-  | `className`  | `string`               | `undefined` | Custom outer styling overrides |
-- Slots / composition: Instructor details, Image asset.
+  | Prop          | Type                    | Default     | Description                                      |
+  | :------------ | :---------------------- | :---------- | :----------------------------------------------- |
+  | `instructor`  | `CourseInstructorDto`   | mock        | Single instructor (legacy / fallback)            |
+  | `instructors` | `CourseInstructorDto[]` | `undefined` | Multiple instructors; enables prev/next arrows   |
+  | `className`   | `string`                | `undefined` | Custom outer styling overrides                   |
+- Slots / composition: Instructor details, Image asset, prev/next controls.
 - Example usage:
   ```tsx
-  <CourseInstructorCard instructor={course.instructor} />
+  <CourseInstructorCard instructor={course.instructor} instructors={course.instructors} />
   ```
-- Used in: `src/app/[locale]/(marketing)/courses/[...slug]/page.tsx`
+- Used in: `src/app/[locale]/(marketing)/courses/[...slug]/page.tsx`, `src/features/admin/components/AdminCourseDetailsView.tsx`
 
 ### CourseCertificateSection
 
@@ -1249,10 +1257,12 @@ Before creating any component, agents must consult this catalog to match existin
 - Purpose: Primary hero banner for the Course Details page matching Figma specification.
 - LAYOUT SIGNATURE: 2-column layout (`grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12`): Left Column (Col 7: pill badges for Live/Online, 5-star rating `4.9 (312)`, Manrope 40px bold title, Plus Jakarta Sans description, pricing row with ৳ currency and green promo pill `Ismail`, 4-item icon highlights row for classes/modules/certificate/projects, 3-column batch schedule card, and dual CTAs: orange "Get Admitted To The Batch ->" and black "Add to cart ->"); Right Column (Col 5: dark frame video preview card with course poster, central circular orange play button, and bottom feature pills).
 - Props / variants:
-  | Prop        | Type               | Default     | Description                   |
-  | :---------- | :----------------- | :---------- | :---------------------------- |
-  | `course`    | `CourseDetailsDto` | required    | Detailed course data object   |
-  | `className` | `string`           | `undefined` | Custom outer styling overrides |
+  | Prop                     | Type               | Default     | Description                                      |
+  | :----------------------- | :----------------- | :---------- | :----------------------------------------------- |
+  | `course`                 | `CourseDetailsDto` | required    | Detailed course data object                      |
+  | `showEnrollmentActions`  | `boolean`          | `true`      | Hide Get Admitted / Add to cart when `false`     |
+  | `batchLabel`             | `string`           | `undefined` | Optional batch pill next to Live/Online badges   |
+  | `className`              | `string`           | `undefined` | Custom outer styling overrides                   |
 - Slots / composition: Badges, Typography, Video player preview, Buttons.
 - Example usage:
   ```tsx
@@ -1321,19 +1331,20 @@ Before creating any component, agents must consult this catalog to match existin
 
 - Path: `src/features/courses/components/CourseInstructorCard.tsx`
 - Type: feature
-- Purpose: Instructor profile showcase card matching Figma specification.
-- LAYOUT SIGNATURE: Heading ("Instructor") followed by a responsive card (`rounded-[16px] bg-[#F2F0ED] p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-8`): Left text area with instructor name ("Mohammad Alamgir Kabir") and rich multi-line career bio; Right square image frame (`size-36 sm:size-44 rounded-[12px] overflow-hidden`) with high-resolution photo.
+- Purpose: Instructor profile showcase card matching Figma specification; carousel when multiple instructors.
+- LAYOUT SIGNATURE: Heading ("Instructor") followed by optional L/R circular chevron buttons flanking a responsive card (`rounded-[16px] bg-[#F2F0ED] p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-8`): Left text area with instructor name + bio; Right square image frame (`size-36 sm:size-44 rounded-[12px] overflow-hidden`). Arrows render only when `instructors.length > 1`.
 - Props / variants:
-  | Prop         | Type                   | Default     | Description                   |
-  | :----------- | :--------------------- | :---------- | :---------------------------- |
-  | `instructor` | `CourseInstructorDto`  | mock        | Instructor profile data       |
-  | `className`  | `string`               | `undefined` | Custom outer styling overrides |
-- Slots / composition: Instructor details, Image asset.
+  | Prop          | Type                    | Default     | Description                                      |
+  | :------------ | :---------------------- | :---------- | :----------------------------------------------- |
+  | `instructor`  | `CourseInstructorDto`   | mock        | Single instructor (legacy / fallback)            |
+  | `instructors` | `CourseInstructorDto[]` | `undefined` | Multiple instructors; enables prev/next arrows   |
+  | `className`   | `string`                | `undefined` | Custom outer styling overrides                   |
+- Slots / composition: Instructor details, Image asset, prev/next controls.
 - Example usage:
   ```tsx
-  <CourseInstructorCard instructor={course.instructor} />
+  <CourseInstructorCard instructor={course.instructor} instructors={course.instructors} />
   ```
-- Used in: `src/app/[locale]/(marketing)/courses/[...slug]/page.tsx`
+- Used in: `src/app/[locale]/(marketing)/courses/[...slug]/page.tsx`, `src/features/admin/components/AdminCourseDetailsView.tsx`
 
 ### CourseCertificateSection
 
@@ -2344,6 +2355,63 @@ Before creating any component, agents must consult this catalog to match existin
 - Slots / composition: DashboardSidebar, BrandLogo, Menu icon, AuthProvider.
 - Used in: `src/app/[locale]/(dashboard)/layout.tsx`
 
+### AdminDashboardOverviewView
+
+- Path: `src/features/admin/components/AdminDashboardOverviewView.tsx`
+- Type: feature
+- Purpose: Admin HQ overview with greeting, 10 KPI metric cards, revenue line chart, course-type donut distribution, and recent platform activity feed.
+- LAYOUT SIGNATURE: Full-width `min-w-0` stack on `#F7F7F5` (`flex flex-col gap-7 sm:gap-8`): (1) Manrope greeting `text-2xl sm:text-3xl font-bold` + Plus Jakarta subtitle; (2) 10 metric cards in `grid-cols-2 sm:grid-cols-3 xl:grid-cols-5` (3-up through lg to avoid overflow beside sidebar) with peach icon tiles; (3) charts row stacks until `xl:grid-cols-3` — Revenue Overview Recharts `LineChart` with sticky Y labels + horizontal scroll below xl, donut `PieChart` beside it from xl; (4) Recent activity list card.
+- Props / variants:
+  | Prop        | Type                        | Default                       | Description              |
+  | :---------- | :-------------------------- | :---------------------------- | :----------------------- |
+  | `data`      | `AdminDashboardOverviewDto` | `ADMIN_DASHBOARD_MOCK_DATA`   | Overview dataset         |
+  | `className` | `string`                    | `undefined`                   | Outer styling overrides  |
+- Slots / composition: Lucide icons, Link from `@/i18n/navigation`, Recharts (`LineChart`, `PieChart`).
+- Used in: `src/app/[locale]/(dashboard)/admin/dashboard/page.tsx`
+
+### AdminCourseDetailsView
+
+- Path: `src/features/admin/components/AdminCourseDetailsView.tsx`
+- Type: feature
+- Purpose: Admin manage-course-details screen with Details/Students/Classes tabs. Reuses the **same** public course section components; composition matches admin Figma (not marketing sticky-sidebar layout).
+- LAYOUT SIGNATURE: Dashboard stack on `#F7F7F5`: (1) Manrope `text-xl sm:text-2xl` heading + subtitle (Students → Enrolled Students; Classes → Class Overview); (2) pill tabs; (3) Details — continuous 2-col via `CourseDetailsHero` from `xl`; Students → `AdminCourseEnrolledStudentsTab`; Classes → reused `InstructorCourseModulesView` (`variant="admin"`, View CTAs, no back link).
+- Props / variants:
+  | Prop        | Type               | Default     | Description            |
+  | :---------- | :----------------- | :---------- | :--------------------- |
+  | `course`    | `CourseDetailsDto` | required    | Course details payload |
+  | `className` | `string`           | `undefined` | Outer styling          |
+- Slots / composition: Extended `CourseDetailsHero` / `CourseStickyCard`, `AdminCourseEnrolledStudentsTab`, public course detail sections.
+- Used in: `src/app/[locale]/(dashboard)/admin/dashboard/courses/[slug]/page.tsx`
+
+### AdminCourseEnrolledStudentsTab
+
+- Path: `src/features/admin/components/AdminCourseEnrolledStudentsTab.tsx`
+- Type: feature
+- Purpose: Admin course-details Students tab — enrolled roster table matching Figma (Student, Email, Enrolled, Progress, Attendance, Status, Action).
+- LAYOUT SIGNATURE: Filter row (search by name/email + status select All/Active/Inactive) above white `rounded-[12px]` card: peach `#FFF2EB` header row; body rows with orange progress bar on `#EEEEEE`, `Badge` success/danger status, orange `View` + Eye CTA; footer `#F2F0ED` with “Showing X to Y of Z results” + common `<Pagination />` when total pages > 1 (7/page). Typography scaled to dashboard (not Figma 20px/40px).
+- Props / variants:
+  | Prop        | Type                         | Default                           | Description        |
+  | :---------- | :--------------------------- | :-------------------------------- | :----------------- |
+  | `students`  | `AdminEnrolledStudentDto[]`  | `ADMIN_COURSE_ENROLLED_STUDENTS`  | Roster rows        |
+  | `pageSize`  | `number`                     | `7`                               | Rows per page      |
+  | `className` | `string`                     | `undefined`                       | Outer styling      |
+- Slots / composition: Reuses `Badge` + common `Pagination`; mirrors Instructor Students table anatomy with Email instead of Course.
+- Used in: `src/features/admin/components/AdminCourseDetailsView.tsx`
+
+### AdminCourseManagementView
+
+- Path: `src/features/admin/components/AdminCourseManagementView.tsx`
+- Type: feature
+- Purpose: Admin Course Management page — KPI strip, search/period/status filters, and a 3-column grid of managed courses with status pills plus edit/delete actions.
+- LAYOUT SIGNATURE: Full-width stack (`flex flex-col gap-6 sm:gap-7`) on `#F7F7F5`: (1) header row — Manrope `text-xl sm:text-2xl font-bold` title + Plus Jakarta subtitle + orange Create Course CTA; (2) 6 white KPI cards (`grid-cols-2 sm:grid-cols-3 xl:grid-cols-6`, `rounded-[13px] border-[#E8E9ED]`); (3) filter bar — search input + period select + status select + Reset; (4) responsive course grid (`grid-cols-1 md:grid-cols-2 xl:grid-cols-3`) of extended `ProductCard` (`variant="live"`) with `statusLabel`/`statusTone`, `seatLabel`, and `onEdit`/`onDelete`; (5) centered common `<Pagination />` when filtered count exceeds 6 (2 rows × 3).
+- Props / variants:
+  | Prop        | Type                        | Default                     | Description             |
+  | :---------- | :-------------------------- | :-------------------------- | :---------------------- |
+  | `data`      | `AdminCourseManagementDto`  | `ADMIN_COURSES_MOCK_DATA`   | Stats + course list     |
+  | `className` | `string`                    | `undefined`                 | Outer styling overrides |
+- Slots / composition: Extended `ProductCard`, common `Pagination`, Lucide `Plus`/`Search`.
+- Used in: `src/app/[locale]/(dashboard)/admin/dashboard/courses/page.tsx`
+
 ### InstructorDashboardOverviewView
 
 - Path: `src/features/instructor/components/InstructorDashboardOverviewView.tsx`
@@ -2389,10 +2457,10 @@ Before creating any component, agents must consult this catalog to match existin
 
 - Path: `src/features/instructor/components/InstructorCourseModulesView.tsx`
 - Type: feature
-- Purpose: Dedicated Instructor course modules & curriculum management view allowing instructors to review modules, upload live lecture recordings, share/copy live meeting links, and upload class resources, assignments, and quizzes.
+- Purpose: Course modules & curriculum accordion — instructor manage mode (upload/share) or admin Class Overview (`variant="admin"`, View CTAs, no back link / upload modals).
 - LAYOUT SIGNATURE: Container layout on `#F7F7F5` (`flex flex-col gap-6 sm:gap-7 font-plus-jakarta-sans`):
-  1. Top Navigation: Back button (`font-manrope text-sm font-medium text-neutral-700 hover:text-[#FD640F]`) linking back to `/instructor/dashboard/courses`.
-  2. Summary Header: Bold title (`font-manrope text-2xl sm:text-3xl font-bold tracking-tight text-neutral-900`) showing modules and classes count + subtitle with projects and resources count.
+  1. Top Navigation: Back button (instructor only; hidden for `variant="admin"`) linking to `/instructor/dashboard/courses`.
+  2. Summary Header: Bold title showing modules and classes count + subtitle with projects and resources count.
   3. Modules Stack (Accordion Cards): Single-expanded module accordion matching Figma frame:
      - Expanded Card (`bg-[#F3F0EC] border border-[#E6E9EE] rounded-[20px] sm:rounded-[22px] p-4 sm:p-6 shadow-xs`): Header with dark number box (`bg-[#121417] size-11 sm:size-12 rounded-[12px] text-white font-bold`), module title, class/project/resource/quiz meta, and ChevronUp toggle. Inside: list of items separated by `#DEDEDE` dividers.
      - Item Row: Green checkmark badge (`bg-[#009E1D] size-5 sm:size-6 rounded-full`), content type graphic icon (red `LIVE` camera badge, document icon, folder icon, medal icon), badges row (peach type pill, dark date pill, green completed pill), item title (`font-manrope font-semibold text-sm sm:text-base text-[#101828]`), and right-aligned black action CTA button (`Upload Record`, `Share Link`, `Upload`).
@@ -2402,12 +2470,14 @@ Before creating any component, agents must consult this catalog to match existin
      - Share Live Class Link Modal (`media_1794645642067_d99b18d6.png`): Dedicated modal triggered by "Share Link" with circular close button, dashed-border meeting link input (`border-2 border-dashed border-[#D0D5DD] bg-[#F9FAFB]`), and left-aligned `Save` CTA.
      - Share Learning Resources Modal (`media_1794645650018_a037e378.png`): Dedicated modal triggered by "Upload" with circular close button, resources title input (`bg-[#F9FAFB] border border-[#D0D5DD]`), dashed dropzone with cloud icon (`UploadCloud`), format tags (`PDF, DOCX, PPTX, XLSX, ZIP`, `Max 2GB`), pill button (`Browse Files`), and left-aligned `Share` CTA.
 - Props / variants:
-  | Prop          | Type                                  | Default                          | Description                       |
-  | :------------ | :------------------------------------ | :------------------------------- | :-------------------------------- |
-  | `initialData` | `InstructorCourseModulesPageDataDto`  | `MOCK_INSTRUCTOR_COURSE_MODULES` | Full course modules data object   |
-  | `className`   | `string`                              | `undefined`                      | Custom styling overrides          |
+  | Prop           | Type                                  | Default                          | Description                                      |
+  | :------------- | :------------------------------------ | :------------------------------- | :----------------------------------------------- |
+  | `initialData`  | `InstructorCourseModulesPageDataDto`  | `MOCK_INSTRUCTOR_COURSE_MODULES` | Full course modules data object                  |
+  | `variant`      | `"instructor" \| "admin"`             | `"instructor"`                   | Manage CTAs vs read-only View CTAs               |
+  | `showBackLink` | `boolean`                             | `variant !== "admin"`            | Toggle back navigation                           |
+  | `className`    | `string`                              | `undefined`                      | Custom styling overrides                         |
 - Slots / composition: Lucide icons, Link from `@/i18n/navigation`.
-- Used in: `src/app/[locale]/(dashboard)/instructor/dashboard/courses/[slug]/page.tsx`
+- Used in: `src/app/[locale]/(dashboard)/instructor/dashboard/courses/[slug]/page.tsx`, `src/features/admin/components/AdminCourseDetailsView.tsx` (Classes tab)
 
 ### InstructorCreateQuizView
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Award, Calendar, PlayCircle, Zap } from "lucide-react";
+import { ArrowRight, Award, Calendar, Pencil, PlayCircle, Trash2, Zap } from "lucide-react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 
@@ -8,6 +8,8 @@ import { useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils/cn";
 
 export type ProductCardVariant = "live" | "recorded" | "free" | "enrolled";
+
+export type ProductCardStatusTone = "active" | "completed" | "upcoming" | "draft";
 
 export interface ProductCardProps {
   id?: string;
@@ -26,6 +28,8 @@ export interface ProductCardProps {
   // Live Course Specifics
   availableSeats?: number;
   totalSeats?: number;
+  /** Overrides the default available-seats label (e.g. "Full Seat Booking"). */
+  seatLabel?: string;
 
   // Recorded Course Specifics
   videoLessonsCount?: string;
@@ -47,6 +51,16 @@ export interface ProductCardProps {
   // CTA Customization
   ctaText?: string;
   className?: string;
+
+  /** Admin overlay status pill on the thumbnail (e.g. Active / Completed). */
+  statusLabel?: string;
+  statusTone?: ProductCardStatusTone;
+  /** Admin edit handler — shows an edit icon button beside the CTA. */
+  onEdit?: () => void;
+  /** Admin delete handler — shows a delete icon button beside the CTA. */
+  onDelete?: () => void;
+  editAriaLabel?: string;
+  deleteAriaLabel?: string;
 }
 
 /**
@@ -59,6 +73,13 @@ export interface ProductCardProps {
  * 4. Border Radius: 12px (Figma: Corner Radius 12)
  * 5. Full width black action button: Pure <button type="button"> (SPA friendly, zero page reloads).
  */
+const STATUS_TONE_CLASS: Record<ProductCardStatusTone, string> = {
+  active: "bg-[#4F00EE]",
+  completed: "bg-[#00E357]",
+  upcoming: "bg-[#E38400]",
+  draft: "bg-neutral-500",
+};
+
 export function ProductCard({
   title,
   description,
@@ -71,6 +92,7 @@ export function ProductCard({
   startDate,
   availableSeats,
   totalSeats = 20,
+  seatLabel,
   videoLessonsCount = "200+ Video lesson",
   lifetimeAccess = true,
   certificateIncluded = true,
@@ -84,10 +106,17 @@ export function ProductCard({
   currencySymbol = "৳",
   ctaText,
   className,
+  statusLabel,
+  statusTone = "active",
+  onEdit,
+  onDelete,
+  editAriaLabel,
+  deleteAriaLabel,
 }: ProductCardProps) {
   const t = useTranslations("productCard");
 
   const router = useRouter();
+  const hasAdminActions = Boolean(onEdit || onDelete);
 
   // Determine badges list if not explicitly provided
   const resolvedBadges =
@@ -165,6 +194,16 @@ export function ProductCard({
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
         />
+        {statusLabel ? (
+          <span
+            className={cn(
+              "font-plus-jakarta-sans absolute top-4 left-4 inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium text-white sm:text-sm",
+              STATUS_TONE_CLASS[statusTone],
+            )}
+          >
+            {statusLabel}
+          </span>
+        ) : null}
       </div>
 
       {/* 2. Card Content Body */}
@@ -220,7 +259,7 @@ export function ProductCard({
                 />
               </div>
               <span className="font-plus-jakarta-sans text-xs font-medium text-neutral-800">
-                {t("availableSeat", { count: availableSeats })}
+                {seatLabel ?? t("availableSeat", { count: availableSeats })}
               </span>
             </div>
           )}
@@ -325,15 +364,60 @@ export function ProductCard({
             </div>
           )}
 
-          {/* Action CTA Button - Interactive brand hover with animated arrow */}
-          <button
-            type="button"
-            onClick={handleCtaClick}
-            className="font-plus-jakarta-sans inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-[8px] bg-[#121212] px-4 py-3 text-sm font-semibold text-white transition-all duration-300 group-hover:bg-[#FD640F] group-hover:shadow-[0_4px_16px_rgba(253,100,15,0.4)] active:scale-[0.99] sm:text-base"
+          {/* Action CTA + optional admin edit/delete
+              All breakpoints: full-width details CTA, then half/half edit+delete. */}
+          <div
+            className={cn(
+              "flex w-full",
+              hasAdminActions ? "flex-col gap-2.5" : "items-center",
+            )}
           >
-            <span>{resolvedCtaText}</span>
-            <ArrowRight className="size-4.5 transition-transform duration-300 group-hover:translate-x-1.5" aria-hidden="true" />
-          </button>
+            <button
+              type="button"
+              onClick={handleCtaClick}
+              className="font-plus-jakarta-sans inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-[8px] bg-[#121212] px-4 py-3 text-sm font-semibold text-white transition-all duration-300 group-hover:bg-[#FD640F] group-hover:shadow-[0_4px_16px_rgba(253,100,15,0.4)] active:scale-[0.99] sm:text-base"
+            >
+              <span>{resolvedCtaText}</span>
+              <ArrowRight
+                className="size-4.5 transition-transform duration-300 group-hover:translate-x-1.5"
+                aria-hidden="true"
+              />
+            </button>
+
+            {hasAdminActions ? (
+              <div className="flex w-full items-center gap-2.5">
+                {onEdit ? (
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      onEdit();
+                    }}
+                    aria-label={editAriaLabel ?? "Edit course"}
+                    className="inline-flex h-11 w-1/2 cursor-pointer items-center justify-center rounded-[8px] bg-[#E9D5BB] text-[#FD640F] transition-colors hover:bg-[#E0C8A8]"
+                  >
+                    <Pencil className="size-5" aria-hidden="true" />
+                  </button>
+                ) : null}
+
+                {onDelete ? (
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      onDelete();
+                    }}
+                    aria-label={deleteAriaLabel ?? "Delete course"}
+                    className="inline-flex h-11 w-1/2 cursor-pointer items-center justify-center rounded-[8px] bg-[#E9D5BB] text-[#DB0000] transition-colors hover:bg-[#E0C8A8]"
+                  >
+                    <Trash2 className="size-5" aria-hidden="true" />
+                  </button>
+                ) : null}
+              </div>
+            ) : null}
+          </div>
         </div>
       </div>
     </article>

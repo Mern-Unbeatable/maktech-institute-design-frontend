@@ -30,16 +30,27 @@ import type {
 
 export interface InstructorCourseModulesViewProps {
   initialData?: InstructorCourseModulesPageDataDto;
+  /**
+   * `instructor` — upload/share manage CTAs + back link (default).
+   * `admin` — read-only Class Overview with View CTAs (no back link / upload modals).
+   */
+  variant?: "instructor" | "admin";
+  /** Override back-link visibility. Defaults to true for instructor, false for admin. */
+  showBackLink?: boolean;
   className?: string;
 }
 
 export function InstructorCourseModulesView({
   initialData,
+  variant = "instructor",
+  showBackLink,
   className,
 }: InstructorCourseModulesViewProps) {
   const t = useTranslations("instructorCourseModules");
   const locale = useLocale();
   const isBangla = locale === "bn";
+  const isAdmin = variant === "admin";
+  const shouldShowBackLink = showBackLink ?? !isAdmin;
 
   // Defensive data fallback
   const data = useMemo(() => {
@@ -196,25 +207,32 @@ export function InstructorCourseModulesView({
         </div>
       )}
 
-      {/* 1. Top Navigation: Back Link */}
-      <div>
-        <Link
-          href="/instructor/dashboard/courses"
-          className="inline-flex items-center gap-1.5 font-manrope text-sm font-medium text-neutral-700 transition-colors hover:text-[#FD640F]"
-        >
-          <ChevronLeft className="size-4" />
-          <span>{t("back")}</span>
-        </Link>
-      </div>
+      {/* 1. Top Navigation: Back Link (instructor page only) */}
+      {shouldShowBackLink ? (
+        <div>
+          <Link
+            href="/instructor/dashboard/courses"
+            className="inline-flex items-center gap-1.5 font-manrope text-sm font-medium text-neutral-700 transition-colors hover:text-[#FD640F]"
+          >
+            <ChevronLeft className="size-4" />
+            <span>{t("back")}</span>
+          </Link>
+        </div>
+      ) : null}
 
       {/* 2. Course Module Summary Header */}
       <div className="flex flex-col gap-1">
-        <h1 className="font-manrope text-xl font-bold tracking-tight text-neutral-900 sm:text-2xl">
+        <h2
+          className={cn(
+            "font-manrope font-bold tracking-tight text-neutral-900",
+            isAdmin ? "text-lg sm:text-xl" : "text-xl sm:text-2xl",
+          )}
+        >
           {t("summaryHeading", {
             modules: formatNumber(data.modulesCount),
             classes: formatNumber(data.classesCount),
           })}
-        </h1>
+        </h2>
         <p className="font-plus-jakarta-sans mt-0.5 text-xs text-neutral-500 sm:text-sm">
           {t("summaryMeta", {
             projects: formatNumber(data.projectsCount),
@@ -322,9 +340,18 @@ export function InstructorCourseModulesView({
                         </div>
                       </div>
 
-                      {/* Right: Instructor Action CTA */}
+                      {/* Right: Admin View CTA or Instructor manage CTA */}
                       <div className="shrink-0 self-end sm:self-center pl-8 sm:pl-0">
-                        {item.actionType === "upload_record" ? (
+                        {isAdmin ? (
+                          item.type !== "live_class" ? (
+                            <button
+                              type="button"
+                              className="inline-flex cursor-pointer items-center justify-center rounded-[8px] bg-[#121212] px-3.5 py-2 font-plus-jakarta-sans text-xs font-medium text-white shadow-xs transition-colors hover:bg-neutral-800 active:scale-98 sm:px-4 sm:text-sm"
+                            >
+                              {t("view")}
+                            </button>
+                          ) : null
+                        ) : item.actionType === "upload_record" ? (
                           <button
                             type="button"
                             onClick={() => handleOpenUploadRecord(item)}
@@ -413,9 +440,9 @@ export function InstructorCourseModulesView({
       </div>
 
       {/* ======================================================== */}
-      {/* MODAL 1: Upload Class Recording (media_1794645633616_fa9f1506.png) */}
+      {/* MODAL 1: Upload Class Recording (instructor manage only) */}
       {/* ======================================================== */}
-      {activeModalType === "recording" && (
+      {!isAdmin && activeModalType === "recording" && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-[2px] animate-in fade-in duration-200">
           <div className="fixed inset-0" onClick={closeModal} />
           <div className="relative z-10 w-full max-w-[530px] rounded-[24px] bg-white p-6 sm:p-8 shadow-2xl animate-in zoom-in-95 duration-200">
@@ -531,7 +558,7 @@ export function InstructorCourseModulesView({
       {/* ======================================================== */}
       {/* MODAL 2: Share Live Class Link (media_1794645642067_d99b18d6.png) */}
       {/* ======================================================== */}
-      {activeModalType === "live_link" && (
+      {!isAdmin && activeModalType === "live_link" && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-[2px] animate-in fade-in duration-200">
           <div className="fixed inset-0" onClick={closeModal} />
           <div className="relative z-10 w-full max-w-[480px] rounded-[24px] bg-white p-6 sm:p-8 shadow-2xl animate-in zoom-in-95 duration-200">
@@ -593,7 +620,7 @@ export function InstructorCourseModulesView({
       {/* ======================================================== */}
       {/* MODAL 3: Share Learning Resources (media_1794645650018_a037e378.png) */}
       {/* ======================================================== */}
-      {activeModalType === "resources" && (
+      {!isAdmin && activeModalType === "resources" && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-[2px] animate-in fade-in duration-200">
           <div className="fixed inset-0" onClick={closeModal} />
           <div className="relative z-10 w-full max-w-[530px] rounded-[24px] bg-white p-6 sm:p-8 shadow-2xl animate-in zoom-in-95 duration-200">

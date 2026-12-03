@@ -244,7 +244,10 @@ export default async function CourseDetailsPage({ params }: CourseDetailsPagePro
 
             {/* Instructor Showcase */}
             <div className="mt-10 sm:mt-12 pt-8 border-t border-neutral-300/60">
-              <CourseInstructorCard instructor={course.instructor} />
+              <CourseInstructorCard
+                instructor={course.instructor}
+                instructors={course.instructors}
+              />
             </div>
 
             {/* Certificate Section */}

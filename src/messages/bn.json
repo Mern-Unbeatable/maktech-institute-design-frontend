@@ -220,6 +220,8 @@
     "resourcesCount": "{count}টি রিসোর্স",
     "toolsHeading": "যেসব টুলস শিখবেন",
     "instructorHeading": "ইন্সট্রাক্টর",
+    "instructorPrev": "পূর্ববর্তী ইন্সট্রাক্টর",
+    "instructorNext": "পরবর্তী ইন্সট্রাক্টর",
     "certificateHeading": "সার্টিফিকেট",
     "certificateSubtitle": "কোর্সটি সফলভাবে শেষ করার পর আপনি পাবেন ভেরিফায়েড সার্টিফিকেট",
     "reviewsEyebrow": "শিক্ষার্থীদের রিভিউ",
@@ -1723,6 +1725,7 @@
     "uploadRecord": "রেকর্ড আপলোড",
     "shareLink": "লিঙ্ক শেয়ার",
     "upload": "আপলোড",
+    "view": "দেখুন",
     "completed": "সম্পন্ন",
     "modal": {
       "recordingTitle": "ক্লাস রেকর্ডিং আপলোড করুন",
@@ -2080,6 +2083,116 @@
       "closeAria": "উত্তোলন মোডাল বন্ধ করুন",
       "invalidAmountToast": "সঠিক উত্তোলনের পরিমাণ লিখুন।",
       "invalidBkashToast": "সঠিক বিকাশ নম্বর লিখুন (কমপক্ষে ১১ ডিজিট)।"
+    }
+  },
+  "adminDashboard": {
+    "metaTitle": "অ্যাডমিন ড্যাশবোর্ড — ম্যাকটেক ইনস্টিটিউট",
+    "metaDescription": "প্রতিষ্ঠানের ওভারভিউ: রাজস্ব, এনরোলমেন্ট, কোর্স ডিস্ট্রিবিউশন এবং সাম্প্রতিক কার্যক্রম।",
+    "greeting": "শুভ সকাল, {name}",
+    "subtitle": "আজ ম্যাকটেক ইনস্টিটিউট জুড়ে যা ঘটছে তা এখানে দেখুন।",
+    "revenue": {
+      "heading": "রাজস্ব ওভারভিউ",
+      "periodLabel": "রাজস্বের সময়কাল",
+      "thisYear": "এই বছর",
+      "thisMonth": "এই মাস",
+      "chartAria": "মাস অনুযায়ী কোর্স ও স্টোর রাজস্ব",
+      "courseLegend": "কোর্স রাজস্ব",
+      "storeLegend": "স্টোর রাজস্ব"
+    },
+    "courseTypes": {
+      "heading": "কোর্সের ধরন অনুযায়ী বণ্টন",
+      "description": "পেইড এনরোলমেন্ট শেয়ার",
+      "paidLabel": "পেইড এনরোলমেন্ট"
+    },
+    "recentActivity": {
+      "heading": "সাম্প্রতিক কার্যক্রম",
+      "description": "প্ল্যাটফর্মের সর্বশেষ ইভেন্ট",
+      "viewAll": "সব দেখুন"
+    }
+  },
+  "adminCourseDetails": {
+    "metaTitle": "কোর্স বিবরণ পরিচালনা — অ্যাডমিন ড্যাশবোর্ড",
+    "metaDescription": "কোর্সের তথ্য, লার্নিং ম্যাটেরিয়াল এবং এনরোলমেন্ট সেটিংস রিভিউ, আপডেট ও সংগঠিত করুন।",
+    "heading": "কোর্স বিবরণ পরিচালনা",
+    "subtitle": "কোর্সের তথ্য, লার্নিং ম্যাটেরিয়াল এবং এনরোলমেন্ট সেটিংস রিভিউ, আপডেট ও সংগঠিত করুন।",
+    "tabsAria": "কোর্স ম্যানেজমেন্ট বিভাগ",
+    "batchLabel": "ব্যাচ ০১",
+    "tabs": {
+      "details": "বিবরণ",
+      "students": "শিক্ষার্থী",
+      "classes": "ক্লাস"
+    },
+    "studentsHeading": "এনরোল্ড শিক্ষার্থী",
+    "studentsSubtitle": "শিক্ষার্থী এনরোলমেন্ট, লার্নিং প্রোগ্রেস এবং কোর্স অংশগ্রহণ ট্র্যাক করুন।",
+    "classesHeading": "ক্লাস ওভারভিউ",
+    "classesSubtitle": "সম্পন্ন, চলমান এবং বাকি ক্লাস ট্র্যাক করে কোর্সের অগ্রগতি আপডেট রাখুন।",
+    "studentsEmptyTitle": "শিক্ষার্থী তালিকা শীঘ্রই আসছে",
+    "studentsEmptyDescription": "এই কোর্সের এনরোল্ড শিক্ষার্থী ম্যানেজমেন্ট এখানে দেখা যাবে।",
+    "classesEmptyTitle": "ক্লাস শিডিউল শীঘ্রই আসছে",
+    "classesEmptyDescription": "এই কোর্সের লাইভ ক্লাস শিডিউলিং এখানে দেখা যাবে।",
+    "studentsTab": {
+      "searchLabel": "শিক্ষার্থী খুঁজুন",
+      "searchPlaceholder": "নাম বা ইমেইল দিয়ে খুঁজুন...",
+      "clearSearch": "সার্চ মুছুন",
+      "statusFilterLabel": "স্ট্যাটাস দিয়ে ফিল্টার",
+      "statusFilterAll": "সব স্ট্যাটাস",
+      "columns": {
+        "student": "শিক্ষার্থী",
+        "email": "ইমেইল",
+        "enrolled": "এনরোল্ড",
+        "progress": "প্রোগ্রেস",
+        "attendance": "উপস্থিতি",
+        "status": "স্ট্যাটাস",
+        "action": "অ্যাকশন"
+      },
+      "status": {
+        "active": "Active",
+        "inactive": "Inactive"
+      },
+      "view": "View",
+      "showingResults": "{total} এর মধ্যে {start} থেকে {end} দেখানো হচ্ছে",
+      "empty": "এই কোর্সে কোনো এনরোল্ড শিক্ষার্থী পাওয়া যায়নি।"
+    }
+  },
+  "adminCourses": {
+    "metaTitle": "কোর্স ম্যানেজমেন্ট — অ্যাডমিন ড্যাশবোর্ড",
+    "metaDescription": "অ্যাডমিন ড্যাশবোর্ড থেকে ম্যাকটেকের প্রতিটি কোর্স তৈরি, প্রকাশ, অ্যাসাইন এবং মনিটর করুন।",
+    "heading": "কোর্স ম্যানেজমেন্ট",
+    "subtitle": "ম্যাকটেকের প্রতিটি কোর্স তৈরি, প্রকাশ, অ্যাসাইন এবং মনিটর করুন",
+    "createCourse": "কোর্স তৈরি করুন",
+    "searchLabel": "কোর্স খুঁজুন",
+    "searchPlaceholder": "কোর্সের নাম দিয়ে খুঁজুন...",
+    "periodLabel": "সময়কাল",
+    "period30": "গত ৩০ দিন",
+    "period90": "গত ৯০ দিন",
+    "periodAll": "সব সময়",
+    "statusLabel": "কোর্সের স্ট্যাটাস",
+    "statusAll": "সব স্ট্যাটাস",
+    "statusActive": "সক্রিয়",
+    "statusCompleted": "সম্পন্ন",
+    "statusUpcoming": "আসন্ন",
+    "statusDraft": "ড্রাফট",
+    "reset": "রিসেট",
+    "fullSeatBooking": "সিট পূর্ণ",
+    "availableSeat": "উপলব্ধ সিট {count}",
+    "discountBadge": "{percent}% ছাড়",
+    "editCourse": "{title} সম্পাদনা",
+    "deleteCourse": "{title} মুছুন",
+    "emptyTitle": "কোনো কোর্স পাওয়া যায়নি",
+    "emptyDescription": "আপনার সার্চ বা ফিল্টার পরিবর্তন করে দেখুন।",
+    "stats": {
+      "totalCourses": "মোট কোর্স",
+      "totalStudents": "মোট শিক্ষার্থী",
+      "totalRevenue": "মোট রাজস্ব",
+      "active": "সক্রিয়",
+      "completed": "সম্পন্ন",
+      "upcoming": "আসন্ন"
+    },
+    "status": {
+      "active": "সক্রিয়",
+      "completed": "সম্পন্ন",
+      "upcoming": "আসন্ন",
+      "draft": "ড্রাফট"
     }
   }
 }

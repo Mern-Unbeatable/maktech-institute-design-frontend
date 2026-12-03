@@ -43,16 +43,16 @@ export function CourseToolsSection({ className }: CourseToolsSectionProps) {
         {t("toolsHeading")}
       </h2>
 
-      <div className="mt-6 flex flex-wrap items-center gap-3 sm:gap-4">
+      <div className="mt-6 flex max-w-full flex-wrap items-center gap-2 sm:gap-3 lg:gap-4">
         {TOOLS.map((tool) => (
           <div
             key={tool.name}
-            className="flex h-14 sm:h-16 min-w-[120px] sm:min-w-[140px] items-center justify-center gap-2.5 rounded-[12px] bg-[#F2F0ED] px-5 py-3 shadow-2xs transition-all duration-200 hover:scale-105 hover:bg-[#EAE7E2]"
+            className="flex h-11 w-fit max-w-full shrink-0 items-center justify-center gap-2 rounded-[10px] bg-[#F2F0ED] px-3 py-2 shadow-2xs transition-all duration-200 hover:scale-105 hover:bg-[#EAE7E2] sm:h-14 sm:gap-2.5 sm:rounded-[12px] sm:px-5 sm:py-3 lg:h-16"
           >
-            <div className="flex size-7 items-center justify-center rounded-full bg-neutral-900 text-xs font-bold text-white shadow-xs">
+            <div className="flex size-6 shrink-0 items-center justify-center rounded-full bg-neutral-900 text-[10px] font-bold text-white shadow-xs sm:size-7 sm:text-xs">
               {tool.name.slice(0, 1)}
             </div>
-            <span className="font-manrope text-sm sm:text-base font-bold text-neutral-900">
+            <span className="font-manrope text-xs font-bold whitespace-nowrap text-neutral-900 sm:text-sm lg:text-base">
               {tool.name}
             </span>
           </div>

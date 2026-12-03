@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 
 import { Button } from "@/components/ui/Button";
 import { useCart } from "@/features/cart";
@@ -22,6 +22,21 @@ import { cn } from "@/lib/utils/cn";
 
 export interface CourseDetailsHeroProps {
   course: CourseDetailsDto;
+  /** When false, hides Get Admitted / Add to cart (admin manage view). */
+  showEnrollmentActions?: boolean;
+  /** Optional batch pill (e.g. "Batch 01") shown next to course badges. */
+  batchLabel?: string;
+  /** Hide the "X Modules" highlight chip (admin Details tab). */
+  hideModulesHighlight?: boolean;
+  /** Content stacked under left hero column (e.g. About on admin). */
+  leftFooter?: ReactNode;
+  /** Content stacked under video column (e.g. What You'll Get card on admin). */
+  rightFooter?: ReactNode;
+  /**
+   * Breakpoint where the hero becomes 2-column.
+   * Admin dashboard keeps a stacked (mobile-like) layout through `lg`.
+   */
+  columnsFrom?: "lg" | "xl";
   className?: string;
 }
 
@@ -30,8 +45,18 @@ export interface CourseDetailsHeroProps {
  * - Left Column: Badges, Rating, H1 Title, Description, Pricing + Promo badge,
  *   Highlights row, Schedule/Batch meta row, and Dual Action CTAs.
  * - Right Column: Video Preview Card with stylized dark container and center play button.
+ * - Optional leftFooter / rightFooter keep admin dashboard as one continuous 2-col stack.
  */
-export function CourseDetailsHero({ course, className }: CourseDetailsHeroProps) {
+export function CourseDetailsHero({
+  course,
+  showEnrollmentActions = true,
+  batchLabel,
+  hideModulesHighlight = false,
+  leftFooter,
+  rightFooter,
+  columnsFrom = "lg",
+  className,
+}: CourseDetailsHeroProps) {
   const t = useTranslations("courseDetails");
   const [isPlaying, setIsPlaying] = useState(false);
   const { addItem, isInCart } = useCart();
@@ -97,18 +122,30 @@ export function CourseDetailsHero({ course, className }: CourseDetailsHeroProps)
 
   return (
     <section className={cn("relative py-6 sm:py-8 lg:py-10", className)}>
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+      <div
+        className={cn(
+          "grid grid-cols-1 items-start gap-8",
+          columnsFrom === "xl"
+            ? "xl:grid-cols-2 xl:gap-12"
+            : "lg:grid-cols-2 lg:gap-12",
+        )}
+      >
         {/* Left Column: Info & Action Controls */}
-        <div className="flex flex-col min-w-0">
+        <div className="flex min-w-0 flex-col">
           {/* Top Row: Pill Badges & Star Rating */}
           <div className="flex flex-wrap items-center gap-3">
-            <span className="font-plus-jakarta-sans inline-flex items-center rounded-full bg-[#FCEEE6] px-3 py-1 text-xs font-semibold text-[#FD640F] border border-[#FCD8C7]/60">
+            <span className="font-plus-jakarta-sans inline-flex items-center rounded-full border border-[#FCD8C7]/60 bg-[#FCEEE6] px-3 py-1 text-xs font-semibold text-[#FD640F]">
               {course.badgeLive ?? "Live Course"}
             </span>
-            <span className="font-plus-jakarta-sans inline-flex items-center rounded-full bg-[#FCEEE6] px-3 py-1 text-xs font-semibold text-[#FD640F] border border-[#FCD8C7]/60">
+            <span className="font-plus-jakarta-sans inline-flex items-center rounded-full border border-[#FCD8C7]/60 bg-[#FCEEE6] px-3 py-1 text-xs font-semibold text-[#FD640F]">
               {course.badgeType ?? "Online"}
             </span>
-            <div className="flex items-center gap-1.5 ml-1">
+            {batchLabel ? (
+              <span className="font-plus-jakarta-sans inline-flex items-center rounded-full border border-[#FCD8C7]/60 bg-[#FCEEE6] px-3 py-1 text-xs font-semibold text-[#FD640F]">
+                {batchLabel}
+              </span>
+            ) : null}
+            <div className="ml-1 flex items-center gap-1.5">
               <div className="flex items-center text-amber-500">
                 {[...Array(5)].map((_, i) => (
                   <Star
@@ -124,27 +161,24 @@ export function CourseDetailsHero({ course, className }: CourseDetailsHeroProps)
             </div>
           </div>
 
-          {/* Course Main Title */}
-          <h1 className="mt-4 font-manrope text-2xl sm:text-3xl lg:text-[36px] font-bold text-neutral-900 leading-[1.2]">
+          <h1 className="mt-4 font-manrope text-2xl leading-[1.2] font-bold text-neutral-900 sm:text-3xl lg:text-[36px]">
             {course.title}
           </h1>
 
-          {/* Description Paragraph */}
-          <p className="mt-3 font-plus-jakarta-sans text-sm sm:text-base leading-relaxed text-neutral-600">
+          <p className="mt-3 font-plus-jakarta-sans text-sm leading-relaxed text-neutral-600 sm:text-base">
             {course.description}
           </p>
 
-          {/* Pricing Row with Green Promo Tag */}
           <div className="mt-5 flex flex-wrap items-center gap-3 sm:gap-4">
             <div className="flex items-baseline gap-2.5">
-              <span className="font-manrope text-2xl sm:text-3xl font-extrabold text-neutral-900">
+              <span className="font-manrope text-2xl font-extrabold text-neutral-900 sm:text-3xl">
                 ৳{course.price ? Number(course.price).toLocaleString("en-US") : "4,680"}
               </span>
-              {course.originalPrice && (
-                <span className="font-sans text-base sm:text-lg font-medium text-neutral-400 line-through">
+              {course.originalPrice ? (
+                <span className="font-sans text-base font-medium text-neutral-400 line-through sm:text-lg">
                   ৳{Number(course.originalPrice).toLocaleString("en-US")}
                 </span>
-              )}
+              ) : null}
             </div>
 
             <div className="font-plus-jakarta-sans inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700">
@@ -155,16 +189,17 @@ export function CourseDetailsHero({ course, className }: CourseDetailsHeroProps)
             </div>
           </div>
 
-          {/* Course Highlights Icons Row */}
-          <div className="mt-6 flex flex-wrap items-center gap-4 sm:gap-6 border-y border-neutral-300/60 py-3.5 font-plus-jakarta-sans text-xs sm:text-sm font-medium text-neutral-700">
+          <div className="mt-6 flex flex-wrap items-center gap-4 border-y border-neutral-300/60 py-3.5 font-plus-jakarta-sans text-xs font-medium text-neutral-700 sm:gap-6 sm:text-sm">
             <div className="flex items-center gap-2">
               <Video className="size-4 text-neutral-500" aria-hidden="true" />
               <span>{t("liveClasses", { count: course.liveClassesCount ?? "88" })}</span>
             </div>
-            <div className="flex items-center gap-2">
-              <Layers className="size-4 text-neutral-500" aria-hidden="true" />
-              <span>{t("modules", { count: course.modulesCount ?? "12" })}</span>
-            </div>
+            {!hideModulesHighlight ? (
+              <div className="flex items-center gap-2">
+                <Layers className="size-4 text-neutral-500" aria-hidden="true" />
+                <span>{t("modules", { count: course.modulesCount ?? "12" })}</span>
+              </div>
+            ) : null}
             <div className="flex items-center gap-2">
               <Award className="size-4 text-neutral-500" aria-hidden="true" />
               <span>{t("certificateIncluded")}</span>
@@ -175,10 +210,9 @@ export function CourseDetailsHero({ course, className }: CourseDetailsHeroProps)
             </div>
           </div>
 
-          {/* Schedule / Batch Meta Details */}
-          <div className="mt-5 grid grid-cols-3 gap-3 rounded-[12px] bg-[#ECE5DC] p-3.5 sm:p-4 font-plus-jakarta-sans text-xs sm:text-sm">
+          <div className="mt-5 grid grid-cols-3 gap-3 rounded-[12px] bg-[#ECE5DC] p-3.5 font-plus-jakarta-sans text-xs sm:p-4 sm:text-sm">
             <div>
-              <span className="block text-neutral-500 text-[11px] sm:text-xs">
+              <span className="block text-[11px] text-neutral-500 sm:text-xs">
                 {t("batchStart")}
               </span>
               <span className="mt-0.5 block font-bold text-neutral-900">
@@ -186,15 +220,15 @@ export function CourseDetailsHero({ course, className }: CourseDetailsHeroProps)
               </span>
             </div>
             <div className="border-x border-neutral-300/80 px-2 sm:px-4">
-              <span className="block text-neutral-500 text-[11px] sm:text-xs">
+              <span className="block text-[11px] text-neutral-500 sm:text-xs">
                 {t("classTime")}
               </span>
-              <span className="mt-0.5 block font-bold text-neutral-900 leading-tight">
+              <span className="mt-0.5 block leading-tight font-bold text-neutral-900">
                 {course.scheduleTime ?? "9:00 PM - 10:00 PM (Sat, Mon, Thu)"}
               </span>
             </div>
             <div className="pl-2 sm:pl-3">
-              <span className="block text-neutral-500 text-[11px] sm:text-xs">
+              <span className="block text-[11px] text-neutral-500 sm:text-xs">
                 {t("availableSeat")}
               </span>
               <span className="mt-0.5 block font-bold text-brand-action">
@@ -203,43 +237,46 @@ export function CourseDetailsHero({ course, className }: CourseDetailsHeroProps)
             </div>
           </div>
 
-          {/* CTAs Row */}
-          <div className="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
-            <Button
-              variant="primary"
-              onClick={handleGetAdmitted}
-              className="group w-full sm:w-auto justify-center px-6 py-3 rounded-[8px] font-semibold text-sm sm:text-base shadow-xs cursor-pointer"
-            >
-              <span>{t("getAdmitted")}</span>
-              <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-            </Button>
-            <button
-              type="button"
-              onClick={handleAddToCart}
-              className={cn(
-                "group w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-[8px] px-6 py-3 font-semibold text-sm sm:text-base transition-all cursor-pointer",
-                inCart
-                  ? "bg-emerald-600 text-white hover:bg-emerald-700"
-                  : "bg-neutral-900 text-white hover:bg-neutral-800",
-              )}
-            >
-              {inCart ? (
-                <>
-                  <Check className="size-4" aria-hidden="true" />
-                  <span>Added to cart</span>
-                </>
-              ) : (
-                <>
-                  <span>{t("addToCart")}</span>
-                  <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-                </>
-              )}
-            </button>
-          </div>
+          {showEnrollmentActions ? (
+            <div className="mt-6 flex flex-col items-stretch gap-3.5 sm:flex-row sm:items-center">
+              <Button
+                variant="primary"
+                onClick={handleGetAdmitted}
+                className="group w-full cursor-pointer justify-center rounded-[8px] px-6 py-3 text-sm font-semibold shadow-xs sm:w-auto sm:text-base"
+              >
+                <span>{t("getAdmitted")}</span>
+                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+              </Button>
+              <button
+                type="button"
+                onClick={handleAddToCart}
+                className={cn(
+                  "group inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-[8px] px-6 py-3 text-sm font-semibold transition-all sm:w-auto sm:text-base",
+                  inCart
+                    ? "bg-emerald-600 text-white hover:bg-emerald-700"
+                    : "bg-neutral-900 text-white hover:bg-neutral-800",
+                )}
+              >
+                {inCart ? (
+                  <>
+                    <Check className="size-4" aria-hidden="true" />
+                    <span>Added to cart</span>
+                  </>
+                ) : (
+                  <>
+                    <span>{t("addToCart")}</span>
+                    <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+                  </>
+                )}
+              </button>
+            </div>
+          ) : null}
+
+          {leftFooter ? <div className="mt-8 sm:mt-10">{leftFooter}</div> : null}
         </div>
 
-        {/* Right Column: Clean Video Preview Player Card */}
-        <div className="w-full min-w-0">
+        {/* Right Column: Video + optional footer */}
+        <div className="flex w-full min-w-0 flex-col gap-6 sm:gap-8">
           <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[16px] bg-black shadow-lg">
             {isPlaying && course.videoPreviewUrl ? (
               <video
@@ -250,7 +287,6 @@ export function CourseDetailsHero({ course, className }: CourseDetailsHeroProps)
               />
             ) : (
               <div className="relative h-full w-full">
-                {/* Course Banner Poster */}
                 <Image
                   src={course.thumbnail}
                   alt={course.title}
@@ -259,24 +295,22 @@ export function CourseDetailsHero({ course, className }: CourseDetailsHeroProps)
                   sizes="(max-width: 1024px) 100vw, 580px"
                   className="object-cover"
                 />
-
-                {/* Dark Overlay */}
                 <div className="absolute inset-0 bg-black/25" />
-
-                {/* Center Circular Play Button */}
                 <button
                   type="button"
                   onClick={() => setIsPlaying(true)}
                   aria-label="Play Course Video Preview"
-                  className="group absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex size-14 sm:size-16 items-center justify-center rounded-full bg-white shadow-2xl transition-transform duration-200 hover:scale-110 active:scale-95 cursor-pointer"
+                  className="group absolute top-1/2 left-1/2 flex size-14 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white shadow-2xl transition-transform duration-200 hover:scale-110 active:scale-95 sm:size-16"
                 >
-                  <div className="flex size-11 sm:size-13 items-center justify-center rounded-full bg-[#FD640F] text-white">
-                    <Play className="size-5 sm:size-6 fill-white translate-x-0.5" />
+                  <div className="flex size-11 items-center justify-center rounded-full bg-[#FD640F] text-white sm:size-13">
+                    <Play className="size-5 translate-x-0.5 fill-white sm:size-6" />
                   </div>
                 </button>
               </div>
             )}
           </div>
+
+          {rightFooter}
         </div>
       </div>
     </section>

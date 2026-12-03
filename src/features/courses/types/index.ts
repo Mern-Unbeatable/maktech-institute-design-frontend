@@ -55,6 +55,8 @@ export interface CourseDetailsDto extends CourseDto {
   modules?: CourseModuleDto[];
   tools?: CourseToolDto[];
   instructor?: CourseInstructorDto;
+  /** When present, Instructor card shows carousel arrows for multiple profiles. */
+  instructors?: CourseInstructorDto[];
   certificateImage?: string;
   reviews?: CourseReviewDto[];
 }

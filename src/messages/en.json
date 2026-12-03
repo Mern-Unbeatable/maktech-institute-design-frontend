@@ -220,6 +220,8 @@
     "resourcesCount": "{count} resources",
     "toolsHeading": "What Tools You Will Learn",
     "instructorHeading": "Instructor",
+    "instructorPrev": "Previous instructor",
+    "instructorNext": "Next instructor",
     "certificateHeading": "Certificate",
     "certificateSubtitle": "After Completing This Course You Will Get A Certificate",
     "reviewsEyebrow": "WHAT OUR LEARNER SAY",
@@ -1723,6 +1725,7 @@
     "uploadRecord": "Upload Record",
     "shareLink": "Share Link",
     "upload": "Upload",
+    "view": "View",
     "completed": "Completed",
     "modal": {
       "recordingTitle": "Upload Class Recording",
@@ -2080,6 +2083,116 @@
       "closeAria": "Close withdraw modal",
       "invalidAmountToast": "Enter a valid withdrawal amount.",
       "invalidBkashToast": "Enter a valid Bkash number (at least 11 digits)."
+    }
+  },
+  "adminDashboard": {
+    "metaTitle": "Admin Dashboard — MakTech Institute",
+    "metaDescription": "Institution overview: revenue, enrollments, course distribution, and recent platform activity.",
+    "greeting": "Good morning, {name}",
+    "subtitle": "Here's what's happening across Maktech Institute today.",
+    "revenue": {
+      "heading": "Revenue Overview",
+      "periodLabel": "Revenue period",
+      "thisYear": "This year",
+      "thisMonth": "This month",
+      "chartAria": "Course and store revenue by month",
+      "courseLegend": "Course Revenue",
+      "storeLegend": "Store Revenue"
+    },
+    "courseTypes": {
+      "heading": "Course type distribution",
+      "description": "Paid enrollment share",
+      "paidLabel": "Paid enrollments"
+    },
+    "recentActivity": {
+      "heading": "Recent activity",
+      "description": "Latest platform events",
+      "viewAll": "View all"
+    }
+  },
+  "adminCourseDetails": {
+    "metaTitle": "Manage Course Details — Admin Dashboard",
+    "metaDescription": "Review, update, and organize course information, learning materials, and enrollment settings.",
+    "heading": "Manage Course Details",
+    "subtitle": "Review, update, and organize course information, learning materials, and enrollment settings.",
+    "tabsAria": "Course management sections",
+    "batchLabel": "Batch 01",
+    "tabs": {
+      "details": "Details",
+      "students": "Students",
+      "classes": "Classes"
+    },
+    "studentsHeading": "Enrolled Students",
+    "studentsSubtitle": "Track student enrollments, learning progress, and course participation.",
+    "classesHeading": "Class Overview",
+    "classesSubtitle": "Track completed, ongoing, and pending classes to stay updated on course progress.",
+    "studentsEmptyTitle": "Student roster coming soon",
+    "studentsEmptyDescription": "Enrolled student management for this course will appear here.",
+    "classesEmptyTitle": "Class schedule coming soon",
+    "classesEmptyDescription": "Live class scheduling for this course will appear here.",
+    "studentsTab": {
+      "searchLabel": "Search students",
+      "searchPlaceholder": "Search by student name or email...",
+      "clearSearch": "Clear search",
+      "statusFilterLabel": "Filter by status",
+      "statusFilterAll": "All Status",
+      "columns": {
+        "student": "Student",
+        "email": "Email",
+        "enrolled": "Enrolled",
+        "progress": "Progress",
+        "attendance": "Attendance",
+        "status": "Status",
+        "action": "Action"
+      },
+      "status": {
+        "active": "Active",
+        "inactive": "Inactive"
+      },
+      "view": "View",
+      "showingResults": "Showing {start} to {end} of {total} results",
+      "empty": "No enrolled students found for this course."
+    }
+  },
+  "adminCourses": {
+    "metaTitle": "Course Management — Admin Dashboard",
+    "metaDescription": "Create, publish, assign, and monitor every Maktech course from the admin dashboard.",
+    "heading": "Course management",
+    "subtitle": "Create, publish, assign, and monitor every Maktech course",
+    "createCourse": "Create Course",
+    "searchLabel": "Search courses",
+    "searchPlaceholder": "Search by course name...",
+    "periodLabel": "Time period",
+    "period30": "Last 30 days",
+    "period90": "Last 90 days",
+    "periodAll": "All time",
+    "statusLabel": "Course status",
+    "statusAll": "All Status",
+    "statusActive": "Active",
+    "statusCompleted": "Completed",
+    "statusUpcoming": "Upcoming",
+    "statusDraft": "Draft",
+    "reset": "Reset",
+    "fullSeatBooking": "Full Seat Booking",
+    "availableSeat": "Available Seat {count}",
+    "discountBadge": "{percent}% Discount",
+    "editCourse": "Edit {title}",
+    "deleteCourse": "Delete {title}",
+    "emptyTitle": "No courses found",
+    "emptyDescription": "Try adjusting your search or filters.",
+    "stats": {
+      "totalCourses": "Total courses",
+      "totalStudents": "Total Student",
+      "totalRevenue": "Total Revenue",
+      "active": "Active",
+      "completed": "Completed",
+      "upcoming": "Upcoming"
+    },
+    "status": {
+      "active": "Active",
+      "completed": "Completed",
+      "upcoming": "Upcoming",
+      "draft": "Draft"
     }
   }
 }

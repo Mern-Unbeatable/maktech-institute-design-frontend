@@ -12,6 +12,8 @@ import { cn } from "@/lib/utils/cn";
 
 export interface CourseStickyCardProps {
   course: CourseDetailsDto;
+  /** When false, hides Get Admitted / Add to cart (admin manage view). */
+  showEnrollmentActions?: boolean;
   className?: string;
 }
 
@@ -35,9 +37,12 @@ const RIGHT_COLUMN_CHECKLIST = [
  * - Price row with promo code
  * - 2-column checklist with green checkmarks
  * - Horizontal Orange & Black dual action CTAs side by side
- * - Sticky pinned at top-24 on desktop
  */
-export function CourseStickyCard({ course, className }: CourseStickyCardProps) {
+export function CourseStickyCard({
+  course,
+  showEnrollmentActions = true,
+  className,
+}: CourseStickyCardProps) {
   const t = useTranslations("courseDetails");
   const { addItem, isInCart } = useCart();
   const router = useRouter();
@@ -103,13 +108,12 @@ export function CourseStickyCard({ course, className }: CourseStickyCardProps) {
   return (
     <div
       className={cn(
-        "rounded-[16px] border border-neutral-300/60 bg-[#F8F1E8] p-5 sm:p-6 shadow-sm",
+        "rounded-[16px] border border-neutral-300/60 bg-[#F8F1E8] p-5 shadow-sm sm:p-6",
         "w-full font-plus-jakarta-sans transition-all",
         className,
       )}
     >
-      {/* Top Banner Image */}
-      <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full overflow-hidden rounded-[12px] bg-neutral-900 shadow-xs">
+      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[12px] bg-neutral-900 shadow-xs sm:aspect-[16/9]">
         <Image
           src={cardImage}
           alt={course.title}
@@ -120,19 +124,17 @@ export function CourseStickyCard({ course, className }: CourseStickyCardProps) {
         />
       </div>
 
-      {/* Pricing Row */}
       <div className="mt-4 flex flex-wrap items-baseline gap-2.5">
-        <span className="font-manrope text-2xl sm:text-3xl font-extrabold text-neutral-900">
+        <span className="font-manrope text-2xl font-extrabold text-neutral-900 sm:text-3xl">
           ৳{course.price ? Number(course.price).toLocaleString("en-US") : "4,680"}
         </span>
-        {course.originalPrice && (
-          <span className="font-sans text-sm sm:text-base font-medium text-neutral-400 line-through">
+        {course.originalPrice ? (
+          <span className="font-sans text-sm font-medium text-neutral-400 line-through sm:text-base">
             ৳{Number(course.originalPrice).toLocaleString("en-US")}
           </span>
-        )}
+        ) : null}
       </div>
 
-      {/* Promo Code Green Pill */}
       <div className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700">
         <span className="font-bold text-emerald-600">✓</span>
         <span>
@@ -140,28 +142,31 @@ export function CourseStickyCard({ course, className }: CourseStickyCardProps) {
         </span>
       </div>
 
-      {/* What You'll Get in This Course Checklist */}
       <div className="mt-5 border-t border-neutral-300/60 pt-4">
-        <h4 className="font-manrope text-sm sm:text-base font-bold text-neutral-900">
+        <h4 className="font-manrope text-sm font-bold text-neutral-900 sm:text-base">
           {t("stickyCardHeading")}
         </h4>
 
-        <div className="mt-3.5 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2.5 text-xs text-neutral-700">
-          {/* Left Column Items */}
+        <div className="mt-3.5 grid grid-cols-1 gap-x-4 gap-y-2.5 text-xs text-neutral-700 sm:grid-cols-2">
           <div className="flex flex-col gap-2.5">
             {LEFT_COLUMN_CHECKLIST.map((item, idx) => (
               <div key={idx} className="flex items-start gap-1.5 leading-snug">
-                <Check className="size-3.5 text-emerald-600 shrink-0 mt-0.5" aria-hidden="true" />
+                <Check
+                  className="mt-0.5 size-3.5 shrink-0 text-emerald-600"
+                  aria-hidden="true"
+                />
                 <span>{item}</span>
               </div>
             ))}
           </div>
 
-          {/* Right Column Items */}
           <div className="flex flex-col gap-2.5">
             {RIGHT_COLUMN_CHECKLIST.map((item, idx) => (
               <div key={idx} className="flex items-start gap-1.5 leading-snug">
-                <Check className="size-3.5 text-emerald-600 shrink-0 mt-0.5" aria-hidden="true" />
+                <Check
+                  className="mt-0.5 size-3.5 shrink-0 text-emerald-600"
+                  aria-hidden="true"
+                />
                 <span>{item}</span>
               </div>
             ))}
@@ -169,40 +174,40 @@ export function CourseStickyCard({ course, className }: CourseStickyCardProps) {
         </div>
       </div>
 
-      {/* Action Buttons: Responsive Vertical on Mobile, Horizontal Row on Tablet/Desktop */}
-      <div className="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-        <Button
-          variant="primary"
-          onClick={handleGetAdmitted}
-          className="group w-full sm:flex-1 justify-center rounded-[8px] py-3 text-xs sm:text-sm font-semibold shadow-xs cursor-pointer"
-        >
-          <span>{t("getAdmitted")}</span>
-          <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-        </Button>
-        <button
-          type="button"
-          onClick={handleAddToCart}
-          className={cn(
-            "group w-full sm:flex-1 inline-flex items-center justify-center gap-2 rounded-[8px] py-3 text-xs sm:text-sm font-semibold transition-all cursor-pointer",
-            inCart
-              ? "bg-emerald-600 text-white hover:bg-emerald-700"
-              : "bg-neutral-900 text-white hover:bg-neutral-800",
-          )}
-        >
-          {inCart ? (
-            <>
-              <Check className="size-4" aria-hidden="true" />
-              <span>Added to cart</span>
-            </>
-          ) : (
-            <>
-              <span>{t("addToCart")}</span>
-              <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-            </>
-          )}
-        </button>
-      </div>
+      {showEnrollmentActions ? (
+        <div className="mt-6 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
+          <Button
+            variant="primary"
+            onClick={handleGetAdmitted}
+            className="group w-full cursor-pointer justify-center rounded-[8px] py-3 text-xs font-semibold shadow-xs sm:flex-1 sm:text-sm"
+          >
+            <span>{t("getAdmitted")}</span>
+            <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+          </Button>
+          <button
+            type="button"
+            onClick={handleAddToCart}
+            className={cn(
+              "group inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-[8px] py-3 text-xs font-semibold transition-all sm:flex-1 sm:text-sm",
+              inCart
+                ? "bg-emerald-600 text-white hover:bg-emerald-700"
+                : "bg-neutral-900 text-white hover:bg-neutral-800",
+            )}
+          >
+            {inCart ? (
+              <>
+                <Check className="size-4" aria-hidden="true" />
+                <span>Added to cart</span>
+              </>
+            ) : (
+              <>
+                <span>{t("addToCart")}</span>
+                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+              </>
+            )}
+          </button>
+        </div>
+      ) : null}
     </div>
   );
 }
-

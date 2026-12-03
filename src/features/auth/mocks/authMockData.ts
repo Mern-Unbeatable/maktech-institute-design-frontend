@@ -33,13 +33,13 @@ export const DEMO_ACCOUNTS: Record<UserRole, DemoAccountDto> = {
   },
   admin: {
     role: "admin",
-    name: "Prof. Dr. Rafiqul Islam",
+    name: "Alamgir Kabir",
     email: "admin@maktech.edu.bd",
     password: "password123",
     headline: "Chief Academic Officer & Systems Administrator",
     dashboardPath: "/admin/dashboard",
-    roleBadge: "Institution HQ",
-    description: "Manage faculty roster, batch approvals, financial reports & campus operations",
+    roleBadge: "Admin Dashboard",
+    description: "Manage courses, students, instructors, affiliates, store orders and payouts",
   },
 };
 
