@@ -1,11 +1,12 @@
 "use client";
 
-import { Eye, Mail, Phone, Search, Users, X } from "lucide-react";
+import { Eye, Search, Users } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 
 import { Pagination } from "@/components/common/Pagination";
 import { Badge } from "@/components/ui/Badge";
+import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils/cn";
 
 import { ADMIN_STUDENTS_MOCK_DATA } from "../mocks/adminStudentsMockData";
@@ -42,7 +43,7 @@ function deliveryBadgeVariant(
 
 /**
  * Admin Student Management — KPI strip, search/filters, roster table, common pagination.
- * LAYOUT: Header → stats → filter bar → peach-header table → Pagination footer → view modal.
+ * LAYOUT: Header → stats → filter bar → peach-header table → Pagination footer; View → details page.
  */
 export function AdminStudentManagementView({
   data = ADMIN_STUDENTS_MOCK_DATA,
@@ -57,8 +58,6 @@ export function AdminStudentManagementView({
   const [statusFilter, setStatusFilter] =
     useState<AdminStudentStatusFilter>("all");
   const [currentPage, setCurrentPage] = useState(1);
-  const [selectedStudent, setSelectedStudent] =
-    useState<AdminManagedStudentDto | null>(null);
 
   const formatNumber = (num: number | string): string => {
     if (!isBangla) return String(num);
@@ -321,14 +320,13 @@ export function AdminStudentManagementView({
                       </Badge>
                     </td>
                     <td className="py-3 pr-4 pl-3 align-middle sm:py-3.5 sm:pr-5">
-                      <button
-                        type="button"
-                        onClick={() => setSelectedStudent(student)}
+                      <Link
+                        href={`/admin/dashboard/students/${student.id}`}
                         className="font-plus-jakarta-sans inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-[4px] border border-white bg-[#FD640F] px-2.5 py-1 text-xs font-bold text-white transition-colors hover:bg-[#ea580c] active:scale-98"
                       >
                         <Eye className="size-3.5 shrink-0" aria-hidden="true" />
                         <span>{t("view")}</span>
-                      </button>
+                      </Link>
                     </td>
                   </tr>
                 ))}
@@ -368,147 +366,6 @@ export function AdminStudentManagementView({
           </div>
         ) : null}
       </div>
-
-      {selectedStudent ? (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-[2px]"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="admin-student-detail-title"
-          onClick={() => setSelectedStudent(null)}
-        >
-          <div
-            className="flex w-full max-w-lg flex-col gap-5 rounded-[16px] border border-neutral-200 bg-white p-6 shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-start justify-between gap-4 border-b border-neutral-200/80 pb-4">
-              <div className="flex flex-col gap-1">
-                <h2
-                  id="admin-student-detail-title"
-                  className="font-manrope text-lg font-bold text-neutral-900 sm:text-xl"
-                >
-                  {getName(selectedStudent)}
-                </h2>
-                <div className="flex items-center gap-2">
-                  <Badge
-                    variant={deliveryBadgeVariant(selectedStudent.deliveryType)}
-                  >
-                    {t(`badges.${selectedStudent.deliveryType}`)}
-                  </Badge>
-                  <Badge
-                    variant={
-                      selectedStudent.statusTone === "danger"
-                        ? "danger"
-                        : "success"
-                    }
-                  >
-                    {selectedStudent.statusTone === "danger"
-                      ? t("statusInactive")
-                      : t("statusActive")}
-                  </Badge>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setSelectedStudent(null)}
-                aria-label={t("modal.close")}
-                className="flex size-8 cursor-pointer items-center justify-center rounded-full bg-neutral-100 text-neutral-600 transition-colors hover:bg-neutral-200 hover:text-neutral-900"
-              >
-                <X className="size-4" />
-              </button>
-            </div>
-
-            <div className="font-plus-jakarta-sans flex flex-col gap-4 text-sm">
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <div className="rounded-[10px] border border-neutral-200/60 bg-[#F7F7F5] p-3">
-                  <span className="block text-xs text-[#6D6F78]">
-                    {t("modal.course")}
-                  </span>
-                  <span className="mt-0.5 block font-semibold text-neutral-900">
-                    {getCourse(selectedStudent)}
-                  </span>
-                </div>
-                <div className="rounded-[10px] border border-neutral-200/60 bg-[#F7F7F5] p-3">
-                  <span className="block text-xs text-[#6D6F78]">
-                    {t("modal.enrolledDate")}
-                  </span>
-                  <span className="mt-0.5 block font-semibold text-neutral-900">
-                    {getDate(selectedStudent)}
-                  </span>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <div className="flex items-center gap-2.5 rounded-[10px] border border-neutral-200/80 p-3">
-                  <Mail className="size-4 shrink-0 text-[#FD640F]" />
-                  <div className="min-w-0">
-                    <span className="block text-[11px] text-[#6D6F78]">
-                      {t("modal.email")}
-                    </span>
-                    <span className="block truncate text-xs font-medium text-neutral-900">
-                      {selectedStudent.email}
-                    </span>
-                  </div>
-                </div>
-                {selectedStudent.phone ? (
-                  <div className="flex items-center gap-2.5 rounded-[10px] border border-neutral-200/80 p-3">
-                    <Phone className="size-4 shrink-0 text-[#FD640F]" />
-                    <div className="min-w-0">
-                      <span className="block text-[11px] text-[#6D6F78]">
-                        {t("modal.phone")}
-                      </span>
-                      <span className="block truncate text-xs font-medium text-neutral-900">
-                        {selectedStudent.phone}
-                      </span>
-                    </div>
-                  </div>
-                ) : null}
-              </div>
-
-              <div className="flex flex-col gap-3 rounded-[12px] border border-neutral-200/80 p-4">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-neutral-700">
-                    {t("modal.progress")}
-                  </span>
-                  <span className="text-xs font-bold text-[#FD640F] tabular-nums">
-                    {formatNumber(selectedStudent.progressPercent)}%
-                  </span>
-                </div>
-                <div className="h-2 w-full overflow-hidden rounded-full bg-[#EEEEEE]">
-                  <div
-                    className="h-full rounded-full bg-[#FD640F]"
-                    style={{ width: `${selectedStudent.progressPercent}%` }}
-                  />
-                </div>
-                <div className="flex items-center justify-between pt-1 text-xs text-[#6D6F78]">
-                  <span>
-                    {t("modal.lessonsCompleted", {
-                      completed: formatNumber(selectedStudent.completedLessons),
-                      total: formatNumber(selectedStudent.totalLessons),
-                    })}
-                  </span>
-                  <span>
-                    {t("modal.attendance")}:{" "}
-                    <strong className="text-neutral-900">
-                      {formatNumber(selectedStudent.attendancePercent)}%
-                    </strong>
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <div className="flex justify-end pt-1">
-              <button
-                type="button"
-                onClick={() => setSelectedStudent(null)}
-                className="cursor-pointer rounded-[8px] bg-[#121212] px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-neutral-800 sm:text-sm"
-              >
-                {t("modal.close")}
-              </button>
-            </div>
-          </div>
-        </div>
-      ) : null}
     </div>
   );
 }

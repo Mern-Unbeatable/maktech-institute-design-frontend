@@ -27,7 +27,10 @@ export type { StudentNotificationsViewProps } from "./components/StudentNotifica
 export { StudentNotificationsView } from "./components/StudentNotificationsView";
 export type { StudentProfileViewProps } from "./components/StudentProfileView";
 export { StudentProfileView } from "./components/StudentProfileView";
-export type { StudentProgressViewProps } from "./components/StudentProgressView";
+export type {
+  StudentProgressProfile,
+  StudentProgressViewProps,
+} from "./components/StudentProgressView";
 export { StudentProgressView } from "./components/StudentProgressView";
 export type { StudentQuizViewProps } from "./components/StudentQuizView";
 export { StudentQuizView } from "./components/StudentQuizView";

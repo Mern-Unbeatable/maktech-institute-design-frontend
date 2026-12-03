@@ -1588,24 +1588,26 @@ Before creating any component, agents must consult this catalog to match existin
 
 - Path: `src/features/student/components/StudentProgressView.tsx`
 - Type: feature
-- Purpose: Student portal learning progress, metrics overview, curriculum completion indicators, and cohort leaderboard matching Figma specification.
+- Purpose: Student portal learning progress, metrics overview, curriculum completion indicators, and cohort leaderboard matching Figma specification. Also reused for Admin Student Details (`variant="adminDetails"`).
 - LAYOUT SIGNATURE: Dedicated full-bleed dashboard view (`flex flex-col gap-6 sm:gap-7`):
-  1. Header row: Manrope 20px/24px bold heading (`font-manrope text-xl sm:text-2xl font-bold tracking-tight text-neutral-900`), Plus Jakarta Sans subtitle (`font-plus-jakarta-sans mt-0.5 text-xs text-neutral-500 sm:text-sm`), and interactive "All Courses" dropdown button (`w-[180px] sm:w-[240px] h-[42px] rounded-[10px] bg-white outline outline-1 outline-[#E8E6E2]`).
-  2. Metrics Section (2 asymmetric cards):
-     - Left card (Average score, 4-cols): White container with `rounded-[24px] sm:rounded-[28px]`, outline `#E8E6E2`, bold green score `87% /100%`, and soft blue pill callout `bg-[#EDF4FF]` with white circle star icon and "Top 5% of your cohort" text.
-     - Right card (Curriculum completion, 8-cols): White container with `rounded-[24px] sm:rounded-[28px]`, outline `#E8E6E2`, top scorer encouragement banner ("Awesome! You are one of the top scorers. Maintain your position like a lion. You are the king of the forest."), horizontal divider, and 4 stat tiles (Completed lessons: 67 in neutral-900, Remaining lessons: 29 in green, Test completed: 08 in red, Time spent: 6m 42s in neutral-900).
-  3. Leaderboard Card: White container with `rounded-[20px]`, outline `#E8E6E2`, header ("Leaderboard • You’re in the top 15% this weekly."), and 5 ranked student rows with circular avatars, completed course counters, and test performance percentages. Row #3 highlights the active student ("Ayesha Rahman", 88%) with `bg-[#FFF1E8]`, border `#FFD6BD`, and an orange `"You"` badge.
+  1. Header row: Manrope `text-xl sm:text-2xl font-bold` heading + Plus Jakarta subtitle; course dropdown only in `default` variant.
+  2. `adminDetails` only: identity strip (Student Name / Email / Phone).
+  3. Metrics Section (2 asymmetric cards): Average score + curriculum/performance tiles.
+  4. Leaderboard Card with optional `"You"` highlight for current / viewed student.
 - Props / variants:
-  | Prop                  | Type                                              | Default                     | Description                                    |
-  | :-------------------- | :------------------------------------------------ | :-------------------------- | :--------------------------------------------- |
-  | `initialProgressData` | `Record<string, StudentProgressCourseMetricsDto>` | `MOCK_STUDENT_PROGRESS_DATA`| Course-keyed student progress and leaderboard  |
-  | `className`           | `string`                                          | `undefined`                 | Custom outer wrapper CSS classes               |
+  | Prop                  | Type                                              | Default                      | Description                                    |
+  | :-------------------- | :------------------------------------------------ | :--------------------------- | :--------------------------------------------- |
+  | `initialProgressData` | `Record<string, StudentProgressCourseMetricsDto>` | `MOCK_STUDENT_PROGRESS_DATA` | Course-keyed student progress and leaderboard  |
+  | `variant`             | `"default" \| "adminDetails"`                     | `"default"`                  | Admin details header + identity strip          |
+  | `student`             | `StudentProgressProfile`                          | `undefined`                  | Name/email/phone for admin details             |
+  | `className`           | `string`                                          | `undefined`                  | Custom outer wrapper CSS classes               |
 - Slots / composition: Header row, course filter dropdown, average score card, curriculum completion card, 4 stat boxes, leaderboard list.
 - Example usage:
   ```tsx
   <StudentProgressView />
+  <StudentProgressView variant="adminDetails" student={profile} />
   ```
-- Used in: `src/app/[locale]/(dashboard)/student/dashboard/progress/page.tsx`
+- Used in: `src/app/[locale]/(dashboard)/student/dashboard/progress/page.tsx`, `src/app/[locale]/(dashboard)/admin/dashboard/students/[id]/page.tsx`
 
 ### StudentNotificationsView
 
@@ -2560,8 +2562,8 @@ Before creating any component, agents must consult this catalog to match existin
 
 - Path: `src/features/admin/components/AdminStudentManagementView.tsx`
 - Type: feature
-- Purpose: Admin Student Management — KPI strip, top search + course/status filters, peach-header roster table, common `<Pagination />`, and student detail modal.
-- LAYOUT SIGNATURE: Full-width stack (`flex flex-col gap-6 sm:gap-7`) on `#F7F7F5`: (1) Manrope `text-xl sm:text-2xl font-bold` heading + Plus Jakarta subtitle; (2) 4 KPI cards (`grid-cols-2 sm:grid-cols-4`, `rounded-[13px] border-[#E8E9ED]`); (3) filter bar — search + course select + status select + Reset; (4) white table (`#FFF2EB` header, `#E4E4E4` dividers) with View CTA; (5) `#F2F0ED` footer with showing-results + common `<Pagination />` (6/page); (6) detail modal (email/phone/progress).
+- Purpose: Admin Student Management — KPI strip, top search + course/status filters, peach-header roster table, common `<Pagination />`; View opens Student Details (`StudentProgressView` admin variant).
+- LAYOUT SIGNATURE: Full-width stack (`flex flex-col gap-6 sm:gap-7`) on `#F7F7F5`: (1) Manrope `text-xl sm:text-2xl font-bold` heading + Plus Jakarta subtitle; (2) 4 KPI cards (`grid-cols-2 sm:grid-cols-4`, `rounded-[13px] border-[#E8E9ED]`); (3) filter bar — search + course select + status select + Reset; (4) white table (`#FFF2EB` header, `#E4E4E4` dividers) with View → `/admin/dashboard/students/[id]`; (5) `#F2F0ED` footer with showing-results + common `<Pagination />` (6/page).
 - Props / variants:
   | Prop        | Type                         | Default                      | Description             |
   | :---------- | :--------------------------- | :--------------------------- | :---------------------- |

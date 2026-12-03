@@ -2419,6 +2419,15 @@
       "attendance": "Attendance",
       "lessonsCompleted": "{completed}/{total} lessons completed",
       "close": "Close"
+    },
+    "details": {
+      "metaTitle": "Student Details — Admin Dashboard",
+      "metaDescription": "View comprehensive student information, learning progress, and cohort leaderboard.",
+      "heading": "Student Details",
+      "subtitle": "View comprehensive student information, including personal details, enrolled courses, learning progress, enrollment history, and account status.",
+      "studentName": "Student Name",
+      "email": "Email",
+      "phone": "Phone Number"
     }
   }
 }
