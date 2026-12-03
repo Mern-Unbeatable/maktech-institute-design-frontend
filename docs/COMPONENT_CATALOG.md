@@ -318,7 +318,7 @@ Before creating any component, agents must consult this catalog to match existin
 - Props / variants:
   | Variant / Prop | Type                                                                                                      | Default     | Description                                                                                                                                    |
   | :------------- | :-------------------------------------------------------------------------------------------------------- | :---------- | :--------------------------------------------------------------------------------------------------------------------------------------------- |
-  | `variant`      | `"default" \| "brand" \| "action" \| "hero" \| "live" \| "offline" \| "pending" \| "success" \| "danger"` | `"default"` | Color theme styling (`"live"`: green `#E5FFE4`/`#058600`, `"offline"`: peach `#FFECE2`/`#FD640F`, `"pending"`: `#FFE6D8`/`#FD640F`, `"success"`: mint `#EAF8F1`/`#16845B`, `"danger"`: rose `#FFF0F1`/`#C93F47`) |
+  | `variant`      | `"default" \| "brand" \| "action" \| "hero" \| "live" \| "offline" \| "pending" \| "success" \| "danger" \| "info"` | `"default"` | Color theme styling (`"live"`: green `#E5FFE4`/`#058600`, `"offline"`: peach `#FFECE2`/`#FD640F`, `"pending"`: `#FFE6D8`/`#FD640F`, `"success"`: mint `#EAF8F1`/`#16845B`, `"danger"`: rose `#FFF0F1`/`#C93F47`, `"info"`: blue `#F0F5FF`/`#003EB9`) |
 - Slots / composition: Accepts `children: ReactNode`.
 - Example usage:
   ```tsx
@@ -2571,6 +2571,50 @@ Before creating any component, agents must consult this catalog to match existin
   | `className` | `string`                     | `undefined`                  | Outer styling overrides |
 - Slots / composition: common `Pagination`, `Badge`, Lucide `Search`/`Eye`/`Users`.
 - Used in: `src/app/[locale]/(dashboard)/admin/dashboard/students/page.tsx`
+
+### AdminInstructorManagementView
+
+- Path: `src/features/admin/components/AdminInstructorManagementView.tsx`
+- Type: feature
+- Purpose: Admin Instructor Management — header + Add Instructor CTA, KPI strip, All Name / All Status filters, peach-header roster table with Active/Suspend badges, ⋮ action menu (See Details / Suspend / Delete), common `<Pagination />` (6/page).
+- LAYOUT SIGNATURE: Full-width stack (`flex flex-col gap-6 sm:gap-7`) on `#F7F7F5`: (1) header row — Manrope `text-xl sm:text-2xl font-bold` title + Plus Jakarta subtitle + orange Add Instructor CTA (`#FD640F`, inset shadow); (2) 4 KPI cards (`grid-cols-2 sm:grid-cols-4`, `rounded-[13px] border-[#E8E9ED]`) — Total / Active / Suspended / New this month; (3) filter bar — search (name/email/phone) + status select + Reset; (4) white table (`#FFF2EB` header) columns Name / Email / Phone / Assigned Course / Status / Action; (5) Action = `MoreVertical` menu — See Details (orange) → `/admin/dashboard/instructors/[id]`, Suspend toggles status, Delete removes row; (6) `#F2F0ED` footer with showing-results + common `<Pagination />`.
+- Props / variants:
+  | Prop        | Type                            | Default                         | Description             |
+  | :---------- | :------------------------------ | :------------------------------ | :---------------------- |
+  | `data`      | `AdminInstructorManagementDto`  | `ADMIN_INSTRUCTORS_MOCK_DATA`   | Stats + instructor roster |
+  | `className` | `string`                        | `undefined`                     | Outer styling overrides |
+- Slots / composition: common `Pagination`, `Badge` (`success`/`danger`), Lucide `Plus`/`MoreVertical`/`Users`.
+- Used in: `src/app/[locale]/(dashboard)/admin/dashboard/instructors/page.tsx`
+
+### AdminInstructorDetailsView
+
+- Path: `src/features/admin/components/AdminInstructorDetailsView.tsx`
+- Type: feature
+- Purpose: Admin Instructor Details — profile header, 4 KPI cards with tinted icon tiles, Assigned Courses table with indigo progress bars and In Progress/Completed badges, common `<Pagination />` (6/page), Assign New Course modal.
+- LAYOUT SIGNATURE: Full-width stack (`flex flex-col gap-6 sm:gap-7`) on `#F7F7F5`: (1) Manrope `text-xl sm:text-2xl` heading + subtitle; (2) profile row — `112px` rounded-2xl avatar + name (`text-lg sm:text-xl`) + title + email/phone/joined with Lucide icons; (3) 4 white KPI cards (`rounded-[12px]`, colored icon box) — Assigned Courses / Total Students / Total Classes / Completed Classes (+%); (4) Assigned Courses row — section title + Assign New Course CTA; (5) peach-header table (Name / Category / Total Classes / Progress / Students / Status / Action eye); (6) `#F2F0ED` footer with showing-results + common `<Pagination />`; (7) Assign New Course modal via CTA.
+- Props / variants:
+  | Prop        | Type                         | Default     | Description             |
+  | :---------- | :--------------------------- | :---------- | :---------------------- |
+  | `data`      | `AdminInstructorDetailsDto`  | required    | Profile + stats + courses |
+  | `className` | `string`                     | `undefined` | Outer styling overrides |
+- Slots / composition: `AdminAssignCourseModal`, common `Pagination`, Extended `Badge` (`info` / `success`), Lucide icons, `next/image`.
+- Used in: `src/app/[locale]/(dashboard)/admin/dashboard/instructors/[id]/page.tsx`
+
+### AdminAssignCourseModal
+
+- Path: `src/features/admin/components/AdminAssignCourseModal.tsx`
+- Type: feature
+- Purpose: Modal to search and assign a course to an instructor from Instructor Details.
+- LAYOUT SIGNATURE: Fixed overlay (`bg-[rgba(17,24,39,0.64)] backdrop-blur-[3px]`) → white card `max-w-[670px] rounded-[12px] border-[#E2E8F0]`: (1) header — Manrope `text-lg sm:text-xl font-bold` title + close; (2) search field with Lucide Search; (3) scrollable course list (`max-h-[295px]`) rows — name + classes/enrolled meta + Select course CTA; (4) footer Cancel + Confirm Assign.
+- Props / variants:
+  | Prop        | Type                              | Default                          | Description                |
+  | :---------- | :-------------------------------- | :------------------------------- | :------------------------- |
+  | `isOpen`    | `boolean`                         | required                         | Visibility                 |
+  | `onClose`   | `() => void`                      | required                         | Dismiss handler            |
+  | `onConfirm` | `(course) => void`                | required                         | Confirm selected course    |
+  | `courses`   | `AdminAssignableCourseDto[]`      | `ADMIN_ASSIGNABLE_COURSES_MOCK`  | Optional course catalog    |
+  | `className` | `string`                          | `undefined`                      | Outer overlay overrides    |
+- Used in: `AdminInstructorDetailsView`
 
 ### AdminCourseManagementView
 

@@ -139,3 +139,68 @@ export interface AdminStudentManagementDto {
   courseOptions: AdminStudentCourseOptionDto[];
   students: AdminManagedStudentDto[];
 }
+
+export type AdminInstructorStatus = "active" | "suspend";
+
+export interface AdminManagedInstructorDto {
+  id: string;
+  name: string;
+  nameBn?: string;
+  email: string;
+  phone: string;
+  assignedCourseCount: number;
+  status: AdminInstructorStatus;
+}
+
+export interface AdminInstructorManagementDto {
+  stats: AdminCourseStatDto[];
+  instructors: AdminManagedInstructorDto[];
+}
+
+export type AdminInstructorCourseStatus = "inProgress" | "completed";
+
+export interface AdminInstructorAssignedCourseDto {
+  id: string;
+  name: string;
+  nameBn?: string;
+  category: string;
+  categoryBn?: string;
+  totalClasses: number;
+  completedClasses: number;
+  progressPercent: number;
+  students: number;
+  status: AdminInstructorCourseStatus;
+  href?: string;
+}
+
+export interface AdminInstructorDetailsStatsDto {
+  assignedCourses: number;
+  totalStudents: number;
+  totalClasses: number;
+  completedClasses: number;
+  completedPercent: number;
+}
+
+export interface AdminInstructorDetailsDto {
+  id: string;
+  name: string;
+  nameBn?: string;
+  title: string;
+  titleBn?: string;
+  email: string;
+  phone: string;
+  avatarUrl: string;
+  joinedLabel: string;
+  joinedLabelBn?: string;
+  status: AdminInstructorStatus;
+  stats: AdminInstructorDetailsStatsDto;
+  courses: AdminInstructorAssignedCourseDto[];
+}
+
+export interface AdminAssignableCourseDto {
+  id: string;
+  name: string;
+  nameBn?: string;
+  totalClasses: number;
+  enrolledCount: number;
+}

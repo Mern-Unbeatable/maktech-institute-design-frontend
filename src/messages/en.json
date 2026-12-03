@@ -2429,5 +2429,88 @@
       "email": "Email",
       "phone": "Phone Number"
     }
+  },
+  "adminInstructors": {
+    "metaTitle": "Instructor Management — Admin Dashboard",
+    "metaDescription": "View and manage all instructors, review their profiles, monitor assigned courses, and manage account status.",
+    "heading": "Instructor Management",
+    "subtitle": "View and manage all instructors, review their profiles, monitor assigned courses, and manage their account status and teaching activities.",
+    "addInstructor": "Add Instructor",
+    "searchLabel": "Search instructors",
+    "searchPlaceholder": "Search by name, email, or phone...",
+    "statusLabel": "Instructor status",
+    "statusAll": "All Status",
+    "statusActive": "Active",
+    "statusSuspend": "Suspend",
+    "reset": "Reset",
+    "emptyTitle": "No instructors found",
+    "emptyDescription": "Try adjusting your search or status filter.",
+    "showingResults": "Showing {start} to {end} of {total} results",
+    "stats": {
+      "totalInstructors": "Total instructors",
+      "activeInstructors": "Active",
+      "suspendedInstructors": "Suspended",
+      "newThisMonth": "New this month"
+    },
+    "columns": {
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone Number",
+      "assignedCourse": "Assigned Course",
+      "status": "Status",
+      "action": "Action"
+    },
+    "actions": {
+      "openMenu": "Open instructor actions",
+      "seeDetails": "See Details",
+      "suspend": "Suspend",
+      "activate": "Activate",
+      "delete": "Delete"
+    },
+    "details": {
+      "metaTitle": "Instructor Details — Admin Dashboard",
+      "metaDescription": "View instructor information, manage account status, and organize assigned courses.",
+      "heading": "Instructor Details",
+      "subtitle": "View instructor information, manage account status, and organize assigned courses.",
+      "joined": "Joined",
+      "assignedCoursesHeading": "Assigned Courses",
+      "assignNewCourse": "Assign New Course",
+      "classesCount": "{count} Classes",
+      "completedCount": "{count} completed",
+      "statusInProgress": "In Progress",
+      "statusCompleted": "Completed",
+      "viewCourse": "View {name}",
+      "showingResults": "Showing {start} to {end} of {total} results",
+      "back": "Back to Instructors",
+      "notFound": "Instructor not found",
+      "stats": {
+        "assignedCourses": "Assigned courses",
+        "totalStudents": "Total students",
+        "totalClasses": "Total classes",
+        "completedClasses": "Completed classes"
+      },
+      "columns": {
+        "name": "Name",
+        "category": "Category",
+        "totalClasses": "Total Classes",
+        "progress": "Progress",
+        "students": "Students",
+        "status": "Status",
+        "action": "Action"
+      }
+    },
+    "assignModal": {
+      "title": "Assign New Course",
+      "close": "Close",
+      "searchLabel": "Search courses",
+      "searchPlaceholder": "Search course name",
+      "classesCount": "{count} Classes",
+      "enrolledCount": "{count} Enrolled",
+      "selectCourse": "Select course",
+      "selected": "Selected",
+      "empty": "No courses found",
+      "cancel": "Cancel",
+      "confirm": "Confirm Assign"
+    }
   }
 }

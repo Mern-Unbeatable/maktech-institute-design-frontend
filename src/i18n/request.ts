@@ -9,8 +9,11 @@ export default getRequestConfig(async ({ requestLocale }) => {
     locale = routing.defaultLocale;
   }
 
+  // Fresh JSON import each request so newly added namespaces (e.g. adminInstructors) are picked up under Turbopack HMR.
+  const messages = (await import(`@/messages/${locale}.json`)).default;
+
   return {
     locale,
-    messages: (await import(`@/messages/${locale}.json`)).default,
+    messages,
   };
 });

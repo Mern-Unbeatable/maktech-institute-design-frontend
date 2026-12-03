@@ -2429,5 +2429,88 @@
       "email": "ইমেইল",
       "phone": "ফোন নম্বর"
     }
+  },
+  "adminInstructors": {
+    "metaTitle": "ইনস্ট্রাক্টর ম্যানেজমেন্ট — অ্যাডমিন ড্যাশবোর্ড",
+    "metaDescription": "সব ইনস্ট্রাক্টর দেখুন ও পরিচালনা করুন, প্রোফাইল পর্যালোচনা করুন, অ্যাসাইনড কোর্স মনিটর করুন এবং অ্যাকাউন্ট স্ট্যাটাস পরিচালনা করুন।",
+    "heading": "ইনস্ট্রাক্টর ম্যানেজমেন্ট",
+    "subtitle": "সব ইনস্ট্রাক্টর দেখুন ও পরিচালনা করুন, তাদের প্রোফাইল পর্যালোচনা করুন, অ্যাসাইনড কোর্স মনিটর করুন এবং অ্যাকাউন্ট স্ট্যাটাস ও শিক্ষাদান কার্যক্রম পরিচালনা করুন।",
+    "addInstructor": "ইনস্ট্রাক্টর যোগ করুন",
+    "searchLabel": "ইনস্ট্রাক্টর খুঁজুন",
+    "searchPlaceholder": "নাম, ইমেইল বা ফোন দিয়ে খুঁজুন...",
+    "statusLabel": "ইনস্ট্রাক্টর স্ট্যাটাস",
+    "statusAll": "সব স্ট্যাটাস",
+    "statusActive": "সক্রিয়",
+    "statusSuspend": "সাসপেন্ড",
+    "reset": "রিসেট",
+    "emptyTitle": "কোনো ইনস্ট্রাক্টর পাওয়া যায়নি",
+    "emptyDescription": "সার্চ বা স্ট্যাটাস ফিল্টার পরিবর্তন করে আবার চেষ্টা করুন।",
+    "showingResults": "{total}টির মধ্যে {start} থেকে {end} দেখানো হচ্ছে",
+    "stats": {
+      "totalInstructors": "মোট ইনস্ট্রাক্টর",
+      "activeInstructors": "সক্রিয়",
+      "suspendedInstructors": "সাসপেন্ডেড",
+      "newThisMonth": "এই মাসে নতুন"
+    },
+    "columns": {
+      "name": "নাম",
+      "email": "ইমেইল",
+      "phone": "ফোন নম্বর",
+      "assignedCourse": "অ্যাসাইনড কোর্স",
+      "status": "স্ট্যাটাস",
+      "action": "অ্যাকশন"
+    },
+    "actions": {
+      "openMenu": "ইনস্ট্রাক্টর অ্যাকশন খুলুন",
+      "seeDetails": "বিস্তারিত দেখুন",
+      "suspend": "সাসপেন্ড",
+      "activate": "সক্রিয় করুন",
+      "delete": "মুছুন"
+    },
+    "details": {
+      "metaTitle": "ইনস্ট্রাক্টর ডিটেইলস — অ্যাডমিন ড্যাশবোর্ড",
+      "metaDescription": "ইনস্ট্রাক্টর তথ্য দেখুন, অ্যাকাউন্ট স্ট্যাটাস পরিচালনা করুন এবং অ্যাসাইনড কোর্স সংগঠিত করুন।",
+      "heading": "ইনস্ট্রাক্টর ডিটেইলস",
+      "subtitle": "ইনস্ট্রাক্টর তথ্য দেখুন, অ্যাকাউন্ট স্ট্যাটাস পরিচালনা করুন এবং অ্যাসাইনড কোর্স সংগঠিত করুন।",
+      "joined": "যোগদান",
+      "assignedCoursesHeading": "অ্যাসাইনড কোর্স",
+      "assignNewCourse": "নতুন কোর্স অ্যাসাইন করুন",
+      "classesCount": "{count} ক্লাস",
+      "completedCount": "{count} সম্পন্ন",
+      "statusInProgress": "চলমান",
+      "statusCompleted": "সম্পন্ন",
+      "viewCourse": "{name} দেখুন",
+      "showingResults": "{total}টির মধ্যে {start} থেকে {end} দেখানো হচ্ছে",
+      "back": "ইনস্ট্রাক্টর তালিকায় ফিরে যান",
+      "notFound": "ইনস্ট্রাক্টর পাওয়া যায়নি",
+      "stats": {
+        "assignedCourses": "অ্যাসাইনড কোর্স",
+        "totalStudents": "মোট শিক্ষার্থী",
+        "totalClasses": "মোট ক্লাস",
+        "completedClasses": "সম্পন্ন ক্লাস"
+      },
+      "columns": {
+        "name": "নাম",
+        "category": "ক্যাটাগরি",
+        "totalClasses": "মোট ক্লাস",
+        "progress": "প্রগ্রেস",
+        "students": "শিক্ষার্থী",
+        "status": "স্ট্যাটাস",
+        "action": "অ্যাকশন"
+      }
+    },
+    "assignModal": {
+      "title": "নতুন কোর্স অ্যাসাইন করুন",
+      "close": "বন্ধ",
+      "searchLabel": "কোর্স খুঁজুন",
+      "searchPlaceholder": "কোর্সের নাম দিয়ে খুঁজুন",
+      "classesCount": "{count} ক্লাস",
+      "enrolledCount": "{count} এনরোলড",
+      "selectCourse": "কোর্স সিলেক্ট করুন",
+      "selected": "সিলেক্টেড",
+      "empty": "কোনো কোর্স পাওয়া যায়নি",
+      "cancel": "বাতিল",
+      "confirm": "অ্যাসাইন নিশ্চিত করুন"
+    }
   }
 }
