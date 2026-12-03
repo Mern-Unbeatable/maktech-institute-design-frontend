@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Suspense } from "react";
 
 import { AdminCourseDetailsView } from "@/features/admin";
 import { FLAGSHIP_COURSE_DETAILS } from "@/features/courses/mocks/coursesData";
@@ -70,7 +71,9 @@ export default async function AdminCourseDetailsPage({
 
   return (
     <div className="w-full bg-[#F7F7F5] p-4 sm:p-6 lg:p-8">
-      <AdminCourseDetailsView course={resolved} />
+      <Suspense fallback={null}>
+        <AdminCourseDetailsView course={resolved} />
+      </Suspense>
     </div>
   );
 }

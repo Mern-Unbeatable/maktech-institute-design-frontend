@@ -1,7 +1,7 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
 
 import {
   CourseCertificateSection,
@@ -13,6 +13,7 @@ import {
 } from "@/features/courses";
 import type { CourseDetailsDto } from "@/features/courses/types";
 import { InstructorCourseModulesView } from "@/features/instructor";
+import { usePathname, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils/cn";
 
 import { AdminCourseEnrolledStudentsTab } from "./AdminCourseEnrolledStudentsTab";
@@ -24,11 +25,17 @@ export interface AdminCourseDetailsViewProps {
   className?: string;
 }
 
+function parseCourseDetailsTab(value: string | null): AdminCourseDetailsTab {
+  if (value === "students" || value === "classes") return value;
+  return "details";
+}
+
 /**
  * Admin course details — same public section components, dashboard Figma composition:
  * Continuous 2-col from xl: (hero + About + Certificate) | (video + What You'll Get +
  * Tools + Instructor + Reviews). Stacked like mobile below xl.
  * Modules curriculum block is omitted on Details (belongs on Classes tab).
+ * Active tab is synced to `?tab=` so it survives reload.
  */
 export function AdminCourseDetailsView({
   course,
@@ -36,7 +43,21 @@ export function AdminCourseDetailsView({
 }: AdminCourseDetailsViewProps) {
   const t = useTranslations("adminCourseDetails");
   const tCourse = useTranslations("courseDetails");
-  const [activeTab, setActiveTab] = useState<AdminCourseDetailsTab>("details");
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const activeTab = parseCourseDetailsTab(searchParams.get("tab"));
+
+  const setActiveTab = (tab: AdminCourseDetailsTab) => {
+    const params = new URLSearchParams(searchParams.toString());
+    if (tab === "details") {
+      params.delete("tab");
+    } else {
+      params.set("tab", tab);
+    }
+    const query = params.toString();
+    router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
+  };
 
   const tabs: Array<{ id: AdminCourseDetailsTab; label: string }> = [
     { id: "details", label: t("tabs.details") },
