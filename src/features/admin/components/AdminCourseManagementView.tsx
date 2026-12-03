@@ -6,6 +6,7 @@ import { useMemo, useState } from "react";
 
 import { Pagination } from "@/components/common/Pagination";
 import { ProductCard } from "@/components/common/ProductCard";
+import { Link, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils/cn";
 
 import { ADMIN_COURSES_MOCK_DATA } from "../mocks/adminCoursesMockData";
@@ -37,6 +38,7 @@ export function AdminCourseManagementView({
   const t = useTranslations("adminCourses");
   const locale = useLocale();
   const isBangla = locale === "bn";
+  const router = useRouter();
 
   const [search, setSearch] = useState("");
   const [period, setPeriod] = useState<AdminCoursePeriodFilter>("30d");
@@ -102,13 +104,13 @@ export function AdminCourseManagementView({
           </p>
         </div>
 
-        <button
-          type="button"
+        <Link
+          href="/admin/dashboard/courses/new"
           className="font-plus-jakarta-sans inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-[8px] bg-[#FD640F] px-5 py-2.5 text-sm font-medium text-white shadow-[inset_0_4px_4px_rgba(0,0,0,0.25)] transition-opacity hover:opacity-95"
         >
           <Plus className="size-5" aria-hidden="true" />
           <span>{t("createCourse")}</span>
-        </button>
+        </Link>
       </div>
 
       {/* Stats strip */}
@@ -227,7 +229,11 @@ export function AdminCourseManagementView({
                   href={course.href}
                   statusLabel={t(`status.${course.status}`)}
                   statusTone={statusTone(course.status)}
-                  onEdit={() => undefined}
+                  onEdit={() => {
+                    const editSlug =
+                      course.href.split("/").filter(Boolean).pop() ?? course.id;
+                    router.push(`/admin/dashboard/courses/${editSlug}/edit`);
+                  }}
                   onDelete={() => undefined}
                   editAriaLabel={t("editCourse", { title })}
                   deleteAriaLabel={t("deleteCourse", { title })}

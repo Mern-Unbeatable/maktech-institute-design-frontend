@@ -197,6 +197,118 @@ Before creating any component, agents must consult this catalog to match existin
   ```
 - Used in: `src/components/layout/SearchBar.tsx`
 
+### RichTextEditor
+
+- Path: `src/components/ui/RichTextEditor.tsx`
+- Type: ui
+- Purpose: Full TipTap rich text editor — headings, marks, font size ±/select, color, highlight, lists/nesting, align, links, undo/redo, clear formatting.
+- LAYOUT SIGNATURE: Bordered `rounded-[4px]` container (`.rich-text-editor`) — wrapping toolbar (`bg-[#F7F7F5] border-b`, 28px buttons + size select + color swatches) + TipTap `.ProseMirror` body. List/heading/link/mark styles in `globals.css`.
+- Props / variants:
+  | Prop                 | Type                      | Default           | Description                |
+  | :------------------- | :------------------------ | :---------------- | :------------------------- |
+  | `value`              | `string`                  | `""`              | HTML content               |
+  | `onChange`           | `(html: string) => void`  | `undefined`       | Content change callback    |
+  | `placeholder`        | `string`                  | `undefined`       | Empty-state placeholder    |
+  | `minHeightClassName` | `string`                  | `"min-h-[100px]"` | Editor body min-height     |
+  | `className`          | `string`                  | `undefined`       | Outer styling              |
+  | `aria-label`         | `string`                  | `undefined`       | Accessibility label        |
+- Slots / composition: `StarterKit` (H1–H3) + `Underline` + `TextStyle`/`Color`/`FontSize` + `Highlight` + `Link` + `TextAlign` + `Placeholder` + nest shortcuts. External value sync skipped while focused.
+- Used in: `src/features/admin/components/AdminCourseFormView.tsx`
+
+### StarRating
+
+- Path: `src/components/ui/StarRating.tsx`
+- Type: ui
+- Purpose: Interactive 1–5 star rating control.
+- LAYOUT SIGNATURE: Horizontal star buttons; filled `#FD640F`, empty `#CBD5E1` outline.
+- Props / variants:
+  | Prop       | Type                      | Default | Description     |
+  | :--------- | :------------------------ | :------ | :-------------- |
+  | `value`    | `number`                  | `0`     | Selected stars  |
+  | `onChange` | `(value: number) => void` | —       | Change callback |
+  | `max`      | `number`                  | `5`     | Max stars       |
+- Used in: `src/features/admin/components/AdminCourseExtrasStep.tsx`
+
+### DatePicker
+
+- Path: `src/components/ui/DatePicker.tsx`
+- Type: ui
+- Purpose: Styled native date input with calendar icon.
+- LAYOUT SIGNATURE: Full-width `h-10 rounded-[4px] border-black/20` field; Lucide `Calendar` at left; `type="date"` value as `YYYY-MM-DD`.
+- Props / variants:
+  | Prop          | Type                      | Default     | Description        |
+  | :------------ | :------------------------ | :---------- | :----------------- |
+  | `value`       | `string`                  | `""`        | ISO date           |
+  | `onChange`    | `(value: string) => void` | `undefined` | Change callback    |
+  | `placeholder` | `string`                  | `undefined` | Native placeholder |
+  | `min` / `max` | `string`                  | `undefined` | Date bounds        |
+- Used in: `src/features/admin/components/AdminCourseFormView.tsx`
+
+### TimePicker
+
+- Path: `src/components/ui/TimePicker.tsx`
+- Type: ui
+- Purpose: Styled native single time input with clock icon; full field opens picker.
+- LAYOUT SIGNATURE: Full-width `h-10 rounded-[4px] border-black/20`; Lucide `Clock` left; `type="time"` value as `HH:mm`.
+- Props / variants:
+  | Prop       | Type                      | Default     | Description     |
+  | :--------- | :------------------------ | :---------- | :-------------- |
+  | `value`    | `string`                  | `""`        | `HH:mm`         |
+  | `onChange` | `(value: string) => void` | `undefined` | Change callback |
+- Used in: `src/features/admin/components/AdminCourseModulesStep.tsx`
+
+### TimeRangePicker
+
+- Path: `src/components/ui/TimeRangePicker.tsx`
+- Type: ui
+- Purpose: Class-time start/end picker (`type="time"` × 2).
+- LAYOUT SIGNATURE: Single `h-10` bordered row — clock icon + start time + en-dash + end time; value stored as `HH:mm-HH:mm`.
+- Props / variants:
+  | Prop         | Type                      | Default     | Description     |
+  | :----------- | :------------------------ | :---------- | :-------------- |
+  | `value`      | `string`                  | `""`        | `HH:mm-HH:mm`   |
+  | `onChange`   | `(value: string) => void` | `undefined` | Change callback |
+  | `startLabel` | `string`                  | `"Start"`   | SR-only label   |
+  | `endLabel`   | `string`                  | `"End"`     | SR-only label   |
+- Used in: `src/features/admin/components/AdminCourseFormView.tsx`
+
+### DayMultiSelect
+
+- Path: `src/components/ui/DayMultiSelect.tsx`
+- Type: ui
+- Purpose: Multi-select weekday chips (Sat–Fri).
+- LAYOUT SIGNATURE: Wrap row of `h-7` toggle chips inside bordered field; selected = `#FD640F` fill; unselected = `#F3F4F6`.
+- Props / variants:
+  | Prop        | Type                            | Default     | Description          |
+  | :---------- | :------------------------------ | :---------- | :------------------- |
+  | `value`     | `WeekdayId[]`                   | `[]`        | Selected day ids     |
+  | `onChange`  | `(value: WeekdayId[]) => void`  | `undefined` | Change callback      |
+  | `options`   | `DayOption[]`                   | —           | Labels from i18n     |
+- Used in: `src/features/admin/components/AdminCourseFormView.tsx`
+
+### FileDropzone
+
+- Path: `src/components/ui/FileDropzone.tsx`
+- Type: ui
+- Purpose: Upload dropzone for video, image, or generic files (click or drag-and-drop); media variants show intrinsic-size preview.
+- LAYOUT SIGNATURE: Empty = centered column in `min-h-[220px] rounded-[12px] bg-[#F7F7F5]` with outline: icon tile → label → hint → format meta. Filled video/image = `w-fit max-w-full` preview box; filled `file` = filename row with Change/Remove.
+- Props / variants:
+  | Prop           | Type                              | Default     | Description              |
+  | :------------- | :-------------------------------- | :---------- | :----------------------- |
+  | `accept`       | `string`                          | —           | Input accept MIME list   |
+  | `label`        | `string`                          | —           | Primary drop hint        |
+  | `hint`         | `string`                          | —           | Secondary browse hint    |
+  | `formatsLabel` | `string`                          | —           | Format chip text         |
+  | `sizeLabel`    | `string`                          | —           | Size recommendation text |
+  | `variant`      | `"video" \| "image" \| "file"`    | `"image"`   | Icon / preview type      |
+  | `fileName`     | `string \| null`                  | `undefined` | Selected file display    |
+  | `changeLabel`  | `string`                          | `"Change"`  | Replace-file CTA         |
+  | `removeLabel`  | `string`                          | `"Remove"`  | Clear-file CTA           |
+  | `onFileSelect` | `(file: File \| null) => void`    | `undefined` | Selection callback       |
+  | `className`    | `string`                          | `undefined` | Outer styling            |
+- Slots / composition: Lucide `Video`/`ImageIcon`/`FileText`/`CloudUpload`/`Trash2`; blob URL preview for media.
+- Used in: `src/features/admin/components/AdminCourseFormView.tsx`, `AdminCourseModulesStep.tsx`, `AdminCourseExtrasStep.tsx`
+
 ### Badge
 
 - Path: `src/components/ui/Badge.tsx`
@@ -2398,6 +2510,52 @@ Before creating any component, agents must consult this catalog to match existin
 - Slots / composition: Reuses `Badge` + common `Pagination`; mirrors Instructor Students table anatomy with Email instead of Course.
 - Used in: `src/features/admin/components/AdminCourseDetailsView.tsx`
 
+### AdminCourseFormView
+
+- Path: `src/features/admin/components/AdminCourseFormView.tsx`
+- Type: feature
+- Purpose: Admin Create / Edit Course multi-step wizard — step 1 details, step 2 modules, step 3 tools/instructor/certificate/review.
+- LAYOUT SIGNATURE: Shared header + step switch (1→2→3). Step 3 uses `AdminCourseExtrasStep` with Draft/Upload finish.
+- Props / variants:
+  | Prop            | Type                         | Default     | Description              |
+  | :-------------- | :--------------------------- | :---------- | :----------------------- |
+  | `mode`          | `"create" \| "edit"`         | `"create"`  | Heading copy variant     |
+  | `initialValues` | `AdminCourseFormInitialValues` | `undefined` | Prefill for edit mode  |
+  | `className`     | `string`                     | `undefined` | Outer styling            |
+- Slots / composition: `AdminCourseModulesStep`, `AdminCourseExtrasStep`, `RichTextEditor`, `FileDropzone`, pickers.
+- Used in: `src/app/[locale]/(dashboard)/admin/dashboard/courses/new/page.tsx`, `src/app/[locale]/(dashboard)/admin/dashboard/courses/[slug]/edit/page.tsx`
+
+### AdminCourseExtrasStep
+
+- Path: `src/features/admin/components/AdminCourseExtrasStep.tsx`
+- Type: feature
+- Purpose: Create Course step 3 — tools logos, instructor info, certificate image, add review, Draft/Upload.
+- LAYOUT SIGNATURE: Tools row (logo tiles `#F3EFED` + peach `Upload Other`); instructor 2-col name/profession + `FileDropzone`; certificate `FileDropzone`; `#F8FAFC` review card with `StarRating` + textarea + Submit; footer Back + Draft + Upload.
+- Props / variants:
+  | Prop       | Type         | Description            |
+  | :--------- | :----------- | :--------------------- |
+  | `onBack`   | `() => void` | Return to modules step |
+  | `onDraft`  | `() => void` | Save draft finish      |
+  | `onUpload` | `() => void` | Publish finish         |
+- Used in: `src/features/admin/components/AdminCourseFormView.tsx`
+
+### AdminCourseModulesStep
+
+- Path: `src/features/admin/components/AdminCourseModulesStep.tsx`
+- Type: feature
+- Purpose: Create Course step 2 — curriculum-style modules with one ordered item list (class→class→resource→…). Free/recorded omit assignments; class video + resource upload/link; quiz uses shared `QuizQuestionsBuilder`.
+- LAYOUT SIGNATURE: Cream module card (`#F3F0EC`) with dark number badge + name + live summary counts; white stacked item rows in order; Add class/resource/(assignment)/quiz appends to the same list (assignment hidden for free/recorded); class rows show `TimePicker` start/end for live/offline, or Upload/Share-link + `FileDropzone`/URL for free/recorded; resource rows always include Upload/Share-link + file dropzone/URL; free/recorded quiz embeds `QuizQuestionsBuilder`; trash removes item/module; orange Add module + Back/Next.
+- Props / variants:
+  | Prop         | Type                              | Default | Description                                      |
+  | :----------- | :-------------------------------- | :------ | :----------------------------------------------- |
+  | `modules`    | `CourseModuleDraft[]`             | —       | Module drafts                                    |
+  | `onChange`   | `(modules) => void`               | —       | Update modules                                   |
+  | `courseType` | `string`                          | `""`    | `free`/`recorded` → video + no assignment        |
+  | `onBack`     | `() => void`                      | —       | Return to step 1                                 |
+  | `onNext`     | `() => void`                      | —       | Advance wizard                                   |
+  | `onDraft`    | `() => void`                      | —       | Save as draft / exit wizard                      |
+- Used in: `src/features/admin/components/AdminCourseFormView.tsx`
+
 ### AdminCourseManagementView
 
 - Path: `src/features/admin/components/AdminCourseManagementView.tsx`
@@ -2409,7 +2567,7 @@ Before creating any component, agents must consult this catalog to match existin
   | :---------- | :-------------------------- | :-------------------------- | :---------------------- |
   | `data`      | `AdminCourseManagementDto`  | `ADMIN_COURSES_MOCK_DATA`   | Stats + course list     |
   | `className` | `string`                    | `undefined`                 | Outer styling overrides |
-- Slots / composition: Extended `ProductCard`, common `Pagination`, Lucide `Plus`/`Search`.
+- Slots / composition: Extended `ProductCard`, common `Pagination`, Lucide `Plus`/`Search`. Create Course links to `/admin/dashboard/courses/new`; Edit navigates to `/admin/dashboard/courses/[slug]/edit`.
 - Used in: `src/app/[locale]/(dashboard)/admin/dashboard/courses/page.tsx`
 
 ### InstructorDashboardOverviewView
@@ -2479,28 +2637,34 @@ Before creating any component, agents must consult this catalog to match existin
 - Slots / composition: Lucide icons, Link from `@/i18n/navigation`.
 - Used in: `src/app/[locale]/(dashboard)/instructor/dashboard/courses/[slug]/page.tsx`, `src/features/admin/components/AdminCourseDetailsView.tsx` (Classes tab)
 
+### QuizQuestionsBuilder
+
+- Path: `src/components/common/QuizQuestionsBuilder.tsx`
+- Type: common
+- Purpose: Shared Quiz Questions authoring card (title/marks/time + MCQ A–D with correct-answer radio + Add Another Question). Used by instructor create-quiz page and admin free/recorded module quizzes.
+- LAYOUT SIGNATURE: Optional card chrome (`#FAFAFA` rounded-[12px]) → header (`Quiz Questions` + progress pill) → 4-col meta inputs → question stack (mark badge, textarea, A–D radios) → full-width black Add Another Question.
+- Props / variants:
+  | Prop       | Type                          | Default | Description                          |
+  | :--------- | :---------------------------- | :------ | :----------------------------------- |
+  | `value`    | `QuizBuilderValue`            | —       | Controlled quiz draft                |
+  | `onChange` | `(value) => void`             | —       | Draft updater                        |
+  | `embedded` | `boolean`                     | `false` | Skip outer card padding when nested  |
+  | `className`| `string`                      | —       | Outer styling                        |
+- Used in: `InstructorCreateQuizView`, `AdminCourseModulesStep`
+
 ### InstructorCreateQuizView
 
 - Path: `src/features/instructor/components/InstructorCreateQuizView.tsx`
 - Type: feature
-- Purpose: Dedicated Instructor Create Final Quiz authoring page allowing instructors to configure quiz parameters (title, total marks, passing score, time limit), add multiple-choice questions, specify answer choices (A, B, C, D) with radio selection for the correct answer, and add additional questions dynamically.
-- LAYOUT SIGNATURE: Container layout on `#F7F7F5` (`flex flex-col gap-6 sm:gap-7 font-plus-jakarta-sans`):
-  1. Top Navigation: Back button (`font-manrope text-sm sm:text-base font-normal text-[#3B3B3B] hover:text-black`) linking back to `/instructor/dashboard/courses/${slug}`.
-  2. Page Header: Bold heading (`font-manrope text-2xl sm:text-3xl lg:text-[36px] font-semibold text-[rgba(0,0,0,0.90)] leading-tight sm:leading-[54px]`) + subtitle (`font-manrope text-sm sm:text-base lg:text-[20px] font-normal text-[rgba(59,59,59,0.90)] leading-relaxed lg:leading-[30px] max-w-4xl`).
-  3. Main Builder Card (`bg-[#FAFAFA] rounded-[12px] shadow-xs outline outline-1 outline-[#F3F4F6] p-6 sm:p-8 lg:p-10 flex flex-col gap-6 sm:gap-7`):
-     - Card Header: `Quiz Questions` title (`font-manrope text-xl sm:text-2xl lg:text-[28px] font-bold text-[#111827]`) + pill badge (`Question 1 of 1`, `bg-[#F3F4F6]/80 text-[#374151] rounded-full`) + divider line.
-     - 4 Configuration Inputs Grid (`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5`): `Quiz Title`, `Total Mark`, `Passing Score`, `Time Limit` each with label (`#2D3036`) and input container (`bg-[#F7F7F5] h-[49px] rounded-[12px] border-2 border-[rgba(0,31,61,0.20)] text-[#101828] placeholder:text-[#5B5B5B]`).
-     - Questions List: Question number header (e.g. `Question 01`), mark pill badge (`bg-[#D1FAE5] text-[#047857] 1 Mark`), question text input box (`bg-[#F7F7F5] border border-[#E5E7EB] rounded-[8px] p-4`), and Answer Options section.
-     - Answer Options: Options A, B, C, D with amber radio button indicator (`bg-[#D97706]` when selected, white with border when unselected), letter badge (`bg-[#F3F4F6] text-[#374151] w-[36px] h-[48px] rounded-[8px]`), text input field (`bg-[#F7F7F5] border border-[#E5E7EB] rounded-[8px] px-4 py-3 sm:py-3.5`), and guidance caption (`#6B7280`).
-     - Add Another Question CTA: Full-width pill button (`bg-[#121212] hover:bg-black text-white font-manrope font-semibold rounded-full py-3.5 px-4 outline outline-1 outline-white/20`).
-     - Save & Publish Button: Action button (`bg-[#FD640F] hover:bg-[#E05305] text-white font-manrope font-semibold rounded-[10px] px-6 py-3`).
+- Purpose: Instructor Create Final Quiz page — back link, heading, shared `QuizQuestionsBuilder`, Save & Publish.
+- LAYOUT SIGNATURE: Page chrome + `QuizQuestionsBuilder` + orange Save CTA.
 - Props / variants:
   | Prop          | Type                          | Default                      | Description                     |
   | :------------ | :---------------------------- | :--------------------------- | :------------------------------ |
   | `initialData` | `InstructorCreateQuizDataDto` | `MOCK_INSTRUCTOR_QUIZ_DATA`  | Initial quiz parameters & questions |
   | `courseSlug`  | `string`                      | `undefined`                  | Associated course slug          |
   | `className`   | `string`                      | `undefined`                  | Custom styling overrides        |
-- Slots / composition: Lucide icons (`ChevronLeft`, `Plus`, `Trash2`, `CheckCircle2`), Link from `@/i18n/navigation`.
+- Slots / composition: `QuizQuestionsBuilder`, Lucide `ChevronLeft`/`CheckCircle2`, Link from `@/i18n/navigation`.
 - Used in: `src/app/[locale]/(dashboard)/instructor/dashboard/courses/[slug]/quiz/page.tsx`, `src/app/[locale]/(dashboard)/instructor/dashboard/exams/page.tsx`
 
 ### InstructorCreateAssignmentView

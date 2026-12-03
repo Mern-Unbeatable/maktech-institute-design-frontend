@@ -13,6 +13,7 @@ export * from "./NotFoundAnimation";
 export * from "./NotFoundView";
 export * from "./Pagination";
 export * from "./ProductCard";
+export * from "./QuizQuestionsBuilder";
 export * from "./ScrollToTopButton";
 export * from "./ScrollToTopOnRouteChange";
 export * from "./Section";
