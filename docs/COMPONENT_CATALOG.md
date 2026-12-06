@@ -213,7 +213,7 @@ Before creating any component, agents must consult this catalog to match existin
   | `className`          | `string`                  | `undefined`       | Outer styling              |
   | `aria-label`         | `string`                  | `undefined`       | Accessibility label        |
 - Slots / composition: `StarterKit` (H1–H3) + `Underline` + `TextStyle`/`Color`/`FontSize` + `Highlight` + `Link` + `TextAlign` + `Placeholder` + nest shortcuts. External value sync skipped while focused.
-- Used in: `src/features/admin/components/AdminCourseFormView.tsx`
+- Used in: `src/features/admin/components/AdminCourseFormView.tsx`, `src/features/admin/components/AdminEbookFormView.tsx`
 
 ### StarRating
 
@@ -307,7 +307,7 @@ Before creating any component, agents must consult this catalog to match existin
   | `onFileSelect` | `(file: File \| null) => void`    | `undefined` | Selection callback       |
   | `className`    | `string`                          | `undefined` | Outer styling            |
 - Slots / composition: Lucide `Video`/`ImageIcon`/`FileText`/`CloudUpload`/`Trash2`; blob URL preview for media.
-- Used in: `src/features/admin/components/AdminCourseFormView.tsx`, `AdminCourseModulesStep.tsx`, `AdminCourseExtrasStep.tsx`
+- Used in: `src/features/admin/components/AdminCourseFormView.tsx`, `AdminCourseModulesStep.tsx`, `AdminCourseExtrasStep.tsx`, `src/features/admin/components/AdminEbookFormView.tsx` (variant `file` for book upload, variant `image` for cover photos)
 
 ### Badge
 
@@ -1723,8 +1723,11 @@ Before creating any component, agents must consult this catalog to match existin
 - Example usage:
   ```tsx
   <BookDetailsHero book={book} locale="en" />
+  <BookDetailsHero book={book} locale="en" backHref="/admin/dashboard/store" />
   ```
-- Used in: `src/app/[locale]/(marketing)/store/[slug]/page.tsx`
+- `backHref` (optional, default `/store`): target of the top Back link. Admin details passes the admin list route.
+- `variant` (optional, `"store"` | `"admin"`, default `"store"`): `admin` = dashboard look (transparent bg, peach `#FFDBCD` category pill, regular-weight title, desktop hero `aspect-4/5` with `gap-2.5`). Public store output is unchanged.
+- Used in: `src/app/[locale]/(marketing)/store/[slug]/page.tsx`, `src/app/[locale]/(dashboard)/admin/dashboard/store/[id]/page.tsx`
 
 ### BookWhySection
 
@@ -1758,11 +1761,12 @@ Before creating any component, agents must consult this catalog to match existin
   | `locale`    | `string`     | required    | Current active locale          |
   | `className` | `string`     | `undefined` | Custom outer styling overrides |
 - Slots / composition: Rich text paragraphs, bullet list, key-value specification table.
+- `variant` (optional, `"store"` | `"admin"`, default `"store"`): `admin` = transparent section bg with no top border and the "About This Book" heading (`bookDetails.aboutHeading`). Public store output is unchanged.
 - Example usage:
   ```tsx
   <BookInfoSection book={book} locale="en" />
   ```
-- Used in: `src/app/[locale]/(marketing)/store/[slug]/page.tsx`
+- Used in: `src/app/[locale]/(marketing)/store/[slug]/page.tsx`, `src/app/[locale]/(dashboard)/admin/dashboard/store/[id]/page.tsx`
 
 
 ### CartHeader
@@ -2717,6 +2721,73 @@ Before creating any component, agents must consult this catalog to match existin
   | `existingNames` | `string[]`             | `[]`        | Names to reject as duplicates            |
   | `className`     | `string`               | `undefined` | Overlay overrides                        |
 - Used in: `AdminCategoryManagementView`
+
+### StatTile
+
+- Path: `src/components/common/StatTile.tsx`
+- Type: common
+- Purpose: Admin KPI tile — small label above a bold number (no icon, no trend).
+- LAYOUT SIGNATURE: Fixed `h-20` white card (`rounded-[13px] border-[#E8E9ED] p-3.75`), vertical `justify-between`: label (`text-xs sm:text-sm font-semibold text-[#697386]`) → value (`font-manrope text-lg sm:text-[21px] font-extrabold`). Sits in a `grid-cols-2 sm:grid-cols-4` row.
+- Props / variants:
+  | Prop        | Type     | Default     | Description             |
+  | :---------- | :------- | :---------- | :---------------------- |
+  | `label`     | `string` | required    | Caption above the value |
+  | `value`     | `string` | required    | Pre-formatted value     |
+  | `className` | `string` | `undefined` | Outer styling overrides |
+- Used in: `AdminAffiliateManagementView`, `AdminEbookStoreView`
+
+### AdminEbookStoreView
+
+- Path: `src/features/admin/components/AdminEbookStoreView.tsx`
+- Type: feature
+- Purpose: Admin E-Book Store — heading/subtitle with "Add E-Book" CTA, four KPI tiles (total, published, orders, revenue), and a grid of `EBookCard` (admin mode) with edit / delete, 15 per page via common `Pagination`. Delete confirms via SweetAlert2.
+- LAYOUT SIGNATURE: Stack (`flex flex-col gap-6 sm:gap-7`): (1) header row — h1 + subtitle left, orange `h-11` CTA right (stacks on mobile); (2) `grid-cols-2 sm:grid-cols-4` StatTile row; (3) card grid `grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5` of `EBookCard`; (4) Pagination.
+- Props / variants:
+  | Prop        | Type                               | Default                      | Description             |
+  | :---------- | :--------------------------------- | :--------------------------- | :---------------------- |
+  | `data`      | `AdminEbookStoreManagementDto`     | `ADMIN_EBOOK_STORE_MOCK_DATA`| Ebooks + order/revenue stats |
+  | `className` | `string`                           | `undefined`                  | Outer styling overrides |
+- Slots / composition: `StatTile`, `EBookCard` (admin mode), `Pagination`; SweetAlert2 confirm/success dialogs.
+- Navigation: "Add E-Book" links to `/admin/dashboard/store/new`; each card's "View Details" links to `/admin/dashboard/store/[id]`.
+- Used in: `src/app/[locale]/(dashboard)/admin/dashboard/store/page.tsx`
+
+### AdminEbookFormView
+
+- Path: `src/features/admin/components/AdminEbookFormView.tsx`
+- Type: feature
+- Purpose: Create New E-book form — book meta row (category select, language, length, written by, price), title, three `RichTextEditor` blocks (short description, about this book, what you will learn), book file `FileDropzone` (`variant="file"`), cover image `FileDropzone` (`variant="image"`) with blob thumbnails + remove, and Draft / Upload footer. Local state only; Draft/Upload do not persist and show a demo notice.
+- LAYOUT SIGNATURE: Stack (`flex flex-col gap-6 sm:gap-7`): (1) h1 + subtitle; (2) white `rounded-[13px]` form card containing a meta grid (`grid-cols-1 sm:grid-cols-2 lg:grid-cols-5`), full-width title, three full-width rich-text blocks, book file dropzone, image dropzone + thumbnail row, and right-aligned Draft (`#FFE3D3`) + Upload (`#FD640F`) buttons.
+- Props / variants:
+  | Prop        | Type     | Default     | Description                    |
+  | :---------- | :------- | :---------- | :----------------------------- |
+  | `className` | `string` | `undefined` | Custom outer styling overrides |
+- Slots / composition: `RichTextEditor` ×3, `FileDropzone` ×2, native inputs/select (`h-10 rounded-[8px] border-[#C0C0C0]`), SweetAlert2 demo notice.
+- Example usage:
+  ```tsx
+  <AdminEbookFormView />
+  ```
+- Used in: `src/app/[locale]/(dashboard)/admin/dashboard/store/new/page.tsx`
+
+### EBookCard
+
+- Path: `src/features/products/components/EBookCard.tsx`
+- Type: feature
+- Purpose: E-book product card (cover, category, title, author, price). Student/store use the link card; the admin store uses admin mode.
+- LAYOUT SIGNATURE: `#F2F0ED` rounded-[14px] card, `aspect-[4/3]` cover, category → title → author, then either: (a) price row + optional orange View button (student/store, wrapped in a link); or (b) admin mode — not a link — price row, then a dark `h-9` CTA (flex-1) beside `size-9` edit / delete tiles (`#E9D5BB`).
+- Props / variants:
+  | Prop             | Type                        | Default      | Description                                         |
+  | :--------------- | :-------------------------- | :----------- | :-------------------------------------------------- |
+  | `product`        | `ProductDto`                | required     | Book data                                           |
+  | `locale`         | `string`                    | required     | Title language                                      |
+  | `hidePrice`      | `boolean`                   | `false`      | Hides the price row                                 |
+  | `showViewButton` | `boolean`                   | `false`      | Orange View button instead of price (non-admin)     |
+  | `viewButtonLabel`| `string`                    | `undefined`  | CTA label (admin dark CTA and View button)          |
+  | `viewHref`       | `string`                    | `/store/[slug]` | Link target                                      |
+  | `onView`         | `(p: ProductDto) => void`   | `undefined`  | Intercepts card / View clicks (non-admin)           |
+  | `onEdit`         | `(p: ProductDto) => void`   | `undefined`  | **Admin mode** — shows edit tile                    |
+  | `onDelete`       | `(p: ProductDto) => void`   | `undefined`  | **Admin mode** — shows delete tile                  |
+  | `editAriaLabel` / `deleteAriaLabel` | `string` | `"Edit e-book"` / `"Delete e-book"` | Admin tile labels |
+- Used in: `StudentEBooksView`, `src/app/[locale]/(marketing)/store/page.tsx`, `AdminEbookStoreView`
 
 ### AdminAddInstructorModal
 

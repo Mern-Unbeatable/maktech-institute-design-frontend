@@ -21,5 +21,6 @@ export * from "./Section";
 export * from "./SingleVideoPlayer";
 export * from "./SingleVideoSection";
 export * from "./StatCard";
+export * from "./StatTile";
 export * from "./StatsSection";
 export * from "./WebVitals";

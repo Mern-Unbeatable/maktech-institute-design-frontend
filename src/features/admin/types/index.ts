@@ -1,3 +1,5 @@
+import type { ProductDto } from "@/features/products/types";
+
 export type AdminMetricIconName =
   | "Banknote"
   | "Users"
@@ -231,6 +233,19 @@ export interface AdminCourseCategoryDto {
 
 export interface AdminCategoryManagementDto {
   categories: AdminCourseCategoryDto[];
+}
+
+export type AdminEbookStatus = "published" | "draft";
+
+/** E-book row in the admin store: the public product DTO plus its publishing status. */
+export type AdminManagedEbookDto = ProductDto & {
+  status: AdminEbookStatus;
+};
+
+export interface AdminEbookStoreManagementDto {
+  ebooks: AdminManagedEbookDto[];
+  totalOrders: number;
+  storeRevenue: number;
 }
 
 export type AdminInstructorCourseStatus = "inProgress" | "completed";

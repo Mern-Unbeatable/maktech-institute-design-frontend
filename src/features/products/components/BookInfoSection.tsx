@@ -11,6 +11,8 @@ export interface BookInfoSectionProps {
   book: ProductDto;
   locale: string;
   className?: string;
+  /** `store` = public storefront look (default). `admin` = dashboard look (transparent bg, "About This Book" heading). */
+  variant?: "store" | "admin";
 }
 
 const DEFAULT_PARAGRAPHS = {
@@ -59,9 +61,11 @@ export function BookInfoSection({
   book,
   locale,
   className,
+  variant = "store",
 }: BookInfoSectionProps) {
   const t = useTranslations("bookDetails");
   const tSpecs = useTranslations("bookDetails.specs");
+  const isAdmin = variant === "admin";
 
   const title = book.title[locale] ?? book.title["en"] ?? "";
 
@@ -87,14 +91,22 @@ export function BookInfoSection({
   ];
 
   return (
-    <Section as="section" className={cn("bg-[#FAF8F5] py-12 sm:py-16 border-t border-neutral-200/60", className)}>
+    <Section
+      as="section"
+      className={cn(
+        isAdmin
+          ? "bg-transparent py-8 sm:py-10"
+          : "bg-[#FAF8F5] py-12 sm:py-16 border-t border-neutral-200/60",
+        className,
+      )}
+    >
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Left Column: Book Description & What You'll Learn */}
           <div className="lg:col-span-7 flex flex-col font-plus-jakarta-sans">
             {/* Heading */}
             <h2 className="font-manrope text-2xl sm:text-[28px] font-bold text-neutral-900 leading-tight">
-              {t("infoHeading")}
+              {isAdmin ? t("aboutHeading") : t("infoHeading")}
             </h2>
 
             {/* Paragraphs */}

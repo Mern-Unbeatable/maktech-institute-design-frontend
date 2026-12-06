@@ -23,6 +23,14 @@ export interface BookDetailsHeroProps {
   book: ProductDto;
   locale: string;
   className?: string;
+  /** Back-link target. Defaults to the public store; the admin details page passes its list route. */
+  backHref?: string;
+  /**
+   * Visual variant. `store` = public storefront look (default).
+   * `admin` = dashboard look: transparent background, peach category pill, regular-weight title,
+   * 4:5 hero with a tighter 10px gap, matching the admin "Store Details" design.
+   */
+  variant?: "store" | "admin";
 }
 
 /**
@@ -47,6 +55,8 @@ export function BookDetailsHero({
   book,
   locale,
   className,
+  backHref = "/store",
+  variant = "store",
 }: BookDetailsHeroProps) {
   const t = useTranslations("bookDetails");
   const { addItem, isInCart } = useCart();
@@ -55,6 +65,7 @@ export function BookDetailsHero({
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
 
   const inCart = isInCart(book.id);
+  const isAdmin = variant === "admin";
 
   const title = book.title[locale] ?? book.title["en"] ?? "";
   const description = book.description[locale] ?? book.description["en"] ?? "";
@@ -138,12 +149,18 @@ export function BookDetailsHero({
   };
 
   return (
-    <Section as="section" className={cn("bg-[#FAF8F5] pt-6 sm:pt-8 pb-10 sm:pb-14", className)}>
+    <Section
+      as="section"
+      className={cn(
+        isAdmin ? "bg-transparent pt-0 pb-8 sm:pb-10" : "bg-[#FAF8F5] pt-6 sm:pt-8 pb-10 sm:pb-14",
+        className,
+      )}
+    >
       <Container>
         {/* Back navigation button */}
         <div className="mb-6 sm:mb-8">
           <Link
-            href="/store"
+            href={backHref}
             className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-neutral-600 hover:text-neutral-900 transition-colors"
           >
             <ChevronLeft className="size-4" aria-hidden="true" />
@@ -246,11 +263,14 @@ export function BookDetailsHero({
             </div>
 
             {/* 2. Desktop Gallery Layout (>= lg) - Exact Figma Asymmetric Split */}
-            <div className="hidden lg:grid grid-cols-2 gap-4">
+            <div className={cn("hidden lg:grid grid-cols-2", isAdmin ? "gap-2.5" : "gap-4")}>
               {/* Primary Portrait Image (Left) */}
               <div
                 onClick={() => setActiveImageIndex(0)}
-                className="relative aspect-[3/4] w-full overflow-hidden rounded-[16px] bg-neutral-100 shadow-xs cursor-pointer group"
+                className={cn(
+                  "relative w-full overflow-hidden rounded-[16px] bg-neutral-100 shadow-xs cursor-pointer group",
+                  isAdmin ? "aspect-4/5" : "aspect-3/4",
+                )}
               >
                 <Image
                   src={gallery[activeImageIndex] ?? gallery[0] ?? book.thumbnail}
@@ -268,7 +288,7 @@ export function BookDetailsHero({
               </div>
 
               {/* 2 Stacked Images (Right) */}
-              <div className="grid grid-rows-2 gap-4 h-full">
+              <div className={cn("grid grid-rows-2 h-full", isAdmin ? "gap-2.5" : "gap-4")}>
                 {/* Stacked Image 1 (Top) */}
                 <div
                   onClick={() => setActiveImageIndex(1 % gallery.length)}
@@ -304,13 +324,24 @@ export function BookDetailsHero({
           <div className="lg:col-span-6 flex flex-col font-plus-jakarta-sans">
             {/* Category */}
             <div>
-              <span className="font-plus-jakarta-sans text-[11px] font-semibold text-[#FD640F] uppercase tracking-wider">
-                {book.category}
-              </span>
+              {isAdmin ? (
+                <span className="inline-flex rounded-full bg-[#FFDBCD] px-2.5 py-0.5 font-plus-jakarta-sans text-xs font-medium text-[#FD640F]">
+                  {book.category}
+                </span>
+              ) : (
+                <span className="font-plus-jakarta-sans text-[11px] font-semibold text-[#FD640F] uppercase tracking-wider">
+                  {book.category}
+                </span>
+              )}
             </div>
 
             {/* Title */}
-            <h1 className="mt-2 font-manrope text-2xl sm:text-3xl lg:text-[40px] font-bold text-neutral-900 leading-tight">
+            <h1
+              className={cn(
+                "mt-2 font-manrope text-2xl sm:text-3xl lg:text-[40px] text-neutral-900 leading-tight",
+                isAdmin ? "font-normal" : "font-bold",
+              )}
+            >
               {title}
             </h1>
 

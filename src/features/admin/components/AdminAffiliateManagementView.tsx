@@ -13,6 +13,7 @@ import Swal from "sweetalert2";
 import "sweetalert2/dist/sweetalert2.min.css";
 
 import { DataTable, type DataTableColumn } from "@/components/common/DataTable";
+import { StatTile } from "@/components/common/StatTile";
 import { Badge } from "@/components/ui/Badge";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils/cn";
@@ -319,17 +320,11 @@ export function AdminAffiliateManagementView({
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
         {data.stats.map((stat) => (
-          <div
+          <StatTile
             key={stat.id}
-            className="flex h-20 flex-col justify-between rounded-[13px] border border-[#E8E9ED] bg-white p-3.75"
-          >
-            <p className="font-plus-jakarta-sans text-xs font-semibold text-[#697386] sm:text-sm">
-              {t(`stats.${stat.labelKey}`)}
-            </p>
-            <p className="font-manrope text-lg font-extrabold text-[#121212] sm:text-[21px]">
-              {formatNumber(stat.value)}
-            </p>
-          </div>
+            label={t(`stats.${stat.labelKey}`)}
+            value={formatNumber(stat.value)}
+          />
         ))}
       </div>
 
