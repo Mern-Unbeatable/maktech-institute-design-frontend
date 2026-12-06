@@ -1693,9 +1693,12 @@ Before creating any component, agents must consult this catalog to match existin
   | `emptyState`     | `ReactNode`                       | `undefined` | Rendered when no rows                             |
   | `summary`        | `ReactNode`                       | `undefined` | Footer "Showing X to Y of Z results" text         |
   | `pagination`     | `{ page, totalPages, onPageChange, scrollToId? }` | `undefined` | Footer common Pagination       |
+  | `footerActions`  | `ReactNode`                       | `undefined` | Custom footer controls (e.g. Previous / Next). When set, replaces the `pagination` control. |
+  | `summaryClassName` | `string`                        | `undefined` | Extra classes for the summary text (e.g. brand-orange summary) |
   | `tableClassName` | `string`                          | `undefined` | Override table min-width                          |
   | `className`      | `string`                          | `undefined` | Outer card overrides                              |
 - Slots / composition: common `Pagination`; cells render any node (e.g. `Badge`, action menus).
+- Used in (also): `src/features/admin/components/AdminBookOrdersView.tsx` (uses `footerActions` + `summaryClassName`).
 - Example usage:
   ```tsx
   <DataTable
@@ -2768,6 +2771,20 @@ Before creating any component, agents must consult this catalog to match existin
   <AdminEbookFormView />
   ```
 - Used in: `src/app/[locale]/(dashboard)/admin/dashboard/store/new/page.tsx`
+
+### AdminBookOrdersView
+
+- Path: `src/features/admin/components/AdminBookOrdersView.tsx`
+- Type: feature
+- Purpose: Admin "Regular Customer Orders" table — heading + subtitle, then a common `DataTable` of book orders (Order ID, customer, email, category, book name, items, total, date) with a result summary and Previous / Next footer controls. Client-side paging, 10 per page.
+- LAYOUT SIGNATURE: Stack (`flex flex-col gap-6 sm:gap-7`): (1) heading block — h1 + subtitle; (2) `DataTable` card with `#FFF2EB` header, 8 columns (`nowrap` on ID, name, email, items, total, date; book/category wrap), footer strip with brand-orange summary left and outlined orange Previous / Next right.
+- Props / variants:
+  | Prop        | Type                           | Default                      | Description                    |
+  | :---------- | :----------------------------- | :--------------------------- | :----------------------------- |
+  | `data`      | `AdminBookOrderManagementDto`  | `ADMIN_BOOK_ORDERS_MOCK_DATA`| Order rows                     |
+  | `className` | `string`                       | `undefined`                  | Outer styling overrides        |
+- Slots / composition: `DataTable` (`footerActions`, `summaryClassName`); locale-aware number formatting; dates as `YYYY-MM-DD` (UTC).
+- Used in: `src/app/[locale]/(dashboard)/admin/dashboard/book-orders/page.tsx`
 
 ### EBookCard
 

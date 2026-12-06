@@ -2694,6 +2694,26 @@
       "save": "Add"
     }
   },
+  "adminBookOrders": {
+    "metaTitle": "Book Orders",
+    "metaDescription": "Regular customer book orders with instant purchase and standard payment.",
+    "heading": "Regular Customer Orders",
+    "subtitle": "Small orders with instant purchase and standard payment",
+    "columns": {
+      "orderId": "Order ID",
+      "customerName": "Customer Name",
+      "email": "Email",
+      "category": "Category",
+      "bookName": "Book Name",
+      "items": "Items",
+      "total": "Total",
+      "date": "Date"
+    },
+    "showingResults": "Showing {start} to {end} of {total} results",
+    "previous": "Previous",
+    "next": "Next",
+    "emptyText": "No orders yet."
+  },
   "adminPromoCodes": {
     "metaTitle": "Promo Code Management — Admin Dashboard",
     "metaDescription": "Create and manage promotional codes for your e-commerce platform.",

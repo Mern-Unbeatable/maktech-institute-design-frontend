@@ -20,6 +20,8 @@ export * from "./components/AdminAddCategoryModal";
 export * from "./mocks/adminCategoriesMockData";
 export * from "./components/AdminEbookStoreView";
 export * from "./components/AdminEbookFormView";
+export * from "./components/AdminBookOrdersView";
+export * from "./mocks/adminBookOrdersMockData";
 export * from "./mocks/adminEbookStoreMockData";
 export * from "./mocks/adminAffiliateDetailsMockData";
 export * from "./mocks/adminAffiliatesMockData";

@@ -242,6 +242,27 @@ export type AdminManagedEbookDto = ProductDto & {
   status: AdminEbookStatus;
 };
 
+/** One row of the admin "Regular Customer Orders" table. */
+export interface AdminBookOrderDto {
+  /** Stable internal id (React key). */
+  id: string;
+  /** Display order number, e.g. "ORD-1001". */
+  orderNumber: string;
+  customerName: string;
+  email: string;
+  category: string;
+  bookName: string;
+  items: number;
+  total: number;
+  currency: "BDT" | "USD";
+  /** ISO date-time of the order. */
+  orderedAt: string;
+}
+
+export interface AdminBookOrderManagementDto {
+  orders: AdminBookOrderDto[];
+}
+
 export interface AdminEbookStoreManagementDto {
   ebooks: AdminManagedEbookDto[];
   totalOrders: number;

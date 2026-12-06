@@ -46,6 +46,10 @@ export interface DataTableProps<T> {
   summary?: ReactNode;
   /** Common `<Pagination />` rendered in the footer when `totalPages > 1` */
   pagination?: DataTablePaginationProps;
+  /** Custom footer controls (e.g. Previous / Next). When set, replaces the `pagination` control. */
+  footerActions?: ReactNode;
+  /** Extra classes for the summary text (e.g. brand-orange summary) */
+  summaryClassName?: string;
   /** Overrides the default horizontal min-width of the table */
   tableClassName?: string;
   className?: string;
@@ -72,6 +76,8 @@ export function DataTable<T>({
   emptyState,
   summary,
   pagination,
+  footerActions,
+  summaryClassName,
   tableClassName,
   className,
 }: DataTableProps<T>) {
@@ -146,14 +152,20 @@ export function DataTable<T>({
         emptyState
       )}
 
-      {rows.length > 0 && (summary || pagination) ? (
+      {rows.length > 0 && (summary || pagination || footerActions) ? (
         <div className="flex flex-col items-center justify-center gap-3 rounded-b-[12px] border-t border-[#E9E9EC] bg-[#F2F0ED] px-4 py-4 text-center sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-5 sm:py-3.5 sm:text-left">
           {summary ? (
-            <p className="font-plus-jakarta-sans shrink-0 text-xs font-medium text-[#6D6F78] sm:text-[13px] sm:font-normal sm:text-[#121212]">
+            <p
+              className={cn(
+                "font-plus-jakarta-sans shrink-0 text-xs font-medium text-[#6D6F78] sm:text-[13px] sm:font-normal sm:text-[#121212]",
+                summaryClassName,
+              )}
+            >
               {summary}
             </p>
           ) : null}
-          {pagination && pagination.totalPages > 1 ? (
+          {footerActions ? footerActions : null}
+          {!footerActions && pagination && pagination.totalPages > 1 ? (
             <Pagination
               page={pagination.page}
               totalPages={pagination.totalPages}
