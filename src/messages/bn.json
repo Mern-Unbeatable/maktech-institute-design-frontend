@@ -2607,5 +2607,114 @@
         "commission": "কমিশন"
       }
     }
+  },
+  "adminCategories": {
+    "metaTitle": "ক্যাটাগরি — অ্যাডমিন ড্যাশবোর্ড",
+    "metaDescription": "আপনার প্ল্যাটফর্মের কোর্স ক্যাটাগরি পরিচালনা করুন।",
+    "heading": "সম্পূর্ণ স্টোর ম্যানেজমেন্টের জন্য শক্তিশালী সেটিংস নিয়ন্ত্রণ",
+    "subtitle": "আপনার অ্যাডমিন সেটিংস প্যানেল থেকে ক্যাটাগরি, মডেল ও মূল্য নির্ধারণের নিয়ম পূর্ণ নমনীয়তার সাথে কাস্টমাইজ করুন।",
+    "sectionTitle": "ক্যাটাগরি",
+    "addCategory": "ক্যাটাগরি যোগ করুন",
+    "removeCategory": "{name} মুছুন",
+    "emptyText": "কোনো ক্যাটাগরি নেই",
+    "deleteConfirmTitle": "ক্যাটাগরিটি মুছবেন?",
+    "deleteConfirmText": "{name} তালিকা থেকে সরিয়ে দেওয়া হবে।",
+    "deleteConfirm": "হ্যাঁ, মুছুন",
+    "deleteCancel": "বাতিল",
+    "deleteSuccessTitle": "মুছে ফেলা হয়েছে!",
+    "deleteSuccessText": "{name} মুছে ফেলা হয়েছে।",
+    "addModal": {
+      "title": "ক্যাটাগরি যোগ করুন",
+      "close": "ক্যাটাগরি যোগ করার ফর্ম বন্ধ করুন",
+      "nameLabel": "ক্যাটাগরির নাম",
+      "namePlaceholder": "ক্যাটাগরির নাম লিখুন",
+      "duplicateError": "এই ক্যাটাগরি আগে থেকেই আছে।",
+      "cancel": "বাতিল",
+      "save": "যোগ করুন"
+    }
+  },
+  "adminPromoCodes": {
+    "metaTitle": "প্রোমো কোড ম্যানেজমেন্ট — অ্যাডমিন ড্যাশবোর্ড",
+    "metaDescription": "আপনার ই-কমার্স প্ল্যাটফর্মের জন্য প্রোমোশনাল কোড তৈরি ও পরিচালনা করুন।",
+    "heading": "প্রোমো কোড ম্যানেজমেন্ট",
+    "subtitle": "আপনার ই-কমার্স প্ল্যাটফর্মের জন্য প্রোমোশনাল কোড তৈরি ও পরিচালনা করুন।",
+    "createPromoCode": "প্রোমো কোড তৈরি করুন",
+    "statusLabel": "প্রোমো কোড স্ট্যাটাস",
+    "expiryLabel": "প্রোমো কোড মেয়াদ",
+    "emptyTitle": "কোনো প্রোমো কোড পাওয়া যায়নি",
+    "emptyDescription": "স্ট্যাটাস বা মেয়াদের ফিল্টার পরিবর্তন করে আবার চেষ্টা করুন।",
+    "showingResults": "{total}টির মধ্যে {start} থেকে {end} দেখানো হচ্ছে",
+    "status": {
+      "all": "সব স্ট্যাটাস",
+      "active": "সক্রিয়",
+      "disabled": "নিষ্ক্রিয়",
+      "expired": "মেয়াদোত্তীর্ণ"
+    },
+    "expiry": {
+      "all": "সব মেয়াদ",
+      "expired": "মেয়াদোত্তীর্ণ",
+      "notExpired": "মেয়াদ বাকি"
+    },
+    "discountType": {
+      "percentage": "শতাংশ",
+      "fixed": "নির্দিষ্ট পরিমাণ"
+    },
+    "columns": {
+      "code": "প্রোমো কোড",
+      "discountType": "ডিসকাউন্ট টাইপ",
+      "discountValue": "ডিসকাউন্ট ভ্যালু",
+      "status": "স্ট্যাটাস",
+      "expiryDate": "মেয়াদের তারিখ",
+      "action": "অ্যাকশন"
+    },
+    "actions": {
+      "openMenu": "প্রোমো কোড অ্যাকশন খুলুন",
+      "seeDetails": "বিস্তারিত দেখুন",
+      "edit": "সম্পাদনা করুন",
+      "delete": "মুছুন",
+      "statusHeading": "স্ট্যাটাস",
+      "setActive": "সক্রিয়",
+      "setDisabled": "নিষ্ক্রিয়",
+      "setExpired": "মেয়াদ শেষ",
+      "deleteConfirmTitle": "প্রোমো কোড মুছবেন?",
+      "deleteConfirmText": "আপনি কি নিশ্চিত যে {code} মুছতে চান? এই কাজটি পূর্বাবস্থায় ফেরানো যাবে না।",
+      "deleteConfirm": "হ্যাঁ, মুছুন",
+      "deleteCancel": "বাতিল",
+      "deleteSuccessTitle": "মুছে ফেলা হয়েছে",
+      "deleteSuccessText": "{code} তালিকা থেকে সরিয়ে দেওয়া হয়েছে।"
+    },
+    "details": {
+      "title": "প্রোমো কোড ডিটেইলস",
+      "close": "প্রোমো কোড ডিটেইলস বন্ধ করুন",
+      "updateStatus": "স্ট্যাটাস আপডেট করুন",
+      "labels": {
+        "promoCodeName": "প্রোমো কোডের নাম",
+        "discountType": "ডিসকাউন্ট টাইপ",
+        "discountValue": "ডিসকাউন্ট ভ্যালু",
+        "expiryDate": "মেয়াদের তারিখ",
+        "applicableCategory": "প্রযোজ্য ক্যাটাগরি",
+        "applicableCourse": "প্রযোজ্য কোর্স"
+      }
+    },
+    "form": {
+      "metaTitle": "প্রোমো কোড তৈরি করুন — অ্যাডমিন ড্যাশবোর্ড",
+      "metaDescription": "ডিসকাউন্ট টাইপ, ভ্যালু, মেয়াদ এবং প্রযোজ্য ক্যাটাগরি ও কোর্স সহ নতুন প্রোমো কোড তৈরি করুন।",
+      "heading": "প্রোমো কোড তৈরি করুন",
+      "back": "ফিরে যান",
+      "promoCodeLabel": "প্রোমো কোড",
+      "promoCodePlaceholder": "SAVE10",
+      "discountTypeLabel": "ডিসকাউন্ট টাইপ",
+      "discountTypePercentage": "শতাংশ (%)",
+      "discountTypeFixed": "নির্দিষ্ট পরিমাণ ($)",
+      "expiryLabel": "মেয়াদের তারিখ",
+      "expiryPlaceholder": "তারিখ নির্বাচন করুন",
+      "discountValueLabel": "ডিসকাউন্ট ভ্যালু",
+      "discountValuePlaceholder": "10",
+      "categoryLabel": "প্রযোজ্য ক্যাটাগরি",
+      "categoryPlaceholder": "ক্যাটাগরি নির্বাচন করুন",
+      "courseLabel": "প্রযোজ্য কোর্স",
+      "coursePlaceholder": "কোর্স নির্বাচন করুন",
+      "removeCourse": "{name} সরান"
+    }
   }
 }

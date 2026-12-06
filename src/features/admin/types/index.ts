@@ -202,6 +202,37 @@ export interface AdminAffiliateDetailsDto {
   referralCourses: AdminAffiliateReferralCourseDto[];
 }
 
+export type AdminPromoCodeStatus = "active" | "disabled" | "expired";
+
+export type AdminPromoDiscountType = "percentage" | "fixed";
+
+export interface AdminManagedPromoCodeDto {
+  id: string;
+  code: string;
+  discountType: AdminPromoDiscountType;
+  discountValue: number;
+  status: AdminPromoCodeStatus;
+  /** ISO date (yyyy-mm-dd) */
+  expiryDate: string;
+  /** Display name, e.g. "Save 100" (distinct from the redeemable `code`) */
+  name: string;
+  applicableCategory: string;
+  applicableCourses: string[];
+}
+
+export interface AdminPromoCodeManagementDto {
+  promoCodes: AdminManagedPromoCodeDto[];
+}
+
+export interface AdminCourseCategoryDto {
+  id: string;
+  name: string;
+}
+
+export interface AdminCategoryManagementDto {
+  categories: AdminCourseCategoryDto[];
+}
+
 export type AdminInstructorCourseStatus = "inProgress" | "completed";
 
 export interface AdminInstructorAssignedCourseDto {

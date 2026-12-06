@@ -2645,6 +2645,79 @@ Before creating any component, agents must consult this catalog to match existin
 - Slots / composition: common `DataTable`, `Badge` (`action`), Lucide `Mail`/`Phone`/`CalendarDays`.
 - Used in: `src/app/[locale]/(dashboard)/admin/dashboard/affiliates/[id]/page.tsx`
 
+### AdminPromoCodeManagementView
+
+- Path: `src/features/admin/components/AdminPromoCodeManagementView.tsx`
+- Type: feature
+- Purpose: Admin Promo Code Management — header + Create Promo Code CTA, status & expiry filters, common `DataTable` roster (Code / Discount Type / Discount Value / Status / Expiry Date / Action) with Active/Disabled/Expired badges, ⋮ action menu (See Details / Edit / Delete + Status switch), common `<Pagination />` (10/page).
+- LAYOUT SIGNATURE: Full-width stack (`flex flex-col gap-6 sm:gap-7`) on `#F7F7F5`: (1) header row — Manrope `text-xl sm:text-2xl` title + subtitle, orange `#FD640F` Create Promo Code CTA (`h-11`, inset shadow); (2) two status selects (`sm:w-41.5`) — status and expiry; (3) `DataTable` with `#FFF2EB` header; (4) `#F2F0ED` footer with showing-results + common `<Pagination />`.
+- Props / variants:
+  | Prop        | Type                            | Default                      | Description             |
+  | :---------- | :------------------------------ | :--------------------------- | :---------------------- |
+  | `data`      | `AdminPromoCodeManagementDto`   | `ADMIN_PROMO_CODES_MOCK_DATA` | Promo code roster      |
+  | `className` | `string`                        | `undefined`                  | Outer styling overrides |
+- Slots / composition: common `DataTable`, common `Pagination`, `Badge` (`success`/`danger`/grey `default`), SweetAlert2 delete confirm, Lucide `Plus`/`MoreVertical`/`Ticket`.
+- Used in: `src/app/[locale]/(dashboard)/admin/dashboard/promo-codes/page.tsx`
+
+### AdminPromoCodeDetailsModal
+
+- Path: `src/features/admin/components/AdminPromoCodeDetailsModal.tsx`
+- Type: feature
+- Purpose: Promo Code Details modal opened from the list's "See Details" — name, discount type/value, expiry (numeric date), applicable category, applicable course chips, and "Update Order Status" toggles (Active / Disabled / Expiry) that update the promo's status in the parent list.
+- LAYOUT SIGNATURE: Fixed blur overlay (`bg-[rgba(17,24,39,0.64)] backdrop-blur-[3px]`) → white card (`max-w-md rounded-[8px]`): (1) header — Manrope title + close X; (2) name block with Tag icon label and bold Manrope name; (3) `dl` rows (label left grey, value right dark); (4) course chips (`rounded-full bg-[#EEF0F3]`); (5) "Update Order Status" with three toggles — selected `#FD640F` filled, others `#FFF2EB`.
+- Props / variants:
+  | Prop             | Type                                   | Default  | Description                       |
+  | :--------------- | :------------------------------------- | :------- | :-------------------------------- |
+  | `promo`          | `AdminManagedPromoCodeDto \| null`     | required | Promo to show; renders nothing when null |
+  | `onClose`        | `() => void`                           | required | Dismiss (X, overlay, Escape)      |
+  | `onStatusChange` | `(id, status) => void`                 | required | Status toggle handler             |
+  | `className`      | `string`                               | `undefined` | Overlay overrides              |
+- Slots / composition: Lucide `Tag`/`X`; no shared modal primitive exists, so the overlay/dialog pattern mirrors `AdminAddInstructorModal`.
+- Used in: `AdminPromoCodeManagementView`
+
+### AdminCreatePromoCodeView
+
+- Path: `src/features/admin/components/AdminCreatePromoCodeView.tsx`
+- Type: feature
+- Purpose: Create Promo Code form — back link, Promo Code input, Discount Type toggle (Percentage / Fixed), Expiry Date (shared `DatePicker`) + Discount Value with `%`/`$` suffix, Applicable Category select, Applicable Course select that adds removable chips.
+- LAYOUT SIGNATURE: Full-width stack (`flex flex-col gap-6 sm:gap-7`) on `#F7F7F5`: (1) orange `#FD640F` back link with ArrowLeft; (2) Manrope `text-xl sm:text-2xl` heading; (3) field stack (`gap-5`) — full-width code input, 2-column discount type toggle (`grid-cols-2`, selected `border-[#FD640F] bg-[#FFF2EB]`), `sm:grid-cols-2` expiry/value row, full-width category select, course select + chip list (`rounded-full bg-[#EEF0F3]`).
+- Props / variants:
+  | Prop        | Type     | Default     | Description             |
+  | :---------- | :------- | :---------- | :---------------------- |
+  | `className` | `string` | `undefined` | Outer styling overrides |
+- Slots / composition: `DatePicker` (ui), `Link`, Lucide `ArrowLeft`/`X`. No save action yet (not in design); state is local.
+- Used in: `src/app/[locale]/(dashboard)/admin/dashboard/promo-codes/new/page.tsx`
+
+### AdminCategoryManagementView
+
+- Path: `src/features/admin/components/AdminCategoryManagementView.tsx`
+- Type: feature
+- Purpose: Admin Categories settings — page heading/subtitle and a "Category" card with an "Add Category" CTA and removable course category chips (trash icon confirms via SweetAlert2 before removal).
+- LAYOUT SIGNATURE: Stack (`flex flex-col gap-6 sm:gap-7`): (1) heading block — Manrope `text-xl sm:text-2xl` h1 + subtitle; (2) bordered white card (`rounded-[13px] border-[#E8E9ED] p-4 sm:p-5`) — title row `justify-between` (h2 left, orange `h-9` CTA right) → wrapping chip list (`flex flex-wrap gap-2`, `rounded-[6px] bg-[#EEF0F3]`).
+- Props / variants:
+  | Prop        | Type                             | Default                       | Description             |
+  | :---------- | :------------------------------- | :---------------------------- | :---------------------- |
+  | `data`      | `AdminCategoryManagementDto`     | `ADMIN_CATEGORIES_MOCK_DATA`  | Category list           |
+  | `className` | `string`                         | `undefined`                   | Outer styling overrides |
+- Slots / composition: Lucide `Trash2`; SweetAlert2 confirm/success dialogs (same as promo list); "Add Category" opens `AdminAddCategoryModal`.
+- Used in: `src/app/[locale]/(dashboard)/admin/dashboard/categories/page.tsx`
+
+### AdminAddCategoryModal
+
+- Path: `src/features/admin/components/AdminAddCategoryModal.tsx`
+- Type: feature
+- Purpose: "Add Category" modal — one required Category Name field (duplicates blocked, case-insensitive) with Cancel / Add actions. Closes via X, overlay click, Escape. Form resets on every reopen.
+- LAYOUT SIGNATURE: Fixed blur overlay (`bg-[rgba(17,24,39,0.64)] backdrop-blur-[3px]`) → white card (`max-w-md rounded-[8px]`): (1) header — Manrope title + close X, bottom border; (2) form — labelled text input (`h-10 rounded-[8px] border-[#C0C0C0]`, red border + alert text on duplicate); (3) footer — right-aligned Cancel (outlined) + Add (orange `#FD640F`, disabled until valid). Same shell as `AdminAddInstructorModal`.
+- Props / variants:
+  | Prop            | Type                   | Default     | Description                              |
+  | :-------------- | :--------------------- | :---------- | :--------------------------------------- |
+  | `isOpen`        | `boolean`              | required    | Renders nothing when false               |
+  | `onClose`       | `() => void`           | required    | Dismiss handler                          |
+  | `onSave`        | `(name: string) => void` | required  | Called with the trimmed name             |
+  | `existingNames` | `string[]`             | `[]`        | Names to reject as duplicates            |
+  | `className`     | `string`               | `undefined` | Overlay overrides                        |
+- Used in: `AdminCategoryManagementView`
+
 ### AdminAddInstructorModal
 
 - Path: `src/features/admin/components/AdminAddInstructorModal.tsx`

@@ -2607,5 +2607,114 @@
         "commission": "Commission"
       }
     }
+  },
+  "adminCategories": {
+    "metaTitle": "Categories — Admin Dashboard",
+    "metaDescription": "Manage course categories for your e-commerce platform.",
+    "heading": "Powerful Settings Control for Complete Store Management",
+    "subtitle": "Customize categories, models, and pricing rules with full flexibility from your admin settings panel.",
+    "sectionTitle": "Category",
+    "addCategory": "Add Category",
+    "removeCategory": "Remove {name}",
+    "emptyText": "No categories found",
+    "deleteConfirmTitle": "Delete category?",
+    "deleteConfirmText": "{name} will be removed from the list.",
+    "deleteConfirm": "Yes, delete",
+    "deleteCancel": "Cancel",
+    "deleteSuccessTitle": "Deleted!",
+    "deleteSuccessText": "{name} has been deleted.",
+    "addModal": {
+      "title": "Add Category",
+      "close": "Close add category",
+      "nameLabel": "Category Name",
+      "namePlaceholder": "Enter category name",
+      "duplicateError": "This category already exists.",
+      "cancel": "Cancel",
+      "save": "Add"
+    }
+  },
+  "adminPromoCodes": {
+    "metaTitle": "Promo Code Management — Admin Dashboard",
+    "metaDescription": "Create and manage promotional codes for your e-commerce platform.",
+    "heading": "Promo Code Management",
+    "subtitle": "Create and manage promotional codes for your e-commerce platform.",
+    "createPromoCode": "Create Promo Code",
+    "statusLabel": "Promo code status",
+    "expiryLabel": "Promo code expiry",
+    "emptyTitle": "No promo codes found",
+    "emptyDescription": "Try adjusting your status or expiry filter.",
+    "showingResults": "Showing {start} to {end} of {total} results",
+    "status": {
+      "all": "All Status",
+      "active": "Active",
+      "disabled": "Disabled",
+      "expired": "Expired"
+    },
+    "expiry": {
+      "all": "All Expiry",
+      "expired": "Expired",
+      "notExpired": "Not Expired"
+    },
+    "discountType": {
+      "percentage": "Percentage",
+      "fixed": "Fixed"
+    },
+    "columns": {
+      "code": "Promo Code",
+      "discountType": "Discount Type",
+      "discountValue": "Discount Value",
+      "status": "Status",
+      "expiryDate": "Expiry Date",
+      "action": "Action"
+    },
+    "actions": {
+      "openMenu": "Open promo code actions",
+      "seeDetails": "See Details",
+      "edit": "Edit",
+      "delete": "Delete",
+      "statusHeading": "Status",
+      "setActive": "Active",
+      "setDisabled": "Disabled",
+      "setExpired": "Expiry",
+      "deleteConfirmTitle": "Delete promo code?",
+      "deleteConfirmText": "Are you sure you want to delete {code}? This action cannot be undone.",
+      "deleteConfirm": "Yes, delete",
+      "deleteCancel": "Cancel",
+      "deleteSuccessTitle": "Deleted",
+      "deleteSuccessText": "{code} has been removed from the list."
+    },
+    "details": {
+      "title": "Promo Code Details",
+      "close": "Close promo code details",
+      "updateStatus": "Update Order Status",
+      "labels": {
+        "promoCodeName": "Promo Code Name",
+        "discountType": "Discount Type",
+        "discountValue": "Discount Value",
+        "expiryDate": "Expiry Date",
+        "applicableCategory": "Applicable Category",
+        "applicableCourse": "Applicable Course"
+      }
+    },
+    "form": {
+      "metaTitle": "Create Promo Code — Admin Dashboard",
+      "metaDescription": "Create a new promotional code with discount type, value, expiry, and applicable categories and courses.",
+      "heading": "Create Promo Code",
+      "back": "Back",
+      "promoCodeLabel": "Promo Code",
+      "promoCodePlaceholder": "SAVE10",
+      "discountTypeLabel": "Discount Type",
+      "discountTypePercentage": "Percentage (%)",
+      "discountTypeFixed": "Fixed Amount ($)",
+      "expiryLabel": "Expiry Date",
+      "expiryPlaceholder": "Select date",
+      "discountValueLabel": "Discount Value",
+      "discountValuePlaceholder": "10",
+      "categoryLabel": "Applicable Category",
+      "categoryPlaceholder": "Select category",
+      "courseLabel": "Applicable Course",
+      "coursePlaceholder": "Select course",
+      "removeCourse": "Remove {name}"
+    }
   }
 }
