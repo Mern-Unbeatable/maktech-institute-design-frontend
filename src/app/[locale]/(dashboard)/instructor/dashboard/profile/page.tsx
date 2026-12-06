@@ -3,8 +3,8 @@ import { NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 
 import { DashboardComingSoonGate } from "@/components/dashboard/DashboardComingSoonGate";
+import { ProfileSettingsView } from "@/components/common/ProfileSettingsView";
 import { INSTRUCTOR_PROFILE_MOCK_DATA } from "@/features/instructor/mocks/instructorProfileMockData";
-import { StudentProfileView } from "@/features/student/components/StudentProfileView";
 import { routing } from "@/i18n/routing";
 import { buildMetadata } from "@/lib/seo";
 import bnMessages from "@/messages/bn.json";
@@ -53,7 +53,7 @@ export default async function InstructorProfilePage({
           pageId="profile"
           title="Profile"
         >
-          <StudentProfileView initialProfile={INSTRUCTOR_PROFILE_MOCK_DATA} />
+          <ProfileSettingsView initialProfile={INSTRUCTOR_PROFILE_MOCK_DATA} />
         </DashboardComingSoonGate>
       </div>
     </NextIntlClientProvider>

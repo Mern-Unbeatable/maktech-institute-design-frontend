@@ -5,6 +5,5 @@ export const MOCK_STUDENT_PROFILE: StudentProfileDto = {
   email: "ayesha.rahman@example.com",
   phoneNumber: "+880 1712 345678",
   registrationDate: "October 08, 2025",
-  registrationDateBn: "৮ অক্টোবর, ২০২৫",
+  registrationDateBn: "০৮ অক্টোবর, ২০২৫",
 };
-

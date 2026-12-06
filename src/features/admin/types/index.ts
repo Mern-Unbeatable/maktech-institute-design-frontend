@@ -1,3 +1,5 @@
+import type { ProductDto } from "@/features/products/types";
+
 export type AdminMetricIconName =
   | "Banknote"
   | "Users"
@@ -157,6 +159,196 @@ export interface AdminInstructorManagementDto {
   instructors: AdminManagedInstructorDto[];
 }
 
+export type AdminAffiliateStatus = "new" | "active" | "suspended";
+
+export type AdminAffiliateRole = "instructor" | "affiliate";
+
+export interface AdminManagedAffiliateDto {
+  id: string;
+  name: string;
+  nameBn?: string;
+  role: AdminAffiliateRole;
+  email: string;
+  phone: string;
+  promoName: string;
+  discountPercent: number;
+  commissionPercent: number;
+  status: AdminAffiliateStatus;
+}
+
+export interface AdminAffiliateManagementDto {
+  stats: AdminCourseStatDto[];
+  affiliates: AdminManagedAffiliateDto[];
+}
+
+export interface AdminAffiliateReferralCourseDto {
+  id: string;
+  name: string;
+  nameBn?: string;
+  price: number;
+  discountPercent: number;
+  commission: number;
+}
+
+export interface AdminAffiliateDetailsDto {
+  id: string;
+  name: string;
+  nameBn?: string;
+  email: string;
+  phone: string;
+  promoName: string;
+  discountPercent: number;
+  commissionPercent: number;
+  joinedLabel: string;
+  joinedLabelBn?: string;
+  referralCourses: AdminAffiliateReferralCourseDto[];
+}
+
+export type AdminPromoCodeStatus = "active" | "disabled" | "expired";
+
+export type AdminPromoDiscountType = "percentage" | "fixed";
+
+export interface AdminManagedPromoCodeDto {
+  id: string;
+  code: string;
+  discountType: AdminPromoDiscountType;
+  discountValue: number;
+  status: AdminPromoCodeStatus;
+  /** ISO date (yyyy-mm-dd) */
+  expiryDate: string;
+  /** Display name, e.g. "Save 100" (distinct from the redeemable `code`) */
+  name: string;
+  applicableCategory: string;
+  applicableCourses: string[];
+}
+
+export interface AdminPromoCodeManagementDto {
+  promoCodes: AdminManagedPromoCodeDto[];
+}
+
+export interface AdminCourseCategoryDto {
+  id: string;
+  name: string;
+}
+
+export interface AdminCategoryManagementDto {
+  categories: AdminCourseCategoryDto[];
+}
+
+export type AdminEbookStatus = "published" | "draft";
+
+/** E-book row in the admin store: the public product DTO plus its publishing status. */
+export type AdminManagedEbookDto = ProductDto & {
+  status: AdminEbookStatus;
+};
+
+/** One row of the admin "Instructor Request" table. */
+export interface AdminInstructorRequestDto {
+  id: string;
+  name: string;
+  phone: string;
+  email: string;
+  address: string;
+  speciality: string;
+}
+
+export interface AdminInstructorRequestManagementDto {
+  requests: AdminInstructorRequestDto[];
+}
+
+export type AdminHelpRequestStatus = "new" | "resolved" | "rejected";
+
+/** One row of the admin "Help Center" table. */
+export interface AdminHelpRequestDto {
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
+  subject: string;
+  message: string;
+  status: AdminHelpRequestStatus;
+}
+
+export interface AdminHelpCenterManagementDto {
+  requests: AdminHelpRequestDto[];
+}
+
+export type AdminPayoutRequestStatus = "pending" | "approved" | "paid" | "rejected";
+
+/** One row of the admin "Payout Requests" table. Amounts are in whole units of their column currency. */
+export interface AdminPayoutRequestDto {
+  id: string;
+  name: string;
+  email: string;
+  /** USD */
+  totalEarnings: number;
+  /** USD */
+  requested: number;
+  /** BDT */
+  pending: number;
+  accountNumber: string;
+  /** ISO timestamp of the request */
+  requestedAt: string;
+  status: AdminPayoutRequestStatus;
+}
+
+export interface AdminPayoutRequestManagementDto {
+  requests: AdminPayoutRequestDto[];
+}
+
+/** How a headline analytics value is rendered. */
+export type AdminAnalyticsStatFormat = "taka" | "usd" | "compact";
+
+export type AdminAnalyticsIconName =
+  | "BarChart3"
+  | "BookOpen"
+  | "ShoppingBag"
+  | "Layers"
+  | "Users"
+  | "TrendingUp";
+
+/** One headline tile on the admin analytics page. Label comes from i18n by `id`. */
+export interface AdminAnalyticsStatDto {
+  id: string;
+  value: number;
+  format: AdminAnalyticsStatFormat;
+  iconName: AdminAnalyticsIconName;
+}
+
+export interface AdminAnalyticsDto {
+  stats: AdminAnalyticsStatDto[];
+  revenuePoints: AdminRevenuePointDto[];
+  courseTypeSlices: AdminCourseTypeSliceDto[];
+  paidEnrollmentsValue: string;
+}
+
+/** One row of the admin "Regular Customer Orders" table. */
+export interface AdminBookOrderDto {
+  /** Stable internal id (React key). */
+  id: string;
+  /** Display order number, e.g. "ORD-1001". */
+  orderNumber: string;
+  customerName: string;
+  email: string;
+  category: string;
+  bookName: string;
+  items: number;
+  total: number;
+  currency: "BDT" | "USD";
+  /** ISO date-time of the order. */
+  orderedAt: string;
+}
+
+export interface AdminBookOrderManagementDto {
+  orders: AdminBookOrderDto[];
+}
+
+export interface AdminEbookStoreManagementDto {
+  ebooks: AdminManagedEbookDto[];
+  totalOrders: number;
+  storeRevenue: number;
+}
+
 export type AdminInstructorCourseStatus = "inProgress" | "completed";
 
 export interface AdminInstructorAssignedCourseDto {
@@ -203,4 +395,48 @@ export interface AdminAssignableCourseDto {
   nameBn?: string;
   totalClasses: number;
   enrolledCount: number;
+}
+
+export type AdminFaqCategoryId =
+  | "generalQuestions"
+  | "courseEnrollment"
+  | "liveCourse"
+  | "preRecordCourses"
+  | "freeCourses"
+  | "paymentsRefunds"
+  | "certificates";
+
+export interface AdminFaqItemDto {
+  id: string;
+  question: string;
+  answer: string;
+}
+
+export interface AdminFaqManagementDto {
+  itemsByCategory: Record<AdminFaqCategoryId, AdminFaqItemDto[]>;
+}
+
+export type AdminModeratorAccessId =
+  | "overview"
+  | "bookings"
+  | "customers"
+  | "services"
+  | "categories"
+  | "reviews"
+  | "blogPost"
+  | "ads"
+  | "messages";
+
+export type AdminModeratorStatus = "active" | "disabled";
+
+export interface AdminModeratorDto {
+  id: string;
+  name: string;
+  email: string;
+  accessIds: AdminModeratorAccessId[];
+  status: AdminModeratorStatus;
+}
+
+export interface AdminRolePermissionManagementDto {
+  moderators: AdminModeratorDto[];
 }

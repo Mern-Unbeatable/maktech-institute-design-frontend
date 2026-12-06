@@ -14,18 +14,29 @@ import { useAuth } from "@/features/auth/context/AuthContext";
 import { useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils/cn";
 
-import { MOCK_STUDENT_PROFILE } from "../mocks/studentProfileMockData";
-import type { StudentProfileDto } from "../types";
+export interface ProfileSettingsDto {
+  fullName: string;
+  email: string;
+  phoneNumber: string;
+  registrationDate: string;
+  registrationDateBn: string;
+}
 
-export interface StudentProfileViewProps {
-  initialProfile?: StudentProfileDto;
+export interface ProfileSettingsViewProps {
+  initialProfile: ProfileSettingsDto;
   className?: string;
 }
 
-export function StudentProfileView({
-  initialProfile = MOCK_STUDENT_PROFILE,
+/**
+ * Shared "Profile Settings" — Personal information (form + read-only registration date) and
+ * Security settings (password form) side by side, then a "Log out of your account" banner.
+ * Used by the student and admin profile pages.
+ * LAYOUT: Sr-only h1 → 2-col grid on lg (Personal | Security) → full-width logout banner.
+ */
+export function ProfileSettingsView({
+  initialProfile,
   className,
-}: StudentProfileViewProps) {
+}: ProfileSettingsViewProps) {
   const t = useTranslations("profile");
   const locale = useLocale();
   const isBangla = locale === "bn";
@@ -110,7 +121,7 @@ export function StudentProfileView({
       {/* Top 2 Cards: Personal Information & Security Settings */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6 items-stretch">
         {/* Left Card: Personal Information */}
-        <div className="flex flex-col justify-between rounded-[18px] sm:rounded-[20px] bg-white p-5 sm:p-7 outline outline-1 outline-[#E8E6E2] -outline-offset-1 shadow-2xs">
+        <div className="flex flex-col justify-between rounded-[18px] sm:rounded-[20px] bg-white p-5 sm:p-7 outline-1 outline-[#E8E6E2] -outline-offset-1 shadow-2xs">
           <div>
             {/* Header */}
             <div className="flex flex-col gap-0.5">
@@ -139,7 +150,7 @@ export function StudentProfileView({
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     required
-                    className="h-[42px] w-full rounded-[10px] outline outline-1 outline-[#E8E6E2] -outline-offset-1 px-3 font-plus-jakarta-sans text-sm text-[#121212] transition-colors focus:outline-[#FD640F] focus:outline-2"
+                    className="h-10.5 w-full rounded-[10px] outline-1 outline-[#E8E6E2] -outline-offset-1 px-3 font-plus-jakarta-sans text-sm text-[#121212] transition-colors focus:outline-[#FD640F] focus:outline-2"
                   />
                 </div>
 
@@ -157,7 +168,7 @@ export function StudentProfileView({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required
-                    className="h-[42px] w-full rounded-[10px] outline outline-1 outline-[#E8E6E2] -outline-offset-1 px-3 font-plus-jakarta-sans text-sm text-[#121212] transition-colors focus:outline-[#FD640F] focus:outline-2"
+                    className="h-10.5 w-full rounded-[10px] outline-1 outline-[#E8E6E2] -outline-offset-1 px-3 font-plus-jakarta-sans text-sm text-[#121212] transition-colors focus:outline-[#FD640F] focus:outline-2"
                   />
                 </div>
 
@@ -175,7 +186,7 @@ export function StudentProfileView({
                     value={phoneNumber}
                     onChange={(e) => setPhoneNumber(e.target.value)}
                     required
-                    className="h-[42px] w-full rounded-[10px] outline outline-1 outline-[#E8E6E2] -outline-offset-1 px-3 font-plus-jakarta-sans text-sm text-[#121212] transition-colors focus:outline-[#FD640F] focus:outline-2"
+                    className="h-10.5 w-full rounded-[10px] outline-1 outline-[#E8E6E2] -outline-offset-1 px-3 font-plus-jakarta-sans text-sm text-[#121212] transition-colors focus:outline-[#FD640F] focus:outline-2"
                   />
                 </div>
 
@@ -184,7 +195,7 @@ export function StudentProfileView({
                   <span className="font-plus-jakarta-sans text-xs font-semibold text-neutral-800">
                     {t("personalInfo.registrationDate")}
                   </span>
-                  <div className="flex h-[42px] w-full items-center rounded-[10px] bg-[#F4F4F2] px-3 outline outline-1 outline-[#E8E6E2] -outline-offset-1 font-plus-jakarta-sans text-sm font-bold text-neutral-500 select-none cursor-not-allowed">
+                  <div className="flex h-10.5 w-full items-center rounded-[10px] bg-[#F4F4F2] px-3 outline-1 outline-[#E8E6E2] -outline-offset-1 font-plus-jakarta-sans text-sm font-bold text-neutral-500 select-none cursor-not-allowed">
                     {isBangla ? initialProfile.registrationDateBn : initialProfile.registrationDate}
                   </div>
                 </div>
@@ -197,7 +208,7 @@ export function StudentProfileView({
             <button
               type="submit"
               form="personal-info-form"
-              className="inline-flex h-[40px] cursor-pointer items-center justify-center rounded-[10px] bg-[#FD640F] px-4 font-plus-jakarta-sans text-xs font-bold text-white shadow-2xs transition-colors hover:bg-[#e05508] active:scale-[0.98]"
+              className="inline-flex h-10 cursor-pointer items-center justify-center rounded-[10px] bg-[#FD640F] px-4 font-plus-jakarta-sans text-xs font-bold text-white shadow-2xs transition-colors hover:bg-[#e05508] active:scale-[0.98]"
             >
               {t("personalInfo.saveChanges")}
             </button>
@@ -205,7 +216,7 @@ export function StudentProfileView({
         </div>
 
         {/* Right Card: Security Settings */}
-        <div className="flex flex-col justify-between rounded-[18px] sm:rounded-[20px] bg-white p-5 sm:p-7 outline outline-1 outline-[#E8E6E2] -outline-offset-1 shadow-2xs">
+        <div className="flex flex-col justify-between rounded-[18px] sm:rounded-[20px] bg-white p-5 sm:p-7 outline-1 outline-[#E8E6E2] -outline-offset-1 shadow-2xs">
           <div>
             {/* Header with Security Shield Icon matching Figma */}
             <div className="flex items-start justify-between gap-3">
@@ -250,7 +261,7 @@ export function StudentProfileView({
                       onChange={(e) => setCurrentPassword(e.target.value)}
                       placeholder={t("security.currentPasswordPlaceholder")}
                       required
-                      className="h-[42px] w-full rounded-[10px] outline outline-1 outline-[#E8E6E2] -outline-offset-1 pl-3 pr-10 font-plus-jakarta-sans text-sm text-[#121212] placeholder:text-neutral-400 placeholder:font-bold placeholder:text-xs transition-colors focus:outline-[#FD640F] focus:outline-2"
+                      className="h-10.5 w-full rounded-[10px] outline-1 outline-[#E8E6E2] -outline-offset-1 pl-3 pr-10 font-plus-jakarta-sans text-sm text-[#121212] placeholder:text-neutral-400 placeholder:font-bold placeholder:text-xs transition-colors focus:outline-[#FD640F] focus:outline-2"
                     />
                     <button
                       type="button"
@@ -283,7 +294,7 @@ export function StudentProfileView({
                       onChange={(e) => setNewPassword(e.target.value)}
                       placeholder={t("security.newPasswordPlaceholder")}
                       required
-                      className="h-[42px] w-full rounded-[10px] outline outline-1 outline-[#E8E6E2] -outline-offset-1 pl-3 pr-10 font-plus-jakarta-sans text-sm text-[#121212] placeholder:text-neutral-400 placeholder:font-bold placeholder:text-xs transition-colors focus:outline-[#FD640F] focus:outline-2"
+                      className="h-10.5 w-full rounded-[10px] outline-1 outline-[#E8E6E2] -outline-offset-1 pl-3 pr-10 font-plus-jakarta-sans text-sm text-[#121212] placeholder:text-neutral-400 placeholder:font-bold placeholder:text-xs transition-colors focus:outline-[#FD640F] focus:outline-2"
                     />
                     <button
                       type="button"
@@ -316,7 +327,7 @@ export function StudentProfileView({
                       onChange={(e) => setConfirmPassword(e.target.value)}
                       placeholder={t("security.confirmPasswordPlaceholder")}
                       required
-                      className="h-[42px] w-full rounded-[10px] outline outline-1 outline-[#E8E6E2] -outline-offset-1 pl-3 pr-10 font-plus-jakarta-sans text-sm text-[#121212] placeholder:text-neutral-400 placeholder:font-bold placeholder:text-xs transition-colors focus:outline-[#FD640F] focus:outline-2"
+                      className="h-10.5 w-full rounded-[10px] outline-1 outline-[#E8E6E2] -outline-offset-1 pl-3 pr-10 font-plus-jakarta-sans text-sm text-[#121212] placeholder:text-neutral-400 placeholder:font-bold placeholder:text-xs transition-colors focus:outline-[#FD640F] focus:outline-2"
                     />
                     <button
                       type="button"
@@ -341,7 +352,7 @@ export function StudentProfileView({
             <button
               type="submit"
               form="security-form"
-              className="inline-flex h-[40px] cursor-pointer items-center justify-center rounded-[10px] bg-[#FD640F] px-4 font-plus-jakarta-sans text-xs font-bold text-white shadow-2xs transition-colors hover:bg-[#e05508] active:scale-[0.98]"
+              className="inline-flex h-10 cursor-pointer items-center justify-center rounded-[10px] bg-[#FD640F] px-4 font-plus-jakarta-sans text-xs font-bold text-white shadow-2xs transition-colors hover:bg-[#e05508] active:scale-[0.98]"
             >
               {t("security.changePassword")}
             </button>
@@ -350,7 +361,7 @@ export function StudentProfileView({
       </div>
 
       {/* Bottom Card: Log out of your account Banner (Figma #FFF8F7, outline #F1C5C1) */}
-      <div className="flex w-full flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-[15px] bg-[#FFF8F7] p-4 sm:p-5 outline outline-1 outline-[#F1C5C1] -outline-offset-1 shadow-2xs">
+      <div className="flex w-full flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-[15px] bg-[#FFF8F7] p-4 sm:p-5 outline-1 outline-[#F1C5C1] -outline-offset-1 shadow-2xs">
         <div className="flex flex-col gap-0.5">
           <h3 className="font-manrope text-sm sm:text-base font-bold text-neutral-900">
             {t("logoutSection.title")}
@@ -363,7 +374,7 @@ export function StudentProfileView({
         <button
           type="button"
           onClick={handleLogout}
-          className="inline-flex h-[40px] cursor-pointer items-center justify-center gap-2 rounded-[10px] bg-white px-4 font-plus-jakarta-sans text-xs font-bold text-neutral-800 outline outline-1 outline-[#E8E6E2] -outline-offset-1 shadow-2xs transition-colors hover:bg-neutral-50 hover:text-red-600 hover:outline-red-200 shrink-0 self-start sm:self-center"
+          className="inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-[10px] bg-white px-4 font-plus-jakarta-sans text-xs font-bold text-neutral-800 outline-1 outline-[#E8E6E2] -outline-offset-1 shadow-2xs transition-colors hover:bg-neutral-50 hover:text-red-600 hover:outline-red-200 shrink-0 self-start sm:self-center"
         >
           <LogOut className="size-4" />
           <span>{t("logoutSection.logoutButton")}</span>
@@ -372,6 +383,4 @@ export function StudentProfileView({
     </div>
   );
 }
-
-export default StudentProfileView;
 

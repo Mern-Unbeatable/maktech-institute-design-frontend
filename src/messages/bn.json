@@ -427,6 +427,7 @@
     "whyTitle": "কেন এই বইটি পড়বেন?",
     "whySubtitle": "জ্ঞানকে আত্মবিশ্বাসী কর্মে রূপান্তর করার জন্য একটি ব্যবহারিক নির্দেশিকা।",
     "infoHeading": "বই সম্পর্কিত তথ্য",
+    "aboutHeading": "এই বই সম্পর্কে",
     "whatYoullLearnHeading": "আপনি যা শিখবেন",
     "atAGlanceEyebrow": "এক নজরে",
     "atAGlanceHeading": "বই সম্পর্কিত তথ্য",
@@ -2540,6 +2541,486 @@
       "specialityPlaceholder": "বিশেষত্ব লিখুন",
       "cancel": "বাতিল",
       "save": "সেভ"
+    }
+  },
+  "adminAffiliates": {
+    "metaTitle": "অ্যাফিলিয়েট ম্যানেজমেন্ট — অ্যাডমিন ড্যাশবোর্ড",
+    "metaDescription": "রেফারেল পার্টনার, কমিশন এবং উইথড্রয়াল অনুরোধ পরিচালনা করুন।",
+    "heading": "অ্যাফিলিয়েট ম্যানেজমেন্ট",
+    "subtitle": "রেফারেল পার্টনার, কমিশন এবং উইথড্রয়াল অনুরোধ পরিচালনা করুন।",
+    "statusLabel": "অ্যাফিলিয়েট স্ট্যাটাস",
+    "emptyTitle": "কোনো অ্যাফিলিয়েট পাওয়া যায়নি",
+    "emptyDescription": "স্ট্যাটাস ফিল্টার পরিবর্তন করে আবার চেষ্টা করুন।",
+    "showingResults": "{total}টির মধ্যে {start} থেকে {end} দেখানো হচ্ছে",
+    "status": {
+      "all": "সব স্ট্যাটাস",
+      "new": "নতুন",
+      "active": "সক্রিয়",
+      "suspended": "সাসপেন্ডেড"
+    },
+    "roles": {
+      "instructor": "ইনস্ট্রাক্টর",
+      "affiliate": "অ্যাফিলিয়েট"
+    },
+    "stats": {
+      "totalAffiliates": "মোট অ্যাফিলিয়েট",
+      "referredSales": "রেফার্ড বিক্রয়",
+      "totalCommission": "মোট কমিশন",
+      "pendingWithdrawals": "পেন্ডিং উইথড্রয়াল"
+    },
+    "columns": {
+      "name": "নাম",
+      "email": "ইমেইল",
+      "phone": "ফোন নম্বর",
+      "promoName": "প্রোমো নাম",
+      "discount": "ডিসকাউন্ট",
+      "commission": "কমিশন",
+      "status": "স্ট্যাটাস",
+      "action": "অ্যাকশন"
+    },
+    "actions": {
+      "openMenu": "অ্যাফিলিয়েট অ্যাকশন খুলুন",
+      "seeDetails": "বিস্তারিত দেখুন",
+      "suspend": "সাসপেন্ড",
+      "activate": "সক্রিয় করুন",
+      "delete": "মুছুন",
+      "deleteConfirmTitle": "অ্যাফিলিয়েট মুছবেন?",
+      "deleteConfirmText": "আপনি কি নিশ্চিত যে {name}-কে মুছতে চান? এই কাজটি পূর্বাবস্থায় ফেরানো যাবে না।",
+      "deleteConfirm": "হ্যাঁ, মুছুন",
+      "deleteCancel": "বাতিল",
+      "deleteSuccessTitle": "মুছে ফেলা হয়েছে",
+      "deleteSuccessText": "{name}-কে অ্যাফিলিয়েট তালিকা থেকে সরিয়ে দেওয়া হয়েছে।"
+    },
+    "details": {
+      "metaTitle": "অ্যাফিলিয়েট ডিটেইলস — অ্যাডমিন ড্যাশবোর্ড",
+      "metaDescription": "অ্যাফিলিয়েটের যোগাযোগের তথ্য, প্রোমো কোড, ডিসকাউন্ট, কমিশন এবং রেফার করা কোর্স দেখুন।",
+      "joined": "যোগদান",
+      "discountLabel": "ডিসকাউন্ট",
+      "commissionLabel": "কমিশন",
+      "referralDetails": "রেফারেল ডিটেইলস",
+      "emptyTitle": "কোনো রেফার করা কোর্স নেই",
+      "emptyDescription": "এই প্রোমো কোড দিয়ে রেফার করা কোর্স এখানে দেখানো হবে।",
+      "back": "অ্যাফিলিয়েটদের তালিকায় ফিরে যান",
+      "columns": {
+        "courseName": "কোর্সের নাম",
+        "price": "মূল্য",
+        "discount": "ডিসকাউন্ট",
+        "commission": "কমিশন"
+      }
+    }
+  },
+  "adminStore": {
+    "metaTitle": "ই-বুক স্টোর — অ্যাডমিন ড্যাশবোর্ড",
+    "metaDescription": "ডিজিটাল প্রকাশনা, অর্ডার, অ্যাক্সেস ও বিক্রয় কর্মক্ষমতা পরিচালনা করুন।",
+    "heading": "ই-বুক স্টোর",
+    "subtitle": "ডিজিটাল প্রকাশনা, অর্ডার, অ্যাক্সেস ও বিক্রয় কর্মক্ষমতা পরিচালনা করুন।",
+    "addEbook": "ই-বুক যোগ করুন",
+    "viewDetails": "বিস্তারিত দেখুন",
+    "editEbook": "{title} সম্পাদনা করুন",
+    "deleteEbook": "{title} মুছুন",
+    "emptyText": "কোনো ই-বুক পাওয়া যায়নি",
+    "stats": {
+      "totalEbooks": "মোট ই-বুক",
+      "published": "প্রকাশিত",
+      "totalOrders": "মোট অর্ডার",
+      "storeRevenue": "স্টোর আয়"
+    },
+    "deleteConfirmTitle": "ই-বুকটি মুছবেন?",
+    "deleteConfirmText": "{title} স্টোর থেকে সরিয়ে দেওয়া হবে।",
+    "deleteConfirm": "হ্যাঁ, মুছুন",
+    "deleteCancel": "বাতিল",
+    "deleteSuccessTitle": "মুছে ফেলা হয়েছে!",
+    "deleteSuccessText": "{title} মুছে ফেলা হয়েছে।",
+    "form": {
+      "heading": "নতুন ই-বুক তৈরি করুন",
+      "subtitle": "প্রয়োজনীয় তথ্য দিয়ে নতুন বই যোগ করুন, মূল্য ও সেটিংস ঠিক করুন।",
+      "categoryLabel": "বইয়ের ক্যাটাগরি",
+      "categoryPlaceholder": "কোর্স ক্যাটাগরি নির্বাচন করুন",
+      "languageLabel": "ভাষা",
+      "languagePlaceholder": "ভাষা",
+      "lengthLabel": "দৈর্ঘ্য",
+      "lengthPlaceholder": "৪১২ পৃষ্ঠা",
+      "writtenByLabel": "লেখক",
+      "writtenByPlaceholder": "লেখকের নাম",
+      "priceLabel": "মূল্য",
+      "pricePlaceholder": "BDT",
+      "titleLabel": "শিরোনাম",
+      "titlePlaceholder": "শিরোনাম লিখুন",
+      "shortDescriptionLabel": "সংক্ষিপ্ত বিবরণ",
+      "aboutBookLabel": "এই বই সম্পর্কে",
+      "whatYouWillLearnLabel": "যা শিখবেন",
+      "richTextPlaceholder": "বইয়ের বিস্তারিত লিখুন",
+      "uploadBookLabel": "বই আপলোড করুন",
+      "uploadBookLabelDrop": "বইয়ের ফাইল এখানে টেনে আনুন",
+      "dropHint": "অথবা আপনার কম্পিউটার থেকে বেছে নিতে ক্লিক করুন",
+      "bookFormats": "PDF / EPUB",
+      "bookSizeHint": "প্রতি বইয়ের জন্য একটি ফাইল",
+      "imagesLabel": "ছবি",
+      "imagesDropLabel": "ছবি এখানে টেনে আনুন",
+      "imageFormats": "JPG/PNG",
+      "imageSizeHint": "১৯২০×১০৮০px প্রস্তাবিত",
+      "change": "পরিবর্তন",
+      "remove": "সরান",
+      "removeImage": "{name} সরান",
+      "cover": "কভার",
+      "draft": "ড্রাফট",
+      "upload": "আপলোড",
+      "mockSavedTitle": "প্রিভিউয়ের জন্য সংরক্ষিত",
+      "mockSavedText": "ই-বুক সংরক্ষণ এখনো সংযুক্ত নয়, তাই কিছু সংরক্ষিত হয়নি।"
+    }
+  },
+  "adminCategories": {
+    "metaTitle": "ক্যাটাগরি — অ্যাডমিন ড্যাশবোর্ড",
+    "metaDescription": "আপনার প্ল্যাটফর্মের কোর্স ক্যাটাগরি পরিচালনা করুন।",
+    "heading": "সম্পূর্ণ স্টোর ম্যানেজমেন্টের জন্য শক্তিশালী সেটিংস নিয়ন্ত্রণ",
+    "subtitle": "আপনার অ্যাডমিন সেটিংস প্যানেল থেকে ক্যাটাগরি, মডেল ও মূল্য নির্ধারণের নিয়ম পূর্ণ নমনীয়তার সাথে কাস্টমাইজ করুন।",
+    "sectionTitle": "ক্যাটাগরি",
+    "addCategory": "ক্যাটাগরি যোগ করুন",
+    "removeCategory": "{name} মুছুন",
+    "emptyText": "কোনো ক্যাটাগরি নেই",
+    "deleteConfirmTitle": "ক্যাটাগরিটি মুছবেন?",
+    "deleteConfirmText": "{name} তালিকা থেকে সরিয়ে দেওয়া হবে।",
+    "deleteConfirm": "হ্যাঁ, মুছুন",
+    "deleteCancel": "বাতিল",
+    "deleteSuccessTitle": "মুছে ফেলা হয়েছে!",
+    "deleteSuccessText": "{name} মুছে ফেলা হয়েছে।",
+    "addModal": {
+      "title": "ক্যাটাগরি যোগ করুন",
+      "close": "ক্যাটাগরি যোগ করার ফর্ম বন্ধ করুন",
+      "nameLabel": "ক্যাটাগরির নাম",
+      "namePlaceholder": "ক্যাটাগরির নাম লিখুন",
+      "duplicateError": "এই ক্যাটাগরি আগে থেকেই আছে।",
+      "cancel": "বাতিল",
+      "save": "যোগ করুন"
+    }
+  },
+  "adminBookOrders": {
+    "metaTitle": "বুক অর্ডার",
+    "metaDescription": "তাৎক্ষণিক কেনাকাটা ও স্ট্যান্ডার্ড পেমেন্টের নিয়মিত গ্রাহকের বইয়ের অর্ডার।",
+    "heading": "নিয়মিত গ্রাহকের অর্ডার",
+    "subtitle": "তাৎক্ষণিক কেনাকাটা ও স্ট্যান্ডার্ড পেমেন্টের ছোট অর্ডার",
+    "columns": {
+      "orderId": "অর্ডার আইডি",
+      "customerName": "গ্রাহকের নাম",
+      "email": "ইমেইল",
+      "category": "ক্যাটাগরি",
+      "bookName": "বইয়ের নাম",
+      "items": "আইটেম",
+      "total": "মোট",
+      "date": "তারিখ"
+    },
+    "showingResults": "মোট {total}টির মধ্যে {start} থেকে {end} দেখানো হচ্ছে",
+    "previous": "পূর্ববর্তী",
+    "next": "পরবর্তী",
+    "emptyText": "এখনো কোনো অর্ডার নেই।"
+  },
+  "adminAnalytics": {
+    "metaTitle": "অ্যানালিটিক্স",
+    "metaDescription": "ব্যবসার বিশ্লেষণ: নেট আয়, অর্ডার, শিক্ষার্থী এবং কোর্সের ধরন।",
+    "heading": "আপনার ব্যবসার এক নজরে",
+    "subtitle": "সব ব্যবসার বিশ্লেষণ",
+    "stats": {
+      "netRevenue": "নেট আয়",
+      "courseRevenue": "কোর্সের আয়",
+      "ebookRevenue": "ই-বুকের আয়",
+      "totalOrders": "মোট অর্ডার",
+      "totalPurchases": "মোট ক্রয়",
+      "totalStudents": "মোট শিক্ষার্থী",
+      "averageOrderValue": "গড় অর্ডার মূল্য"
+    }
+  },
+  "adminInstructorRequests": {
+    "metaTitle": "ইন্সট্রাক্টর রিকোয়েস্ট",
+    "metaDescription": "যোগাযোগের তথ্য, ঠিকানা ও বিশেষত্বসহ ইন্সট্রাক্টর আবেদন দেখুন।",
+    "heading": "ইন্সট্রাক্টর রিকোয়েস্ট",
+    "subtitle": "এখানে ইন্সট্রাক্টর রিকোয়েস্ট পরিচালনা করুন",
+    "columns": {
+      "name": "নাম",
+      "phone": "ফোন নম্বর",
+      "email": "ইমেইল",
+      "address": "ঠিকানা",
+      "speciality": "বিশেষত্ব"
+    },
+    "showingResults": "মোট {total}টির মধ্যে {start} থেকে {end} দেখানো হচ্ছে",
+    "previous": "পূর্ববর্তী",
+    "next": "পরবর্তী",
+    "emptyText": "এখনো কোনো ইন্সট্রাক্টর রিকোয়েস্ট নেই।"
+  },
+  "adminFaq": {
+    "metaTitle": "এফএকিউ",
+    "metaDescription": "বিষয়ভিত্তিক সাধারণ প্রশ্নগুলো পরিচালনা করুন।",
+    "heading": "এফএকিউ ম্যানেজমেন্ট",
+    "tabsAria": "এফএকিউ ক্যাটাগরি",
+    "tabs": {
+      "generalQuestions": "সাধারণ প্রশ্ন",
+      "courseEnrollment": "কোর্স ও ভর্তি",
+      "liveCourse": "লাইভ কোর্স",
+      "preRecordCourses": "প্রি-রেকর্ড কোর্স",
+      "freeCourses": "ফ্রি কোর্স",
+      "paymentsRefunds": "পেমেন্ট ও রিফান্ড",
+      "certificates": "সার্টিফিকেট"
+    },
+    "questionLabel": "প্রশ্ন",
+    "answerLabel": "উত্তর",
+    "questionPlaceholder": "প্রশ্ন এখানে লিখুন",
+    "answerPlaceholder": "উত্তর এখানে লিখুন",
+    "edit": "এফএকিউ সম্পাদনা করুন",
+    "clearDraft": "প্রশ্ন ও উত্তর মুছুন",
+    "add": "এফএকিউ যোগ করুন",
+    "removeItem": "এফএকিউ মুছুন: {question}"
+  },
+  "adminProfile": {
+    "metaTitle": "প্রোফাইল ও অ্যাকাউন্ট সেটিংস — অ্যাডমিন ড্যাশবোর্ড",
+    "metaDescription": "আপনার ব্যক্তিগত যোগাযোগের তথ্য, সিকিউরিটি পাসওয়ার্ড এবং সেশন সেটিংস পরিচালনা করুন।"
+  },
+  "adminNotifications": {
+    "metaTitle": "বিজ্ঞপ্তি — অ্যাডমিন ড্যাশবোর্ড",
+    "metaDescription": "প্ল্যাটফর্মের কার্যক্রম দেখুন: জমা, নতুন ভর্তি ও ক্লাসের আপডেট।",
+    "heading": "বিজ্ঞপ্তি",
+    "subtitle": "আপনার শিক্ষাদানের কার্যক্রম সম্পর্কে আপডেট থাকুন।",
+    "markAllRead": "সব পঠিত হিসেবে চিহ্নিত করুন",
+    "unread": "অপঠিত",
+    "emptyText": "এখনো কোনো বিজ্ঞপ্তি নেই।"
+  },
+  "instructorNotifications": {
+    "metaTitle": "বিজ্ঞপ্তি — ইন্সট্রাক্টর পোর্টাল",
+    "metaDescription": "ক্লাস, জমা, রিসোর্স এবং আপনার শিক্ষা কমিউনিটির সাথে আপডেট থাকুন।",
+    "heading": "বিজ্ঞপ্তি",
+    "subtitle": "আপনার শিক্ষাদানের কার্যক্রম সম্পর্কে আপডেট থাকুন।",
+    "markAllRead": "সব পঠিত হিসেবে চিহ্নিত করুন",
+    "unread": "অপঠিত",
+    "emptyText": "এখনো কোনো বিজ্ঞপ্তি নেই।"
+  },
+  "adminRolePermission": {
+    "metaTitle": "সেটিংস",
+    "metaDescription": "টিম সদস্যদের আমন্ত্রণ জানান এবং মডারেটরের অ্যাক্সেস অনুমতি পরিচালনা করুন।",
+    "heading": "রোল ও পারমিশন কৌশল",
+    "subtitle": "Construpreco-তে বাস্তবায়িত অ্যাক্সেস কন্ট্রোল স্তরের বিবরণ। এটি প্রতিটি স্টাফ রোলের জন্য ডেটা নিরাপত্তা ও মনোযোগী ব্যবহারকারী অভিজ্ঞতা নিশ্চিত করে।",
+    "invite": {
+      "title": "আপনার টিমকে আমন্ত্রণ জানান",
+      "description": "নিচে ইমেইল ঠিকানা লিখে সহজেই একটি রোলে নতুন সদস্য যোগ করুন। আমন্ত্রণ পাওয়ার পর তারা যোগ দেওয়ার লিংকসহ একটি ইমেইল পাবে।",
+      "emailLabel": "ইমেইল ঠিকানা",
+      "passwordLabel": "পাসওয়ার্ড",
+      "roleLabel": "রোল",
+      "roles": {
+        "moderator": "মডারেটর অ্যাক্সেস"
+      },
+      "send": "আমন্ত্রণ পাঠান",
+      "successTitle": "আমন্ত্রণ পাঠানো হয়েছে",
+      "successText": "{email}-এ একটি আমন্ত্রণ পাঠানো হয়েছে।"
+    },
+    "moderators": {
+      "heading": "মডারেটর ম্যানেজমেন্ট",
+      "count": "{count} জন মডারেটর"
+    },
+    "columns": {
+      "name": "মডারেটরের নাম",
+      "email": "ইমেইল",
+      "access": "অ্যাক্সেস",
+      "status": "স্ট্যাটাস",
+      "action": "অ্যাকশন"
+    },
+    "access": {
+      "overview": "ড্যাশবোর্ড/ ওভারভিউ",
+      "bookings": "বুকিং",
+      "customers": "গ্রাহক",
+      "services": "সার্ভিস",
+      "categories": "ক্যাটাগরি ম্যানেজমেন্ট",
+      "reviews": "রিভিউ",
+      "blogPost": "ব্লগ পোস্ট",
+      "ads": "বিজ্ঞাপন ম্যানেজমেন্ট",
+      "messages": "মেসেজ"
+    },
+    "accessOptions": {
+      "overview": "ওভারভিউ / অ্যানালিটিক্স",
+      "bookings": "বুকিং",
+      "customers": "গ্রাহক",
+      "services": "সার্ভিস",
+      "categories": "ক্যাটাগরি ম্যানেজমেন্ট",
+      "reviews": "রিভিউ",
+      "blogPost": "ব্লগ পোস্ট",
+      "ads": "বিজ্ঞাপন ম্যানেজমেন্ট",
+      "messages": "মেসেজ"
+    },
+    "status": {
+      "active": "সক্রিয়",
+      "disabled": "নিষ্ক্রিয়"
+    },
+    "editAccess": "{name}-এর অ্যাক্সেস সম্পাদনা করুন",
+    "modal": {
+      "title": "মডারেটর অ্যাক্সেস",
+      "close": "মডারেটর অ্যাক্সেস বন্ধ করুন",
+      "save": "সংরক্ষণ করুন"
+    },
+    "showingResults": "মোট {total}টির মধ্যে {start} থেকে {end} দেখানো হচ্ছে",
+    "previous": "পূর্ববর্তী",
+    "next": "পরবর্তী",
+    "emptyText": "এখনো কোনো মডারেটর নেই।"
+  },
+  "adminHelpCenter": {
+    "metaTitle": "সহায়তা কেন্দ্র",
+    "metaDescription": "সহায়তা কেন্দ্রের অনুরোধ পরিচালনা করুন: দেখুন, সমাধান করুন, প্রত্যাখ্যান করুন বা মুছে ফেলুন।",
+    "heading": "সহায়তা কেন্দ্র",
+    "subtitle": "সহায়তা কেন্দ্র পরিচালনা করুন",
+    "sortLabel": "সাজান",
+    "filter": {
+      "all": "সব স্ট্যাটাস",
+      "new": "নতুন",
+      "resolved": "সমাধান হয়েছে",
+      "rejected": "প্রত্যাখ্যাত"
+    },
+    "columns": {
+      "name": "নাম",
+      "email": "ইমেইল",
+      "phone": "ফোন নম্বর",
+      "subject": "বিষয়",
+      "status": "স্ট্যাটাস",
+      "action": "অ্যাকশন"
+    },
+    "status": {
+      "new": "নতুন",
+      "resolved": "সমাধান হয়েছে",
+      "rejected": "প্রত্যাখ্যাত"
+    },
+    "actions": {
+      "openMenu": "অ্যাকশন",
+      "menuLabel": "অনুরোধের অ্যাকশন",
+      "seeDetails": "বিস্তারিত দেখুন",
+      "delete": "মুছে ফেলুন",
+      "deleteConfirmTitle": "এই অনুরোধ মুছে ফেলবেন?",
+      "deleteConfirmText": "{name}-এর সহায়তা অনুরোধটি স্থায়ীভাবে মুছে যাবে।",
+      "deleteConfirm": "মুছে ফেলুন",
+      "deleteCancel": "বাতিল",
+      "deleteSuccessTitle": "মুছে ফেলা হয়েছে",
+      "deleteSuccessText": "{name}-এর অনুরোধ মুছে ফেলা হয়েছে।"
+    },
+    "showingResults": "মোট {total}টির মধ্যে {start} থেকে {end} দেখানো হচ্ছে",
+    "previous": "পূর্ববর্তী",
+    "next": "পরবর্তী",
+    "details": {
+      "title": "অনুরোধের বিবরণ",
+      "close": "বন্ধ করুন"
+    },
+    "emptyText": "কোনো সহায়তা অনুরোধ পাওয়া যায়নি।"
+  },
+  "adminPayouts": {
+    "metaTitle": "পেআউট রিকোয়েস্ট",
+    "metaDescription": "পেআউট রিকোয়েস্ট পরিচালনা ও ট্র্যাক করুন, পেমেন্টের বিবরণ দেখুন এবং আয় ও উইথড্রয়ালের কার্যক্রম পর্যবেক্ষণ করুন।",
+    "heading": "পেআউট রিকোয়েস্ট",
+    "subtitle": "পেআউট রিকোয়েস্ট পরিচালনা ও ট্র্যাক করুন, পেমেন্টের বিবরণ দেখুন এবং আপনার আয় ও উইথড্রয়ালের কার্যক্রম পর্যবেক্ষণ করুন।",
+    "sortLabel": "সাজান",
+    "filter": {
+      "all": "সব রিকোয়েস্ট",
+      "pending": "পেন্ডিং",
+      "approved": "অনুমোদিত",
+      "paid": "পরিশোধিত",
+      "rejected": "প্রত্যাখ্যাত"
+    },
+    "columns": {
+      "name": "নাম",
+      "totalEarnings": "মোট আয়",
+      "requested": "অনুরোধকৃত",
+      "pending": "পেন্ডিং",
+      "accountNo": "অ্যাকাউন্ট নম্বর",
+      "requestDate": "অনুরোধের তারিখ",
+      "status": "স্ট্যাটাস",
+      "action": "অ্যাকশন"
+    },
+    "status": {
+      "pending": "পেন্ডিং",
+      "approved": "অনুমোদিত",
+      "paid": "পরিশোধিত",
+      "rejected": "প্রত্যাখ্যাত"
+    },
+    "showingResults": "মোট {total}টির মধ্যে {start} থেকে {end} দেখানো হচ্ছে",
+    "previous": "পূর্ববর্তী",
+    "next": "পরবর্তী",
+    "emptyText": "কোনো পেআউট রিকোয়েস্ট পাওয়া যায়নি।",
+    "actionsLabel": "অ্যাকশন",
+    "changeStatus": "স্ট্যাটাস পরিবর্তন করুন"
+  },
+  "adminPromoCodes": {
+    "metaTitle": "প্রোমো কোড ম্যানেজমেন্ট — অ্যাডমিন ড্যাশবোর্ড",
+    "metaDescription": "আপনার ই-কমার্স প্ল্যাটফর্মের জন্য প্রোমোশনাল কোড তৈরি ও পরিচালনা করুন।",
+    "heading": "প্রোমো কোড ম্যানেজমেন্ট",
+    "subtitle": "আপনার ই-কমার্স প্ল্যাটফর্মের জন্য প্রোমোশনাল কোড তৈরি ও পরিচালনা করুন।",
+    "createPromoCode": "প্রোমো কোড তৈরি করুন",
+    "statusLabel": "প্রোমো কোড স্ট্যাটাস",
+    "expiryLabel": "প্রোমো কোড মেয়াদ",
+    "emptyTitle": "কোনো প্রোমো কোড পাওয়া যায়নি",
+    "emptyDescription": "স্ট্যাটাস বা মেয়াদের ফিল্টার পরিবর্তন করে আবার চেষ্টা করুন।",
+    "showingResults": "{total}টির মধ্যে {start} থেকে {end} দেখানো হচ্ছে",
+    "status": {
+      "all": "সব স্ট্যাটাস",
+      "active": "সক্রিয়",
+      "disabled": "নিষ্ক্রিয়",
+      "expired": "মেয়াদোত্তীর্ণ"
+    },
+    "expiry": {
+      "all": "সব মেয়াদ",
+      "expired": "মেয়াদোত্তীর্ণ",
+      "notExpired": "মেয়াদ বাকি"
+    },
+    "discountType": {
+      "percentage": "শতাংশ",
+      "fixed": "নির্দিষ্ট পরিমাণ"
+    },
+    "columns": {
+      "code": "প্রোমো কোড",
+      "discountType": "ডিসকাউন্ট টাইপ",
+      "discountValue": "ডিসকাউন্ট ভ্যালু",
+      "status": "স্ট্যাটাস",
+      "expiryDate": "মেয়াদের তারিখ",
+      "action": "অ্যাকশন"
+    },
+    "actions": {
+      "openMenu": "প্রোমো কোড অ্যাকশন খুলুন",
+      "seeDetails": "বিস্তারিত দেখুন",
+      "edit": "সম্পাদনা করুন",
+      "delete": "মুছুন",
+      "statusHeading": "স্ট্যাটাস",
+      "setActive": "সক্রিয়",
+      "setDisabled": "নিষ্ক্রিয়",
+      "setExpired": "মেয়াদ শেষ",
+      "deleteConfirmTitle": "প্রোমো কোড মুছবেন?",
+      "deleteConfirmText": "আপনি কি নিশ্চিত যে {code} মুছতে চান? এই কাজটি পূর্বাবস্থায় ফেরানো যাবে না।",
+      "deleteConfirm": "হ্যাঁ, মুছুন",
+      "deleteCancel": "বাতিল",
+      "deleteSuccessTitle": "মুছে ফেলা হয়েছে",
+      "deleteSuccessText": "{code} তালিকা থেকে সরিয়ে দেওয়া হয়েছে।"
+    },
+    "details": {
+      "title": "প্রোমো কোড ডিটেইলস",
+      "close": "প্রোমো কোড ডিটেইলস বন্ধ করুন",
+      "updateStatus": "স্ট্যাটাস আপডেট করুন",
+      "labels": {
+        "promoCodeName": "প্রোমো কোডের নাম",
+        "discountType": "ডিসকাউন্ট টাইপ",
+        "discountValue": "ডিসকাউন্ট ভ্যালু",
+        "expiryDate": "মেয়াদের তারিখ",
+        "applicableCategory": "প্রযোজ্য ক্যাটাগরি",
+        "applicableCourse": "প্রযোজ্য কোর্স"
+      }
+    },
+    "form": {
+      "metaTitle": "প্রোমো কোড তৈরি করুন — অ্যাডমিন ড্যাশবোর্ড",
+      "metaDescription": "ডিসকাউন্ট টাইপ, ভ্যালু, মেয়াদ এবং প্রযোজ্য ক্যাটাগরি ও কোর্স সহ নতুন প্রোমো কোড তৈরি করুন।",
+      "heading": "প্রোমো কোড তৈরি করুন",
+      "back": "ফিরে যান",
+      "promoCodeLabel": "প্রোমো কোড",
+      "promoCodePlaceholder": "SAVE10",
+      "discountTypeLabel": "ডিসকাউন্ট টাইপ",
+      "discountTypePercentage": "শতাংশ (%)",
+      "discountTypeFixed": "নির্দিষ্ট পরিমাণ ($)",
+      "expiryLabel": "মেয়াদের তারিখ",
+      "expiryPlaceholder": "তারিখ নির্বাচন করুন",
+      "discountValueLabel": "ডিসকাউন্ট ভ্যালু",
+      "discountValuePlaceholder": "10",
+      "categoryLabel": "প্রযোজ্য ক্যাটাগরি",
+      "categoryPlaceholder": "ক্যাটাগরি নির্বাচন করুন",
+      "courseLabel": "প্রযোজ্য কোর্স",
+      "coursePlaceholder": "কোর্স নির্বাচন করুন",
+      "removeCourse": "{name} সরান"
     }
   }
 }

@@ -427,6 +427,7 @@
     "whyTitle": "Why this book?",
     "whySubtitle": "A practical learning experience built to turn knowledge into confident action.",
     "infoHeading": "Book information",
+    "aboutHeading": "About This Book",
     "whatYoullLearnHeading": "What You'll Learn",
     "atAGlanceEyebrow": "AT A GLANCE",
     "atAGlanceHeading": "Book information",
@@ -2540,6 +2541,486 @@
       "specialityPlaceholder": "write speciality",
       "cancel": "Cancel",
       "save": "Save"
+    }
+  },
+  "adminAffiliates": {
+    "metaTitle": "Affiliate Management — Admin Dashboard",
+    "metaDescription": "Manage referral partners, commissions, and withdrawal requests.",
+    "heading": "Affiliate management",
+    "subtitle": "Manage referral partners, commissions, and withdrawal requests.",
+    "statusLabel": "Affiliate status",
+    "emptyTitle": "No affiliates found",
+    "emptyDescription": "Try adjusting your status filter.",
+    "showingResults": "Showing {start} to {end} of {total} results",
+    "status": {
+      "all": "All Status",
+      "new": "New",
+      "active": "Active",
+      "suspended": "Suspended"
+    },
+    "roles": {
+      "instructor": "Instructor",
+      "affiliate": "Affiliate"
+    },
+    "stats": {
+      "totalAffiliates": "Total affiliates",
+      "referredSales": "Referred sales",
+      "totalCommission": "Total commission",
+      "pendingWithdrawals": "Pending withdrawals"
+    },
+    "columns": {
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone Number",
+      "promoName": "Promo Name",
+      "discount": "Discount",
+      "commission": "Commission",
+      "status": "Status",
+      "action": "Action"
+    },
+    "actions": {
+      "openMenu": "Open affiliate actions",
+      "seeDetails": "See Details",
+      "suspend": "Suspend",
+      "activate": "Activate",
+      "delete": "Delete",
+      "deleteConfirmTitle": "Delete affiliate?",
+      "deleteConfirmText": "Are you sure you want to delete {name}? This action cannot be undone.",
+      "deleteConfirm": "Yes, delete",
+      "deleteCancel": "Cancel",
+      "deleteSuccessTitle": "Deleted",
+      "deleteSuccessText": "{name} has been removed from the affiliate list."
+    },
+    "details": {
+      "metaTitle": "Affiliate Details — Admin Dashboard",
+      "metaDescription": "View affiliate contact details, promo code, discount and commission, and referred courses.",
+      "joined": "Joined",
+      "discountLabel": "Discount",
+      "commissionLabel": "Commission",
+      "referralDetails": "Referral Details",
+      "emptyTitle": "No referred courses",
+      "emptyDescription": "Courses referred with this promo code will appear here.",
+      "back": "Back to Affiliates",
+      "columns": {
+        "courseName": "Course Name",
+        "price": "Price",
+        "discount": "Discount",
+        "commission": "Commission"
+      }
+    }
+  },
+  "adminStore": {
+    "metaTitle": "E-Book Store — Admin Dashboard",
+    "metaDescription": "Manage digital publications, orders, access, and sales performance.",
+    "heading": "E-Book Store",
+    "subtitle": "Manage digital publications, orders, access, and sales performance.",
+    "addEbook": "Add E-Book",
+    "viewDetails": "View Details",
+    "editEbook": "Edit {title}",
+    "deleteEbook": "Delete {title}",
+    "emptyText": "No e-books found",
+    "stats": {
+      "totalEbooks": "Total e-books",
+      "published": "Published",
+      "totalOrders": "Total orders",
+      "storeRevenue": "Store revenue"
+    },
+    "deleteConfirmTitle": "Delete e-book?",
+    "deleteConfirmText": "{title} will be removed from the store.",
+    "deleteConfirm": "Yes, delete",
+    "deleteCancel": "Cancel",
+    "deleteSuccessTitle": "Deleted!",
+    "deleteSuccessText": "{title} has been deleted.",
+    "form": {
+      "heading": "Create New E-book",
+      "subtitle": "Add a new book by providing essential details, setting up the curriculum pricing and settings.",
+      "categoryLabel": "Book Category",
+      "categoryPlaceholder": "Select Course Category",
+      "languageLabel": "Language",
+      "languagePlaceholder": "Language",
+      "lengthLabel": "Length",
+      "lengthPlaceholder": "412 Pages",
+      "writtenByLabel": "Written By",
+      "writtenByPlaceholder": "Author name",
+      "priceLabel": "Price",
+      "pricePlaceholder": "BDT",
+      "titleLabel": "Title",
+      "titlePlaceholder": "Write title here",
+      "shortDescriptionLabel": "Short Description",
+      "aboutBookLabel": "About This Book",
+      "whatYouWillLearnLabel": "What You Will Learn",
+      "richTextPlaceholder": "Write book details here",
+      "uploadBookLabel": "Upload Book",
+      "uploadBookLabelDrop": "Drag and drop book file here",
+      "dropHint": "Or click to browse your computer",
+      "bookFormats": "PDF / EPUB",
+      "bookSizeHint": "One file per book",
+      "imagesLabel": "Images",
+      "imagesDropLabel": "Drag and drop photos here",
+      "imageFormats": "JPG/PNG",
+      "imageSizeHint": "1920×1080px recommended",
+      "change": "Change",
+      "remove": "Remove",
+      "removeImage": "Remove {name}",
+      "cover": "Cover",
+      "draft": "Draft",
+      "upload": "Upload",
+      "mockSavedTitle": "Saved for preview",
+      "mockSavedText": "E-book saving is not connected yet, so nothing was stored."
+    }
+  },
+  "adminCategories": {
+    "metaTitle": "Categories — Admin Dashboard",
+    "metaDescription": "Manage course categories for your e-commerce platform.",
+    "heading": "Powerful Settings Control for Complete Store Management",
+    "subtitle": "Customize categories, models, and pricing rules with full flexibility from your admin settings panel.",
+    "sectionTitle": "Category",
+    "addCategory": "Add Category",
+    "removeCategory": "Remove {name}",
+    "emptyText": "No categories found",
+    "deleteConfirmTitle": "Delete category?",
+    "deleteConfirmText": "{name} will be removed from the list.",
+    "deleteConfirm": "Yes, delete",
+    "deleteCancel": "Cancel",
+    "deleteSuccessTitle": "Deleted!",
+    "deleteSuccessText": "{name} has been deleted.",
+    "addModal": {
+      "title": "Add Category",
+      "close": "Close add category",
+      "nameLabel": "Category Name",
+      "namePlaceholder": "Enter category name",
+      "duplicateError": "This category already exists.",
+      "cancel": "Cancel",
+      "save": "Add"
+    }
+  },
+  "adminBookOrders": {
+    "metaTitle": "Book Orders",
+    "metaDescription": "Regular customer book orders with instant purchase and standard payment.",
+    "heading": "Regular Customer Orders",
+    "subtitle": "Small orders with instant purchase and standard payment",
+    "columns": {
+      "orderId": "Order ID",
+      "customerName": "Customer Name",
+      "email": "Email",
+      "category": "Category",
+      "bookName": "Book Name",
+      "items": "Items",
+      "total": "Total",
+      "date": "Date"
+    },
+    "showingResults": "Showing {start} to {end} of {total} results",
+    "previous": "Previous",
+    "next": "Next",
+    "emptyText": "No orders yet."
+  },
+  "adminAnalytics": {
+    "metaTitle": "Analytics",
+    "metaDescription": "Business analytics: net revenue, orders, students, and course type distribution.",
+    "heading": "Your business at a glance",
+    "subtitle": "Analysis all business",
+    "stats": {
+      "netRevenue": "Net revenue",
+      "courseRevenue": "Course revenue",
+      "ebookRevenue": "E-book revenue",
+      "totalOrders": "Total orders",
+      "totalPurchases": "Total purchases",
+      "totalStudents": "Total students",
+      "averageOrderValue": "Average order value"
+    }
+  },
+  "adminInstructorRequests": {
+    "metaTitle": "Instructor Request",
+    "metaDescription": "Review instructor applications with contact details, address and speciality.",
+    "heading": "Instructor Request",
+    "subtitle": "Manage Instructor Request On Here",
+    "columns": {
+      "name": "Name",
+      "phone": "Phone Number",
+      "email": "Email",
+      "address": "Address",
+      "speciality": "Speciality"
+    },
+    "showingResults": "Showing {start} to {end} of {total} results",
+    "previous": "Previous",
+    "next": "Next",
+    "emptyText": "No instructor requests yet."
+  },
+  "adminFaq": {
+    "metaTitle": "FAQ",
+    "metaDescription": "Manage frequently asked questions by category.",
+    "heading": "FAQ Management",
+    "tabsAria": "FAQ categories",
+    "tabs": {
+      "generalQuestions": "General Questions",
+      "courseEnrollment": "Course & Enrollment",
+      "liveCourse": "Live Course",
+      "preRecordCourses": "Pre-Record Courses",
+      "freeCourses": "Free Courses",
+      "paymentsRefunds": "Payments & Refunds",
+      "certificates": "Certificates"
+    },
+    "questionLabel": "Question",
+    "answerLabel": "Answer",
+    "questionPlaceholder": "Write question here",
+    "answerPlaceholder": "Write answer here",
+    "edit": "Edit FAQ",
+    "clearDraft": "Clear question and answer",
+    "add": "Add FAQ",
+    "removeItem": "Remove FAQ: {question}"
+  },
+  "adminProfile": {
+    "metaTitle": "Profile & Account Settings — Admin Dashboard",
+    "metaDescription": "Manage your personal contact details, security credentials, and session settings."
+  },
+  "adminNotifications": {
+    "metaTitle": "Notifications — Admin Dashboard",
+    "metaDescription": "Review platform activity: submissions, new enrollments and class updates.",
+    "heading": "Notifications",
+    "subtitle": "Stay up to date with your teaching activity.",
+    "markAllRead": "Mark all read",
+    "unread": "Unread",
+    "emptyText": "No notifications yet."
+  },
+  "instructorNotifications": {
+    "metaTitle": "Notifications — Instructor Portal",
+    "metaDescription": "Stay current with classes, submissions, resources, and your teaching community.",
+    "heading": "Notifications",
+    "subtitle": "Stay up to date with your teaching activity.",
+    "markAllRead": "Mark all read",
+    "unread": "Unread",
+    "emptyText": "No notifications yet."
+  },
+  "adminRolePermission": {
+    "metaTitle": "Settings",
+    "metaDescription": "Invite team members and manage moderator access permissions.",
+    "heading": "Role & Permission Strategy",
+    "subtitle": "Documentation of the access control layers implemented in Construpreco. This ensures data security and a focused user experience for each staff role.",
+    "invite": {
+      "title": "Invite your team",
+      "description": "Easily add new members to a role by entering their email addresses below. Once invited, they'll receive an email with a link to join.",
+      "emailLabel": "Email Address",
+      "passwordLabel": "Password",
+      "roleLabel": "Role",
+      "roles": {
+        "moderator": "Moderator Access"
+      },
+      "send": "Send Invite",
+      "successTitle": "Invitation sent",
+      "successText": "An invitation was sent to {email}."
+    },
+    "moderators": {
+      "heading": "Moderator Management",
+      "count": "{count} moderator"
+    },
+    "columns": {
+      "name": "Moderator name",
+      "email": "Email",
+      "access": "Access",
+      "status": "Status",
+      "action": "Action"
+    },
+    "access": {
+      "overview": "Dashboard/ Overview",
+      "bookings": "Bookings",
+      "customers": "Customers",
+      "services": "Services",
+      "categories": "Categories Management",
+      "reviews": "Reviews",
+      "blogPost": "Blog Post",
+      "ads": "Ads Management",
+      "messages": "Messages"
+    },
+    "accessOptions": {
+      "overview": "Overview / Analytics",
+      "bookings": "Bookings",
+      "customers": "Customers",
+      "services": "Services",
+      "categories": "Categories Management",
+      "reviews": "Reviews",
+      "blogPost": "Blog Post",
+      "ads": "Ads Management",
+      "messages": "Message"
+    },
+    "status": {
+      "active": "Active",
+      "disabled": "Disabled"
+    },
+    "editAccess": "Edit access for {name}",
+    "modal": {
+      "title": "Moderator access",
+      "close": "Close moderator access",
+      "save": "Save"
+    },
+    "showingResults": "Showing {start} to {end} of {total} results",
+    "previous": "Previous",
+    "next": "Next",
+    "emptyText": "No moderators yet."
+  },
+  "adminHelpCenter": {
+    "metaTitle": "Help Center",
+    "metaDescription": "Manage help center requests: review, resolve, reject or delete them.",
+    "heading": "Help Center",
+    "subtitle": "Manage Help Center",
+    "sortLabel": "Sort by",
+    "filter": {
+      "all": "All Status",
+      "new": "New",
+      "resolved": "Resolved",
+      "rejected": "Rejected"
+    },
+    "columns": {
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone Number",
+      "subject": "Subject",
+      "status": "Status",
+      "action": "Action"
+    },
+    "status": {
+      "new": "New",
+      "resolved": "Resolved",
+      "rejected": "Rejected"
+    },
+    "actions": {
+      "openMenu": "Row actions",
+      "menuLabel": "Request actions",
+      "seeDetails": "See Details",
+      "delete": "Delete",
+      "deleteConfirmTitle": "Delete this request?",
+      "deleteConfirmText": "{name}'s help request will be permanently removed.",
+      "deleteConfirm": "Delete",
+      "deleteCancel": "Cancel",
+      "deleteSuccessTitle": "Deleted",
+      "deleteSuccessText": "{name}'s request has been deleted."
+    },
+    "showingResults": "Showing {start} to {end} of {total} results",
+    "previous": "Previous",
+    "next": "Next",
+    "details": {
+      "title": "Request Details",
+      "close": "Close"
+    },
+    "emptyText": "No help requests found."
+  },
+  "adminPayouts": {
+    "metaTitle": "Payout Requests",
+    "metaDescription": "Manage and track payout requests, review payment details, and monitor earnings and withdrawal activities.",
+    "heading": "Payout Requests",
+    "subtitle": "Manage and track payout requests, review payment details, and monitor your earnings and withdrawal activities.",
+    "sortLabel": "Sort by",
+    "filter": {
+      "all": "All Requests",
+      "pending": "Pending",
+      "approved": "Approved",
+      "paid": "Paid",
+      "rejected": "Rejected"
+    },
+    "columns": {
+      "name": "Name",
+      "totalEarnings": "Total earnings",
+      "requested": "Requested",
+      "pending": "Pending",
+      "accountNo": "Account No",
+      "requestDate": "Request Date",
+      "status": "Status",
+      "action": "Action"
+    },
+    "status": {
+      "pending": "Pending",
+      "approved": "Approved",
+      "paid": "Paid",
+      "rejected": "Rejected"
+    },
+    "showingResults": "Showing {start} to {end} of {total} results",
+    "previous": "Previous",
+    "next": "Next",
+    "emptyText": "No payout requests found.",
+    "actionsLabel": "Row actions",
+    "changeStatus": "Change status"
+  },
+  "adminPromoCodes": {
+    "metaTitle": "Promo Code Management — Admin Dashboard",
+    "metaDescription": "Create and manage promotional codes for your e-commerce platform.",
+    "heading": "Promo Code Management",
+    "subtitle": "Create and manage promotional codes for your e-commerce platform.",
+    "createPromoCode": "Create Promo Code",
+    "statusLabel": "Promo code status",
+    "expiryLabel": "Promo code expiry",
+    "emptyTitle": "No promo codes found",
+    "emptyDescription": "Try adjusting your status or expiry filter.",
+    "showingResults": "Showing {start} to {end} of {total} results",
+    "status": {
+      "all": "All Status",
+      "active": "Active",
+      "disabled": "Disabled",
+      "expired": "Expired"
+    },
+    "expiry": {
+      "all": "All Expiry",
+      "expired": "Expired",
+      "notExpired": "Not Expired"
+    },
+    "discountType": {
+      "percentage": "Percentage",
+      "fixed": "Fixed"
+    },
+    "columns": {
+      "code": "Promo Code",
+      "discountType": "Discount Type",
+      "discountValue": "Discount Value",
+      "status": "Status",
+      "expiryDate": "Expiry Date",
+      "action": "Action"
+    },
+    "actions": {
+      "openMenu": "Open promo code actions",
+      "seeDetails": "See Details",
+      "edit": "Edit",
+      "delete": "Delete",
+      "statusHeading": "Status",
+      "setActive": "Active",
+      "setDisabled": "Disabled",
+      "setExpired": "Expiry",
+      "deleteConfirmTitle": "Delete promo code?",
+      "deleteConfirmText": "Are you sure you want to delete {code}? This action cannot be undone.",
+      "deleteConfirm": "Yes, delete",
+      "deleteCancel": "Cancel",
+      "deleteSuccessTitle": "Deleted",
+      "deleteSuccessText": "{code} has been removed from the list."
+    },
+    "details": {
+      "title": "Promo Code Details",
+      "close": "Close promo code details",
+      "updateStatus": "Update Order Status",
+      "labels": {
+        "promoCodeName": "Promo Code Name",
+        "discountType": "Discount Type",
+        "discountValue": "Discount Value",
+        "expiryDate": "Expiry Date",
+        "applicableCategory": "Applicable Category",
+        "applicableCourse": "Applicable Course"
+      }
+    },
+    "form": {
+      "metaTitle": "Create Promo Code — Admin Dashboard",
+      "metaDescription": "Create a new promotional code with discount type, value, expiry, and applicable categories and courses.",
+      "heading": "Create Promo Code",
+      "back": "Back",
+      "promoCodeLabel": "Promo Code",
+      "promoCodePlaceholder": "SAVE10",
+      "discountTypeLabel": "Discount Type",
+      "discountTypePercentage": "Percentage (%)",
+      "discountTypeFixed": "Fixed Amount ($)",
+      "expiryLabel": "Expiry Date",
+      "expiryPlaceholder": "Select date",
+      "discountValueLabel": "Discount Value",
+      "discountValuePlaceholder": "10",
+      "categoryLabel": "Applicable Category",
+      "categoryPlaceholder": "Select category",
+      "courseLabel": "Applicable Course",
+      "coursePlaceholder": "Select course",
+      "removeCourse": "Remove {name}"
     }
   }
 }

@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
-import { NextIntlClientProvider } from "next-intl";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { DashboardComingSoonGate } from "@/components/dashboard/DashboardComingSoonGate";
+import { NotificationsListView } from "@/components/common/NotificationsListView";
 import { INSTRUCTOR_NOTIFICATIONS_MOCK_DATA } from "@/features/instructor/mocks/instructorNotificationsMockData";
-import { StudentNotificationsView } from "@/features/student/components/StudentNotificationsView";
 import { routing } from "@/i18n/routing";
 import { buildMetadata } from "@/lib/seo";
-import bnMessages from "@/messages/bn.json";
-import enMessages from "@/messages/en.json";
 
 interface InstructorNotificationsPageProps {
   params: Promise<{ locale: string }>;
@@ -22,16 +19,11 @@ export async function generateMetadata({
   params,
 }: InstructorNotificationsPageProps): Promise<Metadata> {
   const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "instructorNotifications" });
 
   return buildMetadata({
-    title:
-      locale === "bn"
-        ? "বিজ্ঞপ্তি — প্রশিক্ষক পোর্টাল"
-        : "Notifications — Instructor Portal",
-    description:
-      locale === "bn"
-        ? "ক্লাস, সাবমিশন, রিসোর্স এবং কমিউনিটির সর্বশেষ আপডেটের সাথে যুক্ত থাকুন।"
-        : "Stay current with classes, submissions, resources, and your teaching community.",
+    title: t("metaTitle"),
+    description: t("metaDescription"),
     pathname: "/instructor/dashboard/notifications",
     locale,
   });
@@ -42,22 +34,24 @@ export default async function InstructorNotificationsPage({
 }: InstructorNotificationsPageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
-
-  const messages = locale === "bn" ? bnMessages : enMessages;
+  const t = await getTranslations("instructorNotifications");
 
   return (
-    <NextIntlClientProvider locale={locale} messages={messages}>
-      <div className="w-full min-h-screen bg-[#F7F7F5] p-4 sm:p-6 lg:p-8">
-        <DashboardComingSoonGate
-          role="instructor"
-          pageId="notifications"
-          title="Notifications"
-        >
-          <StudentNotificationsView
-            initialNotifications={INSTRUCTOR_NOTIFICATIONS_MOCK_DATA}
-          />
-        </DashboardComingSoonGate>
-      </div>
-    </NextIntlClientProvider>
+    <div className="w-full min-h-screen bg-[#F7F7F5] p-4 sm:p-6 lg:p-8">
+      <DashboardComingSoonGate
+        role="instructor"
+        pageId="notifications"
+        title="Notifications"
+      >
+        <NotificationsListView
+          notifications={INSTRUCTOR_NOTIFICATIONS_MOCK_DATA}
+          heading={t("heading")}
+          subtitle={t("subtitle")}
+          markAllReadLabel={t("markAllRead")}
+          unreadLabel={t("unread")}
+          emptyText={t("emptyText")}
+        />
+      </DashboardComingSoonGate>
+    </div>
   );
 }

@@ -44,6 +44,11 @@ export interface RichTextEditorProps {
   placeholder?: string;
   className?: string;
   minHeightClassName?: string;
+  /**
+   * `full` = all controls (course forms). `basic` = marks, lists, text colour and font size only
+   * (admin e-book form, matching the Create E-book design).
+   */
+  toolbar?: "full" | "basic";
   "aria-label"?: string;
 }
 
@@ -122,16 +127,19 @@ declare module "@tiptap/core" {
 function ToolbarButton({
   active,
   disabled,
+  hidden,
   onClick,
   label,
   children,
 }: {
   active?: boolean;
   disabled?: boolean;
+  hidden?: boolean;
   onClick: () => void;
   label: string;
   children: React.ReactNode;
 }) {
+  if (hidden) return null;
   return (
     <button
       type="button"
@@ -157,7 +165,8 @@ function ToolbarButton({
   );
 }
 
-function ToolbarDivider() {
+function ToolbarDivider({ hidden }: { hidden?: boolean }) {
+  if (hidden) return null;
   return <span className="mx-1 h-4 w-px shrink-0 bg-[#E5E7EB]" aria-hidden="true" />;
 }
 
@@ -208,6 +217,7 @@ export function RichTextEditor({
   placeholder,
   className,
   minHeightClassName = "min-h-[100px]",
+  toolbar = "full",
   "aria-label": ariaLabel,
 }: RichTextEditorProps) {
   const [, rerender] = useState(0);
@@ -267,6 +277,7 @@ export function RichTextEditor({
 
   if (!editor) return null;
 
+  const isBasic = toolbar === "basic";
   const canSink = editor.can().sinkListItem("listItem");
   const canLift = editor.can().liftListItem("listItem");
   const fontSize = getCurrentFontSize(editor);
@@ -283,6 +294,7 @@ export function RichTextEditor({
       <div className="relative z-10 flex flex-wrap items-center gap-0.5 overflow-visible rounded-t-[4px] border-b border-[#DDDDDD] bg-[#F7F7F5] px-3 py-2">
         <ToolbarButton
           label="Undo"
+          hidden={isBasic}
           disabled={!editor.can().undo()}
           onClick={() => editor.chain().focus().undo().run()}
         >
@@ -290,16 +302,18 @@ export function RichTextEditor({
         </ToolbarButton>
         <ToolbarButton
           label="Redo"
+          hidden={isBasic}
           disabled={!editor.can().redo()}
           onClick={() => editor.chain().focus().redo().run()}
         >
           <Redo2 className="size-3.5" />
         </ToolbarButton>
 
-        <ToolbarDivider />
+        <ToolbarDivider hidden={isBasic} />
 
         <ToolbarButton
           label="Heading 1"
+          hidden={isBasic}
           active={editor.isActive("heading", { level: 1 })}
           onClick={() => editor.chain().focus().toggleHeading({ level: 1 }).run()}
         >
@@ -307,6 +321,7 @@ export function RichTextEditor({
         </ToolbarButton>
         <ToolbarButton
           label="Heading 2"
+          hidden={isBasic}
           active={editor.isActive("heading", { level: 2 })}
           onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}
         >
@@ -314,13 +329,14 @@ export function RichTextEditor({
         </ToolbarButton>
         <ToolbarButton
           label="Heading 3"
+          hidden={isBasic}
           active={editor.isActive("heading", { level: 3 })}
           onClick={() => editor.chain().focus().toggleHeading({ level: 3 }).run()}
         >
           <Heading3 className="size-3.5" />
         </ToolbarButton>
 
-        <ToolbarDivider />
+        <ToolbarDivider hidden={isBasic} />
 
         <ToolbarButton
           label="Bold"
@@ -425,7 +441,7 @@ export function RichTextEditor({
             Text color
           </span>
         </label>
-        <div className="hidden items-center gap-0.5 sm:flex">
+        <div className={isBasic ? "hidden" : "hidden items-center gap-0.5 sm:flex"}>
           {TEXT_COLORS.map((color) => (
             <button
               key={color}
@@ -451,6 +467,7 @@ export function RichTextEditor({
         </div>
         <ToolbarButton
           label="Highlight"
+          hidden={isBasic}
           active={editor.isActive("highlight")}
           onClick={() => editor.chain().focus().toggleHighlight().run()}
         >
@@ -475,6 +492,7 @@ export function RichTextEditor({
         </ToolbarButton>
         <ToolbarButton
           label="Indent list (nest)"
+          hidden={isBasic}
           disabled={!canSink}
           onClick={() => editor.chain().focus().sinkListItem("listItem").run()}
         >
@@ -482,16 +500,18 @@ export function RichTextEditor({
         </ToolbarButton>
         <ToolbarButton
           label="Outdent list"
+          hidden={isBasic}
           disabled={!canLift}
           onClick={() => editor.chain().focus().liftListItem("listItem").run()}
         >
           <IndentDecrease className="size-3.5" />
         </ToolbarButton>
 
-        <ToolbarDivider />
+        <ToolbarDivider hidden={isBasic} />
 
         <ToolbarButton
           label="Align left"
+          hidden={isBasic}
           active={editor.isActive({ textAlign: "left" })}
           onClick={() => editor.chain().focus().setTextAlign("left").run()}
         >
@@ -499,6 +519,7 @@ export function RichTextEditor({
         </ToolbarButton>
         <ToolbarButton
           label="Align center"
+          hidden={isBasic}
           active={editor.isActive({ textAlign: "center" })}
           onClick={() => editor.chain().focus().setTextAlign("center").run()}
         >
@@ -506,16 +527,18 @@ export function RichTextEditor({
         </ToolbarButton>
         <ToolbarButton
           label="Align right"
+          hidden={isBasic}
           active={editor.isActive({ textAlign: "right" })}
           onClick={() => editor.chain().focus().setTextAlign("right").run()}
         >
           <AlignRight className="size-3.5" />
         </ToolbarButton>
 
-        <ToolbarDivider />
+        <ToolbarDivider hidden={isBasic} />
 
         <ToolbarButton
           label="Add link"
+          hidden={isBasic}
           active={editor.isActive("link")}
           onClick={() => setLink(editor)}
         >
@@ -523,6 +546,7 @@ export function RichTextEditor({
         </ToolbarButton>
         <ToolbarButton
           label="Remove link"
+          hidden={isBasic}
           disabled={!editor.isActive("link")}
           onClick={() => editor.chain().focus().unsetLink().run()}
         >
@@ -530,6 +554,7 @@ export function RichTextEditor({
         </ToolbarButton>
         <ToolbarButton
           label="Clear formatting"
+          hidden={isBasic}
           onClick={() =>
             editor.chain().focus().unsetAllMarks().clearNodes().run()
           }

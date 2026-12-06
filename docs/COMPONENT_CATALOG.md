@@ -213,7 +213,8 @@ Before creating any component, agents must consult this catalog to match existin
   | `className`          | `string`                  | `undefined`       | Outer styling              |
   | `aria-label`         | `string`                  | `undefined`       | Accessibility label        |
 - Slots / composition: `StarterKit` (H1–H3) + `Underline` + `TextStyle`/`Color`/`FontSize` + `Highlight` + `Link` + `TextAlign` + `Placeholder` + nest shortcuts. External value sync skipped while focused.
-- Used in: `src/features/admin/components/AdminCourseFormView.tsx`
+- `toolbar` (optional, `"full"` | `"basic"`, default `"full"`): `basic` keeps only Bold/Italic/Underline/Strike, font size, text colour label, and bullet/ordered lists (hides undo/redo, headings, highlight, indent, alignment, link, clear formatting, and the swatch palette). Used by the Create E-book form to match its design. `full` output is unchanged.
+- Used in: `src/features/admin/components/AdminCourseFormView.tsx`, `src/features/admin/components/AdminEbookFormView.tsx` (`toolbar="basic"`)
 
 ### StarRating
 
@@ -307,7 +308,7 @@ Before creating any component, agents must consult this catalog to match existin
   | `onFileSelect` | `(file: File \| null) => void`    | `undefined` | Selection callback       |
   | `className`    | `string`                          | `undefined` | Outer styling            |
 - Slots / composition: Lucide `Video`/`ImageIcon`/`FileText`/`CloudUpload`/`Trash2`; blob URL preview for media.
-- Used in: `src/features/admin/components/AdminCourseFormView.tsx`, `AdminCourseModulesStep.tsx`, `AdminCourseExtrasStep.tsx`
+- Used in: `src/features/admin/components/AdminCourseFormView.tsx`, `AdminCourseModulesStep.tsx`, `AdminCourseExtrasStep.tsx`, `src/features/admin/components/AdminEbookFormView.tsx` (variant `file` for book upload, variant `image` for cover photos)
 
 ### Badge
 
@@ -318,7 +319,7 @@ Before creating any component, agents must consult this catalog to match existin
 - Props / variants:
   | Variant / Prop | Type                                                                                                      | Default     | Description                                                                                                                                    |
   | :------------- | :-------------------------------------------------------------------------------------------------------- | :---------- | :--------------------------------------------------------------------------------------------------------------------------------------------- |
-  | `variant`      | `"default" \| "brand" \| "action" \| "hero" \| "live" \| "offline" \| "pending" \| "success" \| "danger" \| "info"` | `"default"` | Color theme styling (`"live"`: green `#E5FFE4`/`#058600`, `"offline"`: peach `#FFECE2`/`#FD640F`, `"pending"`: `#FFE6D8`/`#FD640F`, `"success"`: mint `#EAF8F1`/`#16845B`, `"danger"`: rose `#FFF0F1`/`#C93F47`, `"info"`: blue `#F0F5FF`/`#003EB9`) |
+  | `variant`      | `"default" \| "brand" \| "action" \| "hero" \| "live" \| "offline" \| "pending" \| "success" \| "danger" \| "info" \| "neutral"` | `"default"` | Color theme styling (`"live"`: green `#E5FFE4`/`#058600`, `"offline"`: peach `#FFECE2`/`#FD640F`, `"pending"`: `#FFE6D8`/`#FD640F`, `"success"`: mint `#EAF8F1`/`#16845B`, `"danger"`: rose `#FFF0F1`/`#C93F47`, `"info"`: blue `#F0F5FF`/`#003EB9`, `"neutral"`: grey `#EEF0F3`/`#6B7280` (added for the Settings "Disabled" status)) |
 - Slots / composition: Accepts `children: ReactNode`.
 - Example usage:
   ```tsx
@@ -932,13 +933,13 @@ Before creating any component, agents must consult this catalog to match existin
   | :------------- | :-------------------------- | :------------------------------ | :----------------------------------------------- |
   | `initialPosts` | `StudentCommunityPostDto[]` | `STUDENT_COMMUNITY_POSTS`       | Initial feed posts array                         |
   | `basePath`     | `string`                    | `"/student/dashboard/community"`| Base route path for post detail navigation       |
-  | `fallbackRole` | `"student" \| "instructor"` | `"student"`                     | Fallback demo user profile when unauthenticated  |
+  | `fallbackRole` | `"student" \| "instructor" \| "admin"` | `"student"`          | Fallback demo user profile when unauthenticated  |
   | `className`    | `string`                    | `undefined`                     | Custom outer styling classes                     |
 - Example usage:
   ```tsx
   <StudentCommunityView />
   ```
-- Used in: `src/app/[locale]/(dashboard)/student/dashboard/community/page.tsx`, `src/app/[locale]/(dashboard)/instructor/dashboard/community/page.tsx`
+- Used in: `src/app/[locale]/(dashboard)/student/dashboard/community/page.tsx`, `src/app/[locale]/(dashboard)/instructor/dashboard/community/page.tsx`, `src/app/[locale]/(dashboard)/admin/dashboard/community/page.tsx`
 
 ### StudentCommunityPostDetailView
 
@@ -951,13 +952,13 @@ Before creating any component, agents must consult this catalog to match existin
   | :------------- | :-------------------------- | :------------------------------ | :---------------------------------------------- |
   | `post`         | `StudentCommunityPostDto`   | required                        | Post data model with comments                   |
   | `basePath`     | `string`                    | `"/student/dashboard/community"`| Back navigation & post link base path           |
-  | `fallbackRole` | `"student" \| "instructor"` | `"student"`                     | Fallback demo user profile for comment author   |
+  | `fallbackRole` | `"student" \| "instructor" \| "admin"` | `"student"`          | Fallback demo user profile for comment author   |
   | `className`    | `string`                    | `undefined`                     | Custom outer styling overrides                  |
 - Example usage:
   ```tsx
   <StudentCommunityPostDetailView post={post} />
   ```
-- Used in: `src/app/[locale]/(dashboard)/student/dashboard/community/[id]/page.tsx`, `src/app/[locale]/(dashboard)/instructor/dashboard/community/[id]/page.tsx`
+- Used in: `src/app/[locale]/(dashboard)/student/dashboard/community/[id]/page.tsx`, `src/app/[locale]/(dashboard)/instructor/dashboard/community/[id]/page.tsx`, `src/app/[locale]/(dashboard)/admin/dashboard/community/[id]/page.tsx`
 
 ### ChatInterface
 
@@ -1630,13 +1631,13 @@ Before creating any component, agents must consult this catalog to match existin
   ```tsx
   <StudentNotificationsView />
   ```
-- Used in: `src/app/[locale]/(dashboard)/student/dashboard/notifications/page.tsx`, `src/app/[locale]/(dashboard)/instructor/dashboard/notifications/page.tsx`
+- Used in: `src/app/[locale]/(dashboard)/student/dashboard/notifications/page.tsx` (instructor and admin pages use `NotificationsListView`)
 
-### StudentProfileView
+### ProfileSettingsView
 
-- Path: `src/features/student/components/StudentProfileView.tsx`
-- Type: feature
-- Purpose: Student account and profile management screen matching Figma specification, featuring a 2-card top layout for Personal Information and Security Settings, plus a full-width Session Logout callout banner.
+- Path: `src/components/common/ProfileSettingsView.tsx`
+- Type: common
+- Purpose: Shared profile settings screen (moved from the student feature so the admin profile can reuse it). A 2-card top layout for Personal Information and Security Settings, plus a full-width Session Logout callout banner.
 - LAYOUT SIGNATURE: Full-bleed dashboard view (`flex flex-col gap-5 sm:gap-6`):
   1. Top Asymmetric 2-Card Grid (`grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6 items-stretch`):
      - Left Card (Personal information): White container with `rounded-[18px] sm:rounded-[20px]`, outline `#E8E6E2`, 4 input fields (Full name, Email address, Phone number, read-only Registration date in `#F4F4F2`), and an orange "Save changes" button (`bg-[#FD640F]`, `rounded-[10px]`).
@@ -1645,14 +1646,14 @@ Before creating any component, agents must consult this catalog to match existin
 - Props / variants:
   | Prop             | Type                | Default                | Description                      |
   | :--------------- | :------------------ | :--------------------- | :------------------------------- |
-  | `initialProfile` | `StudentProfileDto` | `MOCK_STUDENT_PROFILE` | Default student profile details  |
+  | `initialProfile` | `ProfileSettingsDto` | required            | Name, email, phone and registration date |
   | `className`      | `string`            | `undefined`            | Custom outer wrapper CSS classes |
-- Slots / composition: Personal information form, security password form, password visibility toggles, logout banner, floating feedback toasts.
+- Slots / composition: Personal information form, security password form, password visibility toggles, logout banner, floating feedback toasts. Uses `useAuth` (global auth context).
 - Example usage:
   ```tsx
-  <StudentProfileView />
+  <ProfileSettingsView initialProfile={MOCK_STUDENT_PROFILE} />
   ```
-- Used in: `src/app/[locale]/(dashboard)/student/dashboard/profile/page.tsx`, `src/app/[locale]/(dashboard)/instructor/dashboard/profile/page.tsx`
+- Used in: `src/app/[locale]/(dashboard)/student/dashboard/profile/page.tsx`, `src/app/[locale]/(dashboard)/instructor/dashboard/profile/page.tsx` (behind `DashboardComingSoonGate`), `src/app/[locale]/(dashboard)/admin/dashboard/profile/page.tsx`
 
 ### Pagination
 
@@ -1676,6 +1677,41 @@ Before creating any component, agents must consult this catalog to match existin
   ```
 - Used in: `src/app/[locale]/(marketing)/courses/page.tsx`, `src/app/[locale]/(marketing)/store/page.tsx`, `src/features/student/components/StudentResourcesView.tsx`, `src/features/student/components/StudentEBooksView.tsx`, `src/features/instructor/components/InstructorStudentsView.tsx`, `src/features/instructor/components/InstructorExamsView.tsx`
 
+### DataTable
+
+- Path: `src/components/common/DataTable.tsx`
+- Type: common
+- Purpose: Generic dashboard data table (column-config driven) with the shared admin/instructor table look — peach header, dividers, optional summary + common `<Pagination />` footer, empty-state slot.
+- LAYOUT SIGNATURE: White card (`rounded-[12px] bg-white shadow-2xs overflow-hidden`) → horizontally scrollable `<table>` (`min-w-[900px] lg:min-w-full`) with `#FFF2EB` header (`text-xs font-medium text-black`), `#E4E4E4` row dividers, body cells `text-[13px] sm:text-sm` (`emphasis="primary"`) or `text-xs sm:text-[13px]` (`default`), first/last column edge padding (`pl-4 sm:pl-5` / `pr-4 sm:pr-5`); optional footer strip (`bg-[#F2F0ED] border-t border-[#E9E9EC]`) stacked/centered on mobile, split row on `sm:` with summary text left and common `<Pagination />` right (rendered when `totalPages > 1`). When `rows` is empty the `emptyState` slot replaces table and footer.
+- Props / variants:
+  | Prop             | Type                              | Default     | Description                                       |
+  | :--------------- | :-------------------------------- | :---------- | :------------------------------------------------ |
+  | `columns`        | `DataTableColumn<T>[]`            | required    | `{ id, header, cell(row), emphasis?, nowrap?, className?, headerClassName? }` |
+  | `rows`           | `T[]`                             | required    | Rows to render (caller filters/paginates)         |
+  | `getRowKey`      | `(row: T) => Key`                 | required    | Stable row key                                    |
+  | `ariaLabel`      | `string`                          | `undefined` | Accessible table label                            |
+  | `emptyState`     | `ReactNode`                       | `undefined` | Rendered when no rows                             |
+  | `summary`        | `ReactNode`                       | `undefined` | Footer "Showing X to Y of Z results" text         |
+  | `pagination`     | `{ page, totalPages, onPageChange, scrollToId? }` | `undefined` | Footer common Pagination       |
+  | `footerActions`  | `ReactNode`                       | `undefined` | Custom footer controls (e.g. Previous / Next). When set, replaces the `pagination` control. |
+  | `summaryClassName` | `string`                        | `undefined` | Extra classes for the summary text (e.g. brand-orange summary) |
+  | `tableClassName` | `string`                          | `undefined` | Override table min-width                          |
+  | `className`      | `string`                          | `undefined` | Outer card overrides                              |
+- Slots / composition: common `Pagination`; cells render any node (e.g. `Badge`, action menus).
+- Used in (also): `AdminBookOrdersView`, `AdminPayoutRequestsView`, `AdminHelpCenterView` (use `footerActions` + `summaryClassName`).
+- Shared export: `DataTablePrevNext` — outlined orange Previous / Next buttons (`previousLabel`, `nextLabel`, `onPrevious`, `onNext`, `disablePrevious?`, `disableNext?`) to pass as `footerActions`. LAYOUT: inline `flex gap-2`, two `h-8` outlined brand-orange buttons.
+- Example usage:
+  ```tsx
+  <DataTable
+    columns={columns}
+    rows={pageRows}
+    getRowKey={(row) => row.id}
+    summary="Showing 1 to 9 of 12 results"
+    pagination={{ page, totalPages, onPageChange: setPage }}
+  />
+  ```
+- Used in: `src/features/admin/components/AdminAffiliateManagementView.tsx`
+
 ### BookDetailsHero
 
 - Path: `src/features/products/components/BookDetailsHero.tsx`
@@ -1692,8 +1728,11 @@ Before creating any component, agents must consult this catalog to match existin
 - Example usage:
   ```tsx
   <BookDetailsHero book={book} locale="en" />
+  <BookDetailsHero book={book} locale="en" backHref="/admin/dashboard/store" />
   ```
-- Used in: `src/app/[locale]/(marketing)/store/[slug]/page.tsx`
+- `backHref` (optional, default `/store`): target of the top Back link. Admin details passes the admin list route.
+- `variant` (optional, `"store"` | `"admin"`, default `"store"`): `admin` = dashboard look (transparent bg, peach `#FFDBCD` category pill, regular-weight title, desktop hero `aspect-4/5` with `gap-2.5`). Public store output is unchanged.
+- Used in: `src/app/[locale]/(marketing)/store/[slug]/page.tsx`, `src/app/[locale]/(dashboard)/admin/dashboard/store/[id]/page.tsx`
 
 ### BookWhySection
 
@@ -1727,11 +1766,12 @@ Before creating any component, agents must consult this catalog to match existin
   | `locale`    | `string`     | required    | Current active locale          |
   | `className` | `string`     | `undefined` | Custom outer styling overrides |
 - Slots / composition: Rich text paragraphs, bullet list, key-value specification table.
+- `variant` (optional, `"store"` | `"admin"`, default `"store"`): `admin` = transparent section bg with no top border and the "About This Book" heading (`bookDetails.aboutHeading`). Public store output is unchanged.
 - Example usage:
   ```tsx
   <BookInfoSection book={book} locale="en" />
   ```
-- Used in: `src/app/[locale]/(marketing)/store/[slug]/page.tsx`
+- Used in: `src/app/[locale]/(marketing)/store/[slug]/page.tsx`, `src/app/[locale]/(dashboard)/admin/dashboard/store/[id]/page.tsx`
 
 
 ### CartHeader
@@ -2473,14 +2513,14 @@ Before creating any component, agents must consult this catalog to match existin
 
 - Path: `src/features/admin/components/AdminDashboardOverviewView.tsx`
 - Type: feature
-- Purpose: Admin HQ overview with greeting, 10 KPI metric cards, revenue line chart, course-type donut distribution, and recent platform activity feed.
-- LAYOUT SIGNATURE: Full-width `min-w-0` stack on `#F7F7F5` (`flex flex-col gap-7 sm:gap-8`): (1) Manrope greeting `text-2xl sm:text-3xl font-bold` + Plus Jakarta subtitle; (2) 10 metric cards in `grid-cols-2 sm:grid-cols-3 xl:grid-cols-5` (3-up through lg to avoid overflow beside sidebar) with peach icon tiles; (3) charts row stacks until `xl:grid-cols-3` — Revenue Overview Recharts `LineChart` with sticky Y labels + horizontal scroll below xl, donut `PieChart` beside it from xl; (4) Recent activity list card.
+- Purpose: Admin HQ overview with greeting, 10 KPI metric cards, revenue chart and course-type donut (both via shared cards), and recent platform activity feed.
+- LAYOUT SIGNATURE: Full-width `min-w-0` stack on `#F7F7F5` (`flex flex-col gap-7 sm:gap-8`): (1) Manrope greeting `text-2xl sm:text-3xl font-bold` + Plus Jakarta subtitle; (2) 10 metric cards in `grid-cols-2 sm:grid-cols-3 xl:grid-cols-5` (3-up through lg to avoid overflow beside sidebar) with peach icon tiles; (3) charts row stacks until `xl:grid-cols-3` — `AdminRevenueOverviewCard` (`xl:col-span-2`) + `AdminCourseTypeCard`; (4) Recent activity list card.
 - Props / variants:
   | Prop        | Type                        | Default                       | Description              |
   | :---------- | :-------------------------- | :---------------------------- | :----------------------- |
   | `data`      | `AdminDashboardOverviewDto` | `ADMIN_DASHBOARD_MOCK_DATA`   | Overview dataset         |
   | `className` | `string`                    | `undefined`                   | Outer styling overrides  |
-- Slots / composition: Lucide icons, Link from `@/i18n/navigation`, Recharts (`LineChart`, `PieChart`).
+- Slots / composition: Lucide icons, Link from `@/i18n/navigation`, `AdminRevenueOverviewCard`, `AdminCourseTypeCard`.
 - Used in: `src/app/[locale]/(dashboard)/admin/dashboard/page.tsx`
 
 ### AdminCourseDetailsView
@@ -2585,6 +2625,439 @@ Before creating any component, agents must consult this catalog to match existin
   | `className` | `string`                        | `undefined`                     | Outer styling overrides |
 - Slots / composition: `AdminAddInstructorModal`, SweetAlert2 delete confirm, common `Pagination`, `Badge` (`success`/`danger`), Lucide `Plus`/`MoreVertical`/`Users`.
 - Used in: `src/app/[locale]/(dashboard)/admin/dashboard/instructors/page.tsx`
+
+### AdminAffiliateManagementView
+
+- Path: `src/features/admin/components/AdminAffiliateManagementView.tsx`
+- Type: feature
+- Purpose: Admin Affiliate Management — header, KPI strip, status filter, common `DataTable` roster with New/Active/Suspended badges, ⋮ action menu (See Details / Suspend / Delete), common `<Pagination />` (9/page). Typography matches Admin Instructor Management.
+- LAYOUT SIGNATURE: Full-width stack (`flex flex-col gap-6 sm:gap-7`) on `#F7F7F5`: (1) Manrope `text-xl sm:text-2xl font-bold` title + Plus Jakarta subtitle (no CTA); (2) 4 KPI cards (`grid-cols-2 sm:grid-cols-4`, `rounded-[13px] border-[#E8E9ED]`) — Total affiliates / Referred sales / Total commission / Pending withdrawals; (3) single status select (All / New / Active / Suspended, `sm:w-[166px]`); (4) `DataTable` columns Name (+ small "(Instructor|Affiliate)") / Email / Phone / Promo Name / Discount / Commission / Status / Action; (5) Action = `MoreVertical` menu (opens upward on last rows) — See Details (orange), Suspend/Activate toggle, Delete → SweetAlert2 confirm; (6) `#F2F0ED` footer with showing-results + common `<Pagination />`.
+- Props / variants:
+  | Prop        | Type                           | Default                        | Description             |
+  | :---------- | :----------------------------- | :----------------------------- | :---------------------- |
+  | `data`      | `AdminAffiliateManagementDto`  | `ADMIN_AFFILIATES_MOCK_DATA`   | Stats + affiliate roster |
+  | `className` | `string`                       | `undefined`                    | Outer styling overrides |
+- Slots / composition: common `DataTable`, common `Pagination`, `Badge` (`pending`/`success`/`danger`), SweetAlert2, Lucide `MoreVertical`/`Users`.
+- Used in: `src/app/[locale]/(dashboard)/admin/dashboard/affiliates/page.tsx`
+
+### AdminAffiliateDetailsView
+
+- Path: `src/features/admin/components/AdminAffiliateDetailsView.tsx`
+- Type: feature
+- Purpose: Admin Affiliate Details — heading, profile row (name + promo-code pill, email / phone / joined), Discount & Commission percent selects (0–50% in 5% steps, local state), and a Referral Details table (course name, price, discount, commission) via common `DataTable`.
+- LAYOUT SIGNATURE: Full-width stack (`flex flex-col gap-6 sm:gap-7`) on `#F7F7F5`: (1) Manrope `text-xl sm:text-2xl` heading + subtitle; (2) row `flex-col sm:flex-row sm:justify-between` — left: name (`font-manrope text-lg sm:text-xl`) + `Badge variant="action"` promo pill, then wrapped icon row (Mail / Phone / CalendarDays); right: two labelled selects (`h-10 w-28 rounded-[8px] border-[#E8E9ED]`); (3) `Referral Details` heading (`font-manrope text-base sm:text-lg`) + `DataTable` with `tableClassName="min-w-0"` (no footer / pagination).
+- Props / variants:
+  | Prop        | Type                          | Default  | Description             |
+  | :---------- | :---------------------------- | :------- | :---------------------- |
+  | `data`      | `AdminAffiliateDetailsDto`    | required | Affiliate + referral courses |
+  | `className` | `string`                      | `undefined` | Outer styling overrides |
+- Slots / composition: common `DataTable`, `Badge` (`action`), Lucide `Mail`/`Phone`/`CalendarDays`.
+- Used in: `src/app/[locale]/(dashboard)/admin/dashboard/affiliates/[id]/page.tsx`
+
+### AdminPromoCodeManagementView
+
+- Path: `src/features/admin/components/AdminPromoCodeManagementView.tsx`
+- Type: feature
+- Purpose: Admin Promo Code Management — header + Create Promo Code CTA, status & expiry filters, common `DataTable` roster (Code / Discount Type / Discount Value / Status / Expiry Date / Action) with Active/Disabled/Expired badges, ⋮ action menu (See Details / Edit / Delete + Status switch), common `<Pagination />` (10/page).
+- LAYOUT SIGNATURE: Full-width stack (`flex flex-col gap-6 sm:gap-7`) on `#F7F7F5`: (1) header row — Manrope `text-xl sm:text-2xl` title + subtitle, orange `#FD640F` Create Promo Code CTA (`h-11`, inset shadow); (2) two status selects (`sm:w-41.5`) — status and expiry; (3) `DataTable` with `#FFF2EB` header; (4) `#F2F0ED` footer with showing-results + common `<Pagination />`.
+- Props / variants:
+  | Prop        | Type                            | Default                      | Description             |
+  | :---------- | :------------------------------ | :--------------------------- | :---------------------- |
+  | `data`      | `AdminPromoCodeManagementDto`   | `ADMIN_PROMO_CODES_MOCK_DATA` | Promo code roster      |
+  | `className` | `string`                        | `undefined`                  | Outer styling overrides |
+- Slots / composition: common `DataTable`, common `Pagination`, common `AnchoredMenu` (row menu panel, portalled so the table never shows a scrollbar), `Badge` (`success`/`danger`/grey `default`), SweetAlert2 delete confirm, Lucide `Plus`/`MoreVertical`/`Ticket`.
+- Used in: `src/app/[locale]/(dashboard)/admin/dashboard/promo-codes/page.tsx`
+
+### AdminPromoCodeDetailsModal
+
+- Path: `src/features/admin/components/AdminPromoCodeDetailsModal.tsx`
+- Type: feature
+- Purpose: Promo Code Details modal opened from the list's "See Details" — name, discount type/value, expiry (numeric date), applicable category, applicable course chips, and "Update Order Status" toggles (Active / Disabled / Expiry) that update the promo's status in the parent list.
+- LAYOUT SIGNATURE: Fixed blur overlay (`bg-[rgba(17,24,39,0.64)] backdrop-blur-[3px]`) → white card (`max-w-md rounded-[8px]`): (1) header — Manrope title + close X; (2) name block with Tag icon label and bold Manrope name; (3) `dl` rows (label left grey, value right dark); (4) course chips (`rounded-full bg-[#EEF0F3]`); (5) "Update Order Status" with three toggles — selected `#FD640F` filled, others `#FFF2EB`.
+- Props / variants:
+  | Prop             | Type                                   | Default  | Description                       |
+  | :--------------- | :------------------------------------- | :------- | :-------------------------------- |
+  | `promo`          | `AdminManagedPromoCodeDto \| null`     | required | Promo to show; renders nothing when null |
+  | `onClose`        | `() => void`                           | required | Dismiss (X, overlay, Escape)      |
+  | `onStatusChange` | `(id, status) => void`                 | required | Status toggle handler             |
+  | `className`      | `string`                               | `undefined` | Overlay overrides              |
+- Slots / composition: Lucide `Tag`/`X`; no shared modal primitive exists, so the overlay/dialog pattern mirrors `AdminAddInstructorModal`.
+- Used in: `AdminPromoCodeManagementView`
+
+### AdminCreatePromoCodeView
+
+- Path: `src/features/admin/components/AdminCreatePromoCodeView.tsx`
+- Type: feature
+- Purpose: Create Promo Code form — back link, Promo Code input, Discount Type toggle (Percentage / Fixed), Expiry Date (shared `DatePicker`) + Discount Value with `%`/`$` suffix, Applicable Category select, Applicable Course select that adds removable chips.
+- LAYOUT SIGNATURE: Full-width stack (`flex flex-col gap-6 sm:gap-7`) on `#F7F7F5`: (1) orange `#FD640F` back link with ArrowLeft; (2) Manrope `text-xl sm:text-2xl` heading; (3) field stack (`gap-5`) — full-width code input, 2-column discount type toggle (`grid-cols-2`, selected `border-[#FD640F] bg-[#FFF2EB]`), `sm:grid-cols-2` expiry/value row, full-width category select, course select + chip list (`rounded-full bg-[#EEF0F3]`).
+- Props / variants:
+  | Prop        | Type     | Default     | Description             |
+  | :---------- | :------- | :---------- | :---------------------- |
+  | `className` | `string` | `undefined` | Outer styling overrides |
+- Slots / composition: `DatePicker` (ui), `Link`, Lucide `ArrowLeft`/`X`. No save action yet (not in design); state is local.
+- Used in: `src/app/[locale]/(dashboard)/admin/dashboard/promo-codes/new/page.tsx`
+
+### AdminCategoryManagementView
+
+- Path: `src/features/admin/components/AdminCategoryManagementView.tsx`
+- Type: feature
+- Purpose: Admin Categories settings — page heading/subtitle and a "Category" card with an "Add Category" CTA and removable course category chips (trash icon confirms via SweetAlert2 before removal).
+- LAYOUT SIGNATURE: Stack (`flex flex-col gap-6 sm:gap-7`): (1) heading block — Manrope `text-xl sm:text-2xl` h1 + subtitle; (2) bordered white card (`rounded-[13px] border-[#E8E9ED] p-4 sm:p-5`) — title row `justify-between` (h2 left, orange `h-9` CTA right) → wrapping chip list (`flex flex-wrap gap-2`, `rounded-[6px] bg-[#EEF0F3]`).
+- Props / variants:
+  | Prop        | Type                             | Default                       | Description             |
+  | :---------- | :------------------------------- | :---------------------------- | :---------------------- |
+  | `data`      | `AdminCategoryManagementDto`     | `ADMIN_CATEGORIES_MOCK_DATA`  | Category list           |
+  | `className` | `string`                         | `undefined`                   | Outer styling overrides |
+- Slots / composition: Lucide `Trash2`; SweetAlert2 confirm/success dialogs (same as promo list); "Add Category" opens `AdminAddCategoryModal`.
+- Used in: `src/app/[locale]/(dashboard)/admin/dashboard/categories/page.tsx`
+
+### AdminAddCategoryModal
+
+- Path: `src/features/admin/components/AdminAddCategoryModal.tsx`
+- Type: feature
+- Purpose: "Add Category" modal — one required Category Name field (duplicates blocked, case-insensitive) with Cancel / Add actions. Closes via X, overlay click, Escape. Form resets on every reopen.
+- LAYOUT SIGNATURE: Fixed blur overlay (`bg-[rgba(17,24,39,0.64)] backdrop-blur-[3px]`) → white card (`max-w-md rounded-[8px]`): (1) header — Manrope title + close X, bottom border; (2) form — labelled text input (`h-10 rounded-[8px] border-[#C0C0C0]`, red border + alert text on duplicate); (3) footer — right-aligned Cancel (outlined) + Add (orange `#FD640F`, disabled until valid). Same shell as `AdminAddInstructorModal`.
+- Props / variants:
+  | Prop            | Type                   | Default     | Description                              |
+  | :-------------- | :--------------------- | :---------- | :--------------------------------------- |
+  | `isOpen`        | `boolean`              | required    | Renders nothing when false               |
+  | `onClose`       | `() => void`           | required    | Dismiss handler                          |
+  | `onSave`        | `(name: string) => void` | required  | Called with the trimmed name             |
+  | `existingNames` | `string[]`             | `[]`        | Names to reject as duplicates            |
+  | `className`     | `string`               | `undefined` | Overlay overrides                        |
+- Used in: `AdminCategoryManagementView`
+
+### StatTile
+
+- Path: `src/components/common/StatTile.tsx`
+- Type: common
+- Purpose: Admin KPI tile — small label above a bold number. Optional `icon` renders top-right in brand orange.
+- LAYOUT SIGNATURE: Fixed `h-20` white card (`rounded-[13px] border-[#E8E9ED] p-3.75`), vertical `justify-between`: label (`text-xs sm:text-sm font-semibold text-[#697386]`) → value (`font-manrope text-lg sm:text-[21px] font-extrabold`). With `icon`, label and icon share a top row (`justify-between`). Sits in a `grid-cols-2 sm:grid-cols-4` row (or `2xl:grid-cols-7` on analytics).
+- Props / variants:
+  | Prop        | Type        | Default     | Description                                   |
+  | :---------- | :---------- | :---------- | :-------------------------------------------- |
+  | `label`     | `string`    | required    | Caption above the value                       |
+  | `value`     | `string`    | required    | Pre-formatted value                           |
+  | `icon`      | `ReactNode` | `undefined` | Optional top-right icon (orange, `aria-hidden`) |
+  | `className` | `string`    | `undefined` | Outer styling overrides                       |
+- Used in: `AdminAffiliateManagementView`, `AdminEbookStoreView`, `AdminAnalyticsView` (with icons)
+
+### AdminRevenueOverviewCard
+
+- Path: `src/features/admin/components/AdminRevenueOverviewCard.tsx`
+- Type: feature
+- Purpose: "Revenue Overview" card — period select (This year / This month), monthly course vs store revenue Recharts `LineChart`, sticky Y-axis price labels, and legend.
+- LAYOUT SIGNATURE: White `rounded-[14px]` card (`p-4 sm:p-5 lg:p-6`) → header row (heading + period select) → chart block (`h-55 sm:h-60 lg:h-65`) with sticky left price column and horizontally scrollable plot (`w-150 sm:w-170` below xl, fluid `xl:w-auto`) → centred legend row.
+- Props / variants:
+  | Prop        | Type                        | Default     | Description                              |
+  | :---------- | :-------------------------- | :---------- | :--------------------------------------- |
+  | `points`    | `AdminRevenuePointDto[]`    | required    | Monthly course + store revenue           |
+  | `className` | `string`                    | `undefined` | Outer styling (e.g. `xl:col-span-2`)     |
+- Slots / composition: Recharts (`LineChart`, `Line`, `XAxis`, `YAxis`, `Tooltip`), `ChevronDown`; translations from `adminDashboard.revenue.*`.
+- Used in: `AdminDashboardOverviewView` (`xl:col-span-2`), `AdminAnalyticsView` (`xl:col-span-2`)
+
+### AdminCourseTypeCard
+
+- Path: `src/features/admin/components/AdminCourseTypeCard.tsx`
+- Type: feature
+- Purpose: "Course type distribution" card — Recharts donut with a centre "Paid enrollments" value and a colour legend with percentages.
+- LAYOUT SIGNATURE: White `rounded-[14px]` card → heading block with bottom border → donut (`h-42 max-w-50`, centred, centre overlay) → legend list (`size-2` colour dot · label · percent).
+- Props / variants:
+  | Prop                  | Type                          | Default     | Description                        |
+  | :-------------------- | :---------------------------- | :---------- | :--------------------------------- |
+  | `slices`              | `AdminCourseTypeSliceDto[]`   | required    | Course-type shares and colours     |
+  | `paidEnrollmentsValue`| `string`                      | required    | Centre value, e.g. `"18.4K"`       |
+  | `className`           | `string`                      | `undefined` | Outer styling overrides            |
+- Slots / composition: Recharts (`PieChart`, `Pie`, `Cell`), translations from `adminDashboard.courseTypes.*`.
+- Used in: `AdminDashboardOverviewView`, `AdminAnalyticsView`
+
+### AdminAnalyticsView
+
+- Path: `src/features/admin/components/AdminAnalyticsView.tsx`
+- Type: feature
+- Purpose: Admin analytics page — "Your business at a glance" heading, 7 headline stat tiles with icons, revenue line chart and course-type donut.
+- LAYOUT SIGNATURE: Stack on `#F7F7F5` (`flex flex-col gap-7 sm:gap-8`): (1) Manrope heading `text-2xl sm:text-3xl font-bold` + subtitle; (2) 7 `StatTile`s in `grid-cols-2 sm:grid-cols-4 2xl:grid-cols-7`; (3) charts row `grid-cols-1 xl:grid-cols-3` — `AdminRevenueOverviewCard` (`xl:col-span-2`) + `AdminCourseTypeCard`.
+- Props / variants:
+  | Prop        | Type                | Default                       | Description          |
+  | :---------- | :------------------ | :---------------------------- | :------------------- |
+  | `data`      | `AdminAnalyticsDto` | `ADMIN_ANALYTICS_MOCK_DATA`   | Analytics dataset    |
+  | `className` | `string`            | `undefined`                   | Outer styling        |
+- Slots / composition: `StatTile` (with icon), `AdminRevenueOverviewCard`, `AdminCourseTypeCard`; `Intl.NumberFormat` (`bn-BD` / `en-US`) for values; translations from `adminAnalytics.*`.
+- Used in: `src/app/[locale]/(dashboard)/admin/dashboard/analytics/page.tsx`
+
+### AdminEbookStoreView
+
+- Path: `src/features/admin/components/AdminEbookStoreView.tsx`
+- Type: feature
+- Purpose: Admin E-Book Store — heading/subtitle with "Add E-Book" CTA, four KPI tiles (total, published, orders, revenue), and a grid of `EBookCard` (admin mode) with edit / delete, 15 per page via common `Pagination`. Delete confirms via SweetAlert2.
+- LAYOUT SIGNATURE: Stack (`flex flex-col gap-6 sm:gap-7`): (1) header row — h1 + subtitle left, orange `h-11` CTA right (stacks on mobile); (2) `grid-cols-2 sm:grid-cols-4` StatTile row; (3) card grid `grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5` of `EBookCard`; (4) Pagination.
+- Props / variants:
+  | Prop        | Type                               | Default                      | Description             |
+  | :---------- | :--------------------------------- | :--------------------------- | :---------------------- |
+  | `data`      | `AdminEbookStoreManagementDto`     | `ADMIN_EBOOK_STORE_MOCK_DATA`| Ebooks + order/revenue stats |
+  | `className` | `string`                           | `undefined`                  | Outer styling overrides |
+- Slots / composition: `StatTile`, `EBookCard` (admin mode), `Pagination`; SweetAlert2 confirm/success dialogs.
+- Navigation: "Add E-Book" links to `/admin/dashboard/store/new`; each card's "View Details" links to `/admin/dashboard/store/[id]`.
+- Used in: `src/app/[locale]/(dashboard)/admin/dashboard/store/page.tsx`
+
+### AdminEbookFormView
+
+- Path: `src/features/admin/components/AdminEbookFormView.tsx`
+- Type: feature
+- Purpose: Create New E-book form — book meta row (category select, language, length, written by, price), title, three `RichTextEditor` blocks (short description, about this book, what you will learn), book file `FileDropzone` (`variant="file"`), cover image `FileDropzone` (`variant="image"`) with blob thumbnails + remove, and Draft / Upload footer. Local state only; Draft/Upload do not persist and show a demo notice.
+- LAYOUT SIGNATURE: Stack on the page background, no card (`flex flex-col gap-5`): (1) h1 + subtitle; (2) meta row of 5 fields (`grid-cols-2 md:grid-cols-3 lg:grid-cols-5`): category select, language, length, written by, price; (3) full-width title; (4) three full-width basic-toolbar `RichTextEditor` blocks; (5) book file `FileDropzone` (`variant="file"`); (6) image `FileDropzone` (`variant="image"`) + row of 80px thumbnails with a "Cover" badge on the first and a top-right remove icon; (7) right-aligned compact Draft (`#FFE3D3`) + Upload (`#FD640F`) buttons (`h-8`).
+- Props / variants:
+  | Prop        | Type     | Default     | Description                    |
+  | :---------- | :------- | :---------- | :----------------------------- |
+  | `className` | `string` | `undefined` | Custom outer styling overrides |
+- Slots / composition: `RichTextEditor` ×3, `FileDropzone` ×2, native inputs/select (`h-10 rounded-[8px] border-[#C0C0C0]`), SweetAlert2 demo notice.
+- Example usage:
+  ```tsx
+  <AdminEbookFormView />
+  ```
+- Used in: `src/app/[locale]/(dashboard)/admin/dashboard/store/new/page.tsx`
+
+### AdminBookOrdersView
+
+- Path: `src/features/admin/components/AdminBookOrdersView.tsx`
+- Type: feature
+- Purpose: Admin "Regular Customer Orders" table — heading + subtitle, then a common `DataTable` of book orders (Order ID, customer, email, category, book name, items, total, date) with a result summary and Previous / Next footer controls. Client-side paging, 10 per page.
+- LAYOUT SIGNATURE: Stack (`flex flex-col gap-6 sm:gap-7`): (1) heading block — h1 + subtitle; (2) `DataTable` card with `#FFF2EB` header, 8 columns (`nowrap` on ID, name, email, items, total, date; book/category wrap), footer strip with brand-orange summary left and outlined orange Previous / Next right.
+- Props / variants:
+  | Prop        | Type                           | Default                      | Description                    |
+  | :---------- | :----------------------------- | :--------------------------- | :----------------------------- |
+  | `data`      | `AdminBookOrderManagementDto`  | `ADMIN_BOOK_ORDERS_MOCK_DATA`| Order rows                     |
+  | `className` | `string`                       | `undefined`                  | Outer styling overrides        |
+- Slots / composition: `DataTable` (`footerActions`, `summaryClassName`); locale-aware number formatting; dates as `YYYY-MM-DD` (UTC).
+- Used in: `src/app/[locale]/(dashboard)/admin/dashboard/book-orders/page.tsx`
+
+### RowActionMenu
+
+- Path: `src/components/common/RowActionMenu.tsx`
+- Type: common
+- Purpose: ⋮ row action menu for data tables. Owns its open state; closes on outside click or Escape. Items can be plain actions or radio-style options (check mark) for "change status".
+- LAYOUT SIGNATURE: `size-8` round icon trigger (`MoreVertical`, `#6D6F78`, peach hover) → white `rounded-[8px]` menu (`min-w-37`, right-aligned to the trigger, shadow) rendered through `AnchoredMenu` (portal, `fixed`) so table overflow never clips it or adds a scrollbar; opens below and flips above automatically when there is no room (or with `opensUpward` as a preference); items `px-3 py-2 text-xs font-medium` — default items fill `#FD640F` with white text on hover, `tone="primary"` is filled orange.
+- Props / variants:
+  | Prop          | Type                 | Default     | Description                                                  |
+  | :------------ | :------------------- | :---------- | :----------------------------------------------------------- |
+  | `items`       | `RowActionMenuItem[]`| required    | `{ id, label, onSelect, tone?: "default" \| "primary", checked? }` — `checked` defined ⇒ `menuitemradio` + check mark |
+  | `triggerLabel`| `string`             | required    | Accessible label of the ⋮ button                             |
+  | `menuLabel`   | `string`             | `undefined` | Accessible label of the opened menu                          |
+  | `opensUpward` | `boolean`            | `false`     | Prefer opening above the trigger (auto-flip already handles last rows) |
+  | `className`   | `string`             | `undefined` | Wrapper overrides                                            |
+- Used in: `AdminPayoutRequestsView` (status options with check), `AdminHelpCenterView` (See Details / Delete / Resolved / Rejected). Affiliate, Promo Code and Instructor tables still use their own inline menus.
+
+### AnchoredMenu
+
+- Path: `src/components/common/AnchoredMenu.tsx`
+- Type: common
+- Purpose: Floating menu panel for ⋮ triggers inside scrolling tables. Rendered in a portal with `position: fixed`, right-aligned to an anchor element; flips above the anchor when there is no room below. Closes on outside click, Escape, resize and scroll. The caller owns the trigger and open state.
+- LAYOUT SIGNATURE: panel only (no trigger) — `fixed z-40`, `right` aligned to the anchor's right edge, `4px` gap, content/styling supplied via `className` + children.
+- Props / variants:
+  | Prop           | Type                          | Default  | Description                                    |
+  | :------------- | :---------------------------- | :------- | :--------------------------------------------- |
+  | `anchorRef`    | `RefObject<HTMLElement\|null>`| required | Element the panel attaches to (trigger wrapper) |
+  | `onClose`      | `() => void`                  | required | Called on outside click / Escape / resize / scroll (keep it stable, e.g. `useCallback`) |
+  | `preferUpward` | `boolean`                     | `false`  | Prefer opening above the anchor                |
+  | `role` / `ariaLabel` | `string`                | `menu` / — | Accessibility                                |
+  | `className`    | `string`                      | —        | Panel styling                                  |
+- Used in: `RowActionMenu`, `AdminPromoCodeManagementView`. Affiliate and Instructor Management tables still use inline absolute menus (same scrollbar risk).
+
+### TableSortSelect
+
+- Path: `src/components/common/TableSortSelect.tsx`
+- Type: common
+- Purpose: Compact "SORT BY: [All …]" status filter shown above admin data tables.
+- LAYOUT SIGNATURE: Inline wrapping row (`gap-2`) — uppercase `text-[11px] font-semibold text-[#6D6F78]` caption + `h-8` outlined select (`rounded-[6px] border-[#E8E9ED] text-xs`).
+- Props / variants:
+  | Prop        | Type                           | Default     | Description                    |
+  | :---------- | :----------------------------- | :---------- | :----------------------------- |
+  | `id`        | `string`                       | required    | Links label and select         |
+  | `label`     | `string`                       | required    | Caption (e.g. "Sort by")       |
+  | `value`     | `string`                       | required    | Selected option value          |
+  | `onChange`  | `(value: string) => void`      | required    | Change handler                 |
+  | `options`   | `{ value, label }[]`           | required    | Select options                 |
+  | `className` | `string`                       | `undefined` | Wrapper overrides              |
+- Used in: `AdminPayoutRequestsView`, `AdminHelpCenterView`
+
+### Modal
+
+- Path: `src/components/ui/Modal.tsx`
+- Type: ui
+- Purpose: Shared dialog shell — blur overlay, white card with title + close X, body slot. Closes on overlay click, X or Escape; locks page scroll while open. Use this for new modals instead of copying the shell.
+- LAYOUT SIGNATURE: Fixed `inset-0` overlay (`bg-[rgba(17,24,39,0.64)] backdrop-blur-[3px]`, centred, `p-4`) → white `rounded-[8px] border-[#E5E7EB]` card (`w-full max-w-md` by default) → header (`px-5 sm:px-6 pt-5 pb-4`, Manrope `text-lg font-bold` title left, 32px X right) → body (`px-5 sm:px-6 pb-6`).
+- Props / variants:
+  | Prop                | Type        | Default     | Description                                      |
+  | :------------------ | :---------- | :---------- | :----------------------------------------------- |
+  | `open`              | `boolean`   | required    | Renders nothing when false                       |
+  | `onClose`           | `() => void`| required   | Overlay click, X and Escape call this (keep it stable with `useCallback`) |
+  | `title`             | `ReactNode` | required    | Dialog heading                                   |
+  | `closeLabel`        | `string`    | required    | Accessible label of the X button                 |
+  | `children`          | `ReactNode` | required    | Body content                                     |
+  | `maxWidthClassName` | `string`    | `max-w-md`  | Card width override                              |
+  | `className`         | `string`    | `undefined` | Overlay overrides                                |
+- Slots / composition: Lucide `X`; `useId` for `aria-labelledby`.
+- Used in: `AdminHelpRequestDetailsModal`. Existing modals (`AdminPromoCodeDetailsModal`, `AdminAddCategoryModal`, `AdminAddInstructorModal`, `AdminAssignCourseModal`, `CheckoutUpsellModal`) still carry their own copy of the shell and can be migrated to this component later.
+
+### AdminHelpRequestDetailsModal
+
+- Path: `src/features/admin/components/AdminHelpRequestDetailsModal.tsx`
+- Type: feature
+- Purpose: "Request Details" modal for a help request — name, email and phone, subject (uppercase), and message body. Read-only. Opened from the row menu "See Details".
+- LAYOUT SIGNATURE: `Modal` shell (title "Request Details") → body stack (`flex flex-col gap-3`): name `text-sm font-bold`, email left / phone right row `text-xs text-[#6B7280]`, subject `text-xs font-bold uppercase`, message `text-sm leading-relaxed text-[#374151]`.
+- Props / variants:
+  | Prop      | Type                         | Default  | Description                              |
+  | :-------- | :--------------------------- | :------- | :--------------------------------------- |
+  | `request` | `AdminHelpRequestDto \| null`| required | Request to show; closed when `null`      |
+  | `onClose` | `() => void`                 | required | Close handler                            |
+- Slots / composition: `Modal`; translations from `adminHelpCenter.details.*`.
+- Used in: `AdminHelpCenterView`
+
+### AdminInstructorRequestsView
+
+- Path: `src/features/admin/components/AdminInstructorRequestsView.tsx`
+- Type: feature
+- Purpose: Admin "Instructor Request" list — heading + subtitle, then a read-only common `DataTable` of instructor applicants (name, phone, email, address, speciality). No row actions or filter, as in the design. Client-side paging, 10 per page (footer is an addition to the design).
+- LAYOUT SIGNATURE: Stack (`flex flex-col gap-6 sm:gap-7`): (1) heading block — h1 + subtitle; (2) `DataTable` card with `#FFF2EB` header, 5 columns (name / phone / email `nowrap`; address and speciality wrap), footer strip with orange showing-results summary and `DataTablePrevNext` (Previous / Next).
+- Props / variants:
+  | Prop        | Type                                 | Default                              | Description            |
+  | :---------- | :----------------------------------- | :----------------------------------- | :--------------------- |
+  | `data`      | `AdminInstructorRequestManagementDto`| `ADMIN_INSTRUCTOR_REQUESTS_MOCK_DATA`| Applicant rows        |
+  | `className` | `string`                             | `undefined`                          | Outer styling overrides |
+- Slots / composition: `DataTable` (`summary` + `footerActions`), `DataTablePrevNext`.
+- Used in: `src/app/[locale]/(dashboard)/admin/dashboard/instructor-requests/page.tsx`
+
+### NotificationsListView
+
+- Path: `src/components/common/NotificationsListView.tsx`
+- Type: common
+- Purpose: Shared "Notifications" feed — heading + subtitle, orange "Mark all read" (shown while any item is unread), then one white card listing activity. Unread rows get a peach tint and an orange dot. Rows show bell icon, title, message and time. No category badge, CTA, delete or pagination (not in the design). Page texts are passed as props so each role keeps its own translation namespace. Client state only.
+- LAYOUT SIGNATURE: Stack (`flex flex-col gap-6 sm:gap-7`): (1) header row — title block left, orange `Mark all read` button right (`sm:self-center`); (2) single card (`rounded-[20px] sm:rounded-3xl`, white, bordered) with a `divide-y` list; each row: unread dot | bell icon box (`size-8`) | title / message / time stacked.
+- Props / variants:
+  | Prop              | Type                        | Default  | Description                           |
+  | :---------------- | :-------------------------- | :------- | :------------------------------------ |
+  | `notifications`   | `NotificationsListItem[]`   | required | Notification rows (initial state)     |
+  | `heading`         | `string`                    | required | Page h1                               |
+  | `subtitle`        | `string`                    | required | Text under the heading                |
+  | `markAllReadLabel`| `string`                    | required | Label of the orange action button     |
+  | `unreadLabel`     | `string`                    | required | Screen-reader text for unread rows    |
+  | `emptyText`       | `string`                    | required | Shown when the list is empty          |
+  | `className`       | `string`                    | `undefined` | Outer styling overrides            |
+- Slots / composition: Plain markup (lucide `Bell`, `Check`); not built on `DataTable`.
+- Used in: `src/app/[locale]/(dashboard)/instructor/dashboard/notifications/page.tsx`, `src/app/[locale]/(dashboard)/admin/dashboard/notifications/page.tsx`
+
+### AdminNotifications (route data)
+
+- Path: `src/features/admin/mocks/adminNotificationsMockData.ts`
+- Type: mock
+- Purpose: Mock rows for the admin Notifications page (same content as the design). Rendered through `NotificationsListView`.
+- Used in: `src/app/[locale]/(dashboard)/admin/dashboard/notifications/page.tsx`
+
+### AdminRolePermissionView
+
+- Path: `src/features/admin/components/AdminRolePermissionView.tsx`
+- Type: feature
+- Purpose: Admin "Role & Permission Strategy" (Settings) — h1 + subtitle, the invite card, then a "Moderator Management" common `DataTable` (name, email, access, status badge, edit action) with 10 per page and `DataTablePrevNext`. Edit opens `AdminModeratorAccessModal`. Send Invite shows a success toast and clears the form (no real invite yet). Client state only.
+- LAYOUT SIGNATURE: Stack (`flex flex-col gap-6 sm:gap-7`): (1) h1 + subtitle; (2) `AdminRoleInviteCard`; (3) h2 + count line, then `DataTable` card (5 columns, orange summary + Previous/Next footer).
+- Props / variants:
+  | Prop        | Type                                | Default                            | Description           |
+  | :---------- | :---------------------------------- | :--------------------------------- | :-------------------- |
+  | `data`      | `AdminRolePermissionManagementDto`  | `ADMIN_ROLE_PERMISSION_MOCK_DATA`  | Moderator rows        |
+  | `className` | `string`                            | `undefined`                        | Outer styling overrides |
+- Slots / composition: `AdminRoleInviteCard`, `DataTable` (`summary` + `footerActions`), `DataTablePrevNext`, `Badge` (`live` / `neutral`), `AdminModeratorAccessModal`.
+- Used in: `src/app/[locale]/(dashboard)/admin/dashboard/settings/page.tsx`
+
+### AdminRoleInviteCard
+
+- Path: `src/features/admin/components/AdminRoleInviteCard.tsx`
+- Type: feature
+- Purpose: "Invite your team" card — orange title, description, Email and Password inputs, a Role select (single option: Moderator Access) and an orange Send Invite button. Submits only when both fields are filled; the password is not sent anywhere yet.
+- LAYOUT SIGNATURE: Card (`rounded-[13px]`, white, bordered) → title + description → form `grid` (`sm:grid-cols-[1fr_1fr_auto_auto]`, stacked on mobile: email | password | role | button).
+- Props / variants:
+  | Prop        | Type                       | Default     | Description                       |
+  | :---------- | :------------------------- | :---------- | :-------------------------------- |
+  | `onInvite`  | `(email: string) => void`  | required    | Called with the trimmed email     |
+  | `className` | `string`                   | `undefined` | Outer styling overrides           |
+- Slots / composition: `Input` (ui) for email and password, native `select`, orange submit button.
+- Used in: `AdminRolePermissionView`
+
+### AdminModeratorAccessModal
+
+- Path: `src/features/admin/components/AdminModeratorAccessModal.tsx`
+- Type: feature
+- Purpose: "Moderator access" dialog for one moderator — checkbox list of 9 access areas, an Active / Disabled status toggle (selected one is highlighted) and an orange Save. Built on the shared `Modal`; the form remounts per moderator so state resets.
+- LAYOUT SIGNATURE: Modal (`max-w-xs`) → header (title + X) → checkbox list (`flex-col gap-2.5`) → footer row (status toggle left, Save right, top border).
+- Props / variants:
+  | Prop        | Type                                                                      | Default  | Description                          |
+  | :---------- | :------------------------------------------------------------------------ | :------- | :----------------------------------- |
+  | `moderator` | `AdminModeratorDto \| null`                                               | required | Moderator being edited; `null` closes |
+  | `onClose`   | `() => void`                                                              | required | Close handler                        |
+  | `onSave`    | `(id, accessIds, status) => void`                                         | required | Saves access and status              |
+- Slots / composition: `Modal` (ui), native checkboxes (`accent-[#FD640F]`).
+- Used in: `AdminRolePermissionView`
+
+### AdminFaqManagementView
+
+- Path: `src/features/admin/components/AdminFaqManagementView.tsx`
+- Type: feature
+- Purpose: Admin "FAQ Management" — h1, a horizontal category pill tablist (7 categories, first active), and a Question / Answer draft row with edit, clear and add icon buttons. Add appends the draft to the active category; saved FAQs list under the row (remove per item). Client state only; no persistence yet.
+- LAYOUT SIGNATURE: Stack (`flex flex-col gap-6 sm:gap-7`): (1) h1; (2) scrollable pill tablist (`role="tablist"`, orange-filled active pill); (3) form row `grid` — `grid-cols-1` on mobile, `sm:grid-cols-[1fr_1fr_auto]` (Question input | Answer input | 3 icon buttons); (4) saved FAQ list (renders only when the active category has items).
+- Props / variants:
+  | Prop        | Type                           | Default                 | Description          |
+  | :---------- | :----------------------------- | :---------------------- | :------------------- |
+  | `data`      | `AdminFaqManagementDto`        | `ADMIN_FAQ_MOCK_DATA`   | FAQs per category    |
+  | `className` | `string`                       | `undefined`             | Outer styling overrides |
+- Slots / composition: `Input` (ui) for Question and Answer; lucide `Pencil`, `Trash2`, `Plus`.
+- Used in: `src/app/[locale]/(dashboard)/admin/dashboard/faq/page.tsx`
+
+### AdminHelpCenterView
+
+- Path: `src/features/admin/components/AdminHelpCenterView.tsx`
+- Type: feature
+- Purpose: Admin "Help Center" table — heading + subtitle, "Sort by" status filter, then a common `DataTable` of help requests (name, email, phone, subject, status badge, row menu). Row menu: See Details (opens `AdminHelpRequestDetailsModal`), Delete (SweetAlert confirm), Resolved, Rejected. Client-side paging, 10 per page.
+- LAYOUT SIGNATURE: Stack (`flex flex-col gap-6 sm:gap-7`): (1) heading block — h1 + subtitle; (2) `TableSortSelect` (All Status / New / Resolved / Rejected); (3) `DataTable` card with `#FFF2EB` header, 6 columns (`status` uses `Badge` — New `info`, Resolved `success`, Rejected `danger`; `action` is a `RowActionMenu`), footer strip with brand-orange summary left and `DataTablePrevNext` right.
+- Props / variants:
+  | Prop        | Type                           | Default                       | Description              |
+  | :---------- | :----------------------------- | :---------------------------- | :----------------------- |
+  | `data`      | `AdminHelpCenterManagementDto` | `ADMIN_HELP_CENTER_MOCK_DATA` | Help request rows        |
+  | `className` | `string`                       | `undefined`                   | Outer styling overrides  |
+- Slots / composition: `DataTable`, `DataTablePrevNext`, `RowActionMenu`, `TableSortSelect`, `Badge`, `AdminHelpRequestDetailsModal`; SweetAlert2 confirm/success dialogs.
+- Used in: `src/app/[locale]/(dashboard)/admin/dashboard/help-center/page.tsx`
+
+### AdminPayoutRequestsView
+
+- Path: `src/features/admin/components/AdminPayoutRequestsView.tsx`
+- Type: feature
+- Purpose: Admin "Payout Requests" table — heading + subtitle, a "Sort by" status filter, then a common `DataTable` of payout requests (name/email, total earnings, requested, pending, account number, request date, status badge, row action). Client-side paging, 10 per page.
+- LAYOUT SIGNATURE: Stack (`flex flex-col gap-6 sm:gap-7`): (1) heading block — h1 + subtitle; (2) compact filter row — uppercase `SORT BY` label + `h-8` outlined select; (3) `DataTable` card with `#FFF2EB` header, 8 columns (`name` stacks name over email; `status` uses `Badge` — Paid `success`, Rejected `danger`, Approved `info`, Pending `pending`; `action` is a centred `RowActionMenu` with four radio-style status items (Pending / Approved / Paid / Rejected), current status checked; bottom rows open upward), footer strip with brand-orange summary left and `DataTablePrevNext` right.
+- Props / variants:
+  | Prop        | Type                             | Default                         | Description                 |
+  | :---------- | :------------------------------- | :------------------------------ | :-------------------------- |
+  | `data`      | `AdminPayoutRequestManagementDto`| `ADMIN_PAYOUT_REQUESTS_MOCK_DATA`| Payout request rows         |
+  | `className` | `string`                         | `undefined`                     | Outer styling overrides     |
+- Slots / composition: `DataTable`, `DataTablePrevNext`, `RowActionMenu`, `TableSortSelect`, `Badge`; `Intl.NumberFormat` (`bn-BD` / `en-US`) for amounts; dates as `M/D/YYYY` (UTC).
+- Used in: `src/app/[locale]/(dashboard)/admin/dashboard/payouts/page.tsx`
+
+### EBookCard
+
+- Path: `src/features/products/components/EBookCard.tsx`
+- Type: feature
+- Purpose: E-book product card (cover, category, title, author, price). Student/store use the link card; the admin store uses admin mode.
+- LAYOUT SIGNATURE: `#F2F0ED` rounded-[14px] card, `aspect-[4/3]` cover, category → title → author, then either: (a) price row + optional orange View button (student/store, wrapped in a link); or (b) admin mode — not a link — price row, then a dark `h-9` CTA (flex-1) beside `size-9` edit / delete tiles (`#E9D5BB`).
+- Props / variants:
+  | Prop             | Type                        | Default      | Description                                         |
+  | :--------------- | :-------------------------- | :----------- | :-------------------------------------------------- |
+  | `product`        | `ProductDto`                | required     | Book data                                           |
+  | `locale`         | `string`                    | required     | Title language                                      |
+  | `hidePrice`      | `boolean`                   | `false`      | Hides the price row                                 |
+  | `showViewButton` | `boolean`                   | `false`      | Orange View button instead of price (non-admin)     |
+  | `viewButtonLabel`| `string`                    | `undefined`  | CTA label (admin dark CTA and View button)          |
+  | `viewHref`       | `string`                    | `/store/[slug]` | Link target                                      |
+  | `onView`         | `(p: ProductDto) => void`   | `undefined`  | Intercepts card / View clicks (non-admin)           |
+  | `onEdit`         | `(p: ProductDto) => void`   | `undefined`  | **Admin mode** — shows edit tile                    |
+  | `onDelete`       | `(p: ProductDto) => void`   | `undefined`  | **Admin mode** — shows delete tile                  |
+  | `editAriaLabel` / `deleteAriaLabel` | `string` | `"Edit e-book"` / `"Delete e-book"` | Admin tile labels |
+- Used in: `StudentEBooksView`, `src/app/[locale]/(marketing)/store/page.tsx`, `AdminEbookStoreView`
 
 ### AdminAddInstructorModal
 
