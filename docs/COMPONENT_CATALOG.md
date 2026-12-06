@@ -2911,6 +2911,20 @@ Before creating any component, agents must consult this catalog to match existin
 - Slots / composition: `DataTable` (`summary` + `footerActions`), `DataTablePrevNext`.
 - Used in: `src/app/[locale]/(dashboard)/admin/dashboard/instructor-requests/page.tsx`
 
+### AdminFaqManagementView
+
+- Path: `src/features/admin/components/AdminFaqManagementView.tsx`
+- Type: feature
+- Purpose: Admin "FAQ Management" — h1, a horizontal category pill tablist (7 categories, first active), and a Question / Answer draft row with edit, clear and add icon buttons. Add appends the draft to the active category; saved FAQs list under the row (remove per item). Client state only; no persistence yet.
+- LAYOUT SIGNATURE: Stack (`flex flex-col gap-6 sm:gap-7`): (1) h1; (2) scrollable pill tablist (`role="tablist"`, orange-filled active pill); (3) form row `grid` — `grid-cols-1` on mobile, `sm:grid-cols-[1fr_1fr_auto]` (Question input | Answer input | 3 icon buttons); (4) saved FAQ list (renders only when the active category has items).
+- Props / variants:
+  | Prop        | Type                           | Default                 | Description          |
+  | :---------- | :----------------------------- | :---------------------- | :------------------- |
+  | `data`      | `AdminFaqManagementDto`        | `ADMIN_FAQ_MOCK_DATA`   | FAQs per category    |
+  | `className` | `string`                       | `undefined`             | Outer styling overrides |
+- Slots / composition: `Input` (ui) for Question and Answer; lucide `Pencil`, `Trash2`, `Plus`.
+- Used in: `src/app/[locale]/(dashboard)/admin/dashboard/faq/page.tsx`
+
 ### AdminHelpCenterView
 
 - Path: `src/features/admin/components/AdminHelpCenterView.tsx`

@@ -2746,6 +2746,29 @@
     "next": "Next",
     "emptyText": "No instructor requests yet."
   },
+  "adminFaq": {
+    "metaTitle": "FAQ",
+    "metaDescription": "Manage frequently asked questions by category.",
+    "heading": "FAQ Management",
+    "tabsAria": "FAQ categories",
+    "tabs": {
+      "generalQuestions": "General Questions",
+      "courseEnrollment": "Course & Enrollment",
+      "liveCourse": "Live Course",
+      "preRecordCourses": "Pre-Record Courses",
+      "freeCourses": "Free Courses",
+      "paymentsRefunds": "Payments & Refunds",
+      "certificates": "Certificates"
+    },
+    "questionLabel": "Question",
+    "answerLabel": "Answer",
+    "questionPlaceholder": "Write question here",
+    "answerPlaceholder": "Write answer here",
+    "edit": "Edit FAQ",
+    "clearDraft": "Clear question and answer",
+    "add": "Add FAQ",
+    "removeItem": "Remove FAQ: {question}"
+  },
   "adminHelpCenter": {
     "metaTitle": "Help Center",
     "metaDescription": "Manage help center requests: review, resolve, reject or delete them.",

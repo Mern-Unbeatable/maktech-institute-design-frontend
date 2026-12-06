@@ -10,6 +10,8 @@ export * from "./components/AdminCourseTypeCard";
 export * from "./components/AdminAnalyticsView";
 export * from "./components/AdminHelpCenterView";
 export * from "./components/AdminInstructorRequestsView";
+export * from "./components/AdminFaqManagementView";
+export * from "./mocks/adminFaqMockData";
 export * from "./mocks/adminInstructorRequestsMockData";
 export * from "./components/AdminHelpRequestDetailsModal";
 export * from "./mocks/adminHelpCenterMockData";

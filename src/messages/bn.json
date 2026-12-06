@@ -2746,6 +2746,29 @@
     "next": "পরবর্তী",
     "emptyText": "এখনো কোনো ইন্সট্রাক্টর রিকোয়েস্ট নেই।"
   },
+  "adminFaq": {
+    "metaTitle": "এফএকিউ",
+    "metaDescription": "বিষয়ভিত্তিক সাধারণ প্রশ্নগুলো পরিচালনা করুন।",
+    "heading": "এফএকিউ ম্যানেজমেন্ট",
+    "tabsAria": "এফএকিউ ক্যাটাগরি",
+    "tabs": {
+      "generalQuestions": "সাধারণ প্রশ্ন",
+      "courseEnrollment": "কোর্স ও ভর্তি",
+      "liveCourse": "লাইভ কোর্স",
+      "preRecordCourses": "প্রি-রেকর্ড কোর্স",
+      "freeCourses": "ফ্রি কোর্স",
+      "paymentsRefunds": "পেমেন্ট ও রিফান্ড",
+      "certificates": "সার্টিফিকেট"
+    },
+    "questionLabel": "প্রশ্ন",
+    "answerLabel": "উত্তর",
+    "questionPlaceholder": "প্রশ্ন এখানে লিখুন",
+    "answerPlaceholder": "উত্তর এখানে লিখুন",
+    "edit": "এফএকিউ সম্পাদনা করুন",
+    "clearDraft": "প্রশ্ন ও উত্তর মুছুন",
+    "add": "এফএকিউ যোগ করুন",
+    "removeItem": "এফএকিউ মুছুন: {question}"
+  },
   "adminHelpCenter": {
     "metaTitle": "সহায়তা কেন্দ্র",
     "metaDescription": "সহায়তা কেন্দ্রের অনুরোধ পরিচালনা করুন: দেখুন, সমাধান করুন, প্রত্যাখ্যান করুন বা মুছে ফেলুন।",

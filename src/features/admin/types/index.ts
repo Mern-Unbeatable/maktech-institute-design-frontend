@@ -396,3 +396,22 @@ export interface AdminAssignableCourseDto {
   totalClasses: number;
   enrolledCount: number;
 }
+
+export type AdminFaqCategoryId =
+  | "generalQuestions"
+  | "courseEnrollment"
+  | "liveCourse"
+  | "preRecordCourses"
+  | "freeCourses"
+  | "paymentsRefunds"
+  | "certificates";
+
+export interface AdminFaqItemDto {
+  id: string;
+  question: string;
+  answer: string;
+}
+
+export interface AdminFaqManagementDto {
+  itemsByCategory: Record<AdminFaqCategoryId, AdminFaqItemDto[]>;
+}
