@@ -1698,7 +1698,7 @@ Before creating any component, agents must consult this catalog to match existin
   | `tableClassName` | `string`                          | `undefined` | Override table min-width                          |
   | `className`      | `string`                          | `undefined` | Outer card overrides                              |
 - Slots / composition: common `Pagination`; cells render any node (e.g. `Badge`, action menus).
-- Used in (also): `AdminBookOrdersView`, `AdminPayoutRequestsView`, `AdminHelpCenterView` (use `footerActions` + `summaryClassName`).
+- Used in (also): `AdminBookOrdersView`, `AdminPayoutRequestsView`, `AdminHelpCenterView` (numbered `pagination`); `AdminInstructorRequestsView`, `AdminRolePermissionView` still use `footerActions` + `summaryClassName`.
 - Shared export: `DataTablePrevNext` — outlined orange Previous / Next buttons (`previousLabel`, `nextLabel`, `onPrevious`, `onNext`, `disablePrevious?`, `disableNext?`) to pass as `footerActions`. LAYOUT: inline `flex gap-2`, two `h-8` outlined brand-orange buttons.
 - Example usage:
   ```tsx
@@ -2821,8 +2821,8 @@ Before creating any component, agents must consult this catalog to match existin
 
 - Path: `src/features/admin/components/AdminBookOrdersView.tsx`
 - Type: feature
-- Purpose: Admin "Regular Customer Orders" table — heading + subtitle, then a common `DataTable` of book orders (Order ID, customer, email, category, book name, items, total, date) with a result summary and Previous / Next footer controls. Client-side paging, 10 per page.
-- LAYOUT SIGNATURE: Stack (`flex flex-col gap-6 sm:gap-7`): (1) heading block — h1 + subtitle; (2) `DataTable` card with `#FFF2EB` header, 8 columns (`nowrap` on ID, name, email, items, total, date; book/category wrap), footer strip with brand-orange summary left and outlined orange Previous / Next right.
+- Purpose: Admin "Regular Customer Orders" table — heading + subtitle, then a common `DataTable` of book orders (Order ID, customer, email, category, book name, items, total, date) with a result summary and common numbered `Pagination` footer. Client-side paging, 10 per page.
+- LAYOUT SIGNATURE: Stack (`flex flex-col gap-6 sm:gap-7`): (1) heading block — h1 + subtitle; (2) `DataTable` card with `#FFF2EB` header, 8 columns (`nowrap` on ID, name, email, items, total, date; book/category wrap), footer strip with summary left and common numbered `Pagination` (first / prev / pages / next / last) right.
 - Props / variants:
   | Prop        | Type                           | Default                      | Description                    |
   | :---------- | :----------------------------- | :--------------------------- | :----------------------------- |
@@ -3015,13 +3015,13 @@ Before creating any component, agents must consult this catalog to match existin
 - Path: `src/features/admin/components/AdminHelpCenterView.tsx`
 - Type: feature
 - Purpose: Admin "Help Center" table — heading + subtitle, "Sort by" status filter, then a common `DataTable` of help requests (name, email, phone, subject, status badge, row menu). Row menu: See Details (opens `AdminHelpRequestDetailsModal`), Delete (SweetAlert confirm), Resolved, Rejected. Client-side paging, 10 per page.
-- LAYOUT SIGNATURE: Stack (`flex flex-col gap-6 sm:gap-7`): (1) heading block — h1 + subtitle; (2) `TableSortSelect` (All Status / New / Resolved / Rejected); (3) `DataTable` card with `#FFF2EB` header, 6 columns (`status` uses `Badge` — New `info`, Resolved `success`, Rejected `danger`; `action` is a `RowActionMenu`), footer strip with brand-orange summary left and `DataTablePrevNext` right.
+- LAYOUT SIGNATURE: Stack (`flex flex-col gap-6 sm:gap-7`): (1) heading block — h1 + subtitle; (2) `TableSortSelect` (All Status / New / Resolved / Rejected); (3) `DataTable` card with `#FFF2EB` header, 6 columns (`status` uses `Badge` — New `info`, Resolved `success`, Rejected `danger`; `action` is a `RowActionMenu`), footer strip with summary left and common numbered `Pagination` (first / prev / pages / next / last) right.
 - Props / variants:
   | Prop        | Type                           | Default                       | Description              |
   | :---------- | :----------------------------- | :---------------------------- | :----------------------- |
   | `data`      | `AdminHelpCenterManagementDto` | `ADMIN_HELP_CENTER_MOCK_DATA` | Help request rows        |
   | `className` | `string`                       | `undefined`                   | Outer styling overrides  |
-- Slots / composition: `DataTable`, `DataTablePrevNext`, `RowActionMenu`, `TableSortSelect`, `Badge`, `AdminHelpRequestDetailsModal`; SweetAlert2 confirm/success dialogs.
+- Slots / composition: `DataTable` (`pagination`), `RowActionMenu`, `TableSortSelect`, `Badge`, `AdminHelpRequestDetailsModal`; SweetAlert2 confirm/success dialogs.
 - Used in: `src/app/[locale]/(dashboard)/admin/dashboard/help-center/page.tsx`
 
 ### AdminPayoutRequestsView
@@ -3029,13 +3029,13 @@ Before creating any component, agents must consult this catalog to match existin
 - Path: `src/features/admin/components/AdminPayoutRequestsView.tsx`
 - Type: feature
 - Purpose: Admin "Payout Requests" table — heading + subtitle, a "Sort by" status filter, then a common `DataTable` of payout requests (name/email, total earnings, requested, pending, account number, request date, status badge, row action). Client-side paging, 10 per page.
-- LAYOUT SIGNATURE: Stack (`flex flex-col gap-6 sm:gap-7`): (1) heading block — h1 + subtitle; (2) compact filter row — uppercase `SORT BY` label + `h-8` outlined select; (3) `DataTable` card with `#FFF2EB` header, 8 columns (`name` stacks name over email; `status` uses `Badge` — Paid `success`, Rejected `danger`, Approved `info`, Pending `pending`; `action` is a centred `RowActionMenu` with four radio-style status items (Pending / Approved / Paid / Rejected), current status checked; bottom rows open upward), footer strip with brand-orange summary left and `DataTablePrevNext` right.
+- LAYOUT SIGNATURE: Stack (`flex flex-col gap-6 sm:gap-7`): (1) heading block — h1 + subtitle; (2) compact filter row — uppercase `SORT BY` label + `h-8` outlined select; (3) `DataTable` card with `#FFF2EB` header, 8 columns (`name` stacks name over email; `status` uses `Badge` — Paid `success`, Rejected `danger`, Approved `info`, Pending `pending`; `action` is a centred `RowActionMenu` with four radio-style status items (Pending / Approved / Paid / Rejected), current status checked; menu flips upward when there is no room below), footer strip with summary left and common numbered `Pagination` right.
 - Props / variants:
   | Prop        | Type                             | Default                         | Description                 |
   | :---------- | :------------------------------- | :------------------------------ | :-------------------------- |
   | `data`      | `AdminPayoutRequestManagementDto`| `ADMIN_PAYOUT_REQUESTS_MOCK_DATA`| Payout request rows         |
   | `className` | `string`                         | `undefined`                     | Outer styling overrides     |
-- Slots / composition: `DataTable`, `DataTablePrevNext`, `RowActionMenu`, `TableSortSelect`, `Badge`; `Intl.NumberFormat` (`bn-BD` / `en-US`) for amounts; dates as `M/D/YYYY` (UTC).
+- Slots / composition: `DataTable` (`pagination`), `RowActionMenu`, `TableSortSelect`, `Badge`; `Intl.NumberFormat` (`bn-BD` / `en-US`) for amounts; dates as `M/D/YYYY` (UTC).
 - Used in: `src/app/[locale]/(dashboard)/admin/dashboard/payouts/page.tsx`
 
 ### EBookCard
