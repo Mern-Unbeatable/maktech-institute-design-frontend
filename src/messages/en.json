@@ -2729,6 +2729,23 @@
       "averageOrderValue": "Average order value"
     }
   },
+  "adminInstructorRequests": {
+    "metaTitle": "Instructor Request",
+    "metaDescription": "Review instructor applications with contact details, address and speciality.",
+    "heading": "Instructor Request",
+    "subtitle": "Manage Instructor Request On Here",
+    "columns": {
+      "name": "Name",
+      "phone": "Phone Number",
+      "email": "Email",
+      "address": "Address",
+      "speciality": "Speciality"
+    },
+    "showingResults": "Showing {start} to {end} of {total} results",
+    "previous": "Previous",
+    "next": "Next",
+    "emptyText": "No instructor requests yet."
+  },
   "adminHelpCenter": {
     "metaTitle": "Help Center",
     "metaDescription": "Manage help center requests: review, resolve, reject or delete them.",

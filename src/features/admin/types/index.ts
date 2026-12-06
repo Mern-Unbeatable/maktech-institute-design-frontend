@@ -242,6 +242,20 @@ export type AdminManagedEbookDto = ProductDto & {
   status: AdminEbookStatus;
 };
 
+/** One row of the admin "Instructor Request" table. */
+export interface AdminInstructorRequestDto {
+  id: string;
+  name: string;
+  phone: string;
+  email: string;
+  address: string;
+  speciality: string;
+}
+
+export interface AdminInstructorRequestManagementDto {
+  requests: AdminInstructorRequestDto[];
+}
+
 export type AdminHelpRequestStatus = "new" | "resolved" | "rejected";
 
 /** One row of the admin "Help Center" table. */

@@ -2897,6 +2897,20 @@ Before creating any component, agents must consult this catalog to match existin
 - Slots / composition: `Modal`; translations from `adminHelpCenter.details.*`.
 - Used in: `AdminHelpCenterView`
 
+### AdminInstructorRequestsView
+
+- Path: `src/features/admin/components/AdminInstructorRequestsView.tsx`
+- Type: feature
+- Purpose: Admin "Instructor Request" list — heading + subtitle, then a read-only common `DataTable` of instructor applicants (name, phone, email, address, speciality). No row actions or filter, as in the design. Client-side paging, 10 per page (footer is an addition to the design).
+- LAYOUT SIGNATURE: Stack (`flex flex-col gap-6 sm:gap-7`): (1) heading block — h1 + subtitle; (2) `DataTable` card with `#FFF2EB` header, 5 columns (name / phone / email `nowrap`; address and speciality wrap), footer strip with orange showing-results summary and `DataTablePrevNext` (Previous / Next).
+- Props / variants:
+  | Prop        | Type                                 | Default                              | Description            |
+  | :---------- | :----------------------------------- | :----------------------------------- | :--------------------- |
+  | `data`      | `AdminInstructorRequestManagementDto`| `ADMIN_INSTRUCTOR_REQUESTS_MOCK_DATA`| Applicant rows        |
+  | `className` | `string`                             | `undefined`                          | Outer styling overrides |
+- Slots / composition: `DataTable` (`summary` + `footerActions`), `DataTablePrevNext`.
+- Used in: `src/app/[locale]/(dashboard)/admin/dashboard/instructor-requests/page.tsx`
+
 ### AdminHelpCenterView
 
 - Path: `src/features/admin/components/AdminHelpCenterView.tsx`
