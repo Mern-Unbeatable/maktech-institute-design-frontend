@@ -1631,7 +1631,7 @@ Before creating any component, agents must consult this catalog to match existin
   ```tsx
   <StudentNotificationsView />
   ```
-- Used in: `src/app/[locale]/(dashboard)/student/dashboard/notifications/page.tsx`, `src/app/[locale]/(dashboard)/instructor/dashboard/notifications/page.tsx`
+- Used in: `src/app/[locale]/(dashboard)/student/dashboard/notifications/page.tsx` (the instructor page now uses `InstructorNotificationsView`)
 
 ### StudentProfileView
 
@@ -2910,6 +2910,20 @@ Before creating any component, agents must consult this catalog to match existin
   | `className` | `string`                             | `undefined`                          | Outer styling overrides |
 - Slots / composition: `DataTable` (`summary` + `footerActions`), `DataTablePrevNext`.
 - Used in: `src/app/[locale]/(dashboard)/admin/dashboard/instructor-requests/page.tsx`
+
+### InstructorNotificationsView
+
+- Path: `src/features/instructor/components/InstructorNotificationsView.tsx`
+- Type: feature
+- Purpose: Instructor "Notifications" — heading + subtitle, orange "Mark all read" (shown while any item is unread), then one white card listing teaching activity. Unread rows get a peach tint and an orange dot. Rows show bell icon, title, message and time. No category badge, CTA, delete or pagination (not in the design). Client state only.
+- LAYOUT SIGNATURE: Stack (`flex flex-col gap-6 sm:gap-7`): (1) header row — title block left, orange `Mark all read` button right (`sm:self-center`); (2) single card (`rounded-[20px] sm:rounded-[24px]`, white, bordered) with a `divide-y` list; each row: unread dot | bell icon box (`size-8`) | title / message / time stacked.
+- Props / variants:
+  | Prop                  | Type                             | Default                             | Description              |
+  | :-------------------- | :------------------------------- | :---------------------------------- | :----------------------- |
+  | `initialNotifications`| `InstructorNotificationDto[]`    | `INSTRUCTOR_NOTIFICATIONS_MOCK_DATA`| Notification rows       |
+  | `className`           | `string`                         | `undefined`                         | Outer styling overrides  |
+- Slots / composition: Plain markup (lucide `Bell`, `Check`); not built on `DataTable`.
+- Used in: `src/app/[locale]/(dashboard)/instructor/dashboard/notifications/page.tsx`
 
 ### AdminRolePermissionView
 

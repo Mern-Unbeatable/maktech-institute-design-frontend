@@ -1,5 +1,16 @@
 import type { StudentCommunityPostDto, StudentResourceDto } from "@/features/student/types";
 
+export interface InstructorNotificationDto {
+  id: string;
+  title: string;
+  titleBn: string;
+  message: string;
+  messageBn: string;
+  timestamp: string;
+  timestampBn: string;
+  isRead: boolean;
+}
+
 export interface InstructorBenefitDto {
   id: string;
   title: string;

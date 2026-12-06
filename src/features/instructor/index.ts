@@ -10,6 +10,7 @@ export * from "./components/InstructorDashboardOverviewView";
 export * from "./components/InstructorEarningsView";
 export * from "./components/InstructorExamsView";
 export * from "./components/InstructorHeroSection";
+export * from "./components/InstructorNotificationsView";
 export * from "./components/InstructorStudentsView";
 export * from "./components/InstructorView";
 export * from "./createInstructorService";

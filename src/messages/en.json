@@ -2769,6 +2769,15 @@
     "add": "Add FAQ",
     "removeItem": "Remove FAQ: {question}"
   },
+  "instructorNotifications": {
+    "metaTitle": "Notifications — Instructor Portal",
+    "metaDescription": "Stay current with classes, submissions, resources, and your teaching community.",
+    "heading": "Notifications",
+    "subtitle": "Stay up to date with your teaching activity.",
+    "markAllRead": "Mark all read",
+    "unread": "Unread",
+    "emptyText": "No notifications yet."
+  },
   "adminRolePermission": {
     "metaTitle": "Settings",
     "metaDescription": "Invite team members and manage moderator access permissions.",
