@@ -2541,5 +2541,54 @@
       "cancel": "বাতিল",
       "save": "সেভ"
     }
+  },
+  "adminAffiliates": {
+    "metaTitle": "অ্যাফিলিয়েট ম্যানেজমেন্ট — অ্যাডমিন ড্যাশবোর্ড",
+    "metaDescription": "রেফারেল পার্টনার, কমিশন এবং উইথড্রয়াল অনুরোধ পরিচালনা করুন।",
+    "heading": "অ্যাফিলিয়েট ম্যানেজমেন্ট",
+    "subtitle": "রেফারেল পার্টনার, কমিশন এবং উইথড্রয়াল অনুরোধ পরিচালনা করুন।",
+    "statusLabel": "অ্যাফিলিয়েট স্ট্যাটাস",
+    "emptyTitle": "কোনো অ্যাফিলিয়েট পাওয়া যায়নি",
+    "emptyDescription": "স্ট্যাটাস ফিল্টার পরিবর্তন করে আবার চেষ্টা করুন।",
+    "showingResults": "{total}টির মধ্যে {start} থেকে {end} দেখানো হচ্ছে",
+    "status": {
+      "all": "সব স্ট্যাটাস",
+      "new": "নতুন",
+      "active": "সক্রিয়",
+      "suspended": "সাসপেন্ডেড"
+    },
+    "roles": {
+      "instructor": "ইনস্ট্রাক্টর",
+      "affiliate": "অ্যাফিলিয়েট"
+    },
+    "stats": {
+      "totalAffiliates": "মোট অ্যাফিলিয়েট",
+      "referredSales": "রেফার্ড বিক্রয়",
+      "totalCommission": "মোট কমিশন",
+      "pendingWithdrawals": "পেন্ডিং উইথড্রয়াল"
+    },
+    "columns": {
+      "name": "নাম",
+      "email": "ইমেইল",
+      "phone": "ফোন নম্বর",
+      "promoName": "প্রোমো নাম",
+      "discount": "ডিসকাউন্ট",
+      "commission": "কমিশন",
+      "status": "স্ট্যাটাস",
+      "action": "অ্যাকশন"
+    },
+    "actions": {
+      "openMenu": "অ্যাফিলিয়েট অ্যাকশন খুলুন",
+      "seeDetails": "বিস্তারিত দেখুন",
+      "suspend": "সাসপেন্ড",
+      "activate": "সক্রিয় করুন",
+      "delete": "মুছুন",
+      "deleteConfirmTitle": "অ্যাফিলিয়েট মুছবেন?",
+      "deleteConfirmText": "আপনি কি নিশ্চিত যে {name}-কে মুছতে চান? এই কাজটি পূর্বাবস্থায় ফেরানো যাবে না।",
+      "deleteConfirm": "হ্যাঁ, মুছুন",
+      "deleteCancel": "বাতিল",
+      "deleteSuccessTitle": "মুছে ফেলা হয়েছে",
+      "deleteSuccessText": "{name}-কে অ্যাফিলিয়েট তালিকা থেকে সরিয়ে দেওয়া হয়েছে।"
+    }
   }
 }

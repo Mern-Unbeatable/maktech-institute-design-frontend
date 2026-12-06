@@ -5,6 +5,7 @@ export * from "./ContactDirectCard";
 export * from "./ContactForm";
 export * from "./Container";
 export * from "./CourseGridSection";
+export * from "./DataTable";
 export * from "./Image";
 export * from "./LanguageSwitcher";
 export * from "./Link";

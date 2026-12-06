@@ -9,6 +9,8 @@ export * from "./components/AdminStudentManagementView";
 export * from "./mocks/adminCourseStudentsMockData";
 export * from "./mocks/adminCoursesMockData";
 export * from "./mocks/adminDashboardMockData";
+export * from "./components/AdminAffiliateManagementView";
+export * from "./mocks/adminAffiliatesMockData";
 export * from "./mocks/adminAssignableCoursesMockData";
 export * from "./mocks/adminInstructorDetailsMockData";
 export * from "./mocks/adminInstructorsMockData";

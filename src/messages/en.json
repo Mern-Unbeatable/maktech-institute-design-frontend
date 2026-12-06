@@ -2541,5 +2541,54 @@
       "cancel": "Cancel",
       "save": "Save"
     }
+  },
+  "adminAffiliates": {
+    "metaTitle": "Affiliate Management — Admin Dashboard",
+    "metaDescription": "Manage referral partners, commissions, and withdrawal requests.",
+    "heading": "Affiliate management",
+    "subtitle": "Manage referral partners, commissions, and withdrawal requests.",
+    "statusLabel": "Affiliate status",
+    "emptyTitle": "No affiliates found",
+    "emptyDescription": "Try adjusting your status filter.",
+    "showingResults": "Showing {start} to {end} of {total} results",
+    "status": {
+      "all": "All Status",
+      "new": "New",
+      "active": "Active",
+      "suspended": "Suspended"
+    },
+    "roles": {
+      "instructor": "Instructor",
+      "affiliate": "Affiliate"
+    },
+    "stats": {
+      "totalAffiliates": "Total affiliates",
+      "referredSales": "Referred sales",
+      "totalCommission": "Total commission",
+      "pendingWithdrawals": "Pending withdrawals"
+    },
+    "columns": {
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone Number",
+      "promoName": "Promo Name",
+      "discount": "Discount",
+      "commission": "Commission",
+      "status": "Status",
+      "action": "Action"
+    },
+    "actions": {
+      "openMenu": "Open affiliate actions",
+      "seeDetails": "See Details",
+      "suspend": "Suspend",
+      "activate": "Activate",
+      "delete": "Delete",
+      "deleteConfirmTitle": "Delete affiliate?",
+      "deleteConfirmText": "Are you sure you want to delete {name}? This action cannot be undone.",
+      "deleteConfirm": "Yes, delete",
+      "deleteCancel": "Cancel",
+      "deleteSuccessTitle": "Deleted",
+      "deleteSuccessText": "{name} has been removed from the affiliate list."
+    }
   }
 }

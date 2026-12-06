@@ -157,6 +157,28 @@ export interface AdminInstructorManagementDto {
   instructors: AdminManagedInstructorDto[];
 }
 
+export type AdminAffiliateStatus = "new" | "active" | "suspended";
+
+export type AdminAffiliateRole = "instructor" | "affiliate";
+
+export interface AdminManagedAffiliateDto {
+  id: string;
+  name: string;
+  nameBn?: string;
+  role: AdminAffiliateRole;
+  email: string;
+  phone: string;
+  promoName: string;
+  discountPercent: number;
+  commissionPercent: number;
+  status: AdminAffiliateStatus;
+}
+
+export interface AdminAffiliateManagementDto {
+  stats: AdminCourseStatDto[];
+  affiliates: AdminManagedAffiliateDto[];
+}
+
 export type AdminInstructorCourseStatus = "inProgress" | "completed";
 
 export interface AdminInstructorAssignedCourseDto {

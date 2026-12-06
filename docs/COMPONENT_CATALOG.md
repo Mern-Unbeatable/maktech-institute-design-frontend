@@ -1676,6 +1676,37 @@ Before creating any component, agents must consult this catalog to match existin
   ```
 - Used in: `src/app/[locale]/(marketing)/courses/page.tsx`, `src/app/[locale]/(marketing)/store/page.tsx`, `src/features/student/components/StudentResourcesView.tsx`, `src/features/student/components/StudentEBooksView.tsx`, `src/features/instructor/components/InstructorStudentsView.tsx`, `src/features/instructor/components/InstructorExamsView.tsx`
 
+### DataTable
+
+- Path: `src/components/common/DataTable.tsx`
+- Type: common
+- Purpose: Generic dashboard data table (column-config driven) with the shared admin/instructor table look — peach header, dividers, optional summary + common `<Pagination />` footer, empty-state slot.
+- LAYOUT SIGNATURE: White card (`rounded-[12px] bg-white shadow-2xs overflow-hidden`) → horizontally scrollable `<table>` (`min-w-[900px] lg:min-w-full`) with `#FFF2EB` header (`text-xs font-medium text-black`), `#E4E4E4` row dividers, body cells `text-[13px] sm:text-sm` (`emphasis="primary"`) or `text-xs sm:text-[13px]` (`default`), first/last column edge padding (`pl-4 sm:pl-5` / `pr-4 sm:pr-5`); optional footer strip (`bg-[#F2F0ED] border-t border-[#E9E9EC]`) stacked/centered on mobile, split row on `sm:` with summary text left and common `<Pagination />` right (rendered when `totalPages > 1`). When `rows` is empty the `emptyState` slot replaces table and footer.
+- Props / variants:
+  | Prop             | Type                              | Default     | Description                                       |
+  | :--------------- | :-------------------------------- | :---------- | :------------------------------------------------ |
+  | `columns`        | `DataTableColumn<T>[]`            | required    | `{ id, header, cell(row), emphasis?, nowrap?, className?, headerClassName? }` |
+  | `rows`           | `T[]`                             | required    | Rows to render (caller filters/paginates)         |
+  | `getRowKey`      | `(row: T) => Key`                 | required    | Stable row key                                    |
+  | `ariaLabel`      | `string`                          | `undefined` | Accessible table label                            |
+  | `emptyState`     | `ReactNode`                       | `undefined` | Rendered when no rows                             |
+  | `summary`        | `ReactNode`                       | `undefined` | Footer "Showing X to Y of Z results" text         |
+  | `pagination`     | `{ page, totalPages, onPageChange, scrollToId? }` | `undefined` | Footer common Pagination       |
+  | `tableClassName` | `string`                          | `undefined` | Override table min-width                          |
+  | `className`      | `string`                          | `undefined` | Outer card overrides                              |
+- Slots / composition: common `Pagination`; cells render any node (e.g. `Badge`, action menus).
+- Example usage:
+  ```tsx
+  <DataTable
+    columns={columns}
+    rows={pageRows}
+    getRowKey={(row) => row.id}
+    summary="Showing 1 to 9 of 12 results"
+    pagination={{ page, totalPages, onPageChange: setPage }}
+  />
+  ```
+- Used in: `src/features/admin/components/AdminAffiliateManagementView.tsx`
+
 ### BookDetailsHero
 
 - Path: `src/features/products/components/BookDetailsHero.tsx`
@@ -2585,6 +2616,20 @@ Before creating any component, agents must consult this catalog to match existin
   | `className` | `string`                        | `undefined`                     | Outer styling overrides |
 - Slots / composition: `AdminAddInstructorModal`, SweetAlert2 delete confirm, common `Pagination`, `Badge` (`success`/`danger`), Lucide `Plus`/`MoreVertical`/`Users`.
 - Used in: `src/app/[locale]/(dashboard)/admin/dashboard/instructors/page.tsx`
+
+### AdminAffiliateManagementView
+
+- Path: `src/features/admin/components/AdminAffiliateManagementView.tsx`
+- Type: feature
+- Purpose: Admin Affiliate Management — header, KPI strip, status filter, common `DataTable` roster with New/Active/Suspended badges, ⋮ action menu (See Details / Suspend / Delete), common `<Pagination />` (9/page). Typography matches Admin Instructor Management.
+- LAYOUT SIGNATURE: Full-width stack (`flex flex-col gap-6 sm:gap-7`) on `#F7F7F5`: (1) Manrope `text-xl sm:text-2xl font-bold` title + Plus Jakarta subtitle (no CTA); (2) 4 KPI cards (`grid-cols-2 sm:grid-cols-4`, `rounded-[13px] border-[#E8E9ED]`) — Total affiliates / Referred sales / Total commission / Pending withdrawals; (3) single status select (All / New / Active / Suspended, `sm:w-[166px]`); (4) `DataTable` columns Name (+ small "(Instructor|Affiliate)") / Email / Phone / Promo Name / Discount / Commission / Status / Action; (5) Action = `MoreVertical` menu (opens upward on last rows) — See Details (orange), Suspend/Activate toggle, Delete → SweetAlert2 confirm; (6) `#F2F0ED` footer with showing-results + common `<Pagination />`.
+- Props / variants:
+  | Prop        | Type                           | Default                        | Description             |
+  | :---------- | :----------------------------- | :----------------------------- | :---------------------- |
+  | `data`      | `AdminAffiliateManagementDto`  | `ADMIN_AFFILIATES_MOCK_DATA`   | Stats + affiliate roster |
+  | `className` | `string`                       | `undefined`                    | Outer styling overrides |
+- Slots / composition: common `DataTable`, common `Pagination`, `Badge` (`pending`/`success`/`danger`), SweetAlert2, Lucide `MoreVertical`/`Users`.
+- Used in: `src/app/[locale]/(dashboard)/admin/dashboard/affiliates/page.tsx`
 
 ### AdminAddInstructorModal
 
