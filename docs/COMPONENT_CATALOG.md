@@ -2512,14 +2512,14 @@ Before creating any component, agents must consult this catalog to match existin
 
 - Path: `src/features/admin/components/AdminDashboardOverviewView.tsx`
 - Type: feature
-- Purpose: Admin HQ overview with greeting, 10 KPI metric cards, revenue line chart, course-type donut distribution, and recent platform activity feed.
-- LAYOUT SIGNATURE: Full-width `min-w-0` stack on `#F7F7F5` (`flex flex-col gap-7 sm:gap-8`): (1) Manrope greeting `text-2xl sm:text-3xl font-bold` + Plus Jakarta subtitle; (2) 10 metric cards in `grid-cols-2 sm:grid-cols-3 xl:grid-cols-5` (3-up through lg to avoid overflow beside sidebar) with peach icon tiles; (3) charts row stacks until `xl:grid-cols-3` — Revenue Overview Recharts `LineChart` with sticky Y labels + horizontal scroll below xl, donut `PieChart` beside it from xl; (4) Recent activity list card.
+- Purpose: Admin HQ overview with greeting, 10 KPI metric cards, revenue chart and course-type donut (both via shared cards), and recent platform activity feed.
+- LAYOUT SIGNATURE: Full-width `min-w-0` stack on `#F7F7F5` (`flex flex-col gap-7 sm:gap-8`): (1) Manrope greeting `text-2xl sm:text-3xl font-bold` + Plus Jakarta subtitle; (2) 10 metric cards in `grid-cols-2 sm:grid-cols-3 xl:grid-cols-5` (3-up through lg to avoid overflow beside sidebar) with peach icon tiles; (3) charts row stacks until `xl:grid-cols-3` — `AdminRevenueOverviewCard` (`xl:col-span-2`) + `AdminCourseTypeCard`; (4) Recent activity list card.
 - Props / variants:
   | Prop        | Type                        | Default                       | Description              |
   | :---------- | :-------------------------- | :---------------------------- | :----------------------- |
   | `data`      | `AdminDashboardOverviewDto` | `ADMIN_DASHBOARD_MOCK_DATA`   | Overview dataset         |
   | `className` | `string`                    | `undefined`                   | Outer styling overrides  |
-- Slots / composition: Lucide icons, Link from `@/i18n/navigation`, Recharts (`LineChart`, `PieChart`).
+- Slots / composition: Lucide icons, Link from `@/i18n/navigation`, `AdminRevenueOverviewCard`, `AdminCourseTypeCard`.
 - Used in: `src/app/[locale]/(dashboard)/admin/dashboard/page.tsx`
 
 ### AdminCourseDetailsView
@@ -2730,15 +2730,59 @@ Before creating any component, agents must consult this catalog to match existin
 
 - Path: `src/components/common/StatTile.tsx`
 - Type: common
-- Purpose: Admin KPI tile — small label above a bold number (no icon, no trend).
-- LAYOUT SIGNATURE: Fixed `h-20` white card (`rounded-[13px] border-[#E8E9ED] p-3.75`), vertical `justify-between`: label (`text-xs sm:text-sm font-semibold text-[#697386]`) → value (`font-manrope text-lg sm:text-[21px] font-extrabold`). Sits in a `grid-cols-2 sm:grid-cols-4` row.
+- Purpose: Admin KPI tile — small label above a bold number. Optional `icon` renders top-right in brand orange.
+- LAYOUT SIGNATURE: Fixed `h-20` white card (`rounded-[13px] border-[#E8E9ED] p-3.75`), vertical `justify-between`: label (`text-xs sm:text-sm font-semibold text-[#697386]`) → value (`font-manrope text-lg sm:text-[21px] font-extrabold`). With `icon`, label and icon share a top row (`justify-between`). Sits in a `grid-cols-2 sm:grid-cols-4` row (or `2xl:grid-cols-7` on analytics).
 - Props / variants:
-  | Prop        | Type     | Default     | Description             |
-  | :---------- | :------- | :---------- | :---------------------- |
-  | `label`     | `string` | required    | Caption above the value |
-  | `value`     | `string` | required    | Pre-formatted value     |
-  | `className` | `string` | `undefined` | Outer styling overrides |
-- Used in: `AdminAffiliateManagementView`, `AdminEbookStoreView`
+  | Prop        | Type        | Default     | Description                                   |
+  | :---------- | :---------- | :---------- | :-------------------------------------------- |
+  | `label`     | `string`    | required    | Caption above the value                       |
+  | `value`     | `string`    | required    | Pre-formatted value                           |
+  | `icon`      | `ReactNode` | `undefined` | Optional top-right icon (orange, `aria-hidden`) |
+  | `className` | `string`    | `undefined` | Outer styling overrides                       |
+- Used in: `AdminAffiliateManagementView`, `AdminEbookStoreView`, `AdminAnalyticsView` (with icons)
+
+### AdminRevenueOverviewCard
+
+- Path: `src/features/admin/components/AdminRevenueOverviewCard.tsx`
+- Type: feature
+- Purpose: "Revenue Overview" card — period select (This year / This month), monthly course vs store revenue Recharts `LineChart`, sticky Y-axis price labels, and legend.
+- LAYOUT SIGNATURE: White `rounded-[14px]` card (`p-4 sm:p-5 lg:p-6`) → header row (heading + period select) → chart block (`h-55 sm:h-60 lg:h-65`) with sticky left price column and horizontally scrollable plot (`w-150 sm:w-170` below xl, fluid `xl:w-auto`) → centred legend row.
+- Props / variants:
+  | Prop        | Type                        | Default     | Description                              |
+  | :---------- | :-------------------------- | :---------- | :--------------------------------------- |
+  | `points`    | `AdminRevenuePointDto[]`    | required    | Monthly course + store revenue           |
+  | `className` | `string`                    | `undefined` | Outer styling (e.g. `xl:col-span-2`)     |
+- Slots / composition: Recharts (`LineChart`, `Line`, `XAxis`, `YAxis`, `Tooltip`), `ChevronDown`; translations from `adminDashboard.revenue.*`.
+- Used in: `AdminDashboardOverviewView` (`xl:col-span-2`), `AdminAnalyticsView` (`xl:col-span-2`)
+
+### AdminCourseTypeCard
+
+- Path: `src/features/admin/components/AdminCourseTypeCard.tsx`
+- Type: feature
+- Purpose: "Course type distribution" card — Recharts donut with a centre "Paid enrollments" value and a colour legend with percentages.
+- LAYOUT SIGNATURE: White `rounded-[14px]` card → heading block with bottom border → donut (`h-42 max-w-50`, centred, centre overlay) → legend list (`size-2` colour dot · label · percent).
+- Props / variants:
+  | Prop                  | Type                          | Default     | Description                        |
+  | :-------------------- | :---------------------------- | :---------- | :--------------------------------- |
+  | `slices`              | `AdminCourseTypeSliceDto[]`   | required    | Course-type shares and colours     |
+  | `paidEnrollmentsValue`| `string`                      | required    | Centre value, e.g. `"18.4K"`       |
+  | `className`           | `string`                      | `undefined` | Outer styling overrides            |
+- Slots / composition: Recharts (`PieChart`, `Pie`, `Cell`), translations from `adminDashboard.courseTypes.*`.
+- Used in: `AdminDashboardOverviewView`, `AdminAnalyticsView`
+
+### AdminAnalyticsView
+
+- Path: `src/features/admin/components/AdminAnalyticsView.tsx`
+- Type: feature
+- Purpose: Admin analytics page — "Your business at a glance" heading, 7 headline stat tiles with icons, revenue line chart and course-type donut.
+- LAYOUT SIGNATURE: Stack on `#F7F7F5` (`flex flex-col gap-7 sm:gap-8`): (1) Manrope heading `text-2xl sm:text-3xl font-bold` + subtitle; (2) 7 `StatTile`s in `grid-cols-2 sm:grid-cols-4 2xl:grid-cols-7`; (3) charts row `grid-cols-1 xl:grid-cols-3` — `AdminRevenueOverviewCard` (`xl:col-span-2`) + `AdminCourseTypeCard`.
+- Props / variants:
+  | Prop        | Type                | Default                       | Description          |
+  | :---------- | :------------------ | :---------------------------- | :------------------- |
+  | `data`      | `AdminAnalyticsDto` | `ADMIN_ANALYTICS_MOCK_DATA`   | Analytics dataset    |
+  | `className` | `string`            | `undefined`                   | Outer styling        |
+- Slots / composition: `StatTile` (with icon), `AdminRevenueOverviewCard`, `AdminCourseTypeCard`; `Intl.NumberFormat` (`bn-BD` / `en-US`) for values; translations from `adminAnalytics.*`.
+- Used in: `src/app/[locale]/(dashboard)/admin/dashboard/analytics/page.tsx`
 
 ### AdminEbookStoreView
 

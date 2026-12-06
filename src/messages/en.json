@@ -2714,6 +2714,21 @@
     "next": "Next",
     "emptyText": "No orders yet."
   },
+  "adminAnalytics": {
+    "metaTitle": "Analytics",
+    "metaDescription": "Business analytics: net revenue, orders, students, and course type distribution.",
+    "heading": "Your business at a glance",
+    "subtitle": "Analysis all business",
+    "stats": {
+      "netRevenue": "Net revenue",
+      "courseRevenue": "Course revenue",
+      "ebookRevenue": "E-book revenue",
+      "totalOrders": "Total orders",
+      "totalPurchases": "Total purchases",
+      "totalStudents": "Total students",
+      "averageOrderValue": "Average order value"
+    }
+  },
   "adminPromoCodes": {
     "metaTitle": "Promo Code Management — Admin Dashboard",
     "metaDescription": "Create and manage promotional codes for your e-commerce platform.",

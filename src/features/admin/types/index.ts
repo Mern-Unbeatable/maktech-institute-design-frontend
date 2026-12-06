@@ -242,6 +242,32 @@ export type AdminManagedEbookDto = ProductDto & {
   status: AdminEbookStatus;
 };
 
+/** How a headline analytics value is rendered. */
+export type AdminAnalyticsStatFormat = "taka" | "usd" | "compact";
+
+export type AdminAnalyticsIconName =
+  | "BarChart3"
+  | "BookOpen"
+  | "ShoppingBag"
+  | "Layers"
+  | "Users"
+  | "TrendingUp";
+
+/** One headline tile on the admin analytics page. Label comes from i18n by `id`. */
+export interface AdminAnalyticsStatDto {
+  id: string;
+  value: number;
+  format: AdminAnalyticsStatFormat;
+  iconName: AdminAnalyticsIconName;
+}
+
+export interface AdminAnalyticsDto {
+  stats: AdminAnalyticsStatDto[];
+  revenuePoints: AdminRevenuePointDto[];
+  courseTypeSlices: AdminCourseTypeSliceDto[];
+  paidEnrollmentsValue: string;
+}
+
 /** One row of the admin "Regular Customer Orders" table. */
 export interface AdminBookOrderDto {
   /** Stable internal id (React key). */

@@ -2714,6 +2714,21 @@
     "next": "পরবর্তী",
     "emptyText": "এখনো কোনো অর্ডার নেই।"
   },
+  "adminAnalytics": {
+    "metaTitle": "অ্যানালিটিক্স",
+    "metaDescription": "ব্যবসার বিশ্লেষণ: নেট আয়, অর্ডার, শিক্ষার্থী এবং কোর্সের ধরন।",
+    "heading": "আপনার ব্যবসার এক নজরে",
+    "subtitle": "সব ব্যবসার বিশ্লেষণ",
+    "stats": {
+      "netRevenue": "নেট আয়",
+      "courseRevenue": "কোর্সের আয়",
+      "ebookRevenue": "ই-বুকের আয়",
+      "totalOrders": "মোট অর্ডার",
+      "totalPurchases": "মোট ক্রয়",
+      "totalStudents": "মোট শিক্ষার্থী",
+      "averageOrderValue": "গড় অর্ডার মূল্য"
+    }
+  },
   "adminPromoCodes": {
     "metaTitle": "প্রোমো কোড ম্যানেজমেন্ট — অ্যাডমিন ড্যাশবোর্ড",
     "metaDescription": "আপনার ই-কমার্স প্ল্যাটফর্মের জন্য প্রোমোশনাল কোড তৈরি ও পরিচালনা করুন।",
