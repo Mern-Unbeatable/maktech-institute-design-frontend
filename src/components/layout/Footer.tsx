@@ -70,6 +70,7 @@ const COMPANY_LINKS = [
   { href: "/instructor", labelKey: "company.becomeInstructor" },
   { href: "/contact", labelKey: "company.contacts" },
   { href: "/affiliate", labelKey: "company.affiliate" },
+  { href: "/sae-admission", labelKey: "company.saeAdmission" },
 ] as const;
 
 const SUPPORT_LINKS = [

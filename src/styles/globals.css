@@ -42,6 +42,7 @@
 
   --shadow-cta: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
   --shadow-hero-cta: 0px 20px 40px -15px rgba(249, 87, 33, 0.25);
+  --shadow-soft-card: 0px 12px 32px -12px rgba(18, 18, 18, 0.12); /* Landing card elevation */
   --radius-cta: 10px;
 
   /* ------------------------------------------------------------------------
@@ -233,6 +234,7 @@
   --color-brand-border-subtle: var(--color-brand-border-subtle);
   --shadow-cta: var(--shadow-cta);
   --shadow-hero-cta: var(--shadow-hero-cta);
+  --shadow-soft-card: var(--shadow-soft-card);
   --radius-cta: var(--radius-cta);
 
   /* Primary Colors */

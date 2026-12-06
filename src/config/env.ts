@@ -13,6 +13,10 @@ const envSchema = z.object({
     .optional()
     .transform((val) => (val !== undefined ? val === "true" : undefined)),
   NEXT_PUBLIC_API_BASE_URL: z.string().url().default("http://localhost:3000/api"),
+  /** EmailJS credentials — SAE registrations are emailed straight from the browser (public key only, never the private key) */
+  NEXT_PUBLIC_EMAILJS_SERVICE_ID: z.string().optional(),
+  NEXT_PUBLIC_EMAILJS_TEMPLATE_ID: z.string().optional(),
+  NEXT_PUBLIC_EMAILJS_PUBLIC_KEY: z.string().optional(),
 });
 
 const parseEnv = () => {
@@ -23,6 +27,9 @@ const parseEnv = () => {
     USE_MOCK_DATA: process.env.USE_MOCK_DATA,
     NEXT_PUBLIC_USE_MOCK_PRODUCT: process.env.NEXT_PUBLIC_USE_MOCK_PRODUCT,
     NEXT_PUBLIC_API_BASE_URL: process.env.NEXT_PUBLIC_API_BASE_URL,
+    NEXT_PUBLIC_EMAILJS_SERVICE_ID: process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID,
+    NEXT_PUBLIC_EMAILJS_TEMPLATE_ID: process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID,
+    NEXT_PUBLIC_EMAILJS_PUBLIC_KEY: process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY,
   });
 
   if (!parsed.success) {

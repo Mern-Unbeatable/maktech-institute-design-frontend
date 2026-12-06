@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maktech Institute | Sub-Assistant Engineer (SAE) Admission & Running Govt. Circulars</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Hind Siliguri"', '"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', '"Hind Siliguri"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              orange: '#FF7C51',
+              orangeHover: '#f26638',
+              orangeSoft: '#fff3ef',
+              charcoal: '#3C3C3C',
+              charcoalDark: '#2b2b2b',
+              charcoalLight: '#4f4f4f',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
+      background-color: #faf9f7;
+      color: #3C3C3C;
+    }
+    .eng-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .hero-grid {
+      background-image: radial-gradient(rgba(255, 124, 81, 0.16) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .card-shadow {
+      box-shadow: 0 12px 32px -12px rgba(60, 60, 60, 0.12);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brand-orange selection:text-white">
+
+  <!-- =====================================================================
+       TOP STICKY URGENCY BAR (CLEANED AS MARKED: BADGE + ACTION BUTTONS)
+  ====================================================================== -->
+  <div class="sticky top-0 z-40 bg-brand-charcoalDark/95 backdrop-blur-md border-b border-white/10 text-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-orange/20 text-brand-orange border border-brand-orange/40 font-semibold">
+          <span class="w-2 h-2 rounded-full bg-brand-orange animate-ping"></span>
+          ১৮ ডিসেম্বর ওরিয়েন্টেশন ও ক্লাস শুরু!
+        </span>
+        <!-- Live Sticky Countdown -->
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white/10 border border-white/15 font-bold text-xs sm:text-sm eng-num">
+          <span class="text-neutral-300 font-sans font-normal hidden md:inline">সময় বাকি:</span>
+          <span class="text-brand-orange"><span id="stickyDays">12</span>d</span> :
+          <span class="text-white"><span id="stickyHours">00</span>h</span> :
+          <span class="text-white"><span id="stickyMins">00</span>m</span> :
+          <span class="text-brand-orange"><span id="stickySecs">00</span>s</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-3 ml-auto">
+        <a href="#running-circulars" class="hidden lg:inline text-neutral-300 hover:text-white underline underline-offset-4 transition">
+          চলমান সব সার্কুলার দেখুন
+        </a>
+        <button onclick="openModal('admission')" class="px-3.5 py-1.5 rounded-lg bg-brand-orange hover:bg-brand-orangeHover text-white font-bold text-xs sm:text-sm transition shadow-sm">
+          আসন নিশ্চিত করুন
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       NAVIGATION HEADER
+  ====================================================================== -->
+  <header class="bg-brand-charcoal text-white border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3 group">
+        <!-- Custom Maktech Institute Geometric Engineering Emblem -->
+        <div class="w-11 h-11 rounded-xl bg-brand-orange flex items-center justify-center text-brand-charcoal shadow-lg shadow-brand-orange/25 transition-transform group-hover:scale-105">
+          <svg class="w-6 h-6 text-brand-charcoalDark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 18V6l6 6 6-6v12" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M18 8h3m-1.5-1.5v11" />
+          </svg>
+        </div>
+        <div>
+          <span class="block font-extrabold text-lg sm:text-xl tracking-tight leading-none text-white eng-num">
+            Maktech <span class="text-brand-orange">Institute</span>
+          </span>
+          <span class="block text-xs text-neutral-300 mt-0.5">Sub-Assistant Engineer (SAE) Career Hub</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-neutral-200">
+        <a href="#running-circulars" class="hover:text-brand-orange transition">চলমান সার্কুলার বোর্ড</a>
+        <a href="#pain-points" class="hover:text-brand-orange transition">কেন পিছিয়ে পড়েন?</a>
+        <a href="#system" class="hover:text-brand-orange transition">৩-ধাপের সিস্টেম</a>
+        <a href="#curriculum" class="hover:text-brand-orange transition">SAE সিলেবাস ও ফি</a>
+        <a href="#faq" class="hover:text-brand-orange transition">সাধারণ প্রশ্ন</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button onclick="openModal('demo')" class="hidden sm:inline-flex px-4 py-2 rounded-xl border border-neutral-500 hover:border-brand-orange text-neutral-100 hover:text-brand-orange text-sm font-semibold transition">
+          ফ্রি ডেমো ক্লাস
+        </button>
+        <button onclick="openModal('admission')" class="px-4 py-2 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white text-sm font-bold transition shadow-md">
+          SAE ভর্তি ফর্ম
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       SECTION 1: HERO SECTION (EXCLUSIVELY OPEN FOR SUB-ASSISTANT ENGINEER)
+  ====================================================================== -->
+  <section class="relative bg-brand-charcoal hero-grid text-white overflow-hidden pt-10 pb-16 lg:pt-16 lg:pb-24">
+    <!-- Subtle Coral Glow -->
+    <div class="absolute -top-24 -right-24 w-96 h-96 bg-brand-orange/15 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-brand-orange/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+        <!-- Left Column: Core Promise (SAE Only) -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-charcoalDark/90 border border-white/15 text-xs sm:text-sm text-neutral-100 font-medium">
+            <span class="px-2.5 py-0.5 rounded-full bg-brand-orange text-white font-bold">Admission Open Now</span>
+            <span>শুধুমাত্র <strong>Sub-Assistant Engineer (SAE)</strong> ব্যাচে ভর্তি চলছে</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight tracking-tight text-white">
+            সামনেই বড় সরকারি ইঞ্জিনিয়ারিং নিয়োগ—<span class="text-brand-orange">Maktech Institute</span>-এ Sub-Assistant Engineer প্রস্তুতি হোক শতভাগ গোছানো।
+          </h1>
+
+          <p class="text-base sm:text-lg text-neutral-200 leading-relaxed max-w-2xl">
+            আমরা বর্তমানে শুধুমাত্র <strong class="text-white">Sub-Assistant Engineer (উপ-সহকারী প্রকৌশলী)</strong> পদের জন্য স্পেশাল ব্যাচে ভর্তি নিচ্ছি—বিশেষত <strong class="text-brand-orange">Electrical এবং Electronics</strong> ডিপার্টমেন্টের জন্য। শুধু একটি সার্কুলার নয়—৮টি কোর মডিউল ও ৪৮টি লাইভ ক্লাসে Petrobangla, Power Sector, PSC ও স্বায়ত্তশাসিত প্রতিষ্ঠানসহ সকল ডিপ্লোমা সরকারি চাকরির লিখিত ও ভাইভা পরীক্ষার (<strong class="text-brand-orange">BUET, PSC ও DPI প্যাটার্ন অনুযায়ী</strong>) পূর্ণাঙ্গ ও ওয়াইড প্রস্তুতি নিন।
+          </p>
+
+          <!-- Live Countdown Card (Target: 18 December 2026) -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-brand-charcoalDark/90 border border-brand-orange/40 max-w-xl shadow-xl">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="text-xs sm:text-sm font-bold text-brand-orange flex items-center gap-1.5">
+                <span>⏳</span> আগামী ১৮ ডিসেম্বর, ২০২৬ থেকে নতুন ব্যাচের ক্লাস শুরু!
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full bg-brand-orange/20 text-brand-orange text-[11px] font-bold">
+                সীমিত আসন
+              </span>
+            </div>
+            <div class="grid grid-cols-4 gap-2.5 text-center eng-num">
+              <div class="bg-brand-charcoal border border-white/10 rounded-xl py-2.5 px-2">
+                <span id="heroDays" class="block text-2xl sm:text-3xl font-extrabold text-brand-orange leading-none">12</span>
+                <span class="block text-[11px] text-neutral-300 mt-1 font-sans">দিন (Days)</span>
+              </div>
+              <div class="bg-brand-charcoal border border-white/10 rounded-xl py-2.5 px-2">
+                <span id="heroHours" class="block text-2xl sm:text-3xl font-extrabold text-white leading-none">00</span>
+                <span class="block text-[11px] text-neutral-300 mt-1 font-sans">ঘণ্টা (Hours)</span>
+              </div>
+              <div class="bg-brand-charcoal border border-white/10 rounded-xl py-2.5 px-2">
+                <span id="heroMins" class="block text-2xl sm:text-3xl font-extrabold text-white leading-none">00</span>
+                <span class="block text-[11px] text-neutral-300 mt-1 font-sans">মিনিট (Mins)</span>
+              </div>
+              <div class="bg-brand-charcoal border border-white/10 rounded-xl py-2.5 px-2">
+                <span id="heroSecs" class="block text-2xl sm:text-3xl font-extrabold text-brand-orange leading-none">00</span>
+                <span class="block text-[11px] text-neutral-300 mt-1 font-sans">সেকেন্ড (Secs)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Primary & Secondary CTAs -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
+            <button onclick="openModal('admission')" class="px-7 py-4 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white font-bold text-base sm:text-lg shadow-lg shadow-brand-orange/25 transition flex items-center justify-center gap-2">
+              <span>SAE ব্যাচে আসন নিশ্চিত করুন</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </button>
+            <button onclick="openModal('demo')" class="px-6 py-4 rounded-xl bg-brand-charcoalDark hover:bg-neutral-800 border border-neutral-600 hover:border-brand-orange text-white font-semibold text-base transition flex items-center justify-center gap-2">
+              <svg class="w-5 h-5 text-brand-orange" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>ফ্রি ডেমো ক্লাস ও রোডম্যাপ দেখুন</span>
+            </button>
+          </div>
+
+          <!-- Zero-Friction Micro Trust Indicators -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-4 border-t border-white/15 text-xs sm:text-sm text-neutral-200">
+            <div class="flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-brand-orange/20 text-brand-orange flex items-center justify-center shrink-0 font-bold">✓</span>
+              <span>Live + Recorded ব্যাকআপ</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-brand-orange/20 text-brand-orange flex items-center justify-center shrink-0 font-bold">✓</span>
+              <span>BUET, PSC ও DPI প্যাটার্ন</span>
+            </div>
+            <div class="flex items-center gap-2 col-span-2 sm:col-span-1">
+              <span class="w-5 h-5 rounded-full bg-brand-orange/20 text-brand-orange flex items-center justify-center shrink-0 font-bold">✓</span>
+              <span>ওরিয়েন্টেশন ক্লাস সম্পূর্ণ ফ্রি</span>
+            </div>
+          </div>
+
+          <!-- Highlighted Exam Pattern Strip (BUET, PSC, DPI Focus) -->
+          <div class="p-3.5 rounded-xl bg-brand-charcoalDark/90 border border-brand-orange/40 flex flex-wrap items-center justify-between gap-2.5">
+            <span class="text-xs sm:text-sm font-bold text-white flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-brand-orange"></span>
+              সকল ডিপ্লোমা সরকারি চাকরির কমন ফাউন্ডেশন:
+            </span>
+            <div class="flex flex-wrap items-center gap-1.5 text-xs font-bold">
+              <span class="px-2.5 py-1 rounded-md bg-brand-orange text-white eng-num">BUET Pattern</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/10 text-brand-orange border border-brand-orange/30 eng-num">PSC Pattern</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/10 text-brand-orange border border-brand-orange/30 eng-num">DPI Pattern</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: SAE-Only Admission & Vacancy Explorer Widget -->
+        <div id="circular-explorer" class="lg:col-span-5">
+          <div class="bg-white text-brand-charcoal rounded-2xl p-5 sm:p-6 shadow-2xl border border-neutral-200">
+            <div class="flex items-center justify-between border-b border-neutral-100 pb-3.5 mb-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-brand-orange block">SAE Admission Finder</span>
+                <h2 class="text-lg sm:text-xl font-bold text-brand-charcoal">আপনার ডিপার্টমেন্ট বাছাই করুন</h2>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-brand-orangeSoft text-brand-orange font-bold text-xs">SAE Batch Open</span>
+            </div>
+
+            <!-- Fixed Active Track Banner (Sub-Assistant Engineer Only) -->
+            <div class="space-y-3 mb-4">
+              <div class="p-3 rounded-xl bg-brand-charcoal text-white flex items-center justify-between">
+                <div>
+                  <span class="text-[11px] uppercase tracking-wider text-brand-orange font-bold block">Active Admission Track</span>
+                  <span class="text-sm font-bold">Sub-Assistant Engineer (SAE)</span>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-brand-orange text-white text-xs font-bold">ভর্তি চলছে</span>
+              </div>
+
+              <!-- Department Selector (Only Electrical, Mechanical, Civil) -->
+              <!-- Department Selector (Only Electrical & Electronics) -->
+              <div>
+                <label for="deptSelect" class="block text-xs font-semibold text-neutral-600 mb-1.5">আপনার ইঞ্জিনিয়ারিং ডিপার্টমেন্ট সিলেক্ট করুন</label>
+                <select id="deptSelect" onchange="updateCircularResults()" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-white text-sm font-semibold text-brand-charcoal focus:outline-none focus:ring-2 focus:ring-brand-orange">
+                  <option value="Electrical">Electrical</option>
+                  <option value="Electronics">Electronics</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Clean Recommended Batch Line (Vacancy Breakdown Box Removed) -->
+            <div class="rounded-xl bg-neutral-50 border border-neutral-200 px-4 py-3">
+              <span class="text-[11px] uppercase tracking-wider font-bold text-neutral-500 block">রেকমেন্ডেড ব্যাচ:</span>
+              <span id="recommendedBatchText" class="text-xs sm:text-sm font-bold text-brand-charcoal">
+                Maktech SAE (Electrical & Electronics) ৮-মডিউল কমপ্লিট ব্যাচ — ৪৮ ক্লাস
+              </span>
+            </div>
+
+            <button onclick="prefillAndOpenModal()" class="mt-4 w-full py-3.5 px-4 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white font-bold text-sm transition flex items-center justify-center gap-2 shadow-md shadow-brand-orange/20">
+              <span>SAE ব্যাচের সিলেবাস ও ভর্তি ডিটেইলস নিন</span>
+              <span aria-hidden="true">→</span>
+            </button>
+
+            <p class="mt-3 text-center text-xs text-neutral-500">
+              অন্যান্য পদের সার্কুলার তথ্য দেখতে নিচের <a href="#running-circulars" class="text-brand-orange font-semibold underline">চলমান সার্কুলার বোর্ড</a> দেখুন।
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       NEW SECTION: চলমান সার্কুলার বোর্ড (ALL RUNNING CIRCULARS LAYOUT)
+  ====================================================================== -->
+  <section id="running-circulars" class="py-16 lg:py-20 bg-[#faf9f7] border-b border-neutral-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+        <div>
+          <span class="inline-block px-3.5 py-1 rounded-full bg-brand-orangeSoft text-brand-orange font-bold text-xs sm:text-sm mb-2.5">
+            Running Govt. Engineering Circulars (Nov – Dec 2026)
+          </span>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-brand-charcoal">
+            চলমান সরকারি ইঞ্জিনিয়ারিং নিয়োগ সার্কুলার বোর্ড
+          </h2>
+          <p class="text-neutral-600 mt-2 text-sm sm:text-base max-w-2xl">
+            সবগুলো চলমান সরকারি প্রতিষ্ঠানের পদ ও ডিপার্টমেন্টভিত্তিক ভ্যাকেন্সি তালিকা এখানে দেওয়া হলো। বর্তমানে <strong>Maktech Institute</strong>-এ শুধুমাত্র <span class="text-brand-orange font-bold">Sub-Assistant Engineer (Electrical & Electronics)</span> ব্যাচে ভর্তি চলছে।
+          </p>
+        </div>
+
+        <!-- Circular Category Filter Tabs -->
+        <div class="inline-flex flex-wrap p-1.5 rounded-2xl bg-white border border-neutral-200 shadow-sm gap-1 self-start">
+          <button type="button" data-circ-filter="ALL" onclick="filterCircularBoard('ALL')" class="circ-tab-btn px-3.5 py-2 rounded-xl bg-brand-charcoal text-white font-bold text-xs sm:text-sm transition">
+            সব সার্কুলার (<span class="eng-num">463</span>)
+          </button>
+          <button type="button" data-circ-filter="SAE" onclick="filterCircularBoard('SAE')" class="circ-tab-btn px-3.5 py-2 rounded-xl text-brand-charcoal hover:bg-neutral-100 font-bold text-xs sm:text-sm transition">
+            Sub-Assistant Eng. (<span class="eng-num">178</span>)
+          </button>
+          <button type="button" data-circ-filter="AE" onclick="filterCircularBoard('AE')" class="circ-tab-btn px-3.5 py-2 rounded-xl text-brand-charcoal hover:bg-neutral-100 font-bold text-xs sm:text-sm transition">
+            AE / Asst. Manager (<span class="eng-num">282</span>)
+          </button>
+          <button type="button" data-circ-filter="LEC" onclick="filterCircularBoard('LEC')" class="circ-tab-btn px-3.5 py-2 rounded-xl text-brand-charcoal hover:bg-neutral-100 font-bold text-xs sm:text-sm transition">
+            Lecturer (<span class="eng-num">3</span>)
+          </button>
+        </div>
+      </div>
+
+      <!-- Structured Circular Cards Grid -->
+      <div id="circularBoardGrid" class="grid md:grid-cols-2 gap-5">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 2: EMPATHY & PAIN POINTS (LIMBIC BRAIN: EMOTIONAL RESONANCE)
+  ====================================================================== -->
+  <section id="pain-points" class="py-16 lg:py-20 bg-white border-b border-neutral-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-brand-orangeSoft text-brand-orange font-bold text-xs sm:text-sm mb-3">
+          বাস্তব চিত্র ও আপনার ভেতরের দ্বিধা
+        </span>
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-brand-charcoal leading-snug">
+          ভালো রেজাল্ট ও বেসিক থাকার পরও কেন অনেক ডিপ্লোমা ইঞ্জিনিয়ারিং প্রার্থী পরীক্ষার হলে পিছিয়ে পড়েন?
+        </h2>
+        <p class="text-neutral-600 mt-3 text-base sm:text-lg">
+          সার্কুলার বের হওয়ার পর হাতে সময় থাকে খুবই কম। এই সময়ে নিচের ৪টি ভুল সবচেয়ে বেশি ক্ষতি করে:
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- Pain Card 1 -->
+        <div class="p-6 rounded-2xl bg-neutral-50 border border-neutral-200 flex gap-4 hover:border-brand-orange/50 transition">
+          <div class="w-11 h-11 rounded-xl bg-brand-charcoal text-brand-orange flex items-center justify-center font-bold text-lg shrink-0">
+            ০১
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-brand-charcoal mb-1.5">একসাথে একাধিক সার্কুলার দেখে দিশেহারা হওয়া</h3>
+            <p class="text-neutral-600 text-sm sm:text-base leading-relaxed">
+              Petrobangla-এর ১৫০ পদ, APSCL-এর ২২ পদ, BFRI ও TCB—সবগুলোর জন্য আলাদা করে পড়তে গিয়ে কোন টপিক বেশি গুরুত্বপূর্ণ তা নির্ধারণ করতে না পারা।
+            </p>
+          </div>
+        </div>
+
+        <!-- Pain Card 2 -->
+        <div class="p-6 rounded-2xl bg-neutral-50 border border-neutral-200 flex gap-4 hover:border-brand-orange/50 transition">
+          <div class="w-11 h-11 rounded-xl bg-brand-charcoal text-brand-orange flex items-center justify-center font-bold text-lg shrink-0">
+            ০২
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-brand-charcoal mb-1.5">শুরুতেই বিগত পরীক্ষার প্রশ্ন সমাধান করা</h3>
+            <p class="text-neutral-600 text-sm sm:text-base leading-relaxed">
+              কোন টপিক ভালোভাবে শেষ না করে বা না বুঝে সরাসরি বিভিন্ন পরীক্ষার প্রশ্নপত্র সমাধানের চর্চা করা উচিত নয়। যখন একটি অধ্যায় ভালোভাবে শেষ হবে একমাত্র তখনই উচিত হবে, ঐ অধ্যায়ের বিগত সালে কী ধরনের প্রশ্ন আছে সেটা দেখে নেওয়া।
+            </p>
+          </div>
+        </div>
+
+        <!-- Pain Card 3 -->
+        <div class="p-6 rounded-2xl bg-neutral-50 border border-neutral-200 flex gap-4 hover:border-brand-orange/50 transition">
+          <div class="w-11 h-11 rounded-xl bg-brand-charcoal text-brand-orange flex items-center justify-center font-bold text-lg shrink-0">
+            ০৩
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-brand-charcoal mb-1.5">নন-টেকনিক্যাল অংশে অবহেলা</h3>
+            <p class="text-neutral-600 text-sm sm:text-base leading-relaxed">
+              ইঞ্জিনিয়ারিং প্রার্থীরা শুধু ডিপার্টমেন্টাল পড়া নিয়ে ব্যস্ত থাকেন, অথচ বাংলা, ইংরেজি, সাধারণ জ্ঞান ও অ্যাপটিটিউডই প্রিলি ও লিখিত পরীক্ষায় পার্থক্য গড়ে দেয়।
+            </p>
+          </div>
+        </div>
+
+        <!-- Pain Card 4 -->
+        <div class="p-6 rounded-2xl bg-neutral-50 border border-neutral-200 flex gap-4 hover:border-brand-orange/50 transition">
+          <div class="w-11 h-11 rounded-xl bg-brand-charcoal text-brand-orange flex items-center justify-center font-bold text-lg shrink-0">
+            ০৪
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-brand-charcoal mb-1.5">নিয়মিত পরীক্ষা ও ফিডব্যাকের অভাব</h3>
+            <p class="text-neutral-600 text-sm sm:text-base leading-relaxed">
+              বাসায় একা পড়লে ধারাবাহিকতা থাকে না। নেগেটিভ মার্কিং কমানো এবং টাইম ম্যানেজমেন্ট শেখার জন্য স্ট্যান্ডার্ড মডেল টেস্ট অপরিহার্য।
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Emotional Relief Callout -->
+      <div class="mt-10 p-6 sm:p-8 rounded-2xl bg-brand-charcoal text-white flex flex-col md:flex-row items-center justify-between gap-6 border-l-4 border-brand-orange">
+        <div>
+          <p class="text-brand-orange font-bold text-sm mb-1">Maktech Institute-এর অঙ্গীকার</p>
+          <h3 class="text-xl sm:text-2xl font-bold">আপনার মেধা বা পরিশ্রমের ঘাটতি নেই—প্রয়োজন শুধু একটি রুটিনমাফিক গাইডেড সিস্টেম।</h3>
+        </div>
+        <button onclick="openModal('demo')" class="shrink-0 px-6 py-3.5 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white font-bold text-sm sm:text-base transition shadow-md">
+          কীভাবে প্রস্তুতি নেবেন জানুন
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 3: 3-STEP SYSTEM (LIMBIC + NEO-CORTEX BRIDGE: UNIQUE MECHANISM)
+  ====================================================================== -->
+  <section id="system" class="py-16 lg:py-20 bg-[#faf9f7]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-brand-charcoal text-brand-orange font-semibold text-xs sm:text-sm mb-3">
+          Maktech Focused Selection System
+        </span>
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-brand-charcoal">
+          কম সময়ে সর্বোচ্চ প্রস্তুতির ৩-ধাপের কার্যকরী ফ্রেমওয়ার্ক
+        </h2>
+        <p class="text-neutral-600 mt-3 text-base sm:text-lg">
+          আমাদের পুরো SAE কোর্স কারিকুলাম এমনভাবে সাজানো যাতে চাকরিরত বা ফ্রেশ গ্র্যাজুয়েট—সবাই চাপ ছাড়াই সিলেবাস শেষ করতে পারেন।
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-7">
+        <!-- Step 1 -->
+        <div class="bg-white rounded-2xl p-7 border border-neutral-200 card-shadow relative">
+          <div class="w-12 h-12 rounded-2xl bg-brand-charcoal text-brand-orange font-extrabold text-xl flex items-center justify-center mb-5 eng-num">
+            01
+          </div>
+          <h3 class="text-xl font-bold text-brand-charcoal mb-2.5">Circular-Mapped Study Plan</h3>
+          <p class="text-neutral-600 text-sm sm:text-base leading-relaxed mb-4">
+            BUET, PSC ও DPI-এর বিগত প্রশ্ন বিশ্লেষণ করে সকল সরকারি ও পাওয়ার সেক্টর পরীক্ষার হাই-ইল্ড টপিকগুলো আগে কভার করা হয়—যাতে একটি প্রস্তুতিতেই সব সার্কুলারের জন্য আপনি প্রস্তুত থাকেন।
+          </p>
+          <ul class="space-y-2 text-sm text-brand-charcoal border-t border-neutral-100 pt-4">
+            <li class="flex items-center gap-2"><span class="text-brand-orange font-bold">✓</span> সাপ্তাহিক মাইক্রো-টার্গেট রুটিন</li>
+            <li class="flex items-center gap-2"><span class="text-brand-orange font-bold">✓</span> BUET, PSC ও DPI প্যাটার্ন ভিত্তিক প্রস্তুতি</li>
+          </ul>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="bg-white rounded-2xl p-7 border-2 border-brand-orange card-shadow relative">
+          <span class="absolute -top-3 right-6 px-3 py-0.5 rounded-full bg-brand-orange text-white font-bold text-xs">
+            Core Strength
+          </span>
+          <div class="w-12 h-12 rounded-2xl bg-brand-orange text-white font-extrabold text-xl flex items-center justify-center mb-5 eng-num">
+            02
+          </div>
+          <h3 class="text-xl font-bold text-brand-charcoal mb-2.5">Tech + Non-Tech Balanced Mastery</h3>
+          <p class="text-neutral-600 text-sm sm:text-base leading-relaxed mb-4">
+            ডিপার্টমেন্টাল কোর ফান্ডামেন্টাল ও ম্যাথ সলভিংয়ের পাশাপাশি বাংলা, ইংরেজি, সাধারণ জ্ঞান ও অ্যানালিটিক্যাল অংশের সমান্তরাল ক্লাস।
+          </p>
+          <ul class="space-y-2 text-sm text-brand-charcoal border-t border-neutral-100 pt-4">
+            <li class="flex items-center gap-2"><span class="text-brand-orange font-bold">✓</span> কনসেপ্ট + শর্টকাট প্রবলেম সলভিং</li>
+            <li class="flex items-center gap-2"><span class="text-brand-orange font-bold">✓</span> গোছানো লেকচার শিট ও ফর্মুলা বুক</li>
+          </ul>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="bg-white rounded-2xl p-7 border border-neutral-200 card-shadow relative">
+          <div class="w-12 h-12 rounded-2xl bg-brand-charcoal text-brand-orange font-extrabold text-xl flex items-center justify-center mb-5 eng-num">
+            03
+          </div>
+          <h3 class="text-xl font-bold text-brand-charcoal mb-2.5">Exam, Review & Recovery Loop</h3>
+          <p class="text-neutral-600 text-sm sm:text-base leading-relaxed mb-4">
+            প্রতিটি টপিক শেষে স্ট্যান্ডার্ড MCQ ও Written মডেল টেস্ট, সলভ ক্লাস এবং কোনো ক্লাস মিস হলে রেকর্ডেড ব্যাকআপ ও ডাউট সাপোর্ট।
+          </p>
+          <ul class="space-y-2 text-sm text-brand-charcoal border-t border-neutral-100 pt-4">
+            <li class="flex items-center gap-2"><span class="text-brand-orange font-bold">✓</span> নেগেটিভ মার্কিং কন্ট্রোল প্র্যাকটিস</li>
+            <li class="flex items-center gap-2"><span class="text-brand-orange font-bold">✓</span> সরাসরি মেন্টর Q&A সাপোর্ট</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 4: SUB-ASSISTANT ENGINEER CURRICULUM (EXCLUSIVELY SAE)
+  ====================================================================== -->
+  <section id="curriculum" class="py-16 lg:py-20 bg-white border-y border-neutral-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="inline-block px-3.5 py-1 rounded-full bg-brand-orangeSoft text-brand-orange font-bold text-xs sm:text-sm mb-3">
+            Sub-Assistant Engineer (Electrical & Electronics) • Admission Open
+          </span>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-brand-charcoal">
+            SAE (Electrical & Electronics) স্পেশাল ব্যাচ ও ৮-মডিউল সিলেবাস
+          </h2>
+        </div>
+
+        <!-- Department Switcher Tabs for SAE (Electrical & Electronics) -->
+        <div class="inline-flex flex-wrap p-1.5 rounded-2xl bg-neutral-100 border border-neutral-200 self-start gap-1">
+          <button id="tab-electrical" onclick="switchCurriculumTab('electrical')" class="px-4 py-2.5 rounded-xl bg-brand-charcoal text-white font-bold text-xs sm:text-sm transition shadow-sm">
+            SAE — Electrical (48 Classes)
+          </button>
+          <button id="tab-electronics" onclick="switchCurriculumTab('electronics')" class="px-4 py-2.5 rounded-xl text-brand-charcoal hover:bg-white font-bold text-xs sm:text-sm transition">
+            SAE — Electronics (48 Classes)
+          </button>
+        </div>
+      </div>
+
+      <!-- Curriculum Content Container -->
+      <div id="curriculumContent" class="grid lg:grid-cols-12 gap-8 items-start">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 5: AUTHORITY & SOCIAL PROOF (LIMBIC + NEO-CORTEX: TRUST)
+  ====================================================================== -->
+  <section class="py-16 lg:py-20 bg-[#faf9f7]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-brand-orangeSoft text-brand-orange font-bold text-xs sm:text-sm mb-3">
+          Maktech Faculty & Student Experience
+        </span>
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-brand-charcoal">
+          অভিজ্ঞ ইঞ্জিনিয়ারিং মেন্টরদের সরাসরি তত্ত্বাবধানে প্রস্তুতি
+        </h2>
+        <p class="text-neutral-600 mt-2 text-sm sm:text-base">
+          প্রতিটি ডিপার্টমেন্টের কোর সাবজেক্ট ও নন-টেক মডিউল পরিচালিত হয় বিষয়ভিত্তিক অভিজ্ঞ মেন্টর প্যানেলের মাধ্যমে।
+        </p>
+      </div>
+
+      <!-- Mentors Grid -->
+      <div class="grid md:grid-cols-3 gap-6 mb-12">
+        <div class="bg-white p-6 rounded-2xl border border-neutral-200 card-shadow">
+          <div class="flex items-center gap-4 mb-4">
+            <div class="w-14 h-14 rounded-2xl bg-brand-charcoal text-brand-orange flex items-center justify-center font-bold text-lg eng-num">
+              EEE
+            </div>
+            <div>
+              <h3 class="font-bold text-lg text-brand-charcoal">সিনিয়র ফ্যাকাল্টি (Circuits & Machines)</h3>
+              <p class="text-xs sm:text-sm text-brand-orange font-semibold">DC/AC Network & Machines Specialist</p>
+            </div>
+          </div>
+          <p class="text-sm text-neutral-600 leading-relaxed">
+            সার্কিট অ্যানালাইসিস, পলিফেজ সিস্টেম এবং ডিসি ও এসি মেশিনের জটিল গাণিতিক সমস্যা সহজভাবে সমাধানের কৌশল শেখান।
+          </p>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-neutral-200 card-shadow">
+          <div class="flex items-center gap-4 mb-4">
+            <div class="w-14 h-14 rounded-2xl bg-brand-charcoal text-brand-orange flex items-center justify-center font-bold text-lg eng-num">
+              PWR
+            </div>
+            <div>
+              <h3 class="font-bold text-lg text-brand-charcoal">সিনিয়র ফ্যাকাল্টি (Power & Protection)</h3>
+              <p class="text-xs sm:text-sm text-brand-orange font-semibold">T&D, Switchgear & Generation Expert</p>
+            </div>
+          </div>
+          <p class="text-sm text-neutral-600 leading-relaxed">
+            ট্রান্সমিশন-ডিস্ট্রিবিউশন, ফল্ট অ্যানালাইসিস, সার্কিট ব্রেকার ও পাওয়ার প্ল্যান্ট ইকোনমিক্সের হাই-ইল্ড প্রশ্নব্যাংক পরিচালনা করেন।
+          </p>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-neutral-200 card-shadow">
+          <div class="flex items-center gap-4 mb-4">
+            <div class="w-14 h-14 rounded-2xl bg-brand-charcoal text-brand-orange flex items-center justify-center font-bold text-lg eng-num">
+              ELC
+            </div>
+            <div>
+              <h3 class="font-bold text-lg text-brand-charcoal">সিনিয়র ফ্যাকাল্টি (Electronics & Comm.)</h3>
+              <p class="text-xs sm:text-sm text-brand-orange font-semibold">Analog, Digital Logic & Comm. Lead</p>
+            </div>
+          </div>
+          <p class="text-sm text-neutral-600 leading-relaxed">
+            BJT/MOSFET, Op-Amp, Digital Logic এবং মডুলেশন-মাল্টিপ্লেক্সিং অংশে দ্রুত নম্বর তোলার পরীক্ষিত টেকনিক শেখান।
+          </p>
+        </div>
+      </div>
+
+      <!-- Student Feedback Cards -->
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-white p-6 rounded-2xl border border-neutral-200">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-brand-orange text-sm font-bold">★★★★★</span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full bg-neutral-100 text-neutral-600 font-medium">Maktech Alumni Feedback</span>
+          </div>
+          <p class="text-neutral-700 text-sm sm:text-base italic leading-relaxed mb-4">
+            "আগে এতগুলো সার্কুলার দেখে কী পড়ব বুঝতাম না। Maktech Institute-এর সাপ্তাহিক রুটিন আর নিয়মিত মডেল টেস্ট দেওয়ার কারণে আমার টেকনিক্যাল ম্যাথের ভয় অনেকটাই কেটে গেছে।"
+          </p>
+          <div class="text-xs sm:text-sm font-bold text-brand-charcoal">
+            — তানভীর আহমেদ, <span class="font-normal text-neutral-500">Diploma in Mechanical Engineering</span>
+          </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-neutral-200">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-brand-orange text-sm font-bold">★★★★★</span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full bg-neutral-100 text-neutral-600 font-medium">Maktech Alumni Feedback</span>
+          </div>
+          <p class="text-neutral-700 text-sm sm:text-base italic leading-relaxed mb-4">
+            "চাকরির পাশাপাশি লাইভ ক্লাস মিস হলেও রেকর্ডেড ভিডিও আর গুছানো PDF শিট থাকায় একদিনের পড়াও জমেনি। Sub-Assistant Engineer ট্র্যাকটা খুবই কার্যকর।"
+          </p>
+          <div class="text-xs sm:text-sm font-bold text-brand-charcoal">
+            — ফারহানা ইসলাম, <span class="font-normal text-neutral-500">Diploma in Electrical Engineering</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 6: RISK REVERSAL & FAQ (REPTILIAN + NEO-CORTEX: ZERO RISK)
+  ====================================================================== -->
+  <section id="faq" class="py-16 lg:py-20 bg-white border-t border-neutral-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <!-- Risk Reversal Banner -->
+      <div class="p-6 sm:p-8 rounded-2xl bg-brand-orangeSoft border border-brand-orange/30 mb-14 flex flex-col sm:flex-row items-start sm:items-center gap-5">
+        <div class="w-14 h-14 rounded-2xl bg-brand-orange text-white flex items-center justify-center shrink-0 text-2xl font-bold shadow-md">
+          🛡️
+        </div>
+        <div class="flex-1">
+          <h3 class="text-lg sm:text-xl font-bold text-brand-charcoal mb-1">
+            Maktech Institute-এ ভর্তি হওয়ার আগে যাচাই করার ১০০% সুযোগ
+          </h3>
+          <p class="text-sm sm:text-base text-neutral-700 leading-relaxed">
+            আপনি সরাসরি ভর্তি হওয়ার আগে আমাদের <strong>ফ্রি ওরিয়েন্টেশন ও ডেমো ক্লাসে</strong> অংশ নিয়ে ক্লাসের মান, লেকচার শিট ও মেন্টরদের পড়ানোর ধরন যাচাই করতে পারবেন। সন্তুষ্ট হলেই কেবল মূল SAE ব্যাচে এনরোল করবেন।
+          </p>
+        </div>
+      </div>
+
+      <!-- FAQ Header -->
+      <div class="text-center mb-10">
+        <h2 class="text-2xl sm:text-3xl font-bold text-brand-charcoal">SAE ভর্তি সংক্রান্ত সাধারণ প্রশ্নোত্তর (FAQ)</h2>
+        <p class="text-neutral-600 mt-2 text-sm sm:text-base">সিদ্ধান্ত নেওয়ার আগে আপনার মনের প্রশ্নগুলোর উত্তর জেনে নিন</p>
+      </div>
+
+      <!-- Accordion Items -->
+      <div class="space-y-3.5" id="faqContainer">
+        <div class="border border-neutral-200 rounded-2xl overflow-hidden">
+          <button type="button" onclick="toggleFaq(0)" class="w-full px-6 py-4 text-left bg-neutral-50 hover:bg-neutral-100 flex items-center justify-between gap-4 font-bold text-brand-charcoal text-base transition">
+            <span>১. বর্তমানে কোন কোন পদ ও ডিপার্টমেন্টের জন্য ভর্তি চলছে?</span>
+            <span class="faq-icon text-xl text-brand-orange font-bold">+</span>
+          </button>
+          <div class="faq-answer hidden px-6 py-4 bg-white text-neutral-600 text-sm sm:text-base leading-relaxed border-t border-neutral-100">
+            বর্তমানে Maktech Institute-এ শুধুমাত্র <strong>Sub-Assistant Engineer (উপ-সহকারী প্রকৌশলী)</strong> পদের জন্য <strong>Electrical</strong> এবং <strong>Electronics</strong> ডিপার্টমেন্টের স্পেশাল ব্যাচে ভর্তি চলছে। অন্যান্য পদের চলমান সার্কুলার তথ্য আমাদের সার্কুলার বোর্ডে নিয়মিত আপডেট রাখা হয়।
+          </div>
+        </div>
+
+        <div class="border border-neutral-200 rounded-2xl overflow-hidden">
+          <button type="button" onclick="toggleFaq(1)" class="w-full px-6 py-4 text-left bg-neutral-50 hover:bg-neutral-100 flex items-center justify-between gap-4 font-bold text-brand-charcoal text-base transition">
+            <span>২. ক্লাসের সময়সূচি ও মোট ক্লাস সংখ্যা কত?</span>
+            <span class="faq-icon text-xl text-brand-orange font-bold">+</span>
+          </button>
+          <div class="faq-answer hidden px-6 py-4 bg-white text-neutral-600 text-sm sm:text-base leading-relaxed border-t border-neutral-100">
+            আমাদের ৩ মাসের (১২ সপ্তাহ) SAE প্রোগ্রামে সপ্তাহে ৪ দিন সন্ধ্যা ৭:০০ থেকে রাত ৯:০০ পর্যন্ত মোট ৪৮টি লাইভ ক্লাস (৯৬ ঘণ্টা) অনুষ্ঠিত হয়। প্রতিটি ক্লাসের রেকর্ডেড ভিডিও ও PDF লেকচার শিট পোর্টালে সংরক্ষিত থাকে।
+          </div>
+        </div>
+
+        <div class="border border-neutral-200 rounded-2xl overflow-hidden">
+          <button type="button" onclick="toggleFaq(2)" class="w-full px-6 py-4 text-left bg-neutral-50 hover:bg-neutral-100 flex items-center justify-between gap-4 font-bold text-brand-charcoal text-base transition">
+            <span>৩. Petrobangla, APSCL, BFRI ও TCB-এর জন্য কি আলাদাভাবে প্রস্তুতি নিতে হবে?</span>
+            <span class="faq-icon text-xl text-brand-orange font-bold">+</span>
+          </button>
+          <div class="faq-answer hidden px-6 py-4 bg-white text-neutral-600 text-sm sm:text-base leading-relaxed border-t border-neutral-100">
+            না, মূল টেকনিক্যাল ও নন-টেকনিক্যাল বেস একই। <strong>BUET, PSC ও DPI ভিত্তিক প্রস্তুতি</strong> অনুযায়ী আমাদের ৮টি কোর মডিউল ও নিয়মিত মডেল টেস্ট এমনভাবে সাজানো যাতে একটি কমপ্লিট প্রস্তুতিতেই Petrobangla, Power Sector, PSC-সহ সকল ডিপ্লোমা সরকারি চাকরির সার্কুলার কভার হয়।
+          </div>
+        </div>
+
+        <div class="border border-neutral-200 rounded-2xl overflow-hidden">
+          <button type="button" onclick="toggleFaq(3)" class="w-full px-6 py-4 text-left bg-neutral-50 hover:bg-neutral-100 flex items-center justify-between gap-4 font-bold text-brand-charcoal text-base transition">
+            <span>৪. ভর্তি প্রক্রিয়া ও পেমেন্ট কীভাবে সম্পন্ন করব?</span>
+            <span class="faq-icon text-xl text-brand-orange font-bold">+</span>
+          </button>
+          <div class="faq-answer hidden px-6 py-4 bg-white text-neutral-600 text-sm sm:text-base leading-relaxed border-t border-neutral-100">
+            নিচের ফর্মটি পূরণ করলে Maktech Institute-এর অ্যাডমিশন কাউন্সেলর আপনার সাথে যোগাযোগ করে ব্যাচ রুটিন ও পেমেন্ট ডিটেইলস (bKash / Nagad / Bank) পাঠিয়ে দেবেন। এছাড়া আপনি চাইলে আগে ফ্রি ডেমো ক্লাসের লিংকও নিতে পারেন।
+          </div>
+        </div>
+
+        <div class="border border-neutral-200 rounded-2xl overflow-hidden">
+          <button type="button" onclick="toggleFaq(4)" class="w-full px-6 py-4 text-left bg-neutral-50 hover:bg-neutral-100 flex items-center justify-between gap-4 font-bold text-brand-charcoal text-base transition">
+            <span>৫. চাকরিজীবীদের জন্য বিশেষ সুবিধা আছে কি?</span>
+            <span class="faq-icon text-xl text-brand-orange font-bold">+</span>
+          </button>
+          <div class="faq-answer hidden px-6 py-4 bg-white text-neutral-600 text-sm sm:text-base leading-relaxed border-t border-neutral-100">
+            স্পেশাল ফ্রাইডে ব্যাচ ও সন্ধ্যাকালীন ক্লাস।
+          </div>
+        </div>
+
+        <div class="border border-neutral-200 rounded-2xl overflow-hidden">
+          <button type="button" onclick="toggleFaq(5)" class="w-full px-6 py-4 text-left bg-neutral-50 hover:bg-neutral-100 flex items-center justify-between gap-4 font-bold text-brand-charcoal text-base transition">
+            <span>৬. যাদের বেসিক খুব দুর্বল তারা কি শুরু করতে পারবে?</span>
+            <span class="faq-icon text-xl text-brand-orange font-bold">+</span>
+          </button>
+          <div class="faq-answer hidden px-6 py-4 bg-white text-neutral-600 text-sm sm:text-base leading-relaxed border-t border-neutral-100">
+            অবশ্যই পারবে। দুর্বলদের জন্য বিশেষ যত্ন নেওয়া হবে।
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 7: FINAL CONVERSION SECTION (REPTILIAN URGENCY + INLINE FORM)
+  ====================================================================== -->
+  <section id="admission-section" class="py-16 lg:py-24 bg-brand-charcoal text-white relative overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+
+        <!-- Left Persuasion Block -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand-orange/20 text-brand-orange border border-brand-orange/40 text-xs sm:text-sm font-semibold">
+            <span>Sub-Assistant Engineer (SAE) • আসন সংখ্যা সীমিত</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-bold leading-tight">
+            সার্কুলারের ডেডলাইন পেরিয়ে যাওয়ার আগেই আজই <span class="text-brand-orange">Maktech Institute</span>-এ যুক্ত হোন।
+          </h2>
+          <p class="text-neutral-200 text-base sm:text-lg leading-relaxed">
+            একটি সঠিক সিদ্ধান্ত ও নিয়মিত গোছানো অনুশীলন আপনার উপ-সহকারী প্রকৌশলী ক্যারিয়ারের গতিপথ বদলে দিতে পারে।
+          </p>
+
+          <div class="p-5 rounded-2xl bg-brand-charcoalDark border border-white/10 space-y-3">
+            <div class="flex items-center justify-between text-sm">
+              <span class="text-neutral-400">Maktech Admissions / WhatsApp:</span>
+              <span class="font-bold text-brand-orange eng-num">+880 1700-000000</span>
+            </div>
+            <div class="flex items-center justify-between text-sm">
+              <span class="text-neutral-400">সাপোর্ট সময়:</span>
+              <span class="text-neutral-200">সকাল ১০:০০ – রাত ১০:০০</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Direct Registration Form (SAE Only) -->
+        <div class="lg:col-span-6">
+          <div class="bg-white text-brand-charcoal rounded-2xl p-6 sm:p-8 shadow-2xl">
+            <h3 class="text-xl sm:text-2xl font-bold text-brand-charcoal mb-1">SAE অ্যাডমিশন / ফ্রি ডেমো রেজিস্ট্রেশন</h3>
+            <p class="text-sm text-neutral-500 mb-6">নিচের তথ্যগুলো দিন—Maktech Institute টিম দ্রুত আপনার সাথে যোগাযোগ করবে।</p>
+
+            <form id="inlineAdmissionForm" onsubmit="handleFormSubmit(event, 'inline')" class="space-y-4">
+              <div>
+                <label class="block text-xs font-bold text-neutral-700 mb-1">আপনার পূর্ণ নাম *</label>
+                <input type="text" required placeholder="যেমন: মো. রাফিউজ্জামান" class="w-full px-4 py-3 rounded-xl border border-neutral-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-orange" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-neutral-700 mb-1">মোবাইল / WhatsApp নম্বর *</label>
+                <input type="tel" required placeholder="01XXXXXXXXX" class="w-full px-4 py-3 rounded-xl border border-neutral-300 text-sm eng-num focus:outline-none focus:ring-2 focus:ring-brand-orange" />
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-neutral-700 mb-1">পদের ট্র্যাক (Active)</label>
+                  <input type="text" readonly value="Sub-Assistant Engineer (SAE)" class="w-full px-3.5 py-3 rounded-xl border border-neutral-200 bg-neutral-100 text-sm font-bold text-brand-charcoal cursor-not-allowed" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-neutral-700 mb-1">ডিপার্টমেন্ট *</label>
+                  <select id="inlineDeptSelect" class="w-full px-3.5 py-3 rounded-xl border border-neutral-300 text-sm font-medium bg-white focus:outline-none focus:ring-2 focus:ring-brand-orange">
+                    <option value="Electrical">Electrical</option>
+                    <option value="Electronics">Electronics</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-neutral-700 mb-1">আপনি কী করতে চাচ্ছেন?</label>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <label class="cursor-pointer border border-neutral-300 rounded-xl p-3 flex items-center gap-2 text-xs sm:text-sm font-semibold has-[:checked]:border-brand-orange has-[:checked]:bg-brand-orangeSoft">
+                    <input type="radio" name="inlineGoal" value="Direct Admission" checked class="accent-[#FF7C51]" />
+                    <span>সরাসরি SAE ব্যাচে ভর্তি</span>
+                  </label>
+                  <label class="cursor-pointer border border-neutral-300 rounded-xl p-3 flex items-center gap-2 text-xs sm:text-sm font-semibold has-[:checked]:border-brand-orange has-[:checked]:bg-brand-orangeSoft">
+                    <input type="radio" name="inlineGoal" value="Free Demo Class" class="accent-[#FF7C51]" />
+                    <span>ফ্রি ডেমো ক্লাস</span>
+                  </label>
+                </div>
+              </div>
+
+              <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white font-bold text-base shadow-lg transition">
+                রেজিস্ট্রেশন সম্পন্ন করুন
+              </button>
+            </form>
+
+            <!-- Inline Success Message -->
+            <div id="inlineSuccessBox" class="hidden mt-4 p-4 rounded-xl bg-brand-orangeSoft border border-brand-orange/40 text-brand-charcoal text-sm space-y-1">
+              <p class="font-bold text-base text-brand-orange">✓ আপনার রেজিস্ট্রেশন সফলভাবে গৃহীত হয়েছে!</p>
+              <p>Maktech Institute-এর অ্যাডমিশন কাউন্সেলর খুব শীঘ্রই আপনার WhatsApp নম্বরে SAE রুটিন ও ব্যাচ ডিটেইলস পাঠিয়ে দেবেন।</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       FOOTER
+  ====================================================================== -->
+  <footer class="bg-brand-charcoalDark border-t border-white/10 text-neutral-300 py-8 text-xs sm:text-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <span class="w-6 h-6 rounded-md bg-brand-orange text-brand-charcoalDark font-extrabold flex items-center justify-center text-xs eng-num">M</span>
+        <p>© <span class="eng-num font-semibold text-white">2026 Maktech Institute</span>. সর্বস্বত্ব সংরক্ষিত।</p>
+      </div>
+      <p class="text-neutral-400">Active Admission: Sub-Assistant Engineer (SAE) • Circular Reference: APSCL, Petrobangla, NWPGCL, TCB, BFRI & BUET</p>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       INTERACTIVE ADMISSION / DEMO MODAL (SAE ONLY)
+  ====================================================================== -->
+  <div id="registrationModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-brand-charcoalDark/80 backdrop-blur-sm p-4">
+    <div class="bg-white text-brand-charcoal rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-2xl relative border border-neutral-200">
+      <button onclick="closeModal()" aria-label="Close modal" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-neutral-100 hover:bg-neutral-200 flex items-center justify-center text-brand-charcoal font-bold">
+        ✕
+      </button>
+
+      <div class="flex items-center gap-2 mb-2">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-brand-charcoal eng-num">Maktech Institute</span>
+        <span class="text-neutral-300">•</span>
+        <span id="modalBadge" class="inline-block px-2.5 py-0.5 rounded-full bg-brand-orangeSoft text-brand-orange font-bold text-xs">
+          SAE Admission
+        </span>
+      </div>
+
+      <h3 id="modalTitle" class="text-xl sm:text-2xl font-bold text-brand-charcoal mb-1">
+        SAE ব্যাচে আপনার আসন নিশ্চিত করুন
+      </h3>
+      <p id="modalSubtitle" class="text-sm text-neutral-500 mb-5">
+        তথ্য দিন—আমাদের মেন্টর টিম আপনাকে সঠিক SAE ব্যাচ গাইডলাইন পাঠাবে।
+      </p>
+
+      <form id="modalForm" onsubmit="handleFormSubmit(event, 'modal')" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-neutral-700 mb-1">আপনার নাম *</label>
+          <input type="text" required placeholder="পূর্ণ নাম লিখুন" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-orange" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-neutral-700 mb-1">WhatsApp / মোবাইল নম্বর *</label>
+          <input type="tel" required placeholder="01XXXXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 text-sm eng-num focus:outline-none focus:ring-2 focus:ring-brand-orange" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-neutral-700 mb-1">পোস্ট ট্র্যাক</label>
+            <input type="text" readonly value="Sub-Assistant Engineer" class="w-full px-3 py-2.5 rounded-xl border border-neutral-200 bg-neutral-100 text-xs sm:text-sm font-bold text-brand-charcoal cursor-not-allowed" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-neutral-700 mb-1">ডিপার্টমেন্ট</label>
+            <select id="modalDeptSelect" class="w-full px-3 py-2.5 rounded-xl border border-neutral-300 text-xs sm:text-sm font-semibold bg-white">
+              <option value="Electrical">Electrical</option>
+              <option value="Electronics">Electronics</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" id="modalSubmitBtn" class="w-full py-3 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white font-bold text-sm sm:text-base shadow-md transition">
+          কনফার্ম করুন
+        </button>
+      </form>
+
+      <div id="modalSuccessBox" class="hidden mt-4 p-4 rounded-xl bg-brand-orangeSoft border border-brand-orange/40 text-brand-charcoal text-sm">
+        <p class="font-bold text-brand-orange">✓ ধন্যবাদ! আপনার অনুরোধ গৃহীত হয়েছে।</p>
+        <p class="mt-1">খুব শীঘ্রই Maktech Institute টিম আপনার নম্বরে যোগাযোগ করবে।</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       SMART TIMED / EXIT-INTENT COUNTDOWN POPUP (18 DEC BATCH LAUNCH)
+  ====================================================================== -->
+  <div id="urgencyPopupModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-brand-charcoalDark/85 backdrop-blur-sm p-4">
+    <div class="bg-white text-brand-charcoal rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl relative border border-brand-orange/40 animate-[fadeIn_0.25s_ease-out]">
+      <!-- Top Coral Accent Header -->
+      <div class="bg-brand-charcoal text-white px-6 py-5 relative">
+        <button onclick="closeUrgencyPopup()" aria-label="Close popup" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-brand-orange text-white flex items-center justify-center text-sm font-bold transition">
+          ✕
+        </button>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-orange text-white text-xs font-bold mb-2">
+          🔥 ১৮ ডিসেম্বর ব্যাচ লঞ্চ অ্যালার্ট
+        </span>
+        <h3 class="text-xl sm:text-2xl font-bold leading-snug">
+          SAE (Electrical & Electronics) নতুন ব্যাচ শুরু হতে আর মাত্র <span id="popupInlineDays" class="text-brand-orange eng-num">১২</span> দিন বাকি!
+        </h3>
+      </div>
+
+      <!-- Popup Body -->
+      <div class="p-6 space-y-4">
+        <p class="text-sm text-neutral-600 leading-relaxed">
+          আগামী <strong>১৮ ডিসেম্বর, ২০২৬</strong> থেকে ওরিয়েন্টেশন ও মূল লাইভ ক্লাস শুরু হচ্ছে। আসন পূর্ণ হওয়ার আগেই আজই আপনার সিট অথবা <strong>ফ্রি ডেমো ক্লাস</strong> নিশ্চিত করুন।
+        </p>
+
+        <!-- Mini Countdown Boxes inside Popup -->
+        <div class="grid grid-cols-4 gap-2 text-center eng-num bg-brand-orangeSoft border border-brand-orange/30 rounded-xl p-3">
+          <div>
+            <span id="popupDays" class="block text-xl sm:text-2xl font-extrabold text-brand-orange">12</span>
+            <span class="text-[11px] font-semibold text-brand-charcoal font-sans">দিন</span>
+          </div>
+          <div>
+            <span id="popupHours" class="block text-xl sm:text-2xl font-extrabold text-brand-charcoal">00</span>
+            <span class="text-[11px] font-semibold text-brand-charcoal font-sans">ঘণ্টা</span>
+          </div>
+          <div>
+            <span id="popupMins" class="block text-xl sm:text-2xl font-extrabold text-brand-charcoal">00</span>
+            <span class="text-[11px] font-semibold text-brand-charcoal font-sans">মিনিট</span>
+          </div>
+          <div>
+            <span id="popupSecs" class="block text-xl sm:text-2xl font-extrabold text-brand-orange">00</span>
+            <span class="text-[11px] font-semibold text-brand-charcoal font-sans">সেকেন্ড</span>
+          </div>
+        </div>
+
+        <ul class="space-y-1.5 text-xs sm:text-sm text-brand-charcoal font-medium">
+          <li class="flex items-center gap-2"><span class="text-brand-orange font-bold">✓</span> BUET, PSC ও DPI প্যাটার্ন ভিত্তিক ৪৮টি লাইভ ক্লাস</li>
+          <li class="flex items-center gap-2"><span class="text-brand-orange font-bold">✓</span> চাকরিজীবীদের জন্য স্পেশাল ফ্রাইডে ব্যাচ ও লাইফটাইম রেকর্ড</li>
+          <li class="flex items-center gap-2"><span class="text-brand-orange font-bold">✓</span> দুর্বল শিক্ষার্থীদের জন্য শূন্য থেকে বেসিক কেয়ার</li>
+        </ul>
+
+        <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+          <button type="button" onclick="closeUrgencyPopup(); openModal('admission');" class="flex-1 py-3 px-4 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white font-bold text-sm transition shadow-md">
+            এখনই আসন নিশ্চিত করুন →
+          </button>
+          <button type="button" onclick="closeUrgencyPopup(); openModal('demo');" class="flex-1 py-3 px-4 rounded-xl border border-neutral-300 hover:border-brand-orange text-brand-charcoal font-bold text-sm transition">
+            ফ্রি ডেমো ক্লাস নিন
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT LOGIC FOR INTERACTIVITY
+  ====================================================================== -->
+  <script>
+    // 1. SAE-Only Recommended Batch Text for Hero Admission Finder (Electrical & Electronics Only)
+    const saeBatchLabels = {
+      Electrical: 'Maktech SAE (Electrical & Electronics) ৮-মডিউল কমপ্লিট ব্যাচ — ৪৮ ক্লাস',
+      Electronics: 'Maktech SAE (Electronics & Electrical) ৮-মডিউল কমপ্লিট ব্যাচ — ৪৮ ক্লাস'
+    };
+
+    function updateCircularResults() {
+      const dept = document.getElementById('deptSelect').value;
+      const batchTextEl = document.getElementById('recommendedBatchText');
+      if (batchTextEl) {
+        batchTextEl.textContent = saeBatchLabels[dept] || saeBatchLabels.Electrical;
+      }
+    }
+
+    // 2. Complete Running Circular Board Data (All Posts & Departments)
+    const circularBoardData = [
+      {
+        org: "Bangladesh Petroleum Exploration & Production Co. Ltd. (BAPEX / Petrobangla)",
+        code: "SAE",
+        badge: "Sub-Assistant Engineer (SAE)",
+        total: "150",
+        departments: "Electrical (42), Mechanical (38), Civil (32), Electronics/CSE/Others (38)",
+        deadline: "Dec 2026",
+        saeOpen: true
+      },
+      {
+        org: "Ashuganj Power Station Company Ltd. (APSCL)",
+        code: "SAE",
+        badge: "Sub-Assistant Engineer (SAE)",
+        total: "22",
+        departments: "Electrical (10), Mechanical (8), Instrumentation/Electronics (4)",
+        deadline: "Dec 2026",
+        saeOpen: true
+      },
+      {
+        org: "North-West Power Generation Co. Ltd. (NWPGCL)",
+        code: "SAE",
+        badge: "Sub-Assistant Engineer (SAE)",
+        total: "6",
+        departments: "Electrical (3), Mechanical (2), Electronics/Control (1)",
+        deadline: "Dec 2026",
+        saeOpen: true
+      },
+      {
+        org: "Power Grid & Distribution / Autonomous Engineering Entities",
+        code: "AE",
+        badge: "Assistant Engineer / Asst. Manager",
+        total: "282",
+        departments: "Electrical, Mechanical, Civil, Electronics & Allied Engineering",
+        deadline: "Dec 2026",
+        saeOpen: false
+      },
+      {
+        org: "Technical & Polytechnic Institutions",
+        code: "LEC",
+        badge: "Lecturer (Tech / Non-Tech)",
+        total: "3",
+        departments: "Electrical, Electronics & Related Diploma Disciplines",
+        deadline: "Dec 2026",
+        saeOpen: false
+      }
+    ];
+
+    function filterCircularBoard(category) {
+      document.querySelectorAll('.circ-tab-btn').forEach(btn => {
+        if (btn.getAttribute('data-circ-filter') === category) {
+          btn.classList.remove('text-brand-charcoal', 'hover:bg-neutral-100');
+          btn.classList.add('bg-brand-charcoal', 'text-white');
+        } else {
+          btn.classList.remove('bg-brand-charcoal', 'text-white');
+          btn.classList.add('text-brand-charcoal', 'hover:bg-neutral-100');
+        }
+      });
+
+      const grid = document.getElementById('circularBoardGrid');
+      if (!grid) return;
+
+      const filtered = category === 'ALL'
+        ? circularBoardData
+        : circularBoardData.filter(item => item.code === category);
+
+      grid.innerHTML = filtered.map(item => `
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border ${item.saeOpen ? 'border-brand-orange/60' : 'border-neutral-200'} card-shadow flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <span class="px-3 py-1 rounded-full text-xs font-bold ${item.saeOpen ? 'bg-brand-orangeSoft text-brand-orange' : 'bg-neutral-100 text-neutral-700'}">
+                ${item.badge}
+              </span>
+              <span class="text-xs font-bold text-neutral-500 eng-num">Posts: <strong class="text-brand-charcoal text-sm">${item.total}</strong> • ${item.deadline}</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-brand-charcoal mb-1.5">${item.org}</h3>
+            <p class="text-xs sm:text-sm text-neutral-600 leading-relaxed">${item.departments}</p>
+          </div>
+          <div class="pt-3 border-t border-neutral-100 flex items-center justify-between gap-3">
+            ${item.saeOpen
+              ? `<span class="text-xs font-bold text-brand-orange">✓ Maktech SAE ব্যাচে ভর্তি চলছে</span>
+                 <button type="button" onclick="openModal('admission')" class="px-4 py-2 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white font-bold text-xs transition">
+                   SAE ব্যাচে ভর্তি হন
+                 </button>`
+              : `<span class="text-xs font-medium text-neutral-500">সার্ভে/তথ্য সার্কুলার (বর্তমানে শুধুমাত্র SAE ভর্তি চলছে)</span>
+                 <button type="button" onclick="openModal('demo')" class="px-3.5 py-1.5 rounded-xl border border-neutral-300 hover:border-brand-orange text-brand-charcoal text-xs font-semibold transition">
+                   ডেমো ক্লাস নিন
+                 </button>`
+            }
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // 3. SAE 8-Module Curriculum Data (Electrical & Electronics)
+    const curriculumData = {
+      electrical: {
+        title: "Sub-Assistant Engineer (Electrical) — ৮-মডিউল কমপ্লিট রোডম্যাপ",
+        subtitle: "মোট ৪৮টি লাইভ ক্লাস (৯৬ ঘণ্টা) • BUET, PSC ও DPI প্যাটার্ন ভিত্তিক",
+        modules: [
+          "M1: DC Circuits, Network Theorems & Magnetic Circuits (৬ ক্লাস)",
+          "M2: AC Fundamentals, Resonance & 3-Phase Polyphase Systems (৬ ক্লাস)",
+          "M3: DC Generators & DC Motors Characteristics/Testing (৪ ক্লাস)",
+          "M4: Transformers, Induction Motors & Synchronous Machines (৬ ক্লাস)",
+          "M5: Power Transmission, Distribution & Underground Cables (৬ ক্লাস)",
+          "M6: Switchgear, Circuit Breakers, Relays & Power System Protection (৬ ক্লাস)",
+          "M7: Power Generation, Load Forecasting & Electrical Measurements (৬ ক্লাস)",
+          "M8: Basic Electronics, Control, Non-Tech (Bangla/English/GK) & Viva Prep (৮ ক্লাস)"
+        ],
+        highlights: [
+          "প্রতিটি ক্লাসের রেকর্ডেড ভিডিও ও PDF শিট",
+          "সাপ্তাহিক MCQ ও Written মডেল টেস্ট",
+          "চাকরিজীবীদের জন্য শুক্রবার স্পেশাল ব্যাচ সাপোর্ট"
+        ]
+      },
+      electronics: {
+        title: "Sub-Assistant Engineer (Electronics) — ৮-মডিউল কমপ্লিট রোডম্যাপ",
+        subtitle: "মোট ৪৮টি লাইভ ক্লাস (৯৬ ঘণ্টা) • BUET, PSC ও DPI প্যাটার্ন ভিত্তিক",
+        modules: [
+          "M1: Semiconductor Physics, Diodes, Rectifiers & Clippers/Clampers (৬ ক্লাস)",
+          "M2: BJT, FET/MOSFET Biasing, Amplifiers & Frequency Response (৬ ক্লাস)",
+          "M3: Operational Amplifiers (Op-Amp), Oscillators & Power Electronics (৪ ক্লাস)",
+          "M4: Boolean Algebra, Logic Gates, Combinational & Sequential Circuits (৬ ক্লাস)",
+          "M5: Microprocessor (8085/8086), Microcontroller & Digital Signal Processing (৬ ক্লাস)",
+          "M6: Analog & Digital Communication (AM, FM, PCM, Modulation/Demodulation) (৬ ক্লাস)",
+          "M7: Electronic Measurements, Sensors, Transducers & Industrial Automation (৬ ক্লাস)",
+          "M8: Basic Electrical/Circuits, Non-Tech (Bangla/English/GK) & Viva Prep (৮ ক্লাস)"
+        ],
+        highlights: [
+          "প্রতিটি ক্লাসের রেকর্ডেড ভিডিও ও PDF শিট",
+          "সাপ্তাহিক MCQ ও Written মডেল টেস্ট",
+          "চাকরিজীবীদের জন্য শুক্রবার স্পেশাল ব্যাচ সাপোর্ট"
+        ]
+      }
+    };
+
+    function switchCurriculumTab(deptKey) {
+      const btnElec = document.getElementById('tab-electrical');
+      const btnEtron = document.getElementById('tab-electronics');
+      if (deptKey === 'electrical') {
+        btnElec.classList.add('bg-brand-charcoal', 'text-white', 'shadow-sm');
+        btnElec.classList.remove('text-brand-charcoal', 'hover:bg-white');
+        btnEtron.classList.remove('bg-brand-charcoal', 'text-white', 'shadow-sm');
+        btnEtron.classList.add('text-brand-charcoal', 'hover:bg-white');
+      } else {
+        btnEtron.classList.add('bg-brand-charcoal', 'text-white', 'shadow-sm');
+        btnEtron.classList.remove('text-brand-charcoal', 'hover:bg-white');
+        btnElec.classList.remove('bg-brand-charcoal', 'text-white', 'shadow-sm');
+        btnElec.classList.add('text-brand-charcoal', 'hover:bg-white');
+      }
+
+      const data = curriculumData[deptKey] || curriculumData.electrical;
+      const container = document.getElementById('curriculumContent');
+      if (!container) return;
+
+      container.innerHTML = `
+        <div class="lg:col-span-8 bg-[#faf9f7] rounded-2xl p-6 sm:p-7 border border-neutral-200">
+          <h3 class="text-xl font-bold text-brand-charcoal mb-1">${data.title}</h3>
+          <p class="text-sm text-neutral-600 mb-5">${data.subtitle}</p>
+          <div class="grid sm:grid-cols-2 gap-3">
+            ${data.modules.map(m => `
+              <div class="bg-white p-3.5 rounded-xl border border-neutral-200 text-xs sm:text-sm font-semibold text-brand-charcoal flex items-start gap-2.5">
+                <span class="text-brand-orange font-bold mt-0.5">▸</span>
+                <span>${m}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 bg-brand-charcoal text-white rounded-2xl p-6 sm:p-7 shadow-xl space-y-5">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-brand-orange text-white text-xs font-bold">SAE Batch Enrollment</span>
+            <h3 class="text-xl font-bold mt-3">ব্যাচে যুক্ত হতে চান?</h3>
+            <p class="text-sm text-neutral-300 mt-1.5 leading-relaxed">
+              ভর্তির আগে ফ্রি ওরিয়েন্টেশন ও ডেমো ক্লাস করে যাচাই করার সুযোগ রয়েছে।
+            </p>
+          </div>
+          <ul class="space-y-2.5 text-sm text-neutral-200 border-y border-white/10 py-4">
+            ${data.highlights.map(h => `
+              <li class="flex items-center gap-2">
+                <span class="text-brand-orange font-bold">✓</span>
+                <span>${h}</span>
+              </li>
+            `).join('')}
+          </ul>
+          <button type="button" onclick="openModal('admission')" class="w-full py-3.5 px-5 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white font-bold text-sm transition shadow-md">
+            এখনই আসন নিশ্চিত করুন
+          </button>
+          <button type="button" onclick="openModal('demo')" class="w-full py-3 px-5 rounded-xl bg-brand-charcoalDark hover:bg-neutral-800 border border-white/15 text-white font-semibold text-sm transition">
+            ফ্রি ডেমো ক্লাস বুক করুন
+          </button>
+        </div>
+      `;
+    }
+
+    // 4. FAQ Accordion Toggle (Fixed & Working)
+    function toggleFaq(index) {
+      const container = document.getElementById('faqContainer');
+      if (!container) return;
+      const items = container.children;
+      if (!items[index]) return;
+
+      const targetItem = items[index];
+      const answer = targetItem.querySelector('.faq-answer');
+      const icon = targetItem.querySelector('.faq-icon');
+      const isCurrentlyOpen = answer && !answer.classList.contains('hidden');
+
+      Array.from(items).forEach(item => {
+        const ans = item.querySelector('.faq-answer');
+        const icn = item.querySelector('.faq-icon');
+        if (ans) ans.classList.add('hidden');
+        if (icn) icn.textContent = '+';
+      });
+
+      if (!isCurrentlyOpen && answer) {
+        answer.classList.remove('hidden');
+        if (icon) icon.textContent = '−';
+      }
+    }
+
+    // 5. Modal & Form Handlers
+    function openModal(mode) {
+      const modal = document.getElementById('registrationModal');
+      const badge = document.getElementById('modalBadge');
+      const title = document.getElementById('modalTitle');
+      const subtitle = document.getElementById('modalSubtitle');
+      const form = document.getElementById('modalForm');
+      const successBox = document.getElementById('modalSuccessBox');
+
+      if (form) form.classList.remove('hidden');
+      if (successBox) successBox.classList.add('hidden');
+
+      if (mode === 'demo') {
+        if (badge) badge.textContent = 'Free Demo Class';
+        if (title) title.textContent = 'ফ্রি ডেমো ক্লাস ও রোডম্যাপ বুক করুন';
+        if (subtitle) subtitle.textContent = 'আগে ফ্রি ডেমো ক্লাস করে দেখুন—তারপর মূল SAE ব্যাচে সিদ্ধান্ত নিন।';
+      } else {
+        if (badge) badge.textContent = 'SAE Admission';
+        if (title) title.textContent = 'SAE ব্যাচে আপনার আসন নিশ্চিত করুন';
+        if (subtitle) subtitle.textContent = 'তথ্য দিন—আমাদের মেন্টর টিম আপনাকে সঠিক SAE ব্যাচ গাইডলাইন পাঠাবে।';
+      }
+
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('registrationModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function prefillAndOpenModal() {
+      const heroDept = document.getElementById('deptSelect');
+      const modalDept = document.getElementById('modalDeptSelect');
+      if (heroDept && modalDept) {
+        modalDept.value = heroDept.value;
+      }
+      openModal('admission');
+    }
+
+    function handleFormSubmit(event, source) {
+      event.preventDefault();
+      if (source === 'modal') {
+        const form = document.getElementById('modalForm');
+        const successBox = document.getElementById('modalSuccessBox');
+        if (form) form.classList.add('hidden');
+        if (successBox) successBox.classList.remove('hidden');
+      } else if (source === 'inline') {
+        const form = document.getElementById('inlineAdmissionForm');
+        const successBox = document.getElementById('inlineSuccessBox');
+        if (form) form.reset();
+        if (successBox) successBox.classList.remove('hidden');
+      }
+    }
+
+    // 6. Real-Time Countdown Timer to December 18, 2026 (7:00 PM BST / UTC+6)
+    const batchStartDate = new Date('2026-12-18T19:00:00+06:00').getTime();
+
+    function padZero(num) {
+      return num < 10 ? '0' + num : String(num);
+    }
+
+    function updateCountdownTimers() {
+      const now = new Date().getTime();
+      const distance = batchStartDate - now;
+
+      let days = 0, hours = 0, mins = 0, secs = 0;
+      if (distance > 0) {
+        days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        mins = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        secs = Math.floor((distance % (1000 * 60)) / 1000);
+      }
+
+      const dStr = padZero(days);
+      const hStr = padZero(hours);
+      const mStr = padZero(mins);
+      const sStr = padZero(secs);
+
+      // Update Sticky Bar
+      if (document.getElementById('stickyDays')) document.getElementById('stickyDays').textContent = dStr;
+      if (document.getElementById('stickyHours')) document.getElementById('stickyHours').textContent = hStr;
+      if (document.getElementById('stickyMins')) document.getElementById('stickyMins').textContent = mStr;
+      if (document.getElementById('stickySecs')) document.getElementById('stickySecs').textContent = sStr;
+
+      // Update Hero Section
+      if (document.getElementById('heroDays')) document.getElementById('heroDays').textContent = dStr;
+      if (document.getElementById('heroHours')) document.getElementById('heroHours').textContent = hStr;
+      if (document.getElementById('heroMins')) document.getElementById('heroMins').textContent = mStr;
+      if (document.getElementById('heroSecs')) document.getElementById('heroSecs').textContent = sStr;
+
+      // Update Popup Modal
+      if (document.getElementById('popupDays')) document.getElementById('popupDays').textContent = dStr;
+      if (document.getElementById('popupHours')) document.getElementById('popupHours').textContent = hStr;
+      if (document.getElementById('popupMins')) document.getElementById('popupMins').textContent = mStr;
+      if (document.getElementById('popupSecs')) document.getElementById('popupSecs').textContent = sStr;
+      if (document.getElementById('popupInlineDays')) document.getElementById('popupInlineDays').textContent = days;
+    }
+
+    // 7. Smart Urgency Popup Controls (Auto-shows once after 6 seconds or on exit-intent)
+    let urgencyPopupShown = false;
+
+    function openUrgencyPopup() {
+      if (urgencyPopupShown) return;
+      const regModal = document.getElementById('registrationModal');
+      if (regModal && !regModal.classList.contains('hidden')) return;
+      const popup = document.getElementById('urgencyPopupModal');
+      if (popup) {
+        popup.classList.remove('hidden');
+        popup.classList.add('flex');
+        urgencyPopupShown = true;
+      }
+    }
+
+    function closeUrgencyPopup() {
+      const popup = document.getElementById('urgencyPopupModal');
+      if (popup) {
+        popup.classList.add('hidden');
+        popup.classList.remove('flex');
+      }
+    }
+
+    // Trigger on exit intent (desktop mouse leaves top viewport)
+    document.addEventListener('mouseleave', (e) => {
+      if (e.clientY <= 0 && !urgencyPopupShown) {
+        openUrgencyPopup();
+      }
+    });
+
+    // Initialize interactive sections on load
+    document.addEventListener('DOMContentLoaded', () => {
+      updateCircularResults();
+      filterCircularBoard('ALL');
+      switchCurriculumTab('electrical');
+      updateCountdownTimers();
+      setInterval(updateCountdownTimers, 1000);
+
+      // Show urgency popup automatically after 6 seconds for new visitors
+      setTimeout(() => {
+        if (!sessionStorage.getItem('maktech_18dec_popup_seen')) {
+          openUrgencyPopup();
+          sessionStorage.setItem('maktech_18dec_popup_seen', '1');
+        }
+      }, 6000);
+    });
+  </script>
+</body>
+</html>

@@ -31,6 +31,10 @@ import { PrivacyService } from "@/features/privacy/services/PrivacyService";
 import { ProductApiRepository } from "@/features/products/repositories/ProductApiRepository";
 import { ProductMockRepository } from "@/features/products/repositories/ProductMockRepository";
 import { ProductService } from "@/features/products/services/ProductService";
+import { SaeLandingApiRepository } from "@/features/sae-landing/repositories/SaeLandingApiRepository";
+import { SaeLandingEmailJsRepository } from "@/features/sae-landing/repositories/SaeLandingEmailJsRepository";
+import { SaeLandingMockRepository } from "@/features/sae-landing/repositories/SaeLandingMockRepository";
+import { SaeLandingService } from "@/features/sae-landing/services/SaeLandingService";
 import { SubProcessorsApiRepository } from "@/features/sub-processors/repositories/SubProcessorsApiRepository";
 import { SubProcessorsMockRepository } from "@/features/sub-processors/repositories/SubProcessorsMockRepository";
 import { SubProcessorsService } from "@/features/sub-processors/services/SubProcessorsService";
@@ -197,6 +201,24 @@ export class Container {
     });
   }
 
+  public getSaeLandingService(): SaeLandingService {
+    return this.resolve("SaeLandingService", () => {
+      const isMock = this.shouldMockFeature(env.USE_MOCK_DATA);
+      const {
+        NEXT_PUBLIC_EMAILJS_SERVICE_ID: serviceId,
+        NEXT_PUBLIC_EMAILJS_TEMPLATE_ID: templateId,
+        NEXT_PUBLIC_EMAILJS_PUBLIC_KEY: publicKey,
+      } = env;
+      const repository =
+        serviceId && templateId && publicKey
+          ? new SaeLandingEmailJsRepository({ serviceId, templateId, publicKey })
+          : isMock
+          ? new SaeLandingMockRepository()
+          : new SaeLandingApiRepository(this.apiClient);
+      return new SaeLandingService(repository);
+    });
+  }
+
   public getAuthService(): AuthService {
     return this.resolve("AuthService", () => {
       const isMock = this.shouldMockFeature(env.USE_MOCK_DATA);
@@ -260,4 +282,8 @@ export function getCertificateService(): CertificateService {
 
 export function getAboutService(): AboutService {
   return Container.getInstance().getAboutService();
+}
+
+export function getSaeLandingService(): SaeLandingService {
+  return Container.getInstance().getSaeLandingService();
 }

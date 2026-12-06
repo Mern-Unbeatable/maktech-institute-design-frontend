@@ -16,6 +16,10 @@ export const buttonVariants = cva(
         dark: "bg-brand-hero-dark hover:bg-black text-white font-sans font-bold rounded-full shadow-hero-cta active:translate-y-[1px]",
         actionPill:
           "bg-brand-action hover:bg-brand-action-hover text-white font-sans font-bold rounded-full border border-gray-300 active:translate-y-[1px]",
+        darkOutline:
+          "bg-brand-footer-card hover:bg-brand-footer-icon border border-white/20 hover:border-brand-action text-white font-manrope font-semibold rounded-cta",
+        lightOutline:
+          "bg-brand-white border border-brand-border-subtle hover:border-brand-action text-brand-hero-dark font-manrope font-semibold rounded-cta",
       },
       size: {
         default: "px-5 py-2.5 text-base",

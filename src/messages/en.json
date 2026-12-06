@@ -311,7 +311,8 @@
       "aboutUs": "About Us",
       "becomeInstructor": "Become an instructor",
       "contacts": "Contact Us",
-      "affiliate": "Affiliate Program"
+      "affiliate": "Affiliate Program",
+      "saeAdmission": "SAE Admission"
     },
     "support": {
       "verifyCertificate": "Verify a Certificate",
@@ -751,6 +752,13 @@
       "directDesksLabel": "DIRECT PRIVACY DESKS",
       "physicalOfficeLabel": "PHYSICAL COMPLIANCE OFFICE"
     }
+  },
+  "saeAdmissionPage": {
+    "metaTitle": "Maktech Institute | Sub-Assistant Engineer (SAE) Admission & Running Govt. Circulars",
+    "metaDescription": "Admission is open for the Sub-Assistant Engineer (Electrical & Electronics) batch at Maktech Institute — 8 core modules, 48 live classes and the running government engineering circular board.",
+    "breadcrumb": "SAE Admission",
+    "close": "Close",
+    "submitError": "Something went wrong while sending your registration. Please try again."
   },
   "affiliatePage": {
     "metaTitle": "Affiliate Program — MakTech Institute",

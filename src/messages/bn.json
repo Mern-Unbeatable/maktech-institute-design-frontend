@@ -311,7 +311,8 @@
       "aboutUs": "আমাদের সম্পর্কে",
       "becomeInstructor": "ইন্সট্রাক্টর হন",
       "contacts": "যোগাযোগ করুন",
-      "affiliate": "অ্যাফিলিয়েট প্রোগ্রাম"
+      "affiliate": "অ্যাফিলিয়েট প্রোগ্রাম",
+      "saeAdmission": "SAE ভর্তি"
     },
     "support": {
       "verifyCertificate": "সার্টিফিকেট যাচাই করুন",
@@ -751,6 +752,13 @@
       "directDesksLabel": "ডিরেক্ট প্রাইভেসি ডেস্ক",
       "physicalOfficeLabel": "কমপ্লায়েন্স অফিস"
     }
+  },
+  "saeAdmissionPage": {
+    "metaTitle": "Maktech Institute | Sub-Assistant Engineer (SAE) Admission & Running Govt. Circulars",
+    "metaDescription": "Maktech Institute-এ Sub-Assistant Engineer (Electrical ও Electronics) ব্যাচে ভর্তি চলছে — ৮টি কোর মডিউল, ৪৮টি লাইভ ক্লাস ও চলমান সরকারি ইঞ্জিনিয়ারিং সার্কুলার বোর্ড।",
+    "breadcrumb": "SAE ভর্তি",
+    "close": "বন্ধ করুন",
+    "submitError": "রেজিস্ট্রেশন পাঠাতে সমস্যা হয়েছে। আবার চেষ্টা করুন।"
   },
   "affiliatePage": {
     "metaTitle": "অ্যাফিলিয়েট প্রোগ্রাম — ম্যাকটেক ইনস্টিটিউট",

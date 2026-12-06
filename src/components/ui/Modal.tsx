@@ -12,6 +12,10 @@ export interface ModalProps {
   title: ReactNode;
   /** Accessible label of the close (X) button */
   closeLabel: string;
+  /** Optional row rendered above the title (e.g. brand + badge) */
+  eyebrow?: ReactNode;
+  /** Optional supporting text rendered below the title */
+  description?: ReactNode;
   children: ReactNode;
   /** Max-width of the dialog card. Defaults to `max-w-md`. */
   maxWidthClassName?: string;
@@ -28,6 +32,8 @@ export function Modal({
   onClose,
   title,
   closeLabel,
+  eyebrow,
+  description,
   children,
   maxWidthClassName,
   className,
@@ -67,29 +73,42 @@ export function Modal({
         aria-modal="true"
         aria-labelledby={titleId}
         className={cn(
-          "flex w-full flex-col overflow-hidden rounded-[8px] border border-[#E5E7EB] bg-white shadow-[0px_25px_50px_-12px_rgba(0,0,0,0.25)]",
+          "flex max-h-[calc(100dvh-2rem)] w-full flex-col overflow-hidden rounded-[8px] border border-[#E5E7EB] bg-white shadow-[0px_25px_50px_-12px_rgba(0,0,0,0.25)]",
           maxWidthClassName ?? "max-w-md",
         )}
         onClick={(event) => event.stopPropagation()}
       >
-        <div className="flex items-center justify-between gap-4 px-5 pt-5 pb-4 sm:px-6">
-          <h2
-            id={titleId}
-            className="font-manrope text-lg font-bold tracking-tight text-[#121212]"
-          >
-            {title}
-          </h2>
+        <div
+          className={cn(
+            "flex justify-between gap-4 px-5 pt-5 pb-4 sm:px-6",
+            eyebrow || description ? "items-start" : "items-center",
+          )}
+        >
+          <div className="min-w-0">
+            {eyebrow ? <div className="mb-2">{eyebrow}</div> : null}
+            <h2
+              id={titleId}
+              className="font-manrope text-lg font-bold tracking-tight text-[#121212]"
+            >
+              {title}
+            </h2>
+            {description ? (
+              <p className="font-plus-jakarta-sans mt-1 text-sm text-neutral-500">
+                {description}
+              </p>
+            ) : null}
+          </div>
           <button
             type="button"
             aria-label={closeLabel}
             onClick={onClose}
-            className="inline-flex size-8 cursor-pointer items-center justify-center rounded-[6px] text-[#9CA3AF] transition-colors hover:bg-neutral-50 hover:text-[#6B7280]"
+            className="inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-[6px] text-[#9CA3AF] transition-colors hover:bg-neutral-50 hover:text-[#6B7280]"
           >
             <X className="size-5" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="px-5 pb-6 sm:px-6">{children}</div>
+        <div className="overflow-y-auto px-5 pb-6 sm:px-6">{children}</div>
       </div>
     </div>
   );

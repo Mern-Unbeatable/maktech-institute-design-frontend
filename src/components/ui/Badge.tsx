@@ -19,6 +19,8 @@ export const badgeVariants = cva(
         danger: "bg-[#FFF0F1] text-[#C93F47] px-2 py-0.5 text-xs font-medium capitalize leading-4",
         info: "bg-[#F0F5FF] text-[#003EB9] px-2 py-0.5 text-xs font-medium capitalize leading-4",
         neutral: "bg-[#EEF0F3] text-[#6B7280] px-2 py-0.5 text-xs font-medium capitalize leading-4",
+        soft: "bg-brand-table-header text-brand-action px-3.5 py-1 text-xs font-bold sm:text-sm",
+        inverse: "bg-brand-footer text-brand-action px-3.5 py-1 text-xs font-semibold sm:text-sm",
       },
     },
     defaultVariants: {

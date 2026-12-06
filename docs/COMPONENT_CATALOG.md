@@ -34,7 +34,7 @@ Before creating any component, agents must consult this catalog to match existin
   | Prop        | Type     | Default     | Description                    |
   | :---------- | :------- | :---------- | :----------------------------- |
   | `className` | `string` | `undefined` | Custom outer styling overrides |
-- Slots / composition: BrandLogo, social links, categorized navigation links, FooterBrandReveal.
+- Slots / composition: BrandLogo, social links, categorized navigation links, FooterBrandReveal. Company column includes `/sae-admission` (SAE Admission landing page, added in the same change).
 - Example usage:
   ```tsx
   <Footer />
@@ -178,7 +178,8 @@ Before creating any component, agents must consult this catalog to match existin
   <Button variant="dark" size="hero">Find Your Course</Button>
   <Button variant="actionPill" size="heroSm">Explore Free Courses</Button>
   ```
-- Used in: `src/components/layout/Header.tsx`, `src/components/layout/MobileMenu.tsx`, `src/features/home/components/HeroSection.tsx`
+  - Added variants `darkOutline` (`bg-brand-footer-card` + `border-white/20`, orange border on hover — secondary button on dark surfaces) and `lightOutline` (white fill, `brand-border-subtle` border, orange border on hover — secondary button on light surfaces). Both use `rounded-cta`, Manrope semibold.
+- Used in: `src/components/layout/Header.tsx`, `src/components/layout/MobileMenu.tsx`, `src/features/home/components/HeroSection.tsx`, `src/features/sae-landing/components/*` (`darkOutline`, `lightOutline`)
 
 ### Input
 
@@ -320,12 +321,13 @@ Before creating any component, agents must consult this catalog to match existin
   | Variant / Prop | Type                                                                                                      | Default     | Description                                                                                                                                    |
   | :------------- | :-------------------------------------------------------------------------------------------------------- | :---------- | :--------------------------------------------------------------------------------------------------------------------------------------------- |
   | `variant`      | `"default" \| "brand" \| "action" \| "hero" \| "live" \| "offline" \| "pending" \| "success" \| "danger" \| "info" \| "neutral"` | `"default"` | Color theme styling (`"live"`: green `#E5FFE4`/`#058600`, `"offline"`: peach `#FFECE2`/`#FD640F`, `"pending"`: `#FFE6D8`/`#FD640F`, `"success"`: mint `#EAF8F1`/`#16845B`, `"danger"`: rose `#FFF0F1`/`#C93F47`, `"info"`: blue `#F0F5FF`/`#003EB9`, `"neutral"`: grey `#EEF0F3`/`#6B7280` (added for the Settings "Disabled" status)) |
+  - Added variants `soft` (`bg-brand-table-header text-brand-action`, `px-3.5 py-1 text-xs sm:text-sm font-bold` — section eyebrow on light surfaces) and `inverse` (`bg-brand-footer text-brand-action`, `font-semibold` — eyebrow on light surfaces needing a dark chip).
 - Slots / composition: Accepts `children: ReactNode`.
 - Example usage:
   ```tsx
   <Badge variant="hero">YOUR NEXT SKILL STARTS HERE</Badge>
   ```
-- Used in: `src/features/home/components/HeroSection.tsx`, `src/features/instructor/components/InstructorStudentsView.tsx`, `src/features/instructor/components/InstructorExamsView.tsx`
+- Used in: `src/features/sae-landing/components/*` (`soft`, `action`, `default`), `src/features/home/components/HeroSection.tsx`, `src/features/instructor/components/InstructorStudentsView.tsx`, `src/features/instructor/components/InstructorExamsView.tsx`
 
 ### HeroSection
 
@@ -2896,8 +2898,10 @@ Before creating any component, agents must consult this catalog to match existin
   | `children`          | `ReactNode` | required    | Body content                                     |
   | `maxWidthClassName` | `string`    | `max-w-md`  | Card width override                              |
   | `className`         | `string`    | `undefined` | Overlay overrides                                |
+  | `eyebrow`           | `ReactNode` | `undefined` | Row rendered above the title (e.g. brand label + Badge); header switches to `items-start` |
+  | `description`       | `ReactNode` | `undefined` | Supporting `text-sm` paragraph below the title   |
 - Slots / composition: Lucide `X`; `useId` for `aria-labelledby`.
-- Used in: `AdminHelpRequestDetailsModal`. Existing modals (`AdminPromoCodeDetailsModal`, `AdminAddCategoryModal`, `AdminAddInstructorModal`, `AdminAssignCourseModal`, `CheckoutUpsellModal`) still carry their own copy of the shell and can be migrated to this component later.
+- Used in: `AdminHelpRequestDetailsModal`, `SaeRegistrationModal` (uses `eyebrow` + `description`). Existing modals (`AdminPromoCodeDetailsModal`, `AdminAddCategoryModal`, `AdminAddInstructorModal`, `AdminAssignCourseModal`, `CheckoutUpsellModal`) still carry their own copy of the shell and can be migrated to this component later.
 
 ### AdminHelpRequestDetailsModal
 
@@ -3353,3 +3357,158 @@ Before creating any component, agents must consult this catalog to match existin
 
 
 
+
+
+### SaeLandingView
+
+- Path: `src/features/sae-landing/components/SaeLandingView.tsx`
+- Type: feature (client orchestrator)
+- Purpose: SAE admission landing page shell; owns registration-modal mode, finder department, urgency popup (6s timer + exit-intent, `sessionStorage` key `maktech_18dec_popup_seen`) and the shared countdown.
+- LAYOUT SIGNATURE: Sticky top stack (`sticky top-0 z-40`: urgency bar + header together) → `main` [hero, circular board, pain points, system, curriculum, mentors, FAQ, admission] → footer; registration modal and urgency popup rendered last.
+- Props: `data: SaeLandingPageDataDto`. Registrations are submitted client-side through `getSaeLandingService()`; when `NEXT_PUBLIC_EMAILJS_SERVICE_ID` / `NEXT_PUBLIC_EMAILJS_TEMPLATE_ID` / `NEXT_PUBLIC_EMAILJS_PUBLIC_KEY` are set they are emailed via EmailJS (`SaeLandingEmailJsRepository`), otherwise the mock/API repository is used.
+- Used in: `src/app/[locale]/(landing)/sae-admission/page.tsx` (route `/sae-admission`, no site Header/Footer).
+
+### SaeUrgencyBar
+
+- Path: `src/features/sae-landing/components/SaeUrgencyBar.tsx`
+- Type: feature
+- Purpose: Sticky top strip with batch alert, live countdown chip and "confirm seat" CTA.
+- LAYOUT SIGNATURE: Full-width dark bar (sticks via the wrapper in `SaeLandingView`, together with the header) → Container row: [pulse dot + badge text] [countdown chip d:h:m:s] [circulars link + primary CTA]; wraps on mobile.
+- Used in: `SaeLandingView`.
+
+### SaeLandingHeader
+
+- Path: `src/features/sae-landing/components/SaeLandingHeader.tsx`
+- Type: feature
+- Purpose: Landing-only header without site navigation.
+- LAYOUT SIGNATURE: Dark bar → Container row: [BrandLogo + brand + tagline] [anchor nav, lg+] [demo outline button (sm+)] [admission primary button].
+- Used in: `SaeLandingView`.
+
+### SaeHeroSection
+
+- Path: `src/features/sae-landing/components/SaeHeroSection.tsx`
+- Type: feature
+- Purpose: Landing hero with status pill, h1, countdown card, CTAs, trust list and pattern strip, plus the admission finder card.
+- LAYOUT SIGNATURE: Dark `Section` with dot-grid + glow decor → 12-col grid: left 7 cols (status pill, h1, text, countdown card, 2 CTAs, trust list, pattern strip) · right 5 cols (`SaeAdmissionFinder`); stacks on mobile.
+- Used in: `SaeLandingView`.
+
+### SaeAdmissionFinder
+
+- Path: `src/features/sae-landing/components/SaeAdmissionFinder.tsx`
+- Type: feature
+- Purpose: Hero side card — locked track + department select with recommended batch hint.
+- LAYOUT SIGNATURE: White rounded card → header (eyebrow + title left, Badge right) → read-only track box → department select + hint → full-width CTA → footnote.
+- Used in: `SaeHeroSection`.
+
+### SaeCountdownCells
+
+- Path: `src/features/sae-landing/components/SaeCountdownCells.tsx`
+- Type: feature
+- Purpose: Four-unit countdown display (hooks: `useCountdown` — `useSyncExternalStore`, zeros on the server).
+- LAYOUT SIGNATURE: `grid grid-cols-4`; `hero` = separate dark tiles, `popup` = one soft-orange strip.
+- Props: `parts`, `variant: "hero" | "popup"`, `dayLabel/hourLabel/minLabel/secLabel`.
+- Used in: `SaeHeroSection`, `SaeUrgencyPopup`.
+
+### SaeSectionHeading
+
+- Path: `src/features/sae-landing/components/SaeSectionHeading.tsx`
+- Type: feature
+- Purpose: Eyebrow badge + h2 + description block for landing sections.
+- LAYOUT SIGNATURE: Stack — optional `Badge` (`soft` / `inverse`) → h2 → optional description; `align: "left" | "center"`.
+- Used in: `SaeCircularBoard`, `SaePainPointsSection`, `SaeSystemSection`, `SaeCurriculumSection`, `SaeMentorsSection`.
+
+### SaeRichText
+
+- Path: `src/features/sae-landing/components/SaeRichText.tsx`
+- Type: feature
+- Purpose: Renders `{text, tone?: strong | accent | link, href?}` segments instead of raw HTML.
+- LAYOUT SIGNATURE: Inline fragments only; inherits typography from the parent.
+- Used in: hero, finder, board, FAQ, popup.
+
+### SaeCircularBoard
+
+- Path: `src/features/sae-landing/components/SaeCircularBoard.tsx`
+- Type: feature (client — tab filter)
+- Purpose: Running government circulars with ALL / SAE / AE / LEC tabs.
+- LAYOUT SIGNATURE: Section → header row (heading left, tab pills right) → 1/2/3-col card grid; card = org + category Badge + meta rows + footer (status label + CTA).
+- Used in: `SaeLandingView`.
+
+### SaePainPointsSection
+
+- Path: `src/features/sae-landing/components/SaePainPointsSection.tsx`
+- Type: feature
+- Purpose: Numbered pain-point cards and a dark callout with CTA.
+- LAYOUT SIGNATURE: White section → centered heading → 1/2/3-col cards (number tile left, text right) → dark callout with orange left border (text left, CTA right).
+- Used in: `SaeLandingView`.
+
+### SaeSystemSection
+
+- Path: `src/features/sae-landing/components/SaeSystemSection.tsx`
+- Type: feature
+- Purpose: Three-step system cards; a step with `badge` is highlighted.
+- LAYOUT SIGNATURE: Section → centered heading → 1/3-col cards (number tile, title, text, check-list); highlighted card has orange border + floating badge.
+- Used in: `SaeLandingView`.
+
+### SaeCurriculumSection
+
+- Path: `src/features/sae-landing/components/SaeCurriculumSection.tsx`
+- Type: feature (client — department tabs)
+- Purpose: Electrical / Electronics syllabus modules plus the enrollment card.
+- LAYOUT SIGNATURE: Section → header row (heading left, tabs right) → 12-col grid: 8 cols syllabus panel (2-col module list) · 4 cols dark enroll card (badge, title, text, highlights, 2 CTAs).
+- Used in: `SaeLandingView`.
+
+### SaeMentorsSection
+
+- Path: `src/features/sae-landing/components/SaeMentorsSection.tsx`
+- Type: feature
+- Purpose: Mentor cards and alumni feedback.
+- LAYOUT SIGNATURE: Section → centered heading → 3-col mentor cards (code tile + title/role, description) → 2-col feedback cards (stars + badge, quote, author).
+- Used in: `SaeLandingView`.
+
+### SaeFaqSection
+
+- Path: `src/features/sae-landing/components/SaeFaqSection.tsx`
+- Type: feature (client — accordion, one open at a time)
+- Purpose: Guarantee banner + FAQ accordion.
+- LAYOUT SIGNATURE: White section → narrow column: soft-orange banner (icon tile + text) → centered heading → stacked bordered accordion rows (question button + plus/minus, answer panel).
+- Used in: `SaeLandingView`.
+
+### SaeAdmissionSection
+
+- Path: `src/features/sae-landing/components/SaeAdmissionSection.tsx`
+- Type: feature
+- Purpose: Final admission CTA with contact card and inline registration form.
+- LAYOUT SIGNATURE: Dark section → narrow 12-col grid: left 6 cols (badge pill, h2, text, contact card) · right 6 cols white form card; stacks on mobile.
+- Used in: `SaeLandingView`.
+
+### SaeRegistrationForm
+
+- Path: `src/features/sae-landing/components/SaeRegistrationForm.tsx`
+- Type: feature (client)
+- Purpose: Name, phone, locked track, department, optional goal radios, submit + success state.
+- LAYOUT SIGNATURE: Vertical stack; `inline` mode = track + department 2-col row + goal radios, success box below the form; `admission` / `demo` modes = compact stack, success box replaces the form.
+- Used in: `SaeAdmissionSection`, `SaeRegistrationModal`.
+
+### SaeRegistrationModal
+
+- Path: `src/features/sae-landing/components/SaeRegistrationModal.tsx`
+- Type: feature (client)
+- Purpose: Admission / demo registration dialog built on the shared `Modal`.
+- LAYOUT SIGNATURE: `Modal` with eyebrow (brand • soft Badge), title, subtitle → modal-mode `SaeRegistrationForm`.
+- Used in: `SaeLandingView`.
+
+### SaeUrgencyPopup
+
+- Path: `src/features/sae-landing/components/SaeUrgencyPopup.tsx`
+- Type: feature (client)
+- Purpose: Timed / exit-intent launch alert.
+- LAYOUT SIGNATURE: Blur overlay → white `max-w-lg` card: dark header (close X, flame Badge, h2 with orange days) → body (text, soft countdown strip, check-list, 2 stacked CTAs).
+- Used in: `SaeLandingView`.
+
+### SaeLandingFooter
+
+- Path: `src/features/sae-landing/components/SaeLandingFooter.tsx`
+- Type: feature
+- Purpose: Landing footer with copyright and circular reference line.
+- LAYOUT SIGNATURE: Darkest bar → Container row: ["M" tile + copyright] · [reference line]; stacks centered on mobile.
+- Used in: `SaeLandingView`.
