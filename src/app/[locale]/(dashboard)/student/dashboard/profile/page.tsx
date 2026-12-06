@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 
-import { StudentProfileView } from "@/features/student/components/StudentProfileView";
+import { ProfileSettingsView } from "@/components/common/ProfileSettingsView";
+import { MOCK_STUDENT_PROFILE } from "@/features/student/mocks/studentProfileMockData";
 import { routing } from "@/i18n/routing";
 import { buildMetadata } from "@/lib/seo";
 import bnMessages from "@/messages/bn.json";
@@ -46,7 +47,7 @@ export default async function StudentProfilePage({
   return (
     <NextIntlClientProvider locale={locale} messages={messages}>
       <div className="w-full bg-[#F7F7F5] p-4 sm:p-6 lg:p-10">
-        <StudentProfileView />
+        <ProfileSettingsView initialProfile={MOCK_STUDENT_PROFILE} />
       </div>
     </NextIntlClientProvider>
   );

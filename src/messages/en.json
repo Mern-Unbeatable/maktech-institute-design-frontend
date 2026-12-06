@@ -2769,6 +2769,19 @@
     "add": "Add FAQ",
     "removeItem": "Remove FAQ: {question}"
   },
+  "adminProfile": {
+    "metaTitle": "Profile & Account Settings — Admin Dashboard",
+    "metaDescription": "Manage your personal contact details, security credentials, and session settings."
+  },
+  "adminNotifications": {
+    "metaTitle": "Notifications — Admin Dashboard",
+    "metaDescription": "Review platform activity: submissions, new enrollments and class updates.",
+    "heading": "Notifications",
+    "subtitle": "Stay up to date with your teaching activity.",
+    "markAllRead": "Mark all read",
+    "unread": "Unread",
+    "emptyText": "No notifications yet."
+  },
   "instructorNotifications": {
     "metaTitle": "Notifications — Instructor Portal",
     "metaDescription": "Stay current with classes, submissions, resources, and your teaching community.",

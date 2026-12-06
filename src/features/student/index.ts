@@ -25,8 +25,6 @@ export type { StudentModulesAccordionProps } from "./components/StudentModulesAc
 export { StudentModulesAccordion } from "./components/StudentModulesAccordion";
 export type { StudentNotificationsViewProps } from "./components/StudentNotificationsView";
 export { StudentNotificationsView } from "./components/StudentNotificationsView";
-export type { StudentProfileViewProps } from "./components/StudentProfileView";
-export { StudentProfileView } from "./components/StudentProfileView";
 export type {
   StudentProgressProfile,
   StudentProgressViewProps,

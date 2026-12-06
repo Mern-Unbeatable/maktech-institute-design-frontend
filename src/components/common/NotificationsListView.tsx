@@ -1,35 +1,53 @@
 "use client";
 
 import { Bell, Check } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
+import { useLocale } from "next-intl";
 import { useMemo, useState } from "react";
 
 import { cn } from "@/lib/utils/cn";
 
-import { INSTRUCTOR_NOTIFICATIONS_MOCK_DATA } from "../mocks/instructorNotificationsMockData";
-import type { InstructorNotificationDto } from "../types";
+export interface NotificationsListItem {
+  id: string;
+  title: string;
+  titleBn: string;
+  message: string;
+  messageBn: string;
+  timestamp: string;
+  timestampBn: string;
+  isRead: boolean;
+}
 
-export interface InstructorNotificationsViewProps {
-  initialNotifications?: InstructorNotificationDto[];
+export interface NotificationsListViewProps {
+  notifications: NotificationsListItem[];
+  /** Page texts, passed in by the route so each role keeps its own translation namespace */
+  heading: string;
+  subtitle: string;
+  markAllReadLabel: string;
+  unreadLabel: string;
+  emptyText: string;
   className?: string;
 }
 
 /**
- * Instructor "Notifications" — heading + subtitle with an orange "Mark all read" action, then one
- * white card listing teaching activity. Unread rows get a peach tint and an orange dot.
+ * Shared "Notifications" feed — heading + subtitle with an orange "Mark all read" action, then one
+ * white card listing activity. Unread rows get a peach tint and an orange dot.
  * No category badge, CTA, delete or pagination (not in the design).
  * LAYOUT: Header row (title block | orange Mark all read) → card → list rows
  * (unread dot | bell icon box | title, message, time).
  */
-export function InstructorNotificationsView({
-  initialNotifications = INSTRUCTOR_NOTIFICATIONS_MOCK_DATA,
+export function NotificationsListView({
+  notifications: initialNotifications,
+  heading,
+  subtitle,
+  markAllReadLabel,
+  unreadLabel,
+  emptyText,
   className,
-}: InstructorNotificationsViewProps) {
-  const t = useTranslations("instructorNotifications");
+}: NotificationsListViewProps) {
   const isBangla = useLocale() === "bn";
 
   const [notifications, setNotifications] =
-    useState<InstructorNotificationDto[]>(initialNotifications);
+    useState<NotificationsListItem[]>(initialNotifications);
 
   const hasUnread = useMemo(
     () => notifications.some((item) => !item.isRead),
@@ -50,9 +68,9 @@ export function InstructorNotificationsView({
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-col gap-1">
           <h1 className="font-manrope text-xl font-bold tracking-tight text-neutral-900 sm:text-2xl">
-            {t("heading")}
+            {heading}
           </h1>
-          <p className="text-xs text-neutral-500 sm:text-sm">{t("subtitle")}</p>
+          <p className="text-xs text-neutral-500 sm:text-sm">{subtitle}</p>
         </div>
 
         {hasUnread && (
@@ -62,14 +80,14 @@ export function InstructorNotificationsView({
             className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 self-start rounded-[8px] bg-[#FD640F] px-4 text-xs font-medium text-white shadow-[inset_0px_4px_4px_rgba(0,0,0,0.25)] transition-colors hover:bg-[#ea580c] sm:self-center"
           >
             <Check className="size-3.5" aria-hidden="true" />
-            <span>{t("markAllRead")}</span>
+            <span>{markAllReadLabel}</span>
           </button>
         )}
       </div>
 
       <div className="flex flex-col rounded-[20px] border border-[#E8E6E2] bg-white p-2 sm:rounded-3xl sm:p-3">
         {notifications.length === 0 ? (
-          <p className="p-8 text-center text-sm text-neutral-500">{t("emptyText")}</p>
+          <p className="p-8 text-center text-sm text-neutral-500">{emptyText}</p>
         ) : (
           <ul className="flex flex-col divide-y divide-[#E8E6E2]">
             {notifications.map((item) => {
@@ -89,7 +107,7 @@ export function InstructorNotificationsView({
                     )}
                     aria-hidden="true"
                   />
-                  {isUnread && <span className="sr-only">{t("unread")}</span>}
+                  {isUnread && <span className="sr-only">{unreadLabel}</span>}
 
                   <span className="flex size-8 shrink-0 items-center justify-center rounded-[8px] bg-[#FFF4ED] text-[#FD640F]">
                     <Bell className="size-4" aria-hidden="true" />

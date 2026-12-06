@@ -1631,13 +1631,13 @@ Before creating any component, agents must consult this catalog to match existin
   ```tsx
   <StudentNotificationsView />
   ```
-- Used in: `src/app/[locale]/(dashboard)/student/dashboard/notifications/page.tsx` (the instructor page now uses `InstructorNotificationsView`)
+- Used in: `src/app/[locale]/(dashboard)/student/dashboard/notifications/page.tsx` (instructor and admin pages use `NotificationsListView`)
 
-### StudentProfileView
+### ProfileSettingsView
 
-- Path: `src/features/student/components/StudentProfileView.tsx`
-- Type: feature
-- Purpose: Student account and profile management screen matching Figma specification, featuring a 2-card top layout for Personal Information and Security Settings, plus a full-width Session Logout callout banner.
+- Path: `src/components/common/ProfileSettingsView.tsx`
+- Type: common
+- Purpose: Shared profile settings screen (moved from the student feature so the admin profile can reuse it). A 2-card top layout for Personal Information and Security Settings, plus a full-width Session Logout callout banner.
 - LAYOUT SIGNATURE: Full-bleed dashboard view (`flex flex-col gap-5 sm:gap-6`):
   1. Top Asymmetric 2-Card Grid (`grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6 items-stretch`):
      - Left Card (Personal information): White container with `rounded-[18px] sm:rounded-[20px]`, outline `#E8E6E2`, 4 input fields (Full name, Email address, Phone number, read-only Registration date in `#F4F4F2`), and an orange "Save changes" button (`bg-[#FD640F]`, `rounded-[10px]`).
@@ -1646,14 +1646,14 @@ Before creating any component, agents must consult this catalog to match existin
 - Props / variants:
   | Prop             | Type                | Default                | Description                      |
   | :--------------- | :------------------ | :--------------------- | :------------------------------- |
-  | `initialProfile` | `StudentProfileDto` | `MOCK_STUDENT_PROFILE` | Default student profile details  |
+  | `initialProfile` | `ProfileSettingsDto` | required            | Name, email, phone and registration date |
   | `className`      | `string`            | `undefined`            | Custom outer wrapper CSS classes |
-- Slots / composition: Personal information form, security password form, password visibility toggles, logout banner, floating feedback toasts.
+- Slots / composition: Personal information form, security password form, password visibility toggles, logout banner, floating feedback toasts. Uses `useAuth` (global auth context).
 - Example usage:
   ```tsx
-  <StudentProfileView />
+  <ProfileSettingsView initialProfile={MOCK_STUDENT_PROFILE} />
   ```
-- Used in: `src/app/[locale]/(dashboard)/student/dashboard/profile/page.tsx`, `src/app/[locale]/(dashboard)/instructor/dashboard/profile/page.tsx`
+- Used in: `src/app/[locale]/(dashboard)/student/dashboard/profile/page.tsx`, `src/app/[locale]/(dashboard)/instructor/dashboard/profile/page.tsx` (behind `DashboardComingSoonGate`), `src/app/[locale]/(dashboard)/admin/dashboard/profile/page.tsx`
 
 ### Pagination
 
@@ -2911,19 +2911,31 @@ Before creating any component, agents must consult this catalog to match existin
 - Slots / composition: `DataTable` (`summary` + `footerActions`), `DataTablePrevNext`.
 - Used in: `src/app/[locale]/(dashboard)/admin/dashboard/instructor-requests/page.tsx`
 
-### InstructorNotificationsView
+### NotificationsListView
 
-- Path: `src/features/instructor/components/InstructorNotificationsView.tsx`
-- Type: feature
-- Purpose: Instructor "Notifications" — heading + subtitle, orange "Mark all read" (shown while any item is unread), then one white card listing teaching activity. Unread rows get a peach tint and an orange dot. Rows show bell icon, title, message and time. No category badge, CTA, delete or pagination (not in the design). Client state only.
-- LAYOUT SIGNATURE: Stack (`flex flex-col gap-6 sm:gap-7`): (1) header row — title block left, orange `Mark all read` button right (`sm:self-center`); (2) single card (`rounded-[20px] sm:rounded-[24px]`, white, bordered) with a `divide-y` list; each row: unread dot | bell icon box (`size-8`) | title / message / time stacked.
+- Path: `src/components/common/NotificationsListView.tsx`
+- Type: common
+- Purpose: Shared "Notifications" feed — heading + subtitle, orange "Mark all read" (shown while any item is unread), then one white card listing activity. Unread rows get a peach tint and an orange dot. Rows show bell icon, title, message and time. No category badge, CTA, delete or pagination (not in the design). Page texts are passed as props so each role keeps its own translation namespace. Client state only.
+- LAYOUT SIGNATURE: Stack (`flex flex-col gap-6 sm:gap-7`): (1) header row — title block left, orange `Mark all read` button right (`sm:self-center`); (2) single card (`rounded-[20px] sm:rounded-3xl`, white, bordered) with a `divide-y` list; each row: unread dot | bell icon box (`size-8`) | title / message / time stacked.
 - Props / variants:
-  | Prop                  | Type                             | Default                             | Description              |
-  | :-------------------- | :------------------------------- | :---------------------------------- | :----------------------- |
-  | `initialNotifications`| `InstructorNotificationDto[]`    | `INSTRUCTOR_NOTIFICATIONS_MOCK_DATA`| Notification rows       |
-  | `className`           | `string`                         | `undefined`                         | Outer styling overrides  |
+  | Prop              | Type                        | Default  | Description                           |
+  | :---------------- | :-------------------------- | :------- | :------------------------------------ |
+  | `notifications`   | `NotificationsListItem[]`   | required | Notification rows (initial state)     |
+  | `heading`         | `string`                    | required | Page h1                               |
+  | `subtitle`        | `string`                    | required | Text under the heading                |
+  | `markAllReadLabel`| `string`                    | required | Label of the orange action button     |
+  | `unreadLabel`     | `string`                    | required | Screen-reader text for unread rows    |
+  | `emptyText`       | `string`                    | required | Shown when the list is empty          |
+  | `className`       | `string`                    | `undefined` | Outer styling overrides            |
 - Slots / composition: Plain markup (lucide `Bell`, `Check`); not built on `DataTable`.
-- Used in: `src/app/[locale]/(dashboard)/instructor/dashboard/notifications/page.tsx`
+- Used in: `src/app/[locale]/(dashboard)/instructor/dashboard/notifications/page.tsx`, `src/app/[locale]/(dashboard)/admin/dashboard/notifications/page.tsx`
+
+### AdminNotifications (route data)
+
+- Path: `src/features/admin/mocks/adminNotificationsMockData.ts`
+- Type: mock
+- Purpose: Mock rows for the admin Notifications page (same content as the design). Rendered through `NotificationsListView`.
+- Used in: `src/app/[locale]/(dashboard)/admin/dashboard/notifications/page.tsx`
 
 ### AdminRolePermissionView
 
