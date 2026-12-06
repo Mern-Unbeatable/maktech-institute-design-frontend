@@ -422,7 +422,7 @@ export const mockSaeLandingDataBn: SaeLandingPageDataDto = {
     description:
       "একটি সঠিক সিদ্ধান্ত ও নিয়মিত গোছানো অনুশীলন আপনার উপ-সহকারী প্রকৌশলী ক্যারিয়ারের গতিপথ বদলে দিতে পারে।",
     phoneLabel: "Maktech Admissions / WhatsApp:",
-    phone: "+880 1700-000000",
+    phone: "+880 1897-669232",
     supportLabel: "সাপোর্ট সময়:",
     supportHours: "সকাল ১০:০০ – রাত ১০:০০",
     formTitle: "SAE অ্যাডমিশন / ফ্রি ডেমো রেজিস্ট্রেশন",
@@ -884,7 +884,7 @@ export const mockSaeLandingDataEn: SaeLandingPageDataDto = {
     description:
       "One right decision and regular, organized practice can change the direction of your Sub-Assistant Engineer career.",
     phoneLabel: "Maktech Admissions / WhatsApp:",
-    phone: "+880 1700-000000",
+    phone: "+880 1897-669232",
     supportLabel: "Support hours:",
     supportHours: "10:00 AM – 10:00 PM",
     formTitle: "SAE Admission / Free Demo Registration",
