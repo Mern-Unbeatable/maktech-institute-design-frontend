@@ -932,13 +932,13 @@ Before creating any component, agents must consult this catalog to match existin
   | :------------- | :-------------------------- | :------------------------------ | :----------------------------------------------- |
   | `initialPosts` | `StudentCommunityPostDto[]` | `STUDENT_COMMUNITY_POSTS`       | Initial feed posts array                         |
   | `basePath`     | `string`                    | `"/student/dashboard/community"`| Base route path for post detail navigation       |
-  | `fallbackRole` | `"student" \| "instructor"` | `"student"`                     | Fallback demo user profile when unauthenticated  |
+  | `fallbackRole` | `"student" \| "instructor" \| "admin"` | `"student"`          | Fallback demo user profile when unauthenticated  |
   | `className`    | `string`                    | `undefined`                     | Custom outer styling classes                     |
 - Example usage:
   ```tsx
   <StudentCommunityView />
   ```
-- Used in: `src/app/[locale]/(dashboard)/student/dashboard/community/page.tsx`, `src/app/[locale]/(dashboard)/instructor/dashboard/community/page.tsx`
+- Used in: `src/app/[locale]/(dashboard)/student/dashboard/community/page.tsx`, `src/app/[locale]/(dashboard)/instructor/dashboard/community/page.tsx`, `src/app/[locale]/(dashboard)/admin/dashboard/community/page.tsx`
 
 ### StudentCommunityPostDetailView
 
@@ -951,13 +951,13 @@ Before creating any component, agents must consult this catalog to match existin
   | :------------- | :-------------------------- | :------------------------------ | :---------------------------------------------- |
   | `post`         | `StudentCommunityPostDto`   | required                        | Post data model with comments                   |
   | `basePath`     | `string`                    | `"/student/dashboard/community"`| Back navigation & post link base path           |
-  | `fallbackRole` | `"student" \| "instructor"` | `"student"`                     | Fallback demo user profile for comment author   |
+  | `fallbackRole` | `"student" \| "instructor" \| "admin"` | `"student"`          | Fallback demo user profile for comment author   |
   | `className`    | `string`                    | `undefined`                     | Custom outer styling overrides                  |
 - Example usage:
   ```tsx
   <StudentCommunityPostDetailView post={post} />
   ```
-- Used in: `src/app/[locale]/(dashboard)/student/dashboard/community/[id]/page.tsx`, `src/app/[locale]/(dashboard)/instructor/dashboard/community/[id]/page.tsx`
+- Used in: `src/app/[locale]/(dashboard)/student/dashboard/community/[id]/page.tsx`, `src/app/[locale]/(dashboard)/instructor/dashboard/community/[id]/page.tsx`, `src/app/[locale]/(dashboard)/admin/dashboard/community/[id]/page.tsx`
 
 ### ChatInterface
 

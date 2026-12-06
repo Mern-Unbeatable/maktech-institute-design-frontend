@@ -39,7 +39,7 @@ type FilterTabKey = "all" | "myPost" | "myQuestions" | "updates";
 export interface StudentCommunityViewProps {
   initialPosts?: StudentCommunityPostDto[];
   basePath?: string;
-  fallbackRole?: "student" | "instructor";
+  fallbackRole?: "student" | "instructor" | "admin";
   className?: string;
 }
 
@@ -52,8 +52,7 @@ export function StudentCommunityView({
   const t = useTranslations("studentLearning.community");
   const { user } = useAuth();
 
-  const fallbackAccount =
-    fallbackRole === "instructor" ? DEMO_ACCOUNTS.instructor : DEMO_ACCOUNTS.student;
+  const fallbackAccount = DEMO_ACCOUNTS[fallbackRole];
   const currentUser = user ?? fallbackAccount;
   const userInitials = useMemo(() => {
     const parts = (currentUser.name || "User").split(" ");
