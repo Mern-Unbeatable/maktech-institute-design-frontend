@@ -2631,6 +2631,20 @@ Before creating any component, agents must consult this catalog to match existin
 - Slots / composition: common `DataTable`, common `Pagination`, `Badge` (`pending`/`success`/`danger`), SweetAlert2, Lucide `MoreVertical`/`Users`.
 - Used in: `src/app/[locale]/(dashboard)/admin/dashboard/affiliates/page.tsx`
 
+### AdminAffiliateDetailsView
+
+- Path: `src/features/admin/components/AdminAffiliateDetailsView.tsx`
+- Type: feature
+- Purpose: Admin Affiliate Details — heading, profile row (name + promo-code pill, email / phone / joined), Discount & Commission percent selects (0–50% in 5% steps, local state), and a Referral Details table (course name, price, discount, commission) via common `DataTable`.
+- LAYOUT SIGNATURE: Full-width stack (`flex flex-col gap-6 sm:gap-7`) on `#F7F7F5`: (1) Manrope `text-xl sm:text-2xl` heading + subtitle; (2) row `flex-col sm:flex-row sm:justify-between` — left: name (`font-manrope text-lg sm:text-xl`) + `Badge variant="action"` promo pill, then wrapped icon row (Mail / Phone / CalendarDays); right: two labelled selects (`h-10 w-28 rounded-[8px] border-[#E8E9ED]`); (3) `Referral Details` heading (`font-manrope text-base sm:text-lg`) + `DataTable` with `tableClassName="min-w-0"` (no footer / pagination).
+- Props / variants:
+  | Prop        | Type                          | Default  | Description             |
+  | :---------- | :---------------------------- | :------- | :---------------------- |
+  | `data`      | `AdminAffiliateDetailsDto`    | required | Affiliate + referral courses |
+  | `className` | `string`                      | `undefined` | Outer styling overrides |
+- Slots / composition: common `DataTable`, `Badge` (`action`), Lucide `Mail`/`Phone`/`CalendarDays`.
+- Used in: `src/app/[locale]/(dashboard)/admin/dashboard/affiliates/[id]/page.tsx`
+
 ### AdminAddInstructorModal
 
 - Path: `src/features/admin/components/AdminAddInstructorModal.tsx`

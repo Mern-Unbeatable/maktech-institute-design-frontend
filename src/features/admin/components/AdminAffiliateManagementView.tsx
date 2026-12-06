@@ -14,6 +14,7 @@ import "sweetalert2/dist/sweetalert2.min.css";
 
 import { DataTable, type DataTableColumn } from "@/components/common/DataTable";
 import { Badge } from "@/components/ui/Badge";
+import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils/cn";
 
 import { ADMIN_AFFILIATES_MOCK_DATA } from "../mocks/adminAffiliatesMockData";
@@ -264,14 +265,14 @@ export function AdminAffiliateManagementView({
                   opensUpward ? "bottom-full mb-1" : "top-full mt-1",
                 )}
               >
-                <button
-                  type="button"
+                <Link
+                  href={`/admin/dashboard/affiliates/${affiliate.id}`}
                   role="menuitem"
                   onClick={() => setOpenMenuId(null)}
-                  className="font-plus-jakarta-sans block w-full cursor-pointer bg-[#FD640F] px-3 py-2 text-left text-xs font-medium text-white transition-colors hover:bg-[#ea580c]"
+                  className="font-plus-jakarta-sans block bg-[#FD640F] px-3 py-2 text-xs font-medium text-white transition-colors hover:bg-[#ea580c]"
                 >
                   {t("actions.seeDetails")}
-                </button>
+                </Link>
                 <button
                   type="button"
                   role="menuitem"

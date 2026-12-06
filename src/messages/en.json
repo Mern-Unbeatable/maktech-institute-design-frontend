@@ -2589,6 +2589,23 @@
       "deleteCancel": "Cancel",
       "deleteSuccessTitle": "Deleted",
       "deleteSuccessText": "{name} has been removed from the affiliate list."
+    },
+    "details": {
+      "metaTitle": "Affiliate Details — Admin Dashboard",
+      "metaDescription": "View affiliate contact details, promo code, discount and commission, and referred courses.",
+      "joined": "Joined",
+      "discountLabel": "Discount",
+      "commissionLabel": "Commission",
+      "referralDetails": "Referral Details",
+      "emptyTitle": "No referred courses",
+      "emptyDescription": "Courses referred with this promo code will appear here.",
+      "back": "Back to Affiliates",
+      "columns": {
+        "courseName": "Course Name",
+        "price": "Price",
+        "discount": "Discount",
+        "commission": "Commission"
+      }
     }
   }
 }

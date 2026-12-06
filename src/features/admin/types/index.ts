@@ -179,6 +179,29 @@ export interface AdminAffiliateManagementDto {
   affiliates: AdminManagedAffiliateDto[];
 }
 
+export interface AdminAffiliateReferralCourseDto {
+  id: string;
+  name: string;
+  nameBn?: string;
+  price: number;
+  discountPercent: number;
+  commission: number;
+}
+
+export interface AdminAffiliateDetailsDto {
+  id: string;
+  name: string;
+  nameBn?: string;
+  email: string;
+  phone: string;
+  promoName: string;
+  discountPercent: number;
+  commissionPercent: number;
+  joinedLabel: string;
+  joinedLabelBn?: string;
+  referralCourses: AdminAffiliateReferralCourseDto[];
+}
+
 export type AdminInstructorCourseStatus = "inProgress" | "completed";
 
 export interface AdminInstructorAssignedCourseDto {
