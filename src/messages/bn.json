@@ -2729,6 +2729,52 @@
       "averageOrderValue": "গড় অর্ডার মূল্য"
     }
   },
+  "adminHelpCenter": {
+    "metaTitle": "সহায়তা কেন্দ্র",
+    "metaDescription": "সহায়তা কেন্দ্রের অনুরোধ পরিচালনা করুন: দেখুন, সমাধান করুন, প্রত্যাখ্যান করুন বা মুছে ফেলুন।",
+    "heading": "সহায়তা কেন্দ্র",
+    "subtitle": "সহায়তা কেন্দ্র পরিচালনা করুন",
+    "sortLabel": "সাজান",
+    "filter": {
+      "all": "সব স্ট্যাটাস",
+      "new": "নতুন",
+      "resolved": "সমাধান হয়েছে",
+      "rejected": "প্রত্যাখ্যাত"
+    },
+    "columns": {
+      "name": "নাম",
+      "email": "ইমেইল",
+      "phone": "ফোন নম্বর",
+      "subject": "বিষয়",
+      "status": "স্ট্যাটাস",
+      "action": "অ্যাকশন"
+    },
+    "status": {
+      "new": "নতুন",
+      "resolved": "সমাধান হয়েছে",
+      "rejected": "প্রত্যাখ্যাত"
+    },
+    "actions": {
+      "openMenu": "অ্যাকশন",
+      "menuLabel": "অনুরোধের অ্যাকশন",
+      "seeDetails": "বিস্তারিত দেখুন",
+      "delete": "মুছে ফেলুন",
+      "deleteConfirmTitle": "এই অনুরোধ মুছে ফেলবেন?",
+      "deleteConfirmText": "{name}-এর সহায়তা অনুরোধটি স্থায়ীভাবে মুছে যাবে।",
+      "deleteConfirm": "মুছে ফেলুন",
+      "deleteCancel": "বাতিল",
+      "deleteSuccessTitle": "মুছে ফেলা হয়েছে",
+      "deleteSuccessText": "{name}-এর অনুরোধ মুছে ফেলা হয়েছে।"
+    },
+    "showingResults": "মোট {total}টির মধ্যে {start} থেকে {end} দেখানো হচ্ছে",
+    "previous": "পূর্ববর্তী",
+    "next": "পরবর্তী",
+    "details": {
+      "title": "অনুরোধের বিবরণ",
+      "close": "বন্ধ করুন"
+    },
+    "emptyText": "কোনো সহায়তা অনুরোধ পাওয়া যায়নি।"
+  },
   "adminPayouts": {
     "metaTitle": "পেআউট রিকোয়েস্ট",
     "metaDescription": "পেআউট রিকোয়েস্ট পরিচালনা ও ট্র্যাক করুন, পেমেন্টের বিবরণ দেখুন এবং আয় ও উইথড্রয়ালের কার্যক্রম পর্যবেক্ষণ করুন।",

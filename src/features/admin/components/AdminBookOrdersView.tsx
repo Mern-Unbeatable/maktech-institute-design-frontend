@@ -6,7 +6,7 @@ import { useMemo, useState } from "react";
 import {
   DataTable,
   type DataTableColumn,
-  dataTableFooterButtonClass as FOOTER_BUTTON_CLASS,
+  DataTablePrevNext,
 } from "@/components/common/DataTable";
 import { cn } from "@/lib/utils/cn";
 
@@ -121,24 +121,14 @@ export function AdminBookOrdersView({
   ];
 
   const footerActions = (
-    <div className="flex items-center gap-2">
-      <button
-        type="button"
-        onClick={() => setCurrentPage(Math.max(1, safePage - 1))}
-        disabled={safePage <= 1}
-        className={FOOTER_BUTTON_CLASS}
-      >
-        {t("previous")}
-      </button>
-      <button
-        type="button"
-        onClick={() => setCurrentPage(Math.min(totalPages, safePage + 1))}
-        disabled={safePage >= totalPages}
-        className={FOOTER_BUTTON_CLASS}
-      >
-        {t("next")}
-      </button>
-    </div>
+    <DataTablePrevNext
+      previousLabel={t("previous")}
+      nextLabel={t("next")}
+      onPrevious={() => setCurrentPage(Math.max(1, safePage - 1))}
+      onNext={() => setCurrentPage(Math.min(totalPages, safePage + 1))}
+      disablePrevious={safePage <= 1}
+      disableNext={safePage >= totalPages}
+    />
   );
 
   return (

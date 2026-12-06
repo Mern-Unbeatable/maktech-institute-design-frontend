@@ -242,6 +242,23 @@ export type AdminManagedEbookDto = ProductDto & {
   status: AdminEbookStatus;
 };
 
+export type AdminHelpRequestStatus = "new" | "resolved" | "rejected";
+
+/** One row of the admin "Help Center" table. */
+export interface AdminHelpRequestDto {
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
+  subject: string;
+  message: string;
+  status: AdminHelpRequestStatus;
+}
+
+export interface AdminHelpCenterManagementDto {
+  requests: AdminHelpRequestDto[];
+}
+
 export type AdminPayoutRequestStatus = "pending" | "approved" | "paid" | "rejected";
 
 /** One row of the admin "Payout Requests" table. Amounts are in whole units of their column currency. */

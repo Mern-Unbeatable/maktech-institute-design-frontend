@@ -55,9 +55,46 @@ export interface DataTableProps<T> {
   className?: string;
 }
 
-/** Shared outlined Previous / Next button style for DataTable `footerActions`. */
-export const dataTableFooterButtonClass =
+const footerButtonClass =
   "font-plus-jakarta-sans h-8 cursor-pointer rounded-[6px] border border-[#FD640F] bg-white px-3.5 text-xs font-medium text-[#FD640F] transition-colors hover:bg-[#FFF2EB] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-white";
+
+export interface DataTablePrevNextProps {
+  previousLabel: string;
+  nextLabel: string;
+  onPrevious: () => void;
+  onNext: () => void;
+  disablePrevious?: boolean;
+  disableNext?: boolean;
+}
+
+/**
+ * Outlined orange Previous / Next buttons — pass as DataTable `footerActions`.
+ * LAYOUT: Inline row, `gap-2`, two `h-8` outlined buttons (`rounded-[6px]`, brand-orange).
+ */
+export function DataTablePrevNext({
+  previousLabel,
+  nextLabel,
+  onPrevious,
+  onNext,
+  disablePrevious,
+  disableNext,
+}: DataTablePrevNextProps) {
+  return (
+    <div className="flex items-center gap-2">
+      <button
+        type="button"
+        onClick={onPrevious}
+        disabled={disablePrevious}
+        className={footerButtonClass}
+      >
+        {previousLabel}
+      </button>
+      <button type="button" onClick={onNext} disabled={disableNext} className={footerButtonClass}>
+        {nextLabel}
+      </button>
+    </div>
+  );
+}
 
 const cellEmphasis = {
   primary:

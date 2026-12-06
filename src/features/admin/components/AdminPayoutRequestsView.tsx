@@ -1,14 +1,15 @@
 "use client";
 
-import { Check, MoreVertical } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 
 import {
   DataTable,
+  DataTablePrevNext,
   type DataTableColumn,
-  dataTableFooterButtonClass,
 } from "@/components/common/DataTable";
+import { RowActionMenu } from "@/components/common/RowActionMenu";
+import { TableSortSelect } from "@/components/common/TableSortSelect";
 import { Badge, type BadgeProps } from "@/components/ui/Badge";
 import { cn } from "@/lib/utils/cn";
 
@@ -48,7 +49,7 @@ export interface AdminPayoutRequestsViewProps {
 /**
  * Admin "Payout Requests" table — heading + subtitle, a "Sort by" status filter, then a common
  * `DataTable` with name/email, USD earnings and requests, BDT pending amount, account, request date,
- * a status badge and a row action. Footer shows the result summary with Previous / Next controls.
+ * a status badge and a status-change row menu. Footer shows the result summary with Previous / Next.
  * LAYOUT: Header → filter row → DataTable card (peach header, summary + Previous/Next footer).
  */
 export function AdminPayoutRequestsView({
@@ -63,29 +64,6 @@ export function AdminPayoutRequestsView({
   const [currentPage, setCurrentPage] = useState(1);
   // Local, mock-first copy of the rows so status changes show up immediately.
   const [requests, setRequests] = useState(data.requests);
-  const [openMenuId, setOpenMenuId] = useState<string | null>(null);
-  const menuRef = useRef<HTMLDivElement | null>(null);
-
-  // Close the row menu on outside click or Escape (same behaviour as the affiliate table).
-  useEffect(() => {
-    if (!openMenuId) return;
-
-    const handlePointerDown = (event: MouseEvent) => {
-      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
-        setOpenMenuId(null);
-      }
-    };
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpenMenuId(null);
-    };
-
-    document.addEventListener("mousedown", handlePointerDown);
-    document.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.removeEventListener("mousedown", handlePointerDown);
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [openMenuId]);
 
   const numberFormatter = useMemo(
     () => new Intl.NumberFormat(isBangla ? "bn-BD" : "en-US"),
@@ -131,8 +109,12 @@ export function AdminPayoutRequestsView({
     setRequests((prev) =>
       prev.map((request) => (request.id === id ? { ...request, status } : request)),
     );
-    setOpenMenuId(null);
   };
+
+  const filterOptions = STATUS_FILTERS.map((filter) => ({
+    value: filter,
+    label: t(`filter.${filter}`),
+  }));
 
   const columns: DataTableColumn<AdminPayoutRequestDto>[] = [
     {
@@ -202,80 +184,26 @@ export function AdminPayoutRequestsView({
       emphasis: "none",
       className: "text-center",
       cell: (request) => {
-        const isMenuOpen = openMenuId === request.id;
         const rowIndex = pageRequests.indexOf(request);
         // Bottom rows open upward so the menu is not clipped by the table.
         const opensUpward = pageRequests.length > 3 && rowIndex >= pageRequests.length - 2;
 
         return (
-          <div className="relative inline-flex" ref={isMenuOpen ? menuRef : undefined}>
-            <button
-              type="button"
-              aria-label={t("actionsLabel")}
-              aria-expanded={isMenuOpen}
-              aria-haspopup="menu"
-              onClick={() => setOpenMenuId(isMenuOpen ? null : request.id)}
-              className="inline-flex size-8 cursor-pointer items-center justify-center rounded-full text-[#6D6F78] transition-colors hover:bg-[#FFF2EB] hover:text-[#FD640F]"
-            >
-              <MoreVertical className="size-4" aria-hidden="true" />
-            </button>
-
-            {isMenuOpen ? (
-              <div
-                role="menu"
-                aria-label={t("changeStatus")}
-                className={cn(
-                  "absolute right-0 z-20 min-w-37 overflow-hidden rounded-[8px] bg-white text-left shadow-[0px_8px_24px_rgba(0,0,0,0.12)]",
-                  opensUpward ? "bottom-full mb-1" : "top-full mt-1",
-                )}
-              >
-                {STATUS_OPTIONS.map((status) => {
-                  const isCurrent = request.status === status;
-                  return (
-                    <button
-                      key={status}
-                      type="button"
-                      role="menuitemradio"
-                      aria-checked={isCurrent}
-                      onClick={() => handleStatusChange(request.id, status)}
-                      className={cn(
-                        "font-plus-jakarta-sans flex w-full cursor-pointer items-center justify-between gap-3 px-3 py-2 text-xs font-medium whitespace-nowrap transition-colors hover:bg-[#FFF2EB]",
-                        isCurrent ? "font-semibold text-[#FD640F]" : "text-[#121212]",
-                      )}
-                    >
-                      {t(`status.${status}`)}
-                      {isCurrent ? <Check className="size-3.5" aria-hidden="true" /> : null}
-                    </button>
-                  );
-                })}
-              </div>
-            ) : null}
-          </div>
+          <RowActionMenu
+            triggerLabel={t("actionsLabel")}
+            menuLabel={t("changeStatus")}
+            opensUpward={opensUpward}
+            items={STATUS_OPTIONS.map((status) => ({
+              id: status,
+              label: t(`status.${status}`),
+              checked: request.status === status,
+              onSelect: () => handleStatusChange(request.id, status),
+            }))}
+          />
         );
       },
     },
   ];
-
-  const footerActions = (
-    <div className="flex items-center gap-2">
-      <button
-        type="button"
-        onClick={() => setCurrentPage(Math.max(1, safePage - 1))}
-        disabled={safePage <= 1}
-        className={dataTableFooterButtonClass}
-      >
-        {t("previous")}
-      </button>
-      <button
-        type="button"
-        onClick={() => setCurrentPage(Math.min(totalPages, safePage + 1))}
-        disabled={safePage >= totalPages}
-        className={dataTableFooterButtonClass}
-      >
-        {t("next")}
-      </button>
-    </div>
-  );
 
   return (
     <div
@@ -293,29 +221,16 @@ export function AdminPayoutRequestsView({
         </p>
       </div>
 
-      <div className="flex flex-wrap items-center gap-2">
-        <label
-          htmlFor="admin-payout-status-filter"
-          className="font-plus-jakarta-sans text-[11px] font-semibold tracking-wide text-[#6D6F78] uppercase"
-        >
-          {t("sortLabel")}
-        </label>
-        <select
-          id="admin-payout-status-filter"
-          value={statusFilter}
-          onChange={(e) => {
-            setStatusFilter(e.target.value as StatusFilter);
-            setCurrentPage(1);
-          }}
-          className="font-plus-jakarta-sans h-8 cursor-pointer rounded-[6px] border border-[#E8E9ED] bg-white px-2.5 text-xs text-[#121212] outline-none"
-        >
-          {STATUS_FILTERS.map((filter) => (
-            <option key={filter} value={filter}>
-              {t(`filter.${filter}`)}
-            </option>
-          ))}
-        </select>
-      </div>
+      <TableSortSelect
+        id="admin-payout-status-filter"
+        label={t("sortLabel")}
+        value={statusFilter}
+        options={filterOptions}
+        onChange={(value) => {
+          setStatusFilter(value as StatusFilter);
+          setCurrentPage(1);
+        }}
+      />
 
       <DataTable
         ariaLabel={t("heading")}
@@ -333,7 +248,16 @@ export function AdminPayoutRequestsView({
           total: numberFormatter.format(totalCount),
         })}
         summaryClassName="text-[#FD640F] sm:text-[#FD640F]"
-        footerActions={footerActions}
+        footerActions={
+          <DataTablePrevNext
+            previousLabel={t("previous")}
+            nextLabel={t("next")}
+            onPrevious={() => setCurrentPage(Math.max(1, safePage - 1))}
+            onNext={() => setCurrentPage(Math.min(totalPages, safePage + 1))}
+            disablePrevious={safePage <= 1}
+            disableNext={safePage >= totalPages}
+          />
+        }
       />
     </div>
   );

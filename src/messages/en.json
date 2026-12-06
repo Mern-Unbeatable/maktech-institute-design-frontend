@@ -2729,6 +2729,52 @@
       "averageOrderValue": "Average order value"
     }
   },
+  "adminHelpCenter": {
+    "metaTitle": "Help Center",
+    "metaDescription": "Manage help center requests: review, resolve, reject or delete them.",
+    "heading": "Help Center",
+    "subtitle": "Manage Help Center",
+    "sortLabel": "Sort by",
+    "filter": {
+      "all": "All Status",
+      "new": "New",
+      "resolved": "Resolved",
+      "rejected": "Rejected"
+    },
+    "columns": {
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone Number",
+      "subject": "Subject",
+      "status": "Status",
+      "action": "Action"
+    },
+    "status": {
+      "new": "New",
+      "resolved": "Resolved",
+      "rejected": "Rejected"
+    },
+    "actions": {
+      "openMenu": "Row actions",
+      "menuLabel": "Request actions",
+      "seeDetails": "See Details",
+      "delete": "Delete",
+      "deleteConfirmTitle": "Delete this request?",
+      "deleteConfirmText": "{name}'s help request will be permanently removed.",
+      "deleteConfirm": "Delete",
+      "deleteCancel": "Cancel",
+      "deleteSuccessTitle": "Deleted",
+      "deleteSuccessText": "{name}'s request has been deleted."
+    },
+    "showingResults": "Showing {start} to {end} of {total} results",
+    "previous": "Previous",
+    "next": "Next",
+    "details": {
+      "title": "Request Details",
+      "close": "Close"
+    },
+    "emptyText": "No help requests found."
+  },
   "adminPayouts": {
     "metaTitle": "Payout Requests",
     "metaDescription": "Manage and track payout requests, review payment details, and monitor earnings and withdrawal activities.",

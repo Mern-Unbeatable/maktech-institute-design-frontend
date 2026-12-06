@@ -1698,8 +1698,8 @@ Before creating any component, agents must consult this catalog to match existin
   | `tableClassName` | `string`                          | `undefined` | Override table min-width                          |
   | `className`      | `string`                          | `undefined` | Outer card overrides                              |
 - Slots / composition: common `Pagination`; cells render any node (e.g. `Badge`, action menus).
-- Used in (also): `src/features/admin/components/AdminBookOrdersView.tsx`, `src/features/admin/components/AdminPayoutRequestsView.tsx` (uses `footerActions` + `summaryClassName`).
-- Shared export: `dataTableFooterButtonClass` — outlined orange Previous / Next button style for `footerActions`.
+- Used in (also): `AdminBookOrdersView`, `AdminPayoutRequestsView`, `AdminHelpCenterView` (use `footerActions` + `summaryClassName`).
+- Shared export: `DataTablePrevNext` — outlined orange Previous / Next buttons (`previousLabel`, `nextLabel`, `onPrevious`, `onNext`, `disablePrevious?`, `disableNext?`) to pass as `footerActions`. LAYOUT: inline `flex gap-2`, two `h-8` outlined brand-orange buttons.
 - Example usage:
   ```tsx
   <DataTable
@@ -2831,18 +2831,98 @@ Before creating any component, agents must consult this catalog to match existin
 - Slots / composition: `DataTable` (`footerActions`, `summaryClassName`); locale-aware number formatting; dates as `YYYY-MM-DD` (UTC).
 - Used in: `src/app/[locale]/(dashboard)/admin/dashboard/book-orders/page.tsx`
 
+### RowActionMenu
+
+- Path: `src/components/common/RowActionMenu.tsx`
+- Type: common
+- Purpose: ⋮ row action menu for data tables. Owns its open state; closes on outside click or Escape. Items can be plain actions or radio-style options (check mark) for "change status".
+- LAYOUT SIGNATURE: `size-8` round icon trigger (`MoreVertical`, `#6D6F78`, peach hover) → absolutely positioned white `rounded-[8px]` menu (`min-w-37`, `right-0`, `z-20`, shadow) opening below, or above with `opensUpward`; items `px-3 py-2 text-xs font-medium` — default items fill `#FD640F` with white text on hover, `tone="primary"` is filled orange.
+- Props / variants:
+  | Prop          | Type                 | Default     | Description                                                  |
+  | :------------ | :------------------- | :---------- | :----------------------------------------------------------- |
+  | `items`       | `RowActionMenuItem[]`| required    | `{ id, label, onSelect, tone?: "default" \| "primary", checked? }` — `checked` defined ⇒ `menuitemradio` + check mark |
+  | `triggerLabel`| `string`             | required    | Accessible label of the ⋮ button                             |
+  | `menuLabel`   | `string`             | `undefined` | Accessible label of the opened menu                          |
+  | `opensUpward` | `boolean`            | `false`     | Open above the trigger (last rows)                           |
+  | `className`   | `string`             | `undefined` | Wrapper overrides                                            |
+- Used in: `AdminPayoutRequestsView` (status options with check), `AdminHelpCenterView` (See Details / Delete / Resolved / Rejected). Affiliate, Promo Code and Instructor tables still use their own inline menus.
+
+### TableSortSelect
+
+- Path: `src/components/common/TableSortSelect.tsx`
+- Type: common
+- Purpose: Compact "SORT BY: [All …]" status filter shown above admin data tables.
+- LAYOUT SIGNATURE: Inline wrapping row (`gap-2`) — uppercase `text-[11px] font-semibold text-[#6D6F78]` caption + `h-8` outlined select (`rounded-[6px] border-[#E8E9ED] text-xs`).
+- Props / variants:
+  | Prop        | Type                           | Default     | Description                    |
+  | :---------- | :----------------------------- | :---------- | :----------------------------- |
+  | `id`        | `string`                       | required    | Links label and select         |
+  | `label`     | `string`                       | required    | Caption (e.g. "Sort by")       |
+  | `value`     | `string`                       | required    | Selected option value          |
+  | `onChange`  | `(value: string) => void`      | required    | Change handler                 |
+  | `options`   | `{ value, label }[]`           | required    | Select options                 |
+  | `className` | `string`                       | `undefined` | Wrapper overrides              |
+- Used in: `AdminPayoutRequestsView`, `AdminHelpCenterView`
+
+### Modal
+
+- Path: `src/components/ui/Modal.tsx`
+- Type: ui
+- Purpose: Shared dialog shell — blur overlay, white card with title + close X, body slot. Closes on overlay click, X or Escape; locks page scroll while open. Use this for new modals instead of copying the shell.
+- LAYOUT SIGNATURE: Fixed `inset-0` overlay (`bg-[rgba(17,24,39,0.64)] backdrop-blur-[3px]`, centred, `p-4`) → white `rounded-[8px] border-[#E5E7EB]` card (`w-full max-w-md` by default) → header (`px-5 sm:px-6 pt-5 pb-4`, Manrope `text-lg font-bold` title left, 32px X right) → body (`px-5 sm:px-6 pb-6`).
+- Props / variants:
+  | Prop                | Type        | Default     | Description                                      |
+  | :------------------ | :---------- | :---------- | :----------------------------------------------- |
+  | `open`              | `boolean`   | required    | Renders nothing when false                       |
+  | `onClose`           | `() => void`| required   | Overlay click, X and Escape call this (keep it stable with `useCallback`) |
+  | `title`             | `ReactNode` | required    | Dialog heading                                   |
+  | `closeLabel`        | `string`    | required    | Accessible label of the X button                 |
+  | `children`          | `ReactNode` | required    | Body content                                     |
+  | `maxWidthClassName` | `string`    | `max-w-md`  | Card width override                              |
+  | `className`         | `string`    | `undefined` | Overlay overrides                                |
+- Slots / composition: Lucide `X`; `useId` for `aria-labelledby`.
+- Used in: `AdminHelpRequestDetailsModal`. Existing modals (`AdminPromoCodeDetailsModal`, `AdminAddCategoryModal`, `AdminAddInstructorModal`, `AdminAssignCourseModal`, `CheckoutUpsellModal`) still carry their own copy of the shell and can be migrated to this component later.
+
+### AdminHelpRequestDetailsModal
+
+- Path: `src/features/admin/components/AdminHelpRequestDetailsModal.tsx`
+- Type: feature
+- Purpose: "Request Details" modal for a help request — name, email and phone, subject (uppercase), and message body. Read-only. Opened from the row menu "See Details".
+- LAYOUT SIGNATURE: `Modal` shell (title "Request Details") → body stack (`flex flex-col gap-3`): name `text-sm font-bold`, email left / phone right row `text-xs text-[#6B7280]`, subject `text-xs font-bold uppercase`, message `text-sm leading-relaxed text-[#374151]`.
+- Props / variants:
+  | Prop      | Type                         | Default  | Description                              |
+  | :-------- | :--------------------------- | :------- | :--------------------------------------- |
+  | `request` | `AdminHelpRequestDto \| null`| required | Request to show; closed when `null`      |
+  | `onClose` | `() => void`                 | required | Close handler                            |
+- Slots / composition: `Modal`; translations from `adminHelpCenter.details.*`.
+- Used in: `AdminHelpCenterView`
+
+### AdminHelpCenterView
+
+- Path: `src/features/admin/components/AdminHelpCenterView.tsx`
+- Type: feature
+- Purpose: Admin "Help Center" table — heading + subtitle, "Sort by" status filter, then a common `DataTable` of help requests (name, email, phone, subject, status badge, row menu). Row menu: See Details (opens `AdminHelpRequestDetailsModal`), Delete (SweetAlert confirm), Resolved, Rejected. Client-side paging, 10 per page.
+- LAYOUT SIGNATURE: Stack (`flex flex-col gap-6 sm:gap-7`): (1) heading block — h1 + subtitle; (2) `TableSortSelect` (All Status / New / Resolved / Rejected); (3) `DataTable` card with `#FFF2EB` header, 6 columns (`status` uses `Badge` — New `info`, Resolved `success`, Rejected `danger`; `action` is a `RowActionMenu`), footer strip with brand-orange summary left and `DataTablePrevNext` right.
+- Props / variants:
+  | Prop        | Type                           | Default                       | Description              |
+  | :---------- | :----------------------------- | :---------------------------- | :----------------------- |
+  | `data`      | `AdminHelpCenterManagementDto` | `ADMIN_HELP_CENTER_MOCK_DATA` | Help request rows        |
+  | `className` | `string`                       | `undefined`                   | Outer styling overrides  |
+- Slots / composition: `DataTable`, `DataTablePrevNext`, `RowActionMenu`, `TableSortSelect`, `Badge`, `AdminHelpRequestDetailsModal`; SweetAlert2 confirm/success dialogs.
+- Used in: `src/app/[locale]/(dashboard)/admin/dashboard/help-center/page.tsx`
+
 ### AdminPayoutRequestsView
 
 - Path: `src/features/admin/components/AdminPayoutRequestsView.tsx`
 - Type: feature
 - Purpose: Admin "Payout Requests" table — heading + subtitle, a "Sort by" status filter, then a common `DataTable` of payout requests (name/email, total earnings, requested, pending, account number, request date, status badge, row action). Client-side paging, 10 per page.
-- LAYOUT SIGNATURE: Stack (`flex flex-col gap-6 sm:gap-7`): (1) heading block — h1 + subtitle; (2) compact filter row — uppercase `SORT BY` label + `h-8` outlined select; (3) `DataTable` card with `#FFF2EB` header, 8 columns (`name` stacks name over email; `status` uses `Badge` — Paid `success`, Rejected `danger`, Approved `info`, Pending `pending`; `action` is a centred icon button that opens a status menu — `role="menu"` with four `menuitemradio` items (Pending / Approved / Paid / Rejected), current status checked; closes on outside click or Escape; bottom rows open upward), footer strip with brand-orange summary left and outlined orange Previous / Next right.
+- LAYOUT SIGNATURE: Stack (`flex flex-col gap-6 sm:gap-7`): (1) heading block — h1 + subtitle; (2) compact filter row — uppercase `SORT BY` label + `h-8` outlined select; (3) `DataTable` card with `#FFF2EB` header, 8 columns (`name` stacks name over email; `status` uses `Badge` — Paid `success`, Rejected `danger`, Approved `info`, Pending `pending`; `action` is a centred `RowActionMenu` with four radio-style status items (Pending / Approved / Paid / Rejected), current status checked; bottom rows open upward), footer strip with brand-orange summary left and `DataTablePrevNext` right.
 - Props / variants:
   | Prop        | Type                             | Default                         | Description                 |
   | :---------- | :------------------------------- | :------------------------------ | :-------------------------- |
   | `data`      | `AdminPayoutRequestManagementDto`| `ADMIN_PAYOUT_REQUESTS_MOCK_DATA`| Payout request rows         |
   | `className` | `string`                         | `undefined`                     | Outer styling overrides     |
-- Slots / composition: `DataTable` (`footerActions`, `summaryClassName`, `headerClassName`), `Badge`, lucide `MoreVertical`; `Intl.NumberFormat` (`bn-BD` / `en-US`) for amounts; dates as `M/D/YYYY` (UTC).
+- Slots / composition: `DataTable`, `DataTablePrevNext`, `RowActionMenu`, `TableSortSelect`, `Badge`; `Intl.NumberFormat` (`bn-BD` / `en-US`) for amounts; dates as `M/D/YYYY` (UTC).
 - Used in: `src/app/[locale]/(dashboard)/admin/dashboard/payouts/page.tsx`
 
 ### EBookCard
