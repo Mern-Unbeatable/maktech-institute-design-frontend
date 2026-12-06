@@ -415,3 +415,28 @@ export interface AdminFaqItemDto {
 export interface AdminFaqManagementDto {
   itemsByCategory: Record<AdminFaqCategoryId, AdminFaqItemDto[]>;
 }
+
+export type AdminModeratorAccessId =
+  | "overview"
+  | "bookings"
+  | "customers"
+  | "services"
+  | "categories"
+  | "reviews"
+  | "blogPost"
+  | "ads"
+  | "messages";
+
+export type AdminModeratorStatus = "active" | "disabled";
+
+export interface AdminModeratorDto {
+  id: string;
+  name: string;
+  email: string;
+  accessIds: AdminModeratorAccessId[];
+  status: AdminModeratorStatus;
+}
+
+export interface AdminRolePermissionManagementDto {
+  moderators: AdminModeratorDto[];
+}

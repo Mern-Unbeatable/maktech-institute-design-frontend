@@ -319,7 +319,7 @@ Before creating any component, agents must consult this catalog to match existin
 - Props / variants:
   | Variant / Prop | Type                                                                                                      | Default     | Description                                                                                                                                    |
   | :------------- | :-------------------------------------------------------------------------------------------------------- | :---------- | :--------------------------------------------------------------------------------------------------------------------------------------------- |
-  | `variant`      | `"default" \| "brand" \| "action" \| "hero" \| "live" \| "offline" \| "pending" \| "success" \| "danger" \| "info"` | `"default"` | Color theme styling (`"live"`: green `#E5FFE4`/`#058600`, `"offline"`: peach `#FFECE2`/`#FD640F`, `"pending"`: `#FFE6D8`/`#FD640F`, `"success"`: mint `#EAF8F1`/`#16845B`, `"danger"`: rose `#FFF0F1`/`#C93F47`, `"info"`: blue `#F0F5FF`/`#003EB9`) |
+  | `variant`      | `"default" \| "brand" \| "action" \| "hero" \| "live" \| "offline" \| "pending" \| "success" \| "danger" \| "info" \| "neutral"` | `"default"` | Color theme styling (`"live"`: green `#E5FFE4`/`#058600`, `"offline"`: peach `#FFECE2`/`#FD640F`, `"pending"`: `#FFE6D8`/`#FD640F`, `"success"`: mint `#EAF8F1`/`#16845B`, `"danger"`: rose `#FFF0F1`/`#C93F47`, `"info"`: blue `#F0F5FF`/`#003EB9`, `"neutral"`: grey `#EEF0F3`/`#6B7280` (added for the Settings "Disabled" status)) |
 - Slots / composition: Accepts `children: ReactNode`.
 - Example usage:
   ```tsx
@@ -2910,6 +2910,49 @@ Before creating any component, agents must consult this catalog to match existin
   | `className` | `string`                             | `undefined`                          | Outer styling overrides |
 - Slots / composition: `DataTable` (`summary` + `footerActions`), `DataTablePrevNext`.
 - Used in: `src/app/[locale]/(dashboard)/admin/dashboard/instructor-requests/page.tsx`
+
+### AdminRolePermissionView
+
+- Path: `src/features/admin/components/AdminRolePermissionView.tsx`
+- Type: feature
+- Purpose: Admin "Role & Permission Strategy" (Settings) — h1 + subtitle, the invite card, then a "Moderator Management" common `DataTable` (name, email, access, status badge, edit action) with 10 per page and `DataTablePrevNext`. Edit opens `AdminModeratorAccessModal`. Send Invite shows a success toast and clears the form (no real invite yet). Client state only.
+- LAYOUT SIGNATURE: Stack (`flex flex-col gap-6 sm:gap-7`): (1) h1 + subtitle; (2) `AdminRoleInviteCard`; (3) h2 + count line, then `DataTable` card (5 columns, orange summary + Previous/Next footer).
+- Props / variants:
+  | Prop        | Type                                | Default                            | Description           |
+  | :---------- | :---------------------------------- | :--------------------------------- | :-------------------- |
+  | `data`      | `AdminRolePermissionManagementDto`  | `ADMIN_ROLE_PERMISSION_MOCK_DATA`  | Moderator rows        |
+  | `className` | `string`                            | `undefined`                        | Outer styling overrides |
+- Slots / composition: `AdminRoleInviteCard`, `DataTable` (`summary` + `footerActions`), `DataTablePrevNext`, `Badge` (`live` / `neutral`), `AdminModeratorAccessModal`.
+- Used in: `src/app/[locale]/(dashboard)/admin/dashboard/settings/page.tsx`
+
+### AdminRoleInviteCard
+
+- Path: `src/features/admin/components/AdminRoleInviteCard.tsx`
+- Type: feature
+- Purpose: "Invite your team" card — orange title, description, Email and Password inputs, a Role select (single option: Moderator Access) and an orange Send Invite button. Submits only when both fields are filled; the password is not sent anywhere yet.
+- LAYOUT SIGNATURE: Card (`rounded-[13px]`, white, bordered) → title + description → form `grid` (`sm:grid-cols-[1fr_1fr_auto_auto]`, stacked on mobile: email | password | role | button).
+- Props / variants:
+  | Prop        | Type                       | Default     | Description                       |
+  | :---------- | :------------------------- | :---------- | :-------------------------------- |
+  | `onInvite`  | `(email: string) => void`  | required    | Called with the trimmed email     |
+  | `className` | `string`                   | `undefined` | Outer styling overrides           |
+- Slots / composition: `Input` (ui) for email and password, native `select`, orange submit button.
+- Used in: `AdminRolePermissionView`
+
+### AdminModeratorAccessModal
+
+- Path: `src/features/admin/components/AdminModeratorAccessModal.tsx`
+- Type: feature
+- Purpose: "Moderator access" dialog for one moderator — checkbox list of 9 access areas, an Active / Disabled status toggle (selected one is highlighted) and an orange Save. Built on the shared `Modal`; the form remounts per moderator so state resets.
+- LAYOUT SIGNATURE: Modal (`max-w-xs`) → header (title + X) → checkbox list (`flex-col gap-2.5`) → footer row (status toggle left, Save right, top border).
+- Props / variants:
+  | Prop        | Type                                                                      | Default  | Description                          |
+  | :---------- | :------------------------------------------------------------------------ | :------- | :----------------------------------- |
+  | `moderator` | `AdminModeratorDto \| null`                                               | required | Moderator being edited; `null` closes |
+  | `onClose`   | `() => void`                                                              | required | Close handler                        |
+  | `onSave`    | `(id, accessIds, status) => void`                                         | required | Saves access and status              |
+- Slots / composition: `Modal` (ui), native checkboxes (`accent-[#FD640F]`).
+- Used in: `AdminRolePermissionView`
 
 ### AdminFaqManagementView
 

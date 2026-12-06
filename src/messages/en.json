@@ -2769,6 +2769,72 @@
     "add": "Add FAQ",
     "removeItem": "Remove FAQ: {question}"
   },
+  "adminRolePermission": {
+    "metaTitle": "Settings",
+    "metaDescription": "Invite team members and manage moderator access permissions.",
+    "heading": "Role & Permission Strategy",
+    "subtitle": "Documentation of the access control layers implemented in Construpreco. This ensures data security and a focused user experience for each staff role.",
+    "invite": {
+      "title": "Invite your team",
+      "description": "Easily add new members to a role by entering their email addresses below. Once invited, they'll receive an email with a link to join.",
+      "emailLabel": "Email Address",
+      "passwordLabel": "Password",
+      "roleLabel": "Role",
+      "roles": {
+        "moderator": "Moderator Access"
+      },
+      "send": "Send Invite",
+      "successTitle": "Invitation sent",
+      "successText": "An invitation was sent to {email}."
+    },
+    "moderators": {
+      "heading": "Moderator Management",
+      "count": "{count} moderator"
+    },
+    "columns": {
+      "name": "Moderator name",
+      "email": "Email",
+      "access": "Access",
+      "status": "Status",
+      "action": "Action"
+    },
+    "access": {
+      "overview": "Dashboard/ Overview",
+      "bookings": "Bookings",
+      "customers": "Customers",
+      "services": "Services",
+      "categories": "Categories Management",
+      "reviews": "Reviews",
+      "blogPost": "Blog Post",
+      "ads": "Ads Management",
+      "messages": "Messages"
+    },
+    "accessOptions": {
+      "overview": "Overview / Analytics",
+      "bookings": "Bookings",
+      "customers": "Customers",
+      "services": "Services",
+      "categories": "Categories Management",
+      "reviews": "Reviews",
+      "blogPost": "Blog Post",
+      "ads": "Ads Management",
+      "messages": "Message"
+    },
+    "status": {
+      "active": "Active",
+      "disabled": "Disabled"
+    },
+    "editAccess": "Edit access for {name}",
+    "modal": {
+      "title": "Moderator access",
+      "close": "Close moderator access",
+      "save": "Save"
+    },
+    "showingResults": "Showing {start} to {end} of {total} results",
+    "previous": "Previous",
+    "next": "Next",
+    "emptyText": "No moderators yet."
+  },
   "adminHelpCenter": {
     "metaTitle": "Help Center",
     "metaDescription": "Manage help center requests: review, resolve, reject or delete them.",
