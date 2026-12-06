@@ -2729,6 +2729,42 @@
       "averageOrderValue": "Average order value"
     }
   },
+  "adminPayouts": {
+    "metaTitle": "Payout Requests",
+    "metaDescription": "Manage and track payout requests, review payment details, and monitor earnings and withdrawal activities.",
+    "heading": "Payout Requests",
+    "subtitle": "Manage and track payout requests, review payment details, and monitor your earnings and withdrawal activities.",
+    "sortLabel": "Sort by",
+    "filter": {
+      "all": "All Requests",
+      "pending": "Pending",
+      "approved": "Approved",
+      "paid": "Paid",
+      "rejected": "Rejected"
+    },
+    "columns": {
+      "name": "Name",
+      "totalEarnings": "Total earnings",
+      "requested": "Requested",
+      "pending": "Pending",
+      "accountNo": "Account No",
+      "requestDate": "Request Date",
+      "status": "Status",
+      "action": "Action"
+    },
+    "status": {
+      "pending": "Pending",
+      "approved": "Approved",
+      "paid": "Paid",
+      "rejected": "Rejected"
+    },
+    "showingResults": "Showing {start} to {end} of {total} results",
+    "previous": "Previous",
+    "next": "Next",
+    "emptyText": "No payout requests found.",
+    "actionsLabel": "Row actions",
+    "changeStatus": "Change status"
+  },
   "adminPromoCodes": {
     "metaTitle": "Promo Code Management — Admin Dashboard",
     "metaDescription": "Create and manage promotional codes for your e-commerce platform.",

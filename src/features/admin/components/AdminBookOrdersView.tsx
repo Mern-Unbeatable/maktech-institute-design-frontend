@@ -3,16 +3,17 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 
-import { DataTable, type DataTableColumn } from "@/components/common/DataTable";
+import {
+  DataTable,
+  type DataTableColumn,
+  dataTableFooterButtonClass as FOOTER_BUTTON_CLASS,
+} from "@/components/common/DataTable";
 import { cn } from "@/lib/utils/cn";
 
 import { ADMIN_BOOK_ORDERS_MOCK_DATA } from "../mocks/adminBookOrdersMockData";
 import type { AdminBookOrderDto, AdminBookOrderManagementDto } from "../types";
 
 const ITEMS_PER_PAGE = 10;
-
-const FOOTER_BUTTON_CLASS =
-  "font-plus-jakarta-sans h-8 cursor-pointer rounded-[6px] border border-[#FD640F] bg-white px-3.5 text-xs font-medium text-[#FD640F] transition-colors hover:bg-[#FFF2EB] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-white";
 
 export interface AdminBookOrdersViewProps {
   data?: AdminBookOrderManagementDto;

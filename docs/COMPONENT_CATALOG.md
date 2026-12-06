@@ -1698,7 +1698,8 @@ Before creating any component, agents must consult this catalog to match existin
   | `tableClassName` | `string`                          | `undefined` | Override table min-width                          |
   | `className`      | `string`                          | `undefined` | Outer card overrides                              |
 - Slots / composition: common `Pagination`; cells render any node (e.g. `Badge`, action menus).
-- Used in (also): `src/features/admin/components/AdminBookOrdersView.tsx` (uses `footerActions` + `summaryClassName`).
+- Used in (also): `src/features/admin/components/AdminBookOrdersView.tsx`, `src/features/admin/components/AdminPayoutRequestsView.tsx` (uses `footerActions` + `summaryClassName`).
+- Shared export: `dataTableFooterButtonClass` — outlined orange Previous / Next button style for `footerActions`.
 - Example usage:
   ```tsx
   <DataTable
@@ -2829,6 +2830,20 @@ Before creating any component, agents must consult this catalog to match existin
   | `className` | `string`                       | `undefined`                  | Outer styling overrides        |
 - Slots / composition: `DataTable` (`footerActions`, `summaryClassName`); locale-aware number formatting; dates as `YYYY-MM-DD` (UTC).
 - Used in: `src/app/[locale]/(dashboard)/admin/dashboard/book-orders/page.tsx`
+
+### AdminPayoutRequestsView
+
+- Path: `src/features/admin/components/AdminPayoutRequestsView.tsx`
+- Type: feature
+- Purpose: Admin "Payout Requests" table — heading + subtitle, a "Sort by" status filter, then a common `DataTable` of payout requests (name/email, total earnings, requested, pending, account number, request date, status badge, row action). Client-side paging, 10 per page.
+- LAYOUT SIGNATURE: Stack (`flex flex-col gap-6 sm:gap-7`): (1) heading block — h1 + subtitle; (2) compact filter row — uppercase `SORT BY` label + `h-8` outlined select; (3) `DataTable` card with `#FFF2EB` header, 8 columns (`name` stacks name over email; `status` uses `Badge` — Paid `success`, Rejected `danger`, Approved `info`, Pending `pending`; `action` is a centred icon button that opens a status menu — `role="menu"` with four `menuitemradio` items (Pending / Approved / Paid / Rejected), current status checked; closes on outside click or Escape; bottom rows open upward), footer strip with brand-orange summary left and outlined orange Previous / Next right.
+- Props / variants:
+  | Prop        | Type                             | Default                         | Description                 |
+  | :---------- | :------------------------------- | :------------------------------ | :-------------------------- |
+  | `data`      | `AdminPayoutRequestManagementDto`| `ADMIN_PAYOUT_REQUESTS_MOCK_DATA`| Payout request rows         |
+  | `className` | `string`                         | `undefined`                     | Outer styling overrides     |
+- Slots / composition: `DataTable` (`footerActions`, `summaryClassName`, `headerClassName`), `Badge`, lucide `MoreVertical`; `Intl.NumberFormat` (`bn-BD` / `en-US`) for amounts; dates as `M/D/YYYY` (UTC).
+- Used in: `src/app/[locale]/(dashboard)/admin/dashboard/payouts/page.tsx`
 
 ### EBookCard
 

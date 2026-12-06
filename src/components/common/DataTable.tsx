@@ -55,6 +55,10 @@ export interface DataTableProps<T> {
   className?: string;
 }
 
+/** Shared outlined Previous / Next button style for DataTable `footerActions`. */
+export const dataTableFooterButtonClass =
+  "font-plus-jakarta-sans h-8 cursor-pointer rounded-[6px] border border-[#FD640F] bg-white px-3.5 text-xs font-medium text-[#FD640F] transition-colors hover:bg-[#FFF2EB] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-white";
+
 const cellEmphasis = {
   primary:
     "text-[13px] leading-snug font-medium text-[#0C0C0C] sm:text-sm",

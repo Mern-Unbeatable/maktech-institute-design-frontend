@@ -8,6 +8,8 @@ export * from "./components/AdminDashboardOverviewView";
 export * from "./components/AdminRevenueOverviewCard";
 export * from "./components/AdminCourseTypeCard";
 export * from "./components/AdminAnalyticsView";
+export * from "./components/AdminPayoutRequestsView";
+export * from "./mocks/adminPayoutRequestsMockData";
 export * from "./mocks/adminAnalyticsMockData";
 export * from "./components/AdminStudentManagementView";
 export * from "./mocks/adminCourseStudentsMockData";

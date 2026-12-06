@@ -242,6 +242,29 @@ export type AdminManagedEbookDto = ProductDto & {
   status: AdminEbookStatus;
 };
 
+export type AdminPayoutRequestStatus = "pending" | "approved" | "paid" | "rejected";
+
+/** One row of the admin "Payout Requests" table. Amounts are in whole units of their column currency. */
+export interface AdminPayoutRequestDto {
+  id: string;
+  name: string;
+  email: string;
+  /** USD */
+  totalEarnings: number;
+  /** USD */
+  requested: number;
+  /** BDT */
+  pending: number;
+  accountNumber: string;
+  /** ISO timestamp of the request */
+  requestedAt: string;
+  status: AdminPayoutRequestStatus;
+}
+
+export interface AdminPayoutRequestManagementDto {
+  requests: AdminPayoutRequestDto[];
+}
+
 /** How a headline analytics value is rendered. */
 export type AdminAnalyticsStatFormat = "taka" | "usd" | "compact";
 
