@@ -1,9 +1,10 @@
 "use client";
 
+import "sweetalert2/dist/sweetalert2.min.css";
+
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useMemo, useState } from "react";
 import Swal from "sweetalert2";
-import "sweetalert2/dist/sweetalert2.min.css";
 
 import { DataTable, type DataTableColumn } from "@/components/common/DataTable";
 import { RowActionMenu } from "@/components/common/RowActionMenu";
@@ -12,13 +13,12 @@ import { Badge, type BadgeProps } from "@/components/ui/Badge";
 import { cn } from "@/lib/utils/cn";
 
 import { ADMIN_HELP_CENTER_MOCK_DATA } from "../mocks/adminHelpCenterMockData";
-
-import { AdminHelpRequestDetailsModal } from "./AdminHelpRequestDetailsModal";
 import type {
   AdminHelpCenterManagementDto,
   AdminHelpRequestDto,
   AdminHelpRequestStatus,
 } from "../types";
+import { AdminHelpRequestDetailsModal } from "./AdminHelpRequestDetailsModal";
 
 const ITEMS_PER_PAGE = 10;
 
