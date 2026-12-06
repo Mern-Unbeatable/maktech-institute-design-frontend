@@ -2662,7 +2662,7 @@
       "change": "Change",
       "remove": "Remove",
       "removeImage": "Remove {name}",
-      "removeImageShort": "Close",
+      "cover": "Cover",
       "draft": "Draft",
       "upload": "Upload",
       "mockSavedTitle": "Saved for preview",

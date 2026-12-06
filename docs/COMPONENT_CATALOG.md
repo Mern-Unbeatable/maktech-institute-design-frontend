@@ -213,7 +213,8 @@ Before creating any component, agents must consult this catalog to match existin
   | `className`          | `string`                  | `undefined`       | Outer styling              |
   | `aria-label`         | `string`                  | `undefined`       | Accessibility label        |
 - Slots / composition: `StarterKit` (H1–H3) + `Underline` + `TextStyle`/`Color`/`FontSize` + `Highlight` + `Link` + `TextAlign` + `Placeholder` + nest shortcuts. External value sync skipped while focused.
-- Used in: `src/features/admin/components/AdminCourseFormView.tsx`, `src/features/admin/components/AdminEbookFormView.tsx`
+- `toolbar` (optional, `"full"` | `"basic"`, default `"full"`): `basic` keeps only Bold/Italic/Underline/Strike, font size, text colour label, and bullet/ordered lists (hides undo/redo, headings, highlight, indent, alignment, link, clear formatting, and the swatch palette). Used by the Create E-book form to match its design. `full` output is unchanged.
+- Used in: `src/features/admin/components/AdminCourseFormView.tsx`, `src/features/admin/components/AdminEbookFormView.tsx` (`toolbar="basic"`)
 
 ### StarRating
 
@@ -2756,7 +2757,7 @@ Before creating any component, agents must consult this catalog to match existin
 - Path: `src/features/admin/components/AdminEbookFormView.tsx`
 - Type: feature
 - Purpose: Create New E-book form — book meta row (category select, language, length, written by, price), title, three `RichTextEditor` blocks (short description, about this book, what you will learn), book file `FileDropzone` (`variant="file"`), cover image `FileDropzone` (`variant="image"`) with blob thumbnails + remove, and Draft / Upload footer. Local state only; Draft/Upload do not persist and show a demo notice.
-- LAYOUT SIGNATURE: Stack (`flex flex-col gap-6 sm:gap-7`): (1) h1 + subtitle; (2) white `rounded-[13px]` form card containing a meta grid (`grid-cols-1 sm:grid-cols-2 lg:grid-cols-5`), full-width title, three full-width rich-text blocks, book file dropzone, image dropzone + thumbnail row, and right-aligned Draft (`#FFE3D3`) + Upload (`#FD640F`) buttons.
+- LAYOUT SIGNATURE: Stack on the page background, no card (`flex flex-col gap-5`): (1) h1 + subtitle; (2) meta row of 5 fields (`grid-cols-2 md:grid-cols-3 lg:grid-cols-5`): category select, language, length, written by, price; (3) full-width title; (4) three full-width basic-toolbar `RichTextEditor` blocks; (5) book file `FileDropzone` (`variant="file"`); (6) image `FileDropzone` (`variant="image"`) + row of 80px thumbnails with a "Cover" badge on the first and a top-right remove icon; (7) right-aligned compact Draft (`#FFE3D3`) + Upload (`#FD640F`) buttons (`h-8`).
 - Props / variants:
   | Prop        | Type     | Default     | Description                    |
   | :---------- | :------- | :---------- | :----------------------------- |

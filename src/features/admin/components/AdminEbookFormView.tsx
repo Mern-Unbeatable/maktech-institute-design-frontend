@@ -23,9 +23,9 @@ interface EbookImageDraft {
 }
 
 const INPUT_CLASS =
-  "font-plus-jakarta-sans h-10 w-full rounded-[8px] border border-[#C0C0C0] bg-white px-3 text-sm text-[#374151] outline-none placeholder:text-[#9CA3AF] focus:border-[#FD640F]";
+  "font-plus-jakarta-sans h-9 w-full rounded-[6px] border border-[#C0C0C0] bg-white px-3 text-xs text-[#374151] outline-none placeholder:text-[#9CA3AF] focus:border-[#FD640F]";
 
-const LABEL_TEXT_CLASS = "font-plus-jakarta-sans text-sm text-[#1F2937]";
+const LABEL_TEXT_CLASS = "font-plus-jakarta-sans text-xs font-medium text-[#1F2937]";
 
 /**
  * Create New E-book form — book meta row (category, language, length, author, price),
@@ -111,9 +111,9 @@ export function AdminEbookFormView({ className }: AdminEbookFormViewProps) {
 
       <form
         onSubmit={handleSubmit}
-        className="flex flex-col gap-6 rounded-[13px] border border-[#E8E9ED] bg-white p-4 sm:p-6"
+        className="flex flex-col gap-5"
       >
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid grid-cols-2 gap-x-4 gap-y-4 md:grid-cols-3 lg:grid-cols-5">
           <label className="flex flex-col gap-1.5">
             <span className={LABEL_TEXT_CLASS}>{t("categoryLabel")}</span>
             <select
@@ -195,6 +195,7 @@ export function AdminEbookFormView({ className }: AdminEbookFormViewProps) {
             value={shortDescription}
             onChange={setShortDescription}
             placeholder={t("richTextPlaceholder")}
+            toolbar="basic"
             aria-label={t("shortDescriptionLabel")}
           />
         </div>
@@ -205,6 +206,7 @@ export function AdminEbookFormView({ className }: AdminEbookFormViewProps) {
             value={aboutBook}
             onChange={setAboutBook}
             placeholder={t("richTextPlaceholder")}
+            toolbar="basic"
             aria-label={t("aboutBookLabel")}
           />
         </div>
@@ -215,6 +217,7 @@ export function AdminEbookFormView({ className }: AdminEbookFormViewProps) {
             value={whatYouWillLearn}
             onChange={setWhatYouWillLearn}
             placeholder={t("richTextPlaceholder")}
+            toolbar="basic"
             aria-label={t("whatYouWillLearnLabel")}
           />
         </div>
@@ -251,22 +254,26 @@ export function AdminEbookFormView({ className }: AdminEbookFormViewProps) {
           />
 
           {images.length > 0 ? (
-            <ul className="flex flex-wrap gap-3">
-              {images.map((image) => (
+              <ul className="flex flex-wrap gap-2.5">
+              {images.map((image, index) => (
                 <li
                   key={image.id}
-                  className="relative size-24 overflow-hidden rounded-[8px] border border-[#E8E9ED] bg-[#F7F7F5] sm:size-28"
+                  className="relative size-20 shrink-0 overflow-hidden rounded-[8px] bg-[#F7F7F5]"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element -- local blob preview */}
                   <img src={image.url} alt={image.name} className="size-full object-cover" />
+                  {index === 0 ? (
+                    <span className="font-plus-jakarta-sans absolute top-1 left-1 rounded-[4px] bg-[#110D0D]/80 px-1.5 py-0.5 text-[10px] font-medium text-white">
+                      {t("cover")}
+                    </span>
+                  ) : null}
                   <button
                     type="button"
                     onClick={() => handleRemoveImage(image.id)}
                     aria-label={t("removeImage", { name: image.name })}
-                    className="absolute top-1.5 left-1.5 inline-flex cursor-pointer items-center gap-1 rounded-[4px] bg-white/95 px-1.5 py-0.5 text-[10px] font-semibold text-[#110D0D] shadow-xs transition-opacity hover:opacity-90"
+                    className="absolute top-1 right-1 inline-flex size-5 cursor-pointer items-center justify-center rounded-full bg-white/95 text-[#CD0000] shadow-xs transition-opacity hover:opacity-90"
                   >
-                    <X className="size-2.5" aria-hidden="true" />
-                    {t("removeImageShort")}
+                    <X className="size-3" aria-hidden="true" />
                   </button>
                 </li>
               ))}
@@ -278,14 +285,14 @@ export function AdminEbookFormView({ className }: AdminEbookFormViewProps) {
           <button
             type="button"
             onClick={handleSave}
-            className="font-plus-jakarta-sans inline-flex cursor-pointer items-center justify-center rounded-[8px] bg-[#FFE3D3] px-5 py-2.5 text-sm font-medium text-[#110D0D] shadow-[inset_0_4px_4px_rgba(0,0,0,0.25)] transition-opacity hover:opacity-95"
+            className="font-plus-jakarta-sans inline-flex h-8 cursor-pointer items-center justify-center rounded-[6px] bg-[#FFE3D3] px-4 text-xs font-medium text-[#110D0D] shadow-[inset_0_4px_4px_rgba(0,0,0,0.25)] transition-opacity hover:opacity-95"
           >
             {t("draft")}
           </button>
           <button
             type="button"
             onClick={handleSave}
-            className="font-plus-jakarta-sans inline-flex cursor-pointer items-center justify-center rounded-[8px] bg-[#FD640F] px-5 py-2.5 text-sm font-medium text-white shadow-[inset_0_4px_4px_rgba(0,0,0,0.25)] transition-opacity hover:opacity-95"
+            className="font-plus-jakarta-sans inline-flex h-8 cursor-pointer items-center justify-center rounded-[6px] bg-[#FD640F] px-4 text-xs font-medium text-white shadow-[inset_0_4px_4px_rgba(0,0,0,0.25)] transition-opacity hover:opacity-95"
           >
             {t("upload")}
           </button>
