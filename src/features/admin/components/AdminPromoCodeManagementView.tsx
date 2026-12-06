@@ -3,7 +3,7 @@
 import { MoreVertical, Plus, Ticket } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import {
-  useEffect,
+  useCallback,
   useMemo,
   useRef,
   useState,
@@ -12,6 +12,7 @@ import {
 import Swal from "sweetalert2";
 import "sweetalert2/dist/sweetalert2.min.css";
 
+import { AnchoredMenu } from "@/components/common/AnchoredMenu";
 import { DataTable, type DataTableColumn } from "@/components/common/DataTable";
 import { Badge } from "@/components/ui/Badge";
 import { Link } from "@/i18n/navigation";
@@ -69,29 +70,7 @@ export function AdminPromoCodeManagementView({
   const [detailsId, setDetailsId] = useState<string | null>(null);
   const menuRef = useRef<HTMLDivElement | null>(null);
 
-  useEffect(() => {
-    if (!openMenuId) return;
-
-    const handlePointerDown = (event: MouseEvent) => {
-      if (
-        menuRef.current &&
-        !menuRef.current.contains(event.target as Node)
-      ) {
-        setOpenMenuId(null);
-      }
-    };
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpenMenuId(null);
-    };
-
-    document.addEventListener("mousedown", handlePointerDown);
-    document.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.removeEventListener("mousedown", handlePointerDown);
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [openMenuId]);
+  const closeMenu = useCallback(() => setOpenMenuId(null), []);
 
   const formatNumber = (num: number | string): string => {
     if (!isBangla) return String(num);
@@ -241,11 +220,6 @@ export function AdminPromoCodeManagementView({
       emphasis: "none",
       cell: (promo) => {
         const isMenuOpen = openMenuId === promo.id;
-        const rowIndex = paginatedPromoCodes.indexOf(promo);
-        const opensUpward =
-          paginatedPromoCodes.length > 3 &&
-          rowIndex >= paginatedPromoCodes.length - 2;
-
         return (
           <div
             className="relative inline-flex"
@@ -263,12 +237,10 @@ export function AdminPromoCodeManagementView({
             </button>
 
             {isMenuOpen ? (
-              <div
-                role="menu"
-                className={cn(
-                  "absolute right-0 z-20 min-w-37 overflow-hidden rounded-[8px] bg-white shadow-[0px_8px_24px_rgba(0,0,0,0.12)]",
-                  opensUpward ? "bottom-full mb-1" : "top-full mt-1",
-                )}
+              <AnchoredMenu
+                anchorRef={menuRef}
+                onClose={closeMenu}
+                className="min-w-37 overflow-hidden rounded-[8px] bg-white shadow-[0px_8px_24px_rgba(0,0,0,0.12)]"
               >
                 <button
                   type="button"
@@ -325,7 +297,7 @@ export function AdminPromoCodeManagementView({
                     </button>
                   );
                 })}
-              </div>
+              </AnchoredMenu>
             ) : null}
           </div>
         );

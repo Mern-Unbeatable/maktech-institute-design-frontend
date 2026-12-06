@@ -1,8 +1,9 @@
 "use client";
 
 import { Check, MoreVertical } from "lucide-react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useRef, useState, type ReactNode } from "react";
 
+import { AnchoredMenu } from "@/components/common/AnchoredMenu";
 import { cn } from "@/lib/utils/cn";
 
 export interface RowActionMenuItem {
@@ -26,15 +27,16 @@ export interface RowActionMenuProps {
   triggerLabel: string;
   /** Accessible label of the opened menu */
   menuLabel?: string;
-  /** Open the menu above the trigger (use for the last rows so the table does not clip it) */
+  /** Prefer opening above the trigger. Optional: the menu already flips by itself when there is no room below. */
   opensUpward?: boolean;
   className?: string;
 }
 
 /**
  * ⋮ row action menu for data tables. Owns its open state and closes on outside click or Escape.
- * LAYOUT: `size-8` round icon trigger → absolutely positioned white `rounded-[8px]` menu (`min-w-37`,
- * right-aligned) with `text-xs font-medium` items; default items fill orange on hover.
+ * LAYOUT: `size-8` round icon trigger → white `rounded-[8px]` menu (`min-w-37`, right-aligned) with
+ * `text-xs font-medium` items; default items fill orange on hover. The menu is portalled
+ * (`AnchoredMenu`) so table overflow never clips it or adds a scrollbar.
  */
 export function RowActionMenu({
   items,
@@ -45,26 +47,7 @@ export function RowActionMenu({
 }: RowActionMenuProps) {
   const [isOpen, setIsOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const handlePointerDown = (event: MouseEvent) => {
-      if (rootRef.current && !rootRef.current.contains(event.target as Node)) {
-        setIsOpen(false);
-      }
-    };
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setIsOpen(false);
-    };
-
-    document.addEventListener("mousedown", handlePointerDown);
-    document.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.removeEventListener("mousedown", handlePointerDown);
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [isOpen]);
+  const closeMenu = useCallback(() => setIsOpen(false), []);
 
   return (
     <div ref={rootRef} className={cn("relative inline-flex", className)}>
@@ -80,13 +63,12 @@ export function RowActionMenu({
       </button>
 
       {isOpen ? (
-        <div
-          role="menu"
-          aria-label={menuLabel}
-          className={cn(
-            "absolute right-0 z-20 min-w-37 overflow-hidden rounded-[8px] bg-white text-left shadow-[0px_8px_24px_rgba(0,0,0,0.12)]",
-            opensUpward ? "bottom-full mb-1" : "top-full mt-1",
-          )}
+        <AnchoredMenu
+          anchorRef={rootRef}
+          onClose={closeMenu}
+          preferUpward={opensUpward}
+          ariaLabel={menuLabel}
+          className="min-w-37 overflow-hidden rounded-[8px] bg-white text-left shadow-[0px_8px_24px_rgba(0,0,0,0.12)]"
         >
           {items.map((item) => {
             const isRadio = item.checked !== undefined;
@@ -113,7 +95,7 @@ export function RowActionMenu({
               </button>
             );
           })}
-        </div>
+        </AnchoredMenu>
       ) : null}
     </div>
   );

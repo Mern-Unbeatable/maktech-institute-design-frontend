@@ -2665,7 +2665,7 @@ Before creating any component, agents must consult this catalog to match existin
   | :---------- | :------------------------------ | :--------------------------- | :---------------------- |
   | `data`      | `AdminPromoCodeManagementDto`   | `ADMIN_PROMO_CODES_MOCK_DATA` | Promo code roster      |
   | `className` | `string`                        | `undefined`                  | Outer styling overrides |
-- Slots / composition: common `DataTable`, common `Pagination`, `Badge` (`success`/`danger`/grey `default`), SweetAlert2 delete confirm, Lucide `Plus`/`MoreVertical`/`Ticket`.
+- Slots / composition: common `DataTable`, common `Pagination`, common `AnchoredMenu` (row menu panel, portalled so the table never shows a scrollbar), `Badge` (`success`/`danger`/grey `default`), SweetAlert2 delete confirm, Lucide `Plus`/`MoreVertical`/`Ticket`.
 - Used in: `src/app/[locale]/(dashboard)/admin/dashboard/promo-codes/page.tsx`
 
 ### AdminPromoCodeDetailsModal
@@ -2836,16 +2836,32 @@ Before creating any component, agents must consult this catalog to match existin
 - Path: `src/components/common/RowActionMenu.tsx`
 - Type: common
 - Purpose: ⋮ row action menu for data tables. Owns its open state; closes on outside click or Escape. Items can be plain actions or radio-style options (check mark) for "change status".
-- LAYOUT SIGNATURE: `size-8` round icon trigger (`MoreVertical`, `#6D6F78`, peach hover) → absolutely positioned white `rounded-[8px]` menu (`min-w-37`, `right-0`, `z-20`, shadow) opening below, or above with `opensUpward`; items `px-3 py-2 text-xs font-medium` — default items fill `#FD640F` with white text on hover, `tone="primary"` is filled orange.
+- LAYOUT SIGNATURE: `size-8` round icon trigger (`MoreVertical`, `#6D6F78`, peach hover) → white `rounded-[8px]` menu (`min-w-37`, right-aligned to the trigger, shadow) rendered through `AnchoredMenu` (portal, `fixed`) so table overflow never clips it or adds a scrollbar; opens below and flips above automatically when there is no room (or with `opensUpward` as a preference); items `px-3 py-2 text-xs font-medium` — default items fill `#FD640F` with white text on hover, `tone="primary"` is filled orange.
 - Props / variants:
   | Prop          | Type                 | Default     | Description                                                  |
   | :------------ | :------------------- | :---------- | :----------------------------------------------------------- |
   | `items`       | `RowActionMenuItem[]`| required    | `{ id, label, onSelect, tone?: "default" \| "primary", checked? }` — `checked` defined ⇒ `menuitemradio` + check mark |
   | `triggerLabel`| `string`             | required    | Accessible label of the ⋮ button                             |
   | `menuLabel`   | `string`             | `undefined` | Accessible label of the opened menu                          |
-  | `opensUpward` | `boolean`            | `false`     | Open above the trigger (last rows)                           |
+  | `opensUpward` | `boolean`            | `false`     | Prefer opening above the trigger (auto-flip already handles last rows) |
   | `className`   | `string`             | `undefined` | Wrapper overrides                                            |
 - Used in: `AdminPayoutRequestsView` (status options with check), `AdminHelpCenterView` (See Details / Delete / Resolved / Rejected). Affiliate, Promo Code and Instructor tables still use their own inline menus.
+
+### AnchoredMenu
+
+- Path: `src/components/common/AnchoredMenu.tsx`
+- Type: common
+- Purpose: Floating menu panel for ⋮ triggers inside scrolling tables. Rendered in a portal with `position: fixed`, right-aligned to an anchor element; flips above the anchor when there is no room below. Closes on outside click, Escape, resize and scroll. The caller owns the trigger and open state.
+- LAYOUT SIGNATURE: panel only (no trigger) — `fixed z-40`, `right` aligned to the anchor's right edge, `4px` gap, content/styling supplied via `className` + children.
+- Props / variants:
+  | Prop           | Type                          | Default  | Description                                    |
+  | :------------- | :---------------------------- | :------- | :--------------------------------------------- |
+  | `anchorRef`    | `RefObject<HTMLElement\|null>`| required | Element the panel attaches to (trigger wrapper) |
+  | `onClose`      | `() => void`                  | required | Called on outside click / Escape / resize / scroll (keep it stable, e.g. `useCallback`) |
+  | `preferUpward` | `boolean`                     | `false`  | Prefer opening above the anchor                |
+  | `role` / `ariaLabel` | `string`                | `menu` / — | Accessibility                                |
+  | `className`    | `string`                      | —        | Panel styling                                  |
+- Used in: `RowActionMenu`, `AdminPromoCodeManagementView`. Affiliate and Instructor Management tables still use inline absolute menus (same scrollbar risk).
 
 ### TableSortSelect
 
