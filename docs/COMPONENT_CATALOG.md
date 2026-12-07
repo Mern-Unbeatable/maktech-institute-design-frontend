@@ -2964,7 +2964,7 @@ Before creating any component, agents must consult this catalog to match existin
 
 - Path: `src/components/common/NotificationsListView.tsx`
 - Type: common
-- Purpose: Shared notifications feed used by **student, instructor, and admin** — student feature set for everyone: category icon + pill, message, unread dot, CTA link, delete, Mark all as read, toast, empty state, common Pagination (6/page). Page texts are passed as props so each role keeps its own translation namespace.
+- Purpose: Shared notifications feed used by **student, instructor, admin, and affiliate** — student feature set for everyone: category icon + pill, message, unread dot, CTA link, delete, Mark all as read, toast, empty state, common Pagination (6/page). Page texts are passed as props so each role keeps its own translation namespace.
 - LAYOUT SIGNATURE: Stack (`flex flex-col gap-6 sm:gap-7`): (1) header — title/subtitle left, outlined "Mark all as read" right; (2) white card (`rounded-[20px] sm:rounded-[24px]`, `#E8E6E2` outline) with rows (category icon box, category pill, message + unread dot, timestamp | CTA + delete); (3) common `<Pagination />` when > 6 items.
 - Props / variants:
   | Prop                       | Type                       | Default     | Description                    |
@@ -2979,7 +2979,7 @@ Before creating any component, agents must consult this catalog to match existin
   | `unreadLabel`              | `string`                   | required    | Unread dot a11y label          |
   | `className`                | `string`                   | `undefined` | Outer overrides                |
 - Slots / composition: Lucide icons, `Link`, common `Pagination`.
-- Used in: admin / instructor / student `dashboard/notifications` pages
+- Used in: admin / instructor / student / affiliate `dashboard/notifications` pages
 
 ### AdminNotifications (route data)
 
@@ -2987,6 +2987,13 @@ Before creating any component, agents must consult this catalog to match existin
 - Type: mock
 - Purpose: Mock rows for the admin Notifications page (same content as the design). Rendered through `NotificationsListView`.
 - Used in: `src/app/[locale]/(dashboard)/admin/dashboard/notifications/page.tsx`
+
+### AffiliateNotifications (route data)
+
+- Path: `src/features/affiliate/mocks/affiliateNotificationsMockData.ts`
+- Type: mock
+- Purpose: Mock rows for the affiliate Notifications page (referrals, commissions, payouts). Rendered through `NotificationsListView`.
+- Used in: `src/app/[locale]/(dashboard)/affiliate/dashboard/notifications/page.tsx`
 
 ### AdminRolePermissionView
 

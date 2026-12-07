@@ -20,7 +20,7 @@ import { Pagination } from "@/components/common/Pagination";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils/cn";
 
-/** Shared notification categories across student / instructor / admin feeds. */
+/** Shared notification categories across student / instructor / admin / affiliate feeds. */
 export type NotificationFeedCategory =
   | "live_classes"
   | "recorded_videos"

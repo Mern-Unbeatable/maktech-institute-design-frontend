@@ -2910,6 +2910,19 @@
     "deletedToast": "Notification removed",
     "unread": "Unread"
   },
+  "affiliateNotifications": {
+    "metaTitle": "Notifications — Affiliator Dashboard",
+    "metaDescription": "Stay current with referrals, commissions, payouts, and promo updates.",
+    "heading": "Notifications",
+    "subtitle": "Stay up to date with referrals, commissions, and payouts.",
+    "markAllAsRead": "Mark all as read",
+    "allMarkedReadToast": "All notifications marked as read",
+    "emptyTitle": "No notifications yet",
+    "emptyDescription": "You're all caught up! Check back later for referrals, commissions, and payout updates.",
+    "deleteNotification": "Delete notification",
+    "deletedToast": "Notification removed",
+    "unread": "Unread"
+  },
   "adminRolePermission": {
     "metaTitle": "Role & Permission",
     "metaDescription": "Invite team members and manage moderator access permissions.",

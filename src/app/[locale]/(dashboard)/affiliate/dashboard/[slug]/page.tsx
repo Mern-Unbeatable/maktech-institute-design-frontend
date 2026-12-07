@@ -15,7 +15,6 @@ export function generateStaticParams() {
   const slugs = [
     "payments-earnings",
     "purchases-commissions",
-    "notifications",
     "profile",
   ];
 

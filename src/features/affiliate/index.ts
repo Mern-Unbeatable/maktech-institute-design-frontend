@@ -3,6 +3,7 @@ export * from "./components/AffiliateInterestForm";
 export * from "./components/AffiliateStepCard";
 export * from "./components/AffiliateView";
 export * from "./mocks/affiliateData";
+export * from "./mocks/affiliateNotificationsMockData";
 export * from "./repositories/AffiliateApiRepository";
 export * from "./repositories/AffiliateMockRepository";
 export * from "./repositories/IAffiliateRepository";
