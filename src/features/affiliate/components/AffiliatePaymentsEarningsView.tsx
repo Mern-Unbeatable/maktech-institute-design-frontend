@@ -23,6 +23,11 @@ import type {
   AffiliateWithdrawalStatus,
 } from "../types/paymentsEarnings";
 
+import {
+  AffiliateWithdrawModal,
+  type AffiliateWithdrawFormValues,
+} from "./AffiliateWithdrawModal";
+
 const ITEMS_PER_PAGE = 7;
 const TABLE_TOP_ID = "affiliate-withdrawal-history-top";
 
@@ -136,6 +141,8 @@ export function AffiliatePaymentsEarningsView({
 
   const [currentPage, setCurrentPage] = useState(1);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [isWithdrawOpen, setIsWithdrawOpen] = useState(false);
+  const [withdrawals, setWithdrawals] = useState(data.withdrawals);
 
   const showToast = (message: string) => {
     setToastMessage(message);
@@ -151,18 +158,48 @@ export function AffiliatePaymentsEarningsView({
     }
   };
 
-  const handleWithdraw = () => {
+  const closeWithdrawModal = () => setIsWithdrawOpen(false);
+
+  const handleWithdrawSubmit = (values: AffiliateWithdrawFormValues) => {
+    const formattedAmount = `৳${values.amount.toLocaleString("en-US")}`;
+    const today = new Date();
+    const dateEn = today.toLocaleDateString("en-GB", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    });
+    const isBkash = values.paymentMethod === "bkash";
+
+    const newRow: AffiliateWithdrawalRowDto = {
+      id: `wd-${Date.now()}`,
+      withdrawalId: `WD-${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}${String(today.getDate()).padStart(2, "0")}`,
+      paymentMethod: values.paymentMethod,
+      paymentMethodLabel: isBkash ? "bKash" : "Nagad",
+      paymentMethodLabelBn: isBkash ? "বিকাশ" : "নগদ",
+      accountNumber: values.accountNumber,
+      amount: formattedAmount,
+      amountBn: formattedAmount,
+      requestDate: dateEn,
+      requestDateBn: dateEn,
+      status: "pending",
+      statusLabel: "Pending",
+      statusLabelBn: "পেন্ডিং",
+    };
+
+    setWithdrawals((prev) => [newRow, ...prev]);
+    setCurrentPage(1);
+    closeWithdrawModal();
     showToast(t("withdrawToast"));
   };
 
-  const totalCount = data.withdrawals.length;
+  const totalCount = withdrawals.length;
   const totalPages = Math.max(1, Math.ceil(totalCount / ITEMS_PER_PAGE));
   const safePage = Math.min(currentPage, totalPages);
 
   const pageRows = useMemo(() => {
     const start = (safePage - 1) * ITEMS_PER_PAGE;
-    return data.withdrawals.slice(start, start + ITEMS_PER_PAGE);
-  }, [data.withdrawals, safePage]);
+    return withdrawals.slice(start, start + ITEMS_PER_PAGE);
+  }, [withdrawals, safePage]);
 
   const startIdx = totalCount === 0 ? 0 : (safePage - 1) * ITEMS_PER_PAGE + 1;
   const endIdx = Math.min(safePage * ITEMS_PER_PAGE, totalCount);
@@ -275,7 +312,7 @@ export function AffiliatePaymentsEarningsView({
           <Button
             type="button"
             variant="primary"
-            onClick={handleWithdraw}
+            onClick={() => setIsWithdrawOpen(true)}
             className="h-[39px] rounded-[9px] border-transparent px-5 font-plus-jakarta-sans text-[13px] font-bold shadow-[0px_5px_13px_rgba(253,100,15,0.18)]"
           >
             {t("withdrawNow")}
@@ -338,6 +375,12 @@ export function AffiliatePaymentsEarningsView({
           tableClassName="min-w-[720px]"
         />
       </div>
+
+      <AffiliateWithdrawModal
+        open={isWithdrawOpen}
+        onClose={closeWithdrawModal}
+        onSubmit={handleWithdrawSubmit}
+      />
     </div>
   );
 }

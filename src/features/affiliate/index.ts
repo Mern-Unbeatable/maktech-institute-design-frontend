@@ -5,6 +5,7 @@ export * from "./components/AffiliateView";
 export * from "./components/AffiliateOverviewView";
 export * from "./components/AffiliatePaymentsEarningsView";
 export * from "./components/AffiliatePurchasesCommissionsView";
+export * from "./components/AffiliateWithdrawModal";
 export * from "./mocks/affiliateData";
 export * from "./mocks/affiliateNotificationsMockData";
 export * from "./mocks/affiliateOverviewMockData";

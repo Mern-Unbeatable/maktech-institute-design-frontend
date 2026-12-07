@@ -2949,6 +2949,23 @@
     "copyFailedToast": "Could not copy promo code. Please try again.",
     "withdrawNow": "Withdraw now",
     "withdrawToast": "Withdrawal request submitted for Admin review.",
+    "withdrawModal": {
+      "title": "Withdraw Funds",
+      "closeAria": "Close withdraw modal",
+      "paymentMethodLabel": "Payment method",
+      "methods": {
+        "bkash": "bKash",
+        "nagad": "Nagad"
+      },
+      "accountNumberLabel": "Account number",
+      "accountNumberPlaceholder": "01XXXXXXXXX",
+      "amountLabel": "Requested amount",
+      "amountPlaceholder": "৳5,000",
+      "cancel": "Cancel",
+      "submit": "Submit",
+      "invalidAccountToast": "Enter a valid account number (at least 11 digits).",
+      "invalidAmountToast": "Enter a valid requested amount."
+    },
     "historyHeading": "Withdrawal History",
     "historySubtitle": "Track the progress of your payout requests.",
     "columns": {

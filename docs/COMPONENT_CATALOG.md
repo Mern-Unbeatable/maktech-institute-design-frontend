@@ -3429,8 +3429,23 @@ Before creating any component, agents must consult this catalog to match existin
   | :---------- | :------------------------------------- | :-------------------------------------- | :------------------------- |
   | `data`      | `AffiliatePaymentsEarningsPageDataDto` | `AFFILIATE_PAYMENTS_EARNINGS_MOCK_DATA` | Metrics + withdrawal rows  |
   | `className` | `string`                               | `undefined`                             | Outer wrapper overrides    |
-- Slots / composition: `Button`, common `DataTable` (+ `Pagination`), Lucide icons (`Copy`, `Wallet`, `HandCoins`, `Clock`, `CheckCircle2`, `UserPlus`).
+- Slots / composition: `Button`, common `DataTable` (+ `Pagination`), `AffiliateWithdrawModal`, Lucide icons (`Copy`, `Wallet`, `HandCoins`, `Clock`, `CheckCircle2`, `UserPlus`).
 - Used in: `src/app/[locale]/(dashboard)/affiliate/dashboard/payments-earnings/page.tsx`
+
+### AffiliateWithdrawModal
+
+- Path: `src/features/affiliate/components/AffiliateWithdrawModal.tsx`
+- Type: feature
+- Purpose: Affiliate “Withdraw now” dialog — Payment method (bKash / Nagad), Account number, Requested amount; Cancel / Submit. Valid submit prepends a Pending row to Withdrawal History.
+- LAYOUT SIGNATURE: Shared `Modal` (`max-w-[420px]`) → form stack (`gap-4`): payment method select, account number input, requested amount input → footer Cancel (orange outline) + Submit (primary).
+- Props / variants:
+  | Prop        | Type                                           | Default | Description                |
+  | :---------- | :--------------------------------------------- | :------ | :------------------------- |
+  | `open`      | `boolean`                                      | required | Dialog visibility          |
+  | `onClose`   | `() => void`                                   | required | Close handler              |
+  | `onSubmit`  | `(values: AffiliateWithdrawFormValues) => void`| required | Validated form submit      |
+- Slots / composition: shared `Modal`, `Button`.
+- Used in: `AffiliatePaymentsEarningsView`
 
 ### InstructorEarningsView
 

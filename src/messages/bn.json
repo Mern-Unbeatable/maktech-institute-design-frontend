@@ -2949,6 +2949,23 @@
     "copyFailedToast": "প্রোমো কোড কপি করা যায়নি। আবার চেষ্টা করুন।",
     "withdrawNow": "এখনই উত্তোলন করুন",
     "withdrawToast": "উত্তোলনের অনুরোধ অ্যাডমিন রিভিউয়ের জন্য জমা হয়েছে।",
+    "withdrawModal": {
+      "title": "ফান্ড উত্তোলন",
+      "closeAria": "উত্তোলন মোডাল বন্ধ করুন",
+      "paymentMethodLabel": "পেমেন্ট পদ্ধতি",
+      "methods": {
+        "bkash": "বিকাশ",
+        "nagad": "নগদ"
+      },
+      "accountNumberLabel": "অ্যাকাউন্ট নম্বর",
+      "accountNumberPlaceholder": "01XXXXXXXXX",
+      "amountLabel": "অনুরোধকৃত পরিমাণ",
+      "amountPlaceholder": "৳৫,০০০",
+      "cancel": "বাতিল",
+      "submit": "জমা দিন",
+      "invalidAccountToast": "সঠিক অ্যাকাউন্ট নম্বর দিন (কমপক্ষে ১১ ডিজিট)।",
+      "invalidAmountToast": "সঠিক অনুরোধকৃত পরিমাণ দিন।"
+    },
     "historyHeading": "উত্তোলনের ইতিহাস",
     "historySubtitle": "আপনার পেআউট অনুরোধের অগ্রগতি ট্র্যাক করুন।",
     "columns": {
