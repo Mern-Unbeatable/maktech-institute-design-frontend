@@ -30,7 +30,7 @@ import { AdminPromoCodeDetailsModal } from "./AdminPromoCodeDetailsModal";
 export type AdminPromoStatusFilter = "all" | AdminPromoCodeStatus;
 export type AdminPromoExpiryFilter = "all" | "expired" | "notExpired";
 
-const ITEMS_PER_PAGE = 10;
+const ITEMS_PER_PAGE = 8;
 const TABLE_TOP_ID = "admin-promo-codes-table-top";
 
 const STATUS_OPTIONS: AdminPromoCodeStatus[] = ["active", "disabled", "expired"];
@@ -333,7 +333,7 @@ export function AdminPromoCodeManagementView({
 
       <div
         id={TABLE_TOP_ID}
-        className="scroll-mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-2"
+        className="scroll-mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-end sm:gap-2"
       >
         <select
           value={statusFilter}

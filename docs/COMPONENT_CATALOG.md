@@ -2660,8 +2660,8 @@ Before creating any component, agents must consult this catalog to match existin
 
 - Path: `src/features/admin/components/AdminPromoCodeManagementView.tsx`
 - Type: feature
-- Purpose: Admin Promo Code Management — header + Create Promo Code CTA, status & expiry filters, common `DataTable` roster (Code / Discount Type / Discount Value / Status / Expiry Date / Action) with Active/Disabled/Expired badges, ⋮ action menu (See Details / Edit / Delete + Status switch), common `<Pagination />` (10/page).
-- LAYOUT SIGNATURE: Full-width stack (`flex flex-col gap-6 sm:gap-7`) on `#F7F7F5`: (1) header row — Manrope `text-xl sm:text-2xl` title + subtitle, orange `#FD640F` Create Promo Code CTA (`h-11`, inset shadow); (2) two status selects (`sm:w-41.5`) — status and expiry; (3) `DataTable` with `#FFF2EB` header; (4) `#F2F0ED` footer with showing-results + common `<Pagination />`.
+- Purpose: Admin Promo Code Management — header + Create Promo Code CTA, status & expiry filters, common `DataTable` roster (Code / Discount Type / Discount Value / Status / Expiry Date / Action) with Active/Disabled/Expired badges, ⋮ action menu (See Details / Edit / Delete + Status switch), common `<Pagination />` (7/page).
+- LAYOUT SIGNATURE: Full-width stack (`flex flex-col gap-6 sm:gap-7`) on `#F7F7F5`: (1) header row — Manrope `text-xl sm:text-2xl` title + subtitle, orange `#FD640F` Create Promo Code CTA (`h-11`, inset shadow); (2) right-aligned filter row (`sm:justify-end`) with two selects (`sm:w-41.5`) — status and expiry; (3) `DataTable` with `#FFF2EB` header; (4) `#F2F0ED` footer with showing-results + common `<Pagination />`.
 - Props / variants:
   | Prop        | Type                            | Default                      | Description             |
   | :---------- | :------------------------------ | :--------------------------- | :---------------------- |
