@@ -1,5 +1,6 @@
 "use client";
 
+import { Search } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 
@@ -12,7 +13,8 @@ import type {
   AdminInstructorRequestManagementDto,
 } from "../types";
 
-const ITEMS_PER_PAGE = 10;
+const ITEMS_PER_PAGE = 9;
+const TABLE_TOP_ID = "admin-instructor-requests-table-top";
 
 export interface AdminInstructorRequestsViewProps {
   data?: AdminInstructorRequestManagementDto;
@@ -20,10 +22,10 @@ export interface AdminInstructorRequestsViewProps {
 }
 
 /**
- * Admin "Instructor Request" table — heading + subtitle, then a common `DataTable` of applicants
- * (name, phone, email, address, speciality) with a result summary and common numbered
- * `Pagination` (10 per page). Read-only list: the design has no row actions or status filter.
- * LAYOUT: Header → DataTable card (peach header, dividers, summary + Pagination footer).
+ * Admin "Instructor Request" table — heading + subtitle, search + speciality filter + Reset
+ * (matches Help Center / Promo Codes filter bar), then a common `DataTable` of applicants
+ * with summary + common numbered `Pagination` (9/page). Read-only list (no row actions).
+ * LAYOUT: Header → search + speciality + Reset → DataTable card.
  */
 export function AdminInstructorRequestsView({
   data = ADMIN_INSTRUCTOR_REQUESTS_MOCK_DATA,
@@ -33,6 +35,8 @@ export function AdminInstructorRequestsView({
   const locale = useLocale();
   const isBangla = locale === "bn";
 
+  const [search, setSearch] = useState("");
+  const [specialityFilter, setSpecialityFilter] = useState("all");
   const [currentPage, setCurrentPage] = useState(1);
 
   const numberFormatter = useMemo(
@@ -40,14 +44,42 @@ export function AdminInstructorRequestsView({
     [isBangla],
   );
 
-  const totalCount = data.requests.length;
+  const specialityOptions = useMemo(() => {
+    const unique = new Set(data.requests.map((request) => request.speciality));
+    return [...unique].sort((a, b) => a.localeCompare(b));
+  }, [data.requests]);
+
+  const filteredRequests = useMemo(() => {
+    const query = search.trim().toLowerCase();
+    return data.requests.filter((request) => {
+      if (specialityFilter !== "all" && request.speciality !== specialityFilter) {
+        return false;
+      }
+      if (!query) return true;
+      return (
+        request.name.toLowerCase().includes(query) ||
+        request.email.toLowerCase().includes(query) ||
+        request.phone.toLowerCase().includes(query) ||
+        request.address.toLowerCase().includes(query) ||
+        request.speciality.toLowerCase().includes(query)
+      );
+    });
+  }, [data.requests, search, specialityFilter]);
+
+  const resetFilters = () => {
+    setSearch("");
+    setSpecialityFilter("all");
+    setCurrentPage(1);
+  };
+
+  const totalCount = filteredRequests.length;
   const totalPages = Math.max(1, Math.ceil(totalCount / ITEMS_PER_PAGE));
   const safePage = Math.min(currentPage, totalPages);
 
   const pageRequests = useMemo(() => {
     const start = (safePage - 1) * ITEMS_PER_PAGE;
-    return data.requests.slice(start, start + ITEMS_PER_PAGE);
-  }, [data.requests, safePage]);
+    return filteredRequests.slice(start, start + ITEMS_PER_PAGE);
+  }, [filteredRequests, safePage]);
 
   const startIdx = totalCount === 0 ? 0 : (safePage - 1) * ITEMS_PER_PAGE + 1;
   const endIdx = Math.min(safePage * ITEMS_PER_PAGE, totalCount);
@@ -56,6 +88,7 @@ export function AdminInstructorRequestsView({
     {
       id: "name",
       header: t("columns.name"),
+      emphasis: "primary",
       nowrap: true,
       cell: (request) => request.name,
     },
@@ -99,6 +132,54 @@ export function AdminInstructorRequestsView({
         </p>
       </div>
 
+      <div
+        id={TABLE_TOP_ID}
+        className="scroll-mt-6 flex flex-col gap-3 border-b border-[#E8E9ED] pb-4 sm:flex-row sm:items-center sm:gap-2"
+      >
+        <label className="relative flex min-h-[44px] min-w-0 flex-1 items-center gap-2 rounded-[8px] border border-[#E8E9ED] bg-white px-3">
+          <Search
+            className="size-4 shrink-0 text-[#8C919B]"
+            aria-hidden="true"
+          />
+          <span className="sr-only">{t("searchLabel")}</span>
+          <input
+            type="search"
+            value={search}
+            onChange={(e) => {
+              setSearch(e.target.value);
+              setCurrentPage(1);
+            }}
+            placeholder={t("searchPlaceholder")}
+            className="font-plus-jakarta-sans w-full min-w-0 bg-transparent py-2.5 text-sm text-[#121212] outline-none placeholder:text-[#121212]/50"
+          />
+        </label>
+
+        <select
+          value={specialityFilter}
+          onChange={(e) => {
+            setSpecialityFilter(e.target.value);
+            setCurrentPage(1);
+          }}
+          aria-label={t("specialityLabel")}
+          className="font-plus-jakarta-sans h-11 w-full shrink-0 cursor-pointer rounded-[8px] border border-[#E8E9ED] bg-white px-3 text-sm text-[#5F6571] outline-none sm:w-[220px]"
+        >
+          <option value="all">{t("specialityFilter.all")}</option>
+          {specialityOptions.map((speciality) => (
+            <option key={speciality} value={speciality}>
+              {speciality}
+            </option>
+          ))}
+        </select>
+
+        <button
+          type="button"
+          onClick={resetFilters}
+          className="font-plus-jakarta-sans inline-flex h-11 shrink-0 cursor-pointer items-center justify-center rounded-[8px] border border-[#E8E9ED] bg-white px-4 text-xs font-bold text-[#343841] transition-colors hover:bg-neutral-50"
+        >
+          {t("reset")}
+        </button>
+      </div>
+
       <DataTable
         ariaLabel={t("heading")}
         columns={columns}
@@ -118,6 +199,7 @@ export function AdminInstructorRequestsView({
           page: safePage,
           totalPages,
           onPageChange: setCurrentPage,
+          scrollToId: TABLE_TOP_ID,
         }}
       />
     </div>

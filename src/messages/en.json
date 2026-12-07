@@ -2825,6 +2825,13 @@
     "metaDescription": "Review instructor applications with contact details, address and speciality.",
     "heading": "Instructor Request",
     "subtitle": "Manage Instructor Request On Here",
+    "searchLabel": "Search instructor requests",
+    "searchPlaceholder": "Search by name, email, phone, or speciality…",
+    "specialityLabel": "Filter by speciality",
+    "reset": "Reset",
+    "specialityFilter": {
+      "all": "All Specialities"
+    },
     "columns": {
       "name": "Name",
       "phone": "Phone Number",

@@ -2973,14 +2973,14 @@ Before creating any component, agents must consult this catalog to match existin
 
 - Path: `src/features/admin/components/AdminInstructorRequestsView.tsx`
 - Type: feature
-- Purpose: Admin "Instructor Request" list — heading + subtitle, then a read-only common `DataTable` of instructor applicants (name, phone, email, address, speciality). No row actions or filter, as in the design. Client-side paging, 10 per page with common numbered `Pagination`.
-- LAYOUT SIGNATURE: Stack (`flex flex-col gap-6 sm:gap-7`): (1) heading block — h1 + subtitle; (2) `DataTable` card with `#FFF2EB` header, 5 columns (name / phone / email `nowrap`; address and speciality wrap), footer strip with showing-results summary left and common numbered `Pagination` right (10/page).
+- Purpose: Admin "Instructor Request" list — heading + subtitle, search + speciality filter + Reset (matches Help Center / Promo Codes filter bar), then a read-only common `DataTable` of instructor applicants (name, phone, email, address, speciality). No row actions. Client-side paging, 9 per page with common numbered `Pagination`.
+- LAYOUT SIGNATURE: Stack (`flex flex-col gap-6 sm:gap-7`): (1) heading block — h1 + subtitle; (2) filter bar — search (`flex-1`) + speciality select (`sm:w-[220px]`) + Reset, with `border-b border-[#E8E9ED] pb-4`; (3) `DataTable` card with `#FFF2EB` header, 5 columns (name `emphasis: primary` + nowrap; phone/email nowrap; address and speciality wrap), footer strip with showing-results summary left and common numbered `Pagination` right (9/page).
 - Props / variants:
   | Prop        | Type                                 | Default                              | Description            |
   | :---------- | :----------------------------------- | :----------------------------------- | :--------------------- |
   | `data`      | `AdminInstructorRequestManagementDto`| `ADMIN_INSTRUCTOR_REQUESTS_MOCK_DATA`| Applicant rows        |
   | `className` | `string`                             | `undefined`                          | Outer styling overrides |
-- Slots / composition: `DataTable` (`summary` + `pagination`).
+- Slots / composition: `DataTable` (`summary` + `pagination`), Lucide `Search`.
 - Used in: `src/app/[locale]/(dashboard)/admin/dashboard/instructor-requests/page.tsx`
 
 ### NotificationsListView
