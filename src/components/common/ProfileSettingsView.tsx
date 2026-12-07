@@ -2,8 +2,10 @@
 
 import {
   CheckCircle2,
+  Copy,
   Eye,
   EyeOff,
+  Info,
   LogOut,
   ShieldCheck,
 } from "lucide-react";
@@ -22,19 +24,29 @@ export interface ProfileSettingsDto {
   registrationDateBn: string;
 }
 
+/** Optional read-only affiliate metrics shown only on the affiliate profile. */
+export interface AffiliateProfileDetailsDto {
+  promoCode: string;
+  discountPercent: number;
+  commissionPercent: number;
+}
+
 export interface ProfileSettingsViewProps {
   initialProfile: ProfileSettingsDto;
+  /** When set, renders the read-only Affiliate Details card between personal/security and logout. */
+  affiliateDetails?: AffiliateProfileDetailsDto;
   className?: string;
 }
 
 /**
  * Shared "Profile Settings" — Personal information (form + read-only registration date) and
- * Security settings (password form) side by side, then a "Log out of your account" banner.
- * Used by the student and admin profile pages.
- * LAYOUT: Sr-only h1 → 2-col grid on lg (Personal | Security) → full-width logout banner.
+ * Security settings (password form) side by side, optional Affiliate Details (affiliate only),
+ * then a "Log out of your account" banner.
+ * LAYOUT: Sr-only h1 → 2-col grid on lg (Personal | Security) → optional Affiliate Details → logout.
  */
 export function ProfileSettingsView({
   initialProfile,
+  affiliateDetails,
   className,
 }: ProfileSettingsViewProps) {
   const t = useTranslations("profile");
@@ -95,6 +107,16 @@ export function ProfileSettingsView({
     setNewPassword("");
     setConfirmPassword("");
     showToast(t("security.passwordChangedToast"));
+  };
+
+  const handleCopyPromoCode = async () => {
+    if (!affiliateDetails) return;
+    try {
+      await navigator.clipboard.writeText(affiliateDetails.promoCode);
+      showToast(t("affiliateDetails.copiedToast"));
+    } catch {
+      showToast(t("affiliateDetails.copyFailedToast"));
+    }
   };
 
   const handleLogout = async () => {
@@ -359,6 +381,82 @@ export function ProfileSettingsView({
           </div>
         </div>
       </div>
+
+      {/* Affiliate Details — read-only, affiliate role only */}
+      {affiliateDetails ? (
+        <div className="flex w-full flex-col gap-5 sm:gap-6 rounded-[18px] sm:rounded-[20px] bg-white p-5 sm:p-7 outline-1 outline-[#E8E6E2] -outline-offset-1 shadow-2xs">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+            <div className="flex flex-col gap-0.5">
+              <h2 className="font-manrope text-base sm:text-lg font-bold text-neutral-900">
+                {t("affiliateDetails.title")}
+              </h2>
+              <p className="font-plus-jakarta-sans text-xs text-neutral-500 mt-0.5">
+                {t("affiliateDetails.subtitle")}
+              </p>
+            </div>
+            <span className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full bg-[#FFF4ED] px-2.5 py-1 font-plus-jakarta-sans text-[11px] font-semibold text-[#A83800]">
+              <Info className="size-3.5" aria-hidden />
+              {t("affiliateDetails.readOnlyBadge")}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+            {/* Promo code — highlighted */}
+            <div className="flex flex-col gap-3 rounded-[14px] bg-[#FFF4ED] p-4 sm:p-5 outline-1 outline-[#FD640F]/25 -outline-offset-1">
+              <span className="font-plus-jakarta-sans text-[10px] sm:text-[11px] font-bold uppercase tracking-wide text-[#A83800]">
+                {t("affiliateDetails.promoCodeLabel")}
+              </span>
+              <p className="font-manrope text-xl sm:text-2xl font-bold text-[#FD640F] break-all">
+                {affiliateDetails.promoCode}
+              </p>
+              <button
+                type="button"
+                onClick={handleCopyPromoCode}
+                className="inline-flex h-9 w-fit cursor-pointer items-center justify-center gap-1.5 rounded-[10px] bg-[#FD640F] px-3 font-plus-jakarta-sans text-xs font-bold text-white shadow-2xs transition-colors hover:bg-[#e05508] active:scale-[0.98]"
+              >
+                <Copy className="size-3.5" aria-hidden />
+                {t("affiliateDetails.copyCode")}
+              </button>
+              <p className="font-plus-jakarta-sans text-[11px] sm:text-xs text-neutral-500">
+                {t("affiliateDetails.promoCodeHint")}
+              </p>
+            </div>
+
+            {/* Discount */}
+            <div className="flex flex-col gap-3 rounded-[14px] bg-[#F7F7F5] p-4 sm:p-5 outline-1 outline-[#E8E6E2] -outline-offset-1">
+              <span className="font-plus-jakarta-sans text-[10px] sm:text-[11px] font-bold uppercase tracking-wide text-neutral-500">
+                {t("affiliateDetails.discountLabel")}
+              </span>
+              <p className="font-manrope text-xl sm:text-2xl font-bold text-neutral-900">
+                {affiliateDetails.discountPercent}%
+              </p>
+              <p className="mt-auto font-plus-jakarta-sans text-[11px] sm:text-xs text-neutral-500">
+                {t("affiliateDetails.discountHint")}
+              </p>
+            </div>
+
+            {/* Commission */}
+            <div className="flex flex-col gap-3 rounded-[14px] bg-[#F7F7F5] p-4 sm:p-5 outline-1 outline-[#E8E6E2] -outline-offset-1">
+              <span className="font-plus-jakarta-sans text-[10px] sm:text-[11px] font-bold uppercase tracking-wide text-neutral-500">
+                {t("affiliateDetails.commissionLabel")}
+              </span>
+              <p className="font-manrope text-xl sm:text-2xl font-bold text-neutral-900">
+                {affiliateDetails.commissionPercent}%
+              </p>
+              <p className="mt-auto font-plus-jakarta-sans text-[11px] sm:text-xs text-neutral-500">
+                {t("affiliateDetails.commissionHint")}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-2.5 rounded-[12px] bg-[#FFF4ED] px-3.5 py-3 outline-1 outline-[#FD640F]/20 -outline-offset-1">
+            <Info className="mt-0.5 size-4 shrink-0 text-[#FD640F]" aria-hidden />
+            <p className="font-plus-jakarta-sans text-xs text-neutral-700 leading-relaxed">
+              {t("affiliateDetails.adminNotice")}
+            </p>
+          </div>
+        </div>
+      ) : null}
 
       {/* Bottom Card: Log out of your account Banner (Figma #FFF8F7, outline #F1C5C1) */}
       <div className="flex w-full flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-[15px] bg-[#FFF8F7] p-4 sm:p-5 outline-1 outline-[#F1C5C1] -outline-offset-1 shadow-2xs">

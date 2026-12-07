@@ -1647,6 +1647,21 @@
       "title": "Log out of your account",
       "subtitle": "End your current session on this device.",
       "logoutButton": "Log out"
+    },
+    "affiliateDetails": {
+      "title": "Affiliate Details",
+      "subtitle": "These settings are assigned and managed by MAKTech Admin.",
+      "readOnlyBadge": "Read only",
+      "promoCodeLabel": "Affiliate promo code",
+      "copyCode": "Copy code",
+      "promoCodeHint": "Share this code with prospective students",
+      "discountLabel": "Affiliate discount",
+      "discountHint": "Discount students receive with your code",
+      "commissionLabel": "Commission",
+      "commissionHint": "Earned on the final eligible amount paid",
+      "adminNotice": "Your affiliate discount, commission rate, ID, and promo code are controlled by Admin and cannot be edited from this portal.",
+      "copiedToast": "Promo code copied to clipboard.",
+      "copyFailedToast": "Could not copy promo code. Please try again."
     }
   },
   "instructorDashboard": {

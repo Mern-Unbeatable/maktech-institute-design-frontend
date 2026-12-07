@@ -1616,23 +1616,29 @@ Before creating any component, agents must consult this catalog to match existin
 
 - Path: `src/components/common/ProfileSettingsView.tsx`
 - Type: common
-- Purpose: Shared profile settings screen (moved from the student feature so the admin profile can reuse it). A 2-card top layout for Personal Information and Security Settings, plus a full-width Session Logout callout banner.
+- Purpose: Shared profile settings screen reused by student, instructor, admin, and affiliate. A 2-card top layout for Personal Information and Security Settings, an optional read-only Affiliate Details card (affiliate only), plus a full-width Session Logout callout banner.
 - LAYOUT SIGNATURE: Full-bleed dashboard view (`flex flex-col gap-5 sm:gap-6`):
   1. Top Asymmetric 2-Card Grid (`grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6 items-stretch`):
      - Left Card (Personal information): White container with `rounded-[18px] sm:rounded-[20px]`, outline `#E8E6E2`, 4 input fields (Full name, Email address, Phone number, read-only Registration date in `#F4F4F2`), and an orange "Save changes" button (`bg-[#FD640F]`, `rounded-[10px]`).
      - Right Card (Security settings): White container with `rounded-[18px] sm:rounded-[20px]`, outline `#E8E6E2`, top-right orange `ShieldCheck` icon, 3 password fields with eye toggle buttons (Current password, New password, Confirm new password), error validation alert, and an orange "Change password" button (`bg-[#FD640F]`, `rounded-[10px]`).
-  2. Bottom Danger Zone Callout: Full-width banner with soft pink background (`bg-[#FFF8F7]`), light red outline (`outline-[#F1C5C1]`), title ("Log out of your account"), subtitle ("End your current session on this device."), and an outline "Log out" button with `LogOut` icon.
+  2. Optional Affiliate Details (when `affiliateDetails` is passed): full-width white card — header + "Read only" badge; 3-col grid (highlighted promo code + Copy, discount %, commission %); peach admin-notice banner.
+  3. Bottom Danger Zone Callout: Full-width banner with soft pink background (`bg-[#FFF8F7]`), light red outline (`outline-[#F1C5C1]`), title ("Log out of your account"), subtitle ("End your current session on this device."), and an outline "Log out" button with `LogOut` icon.
 - Props / variants:
-  | Prop             | Type                | Default                | Description                      |
-  | :--------------- | :------------------ | :--------------------- | :------------------------------- |
-  | `initialProfile` | `ProfileSettingsDto` | required            | Name, email, phone and registration date |
-  | `className`      | `string`            | `undefined`            | Custom outer wrapper CSS classes |
-- Slots / composition: Personal information form, security password form, password visibility toggles, logout banner, floating feedback toasts. Uses `useAuth` (global auth context).
+  | Prop               | Type                         | Default     | Description                                      |
+  | :----------------- | :--------------------------- | :---------- | :----------------------------------------------- |
+  | `initialProfile`   | `ProfileSettingsDto`         | required    | Name, email, phone and registration date         |
+  | `affiliateDetails` | `AffiliateProfileDetailsDto` | `undefined` | Promo code / discount / commission (affiliate)   |
+  | `className`        | `string`                     | `undefined` | Custom outer wrapper CSS classes                 |
+- Slots / composition: Personal information form, security password form, password visibility toggles, optional affiliate details (copy-to-clipboard), logout banner, floating feedback toasts. Uses `useAuth` (global auth context).
 - Example usage:
   ```tsx
   <ProfileSettingsView initialProfile={MOCK_STUDENT_PROFILE} />
+  <ProfileSettingsView
+    initialProfile={AFFILIATE_PROFILE_MOCK_DATA}
+    affiliateDetails={AFFILIATE_PROFILE_DETAILS_MOCK_DATA}
+  />
   ```
-- Used in: `src/app/[locale]/(dashboard)/student/dashboard/profile/page.tsx`, `src/app/[locale]/(dashboard)/instructor/dashboard/profile/page.tsx` (behind `DashboardComingSoonGate`), `src/app/[locale]/(dashboard)/admin/dashboard/profile/page.tsx`
+- Used in: `src/app/[locale]/(dashboard)/student/dashboard/profile/page.tsx`, `src/app/[locale]/(dashboard)/instructor/dashboard/profile/page.tsx` (behind `DashboardComingSoonGate`), `src/app/[locale]/(dashboard)/admin/dashboard/profile/page.tsx`, `src/app/[locale]/(dashboard)/affiliate/dashboard/profile/page.tsx`
 
 ### Pagination
 
