@@ -3,11 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 
-import {
-  DataTable,
-  DataTablePrevNext,
-  type DataTableColumn,
-} from "@/components/common/DataTable";
+import { DataTable, type DataTableColumn } from "@/components/common/DataTable";
 import { cn } from "@/lib/utils/cn";
 
 import { ADMIN_INSTRUCTOR_REQUESTS_MOCK_DATA } from "../mocks/adminInstructorRequestsMockData";
@@ -25,9 +21,9 @@ export interface AdminInstructorRequestsViewProps {
 
 /**
  * Admin "Instructor Request" table — heading + subtitle, then a common `DataTable` of applicants
- * (name, phone, email, address, speciality) with a result summary and the common
- * `DataTablePrevNext` footer (10 per page). Read-only list: the design has no row actions or status filter.
- * LAYOUT: Header → DataTable card (peach header, dividers, summary + Previous/Next footer).
+ * (name, phone, email, address, speciality) with a result summary and common numbered
+ * `Pagination` (10 per page). Read-only list: the design has no row actions or status filter.
+ * LAYOUT: Header → DataTable card (peach header, dividers, summary + Pagination footer).
  */
 export function AdminInstructorRequestsView({
   data = ADMIN_INSTRUCTOR_REQUESTS_MOCK_DATA,
@@ -118,17 +114,11 @@ export function AdminInstructorRequestsView({
           end: numberFormatter.format(endIdx),
           total: numberFormatter.format(totalCount),
         })}
-        summaryClassName="text-[#FD640F] sm:text-[#FD640F]"
-        footerActions={
-          <DataTablePrevNext
-            previousLabel={t("previous")}
-            nextLabel={t("next")}
-            onPrevious={() => setCurrentPage(Math.max(1, safePage - 1))}
-            onNext={() => setCurrentPage(Math.min(totalPages, safePage + 1))}
-            disablePrevious={safePage <= 1}
-            disableNext={safePage >= totalPages}
-          />
-        }
+        pagination={{
+          page: safePage,
+          totalPages,
+          onPageChange: setCurrentPage,
+        }}
       />
     </div>
   );

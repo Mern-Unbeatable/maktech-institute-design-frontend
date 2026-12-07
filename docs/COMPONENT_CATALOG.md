@@ -1700,7 +1700,7 @@ Before creating any component, agents must consult this catalog to match existin
   | `tableClassName` | `string`                          | `undefined` | Override table min-width                          |
   | `className`      | `string`                          | `undefined` | Outer card overrides                              |
 - Slots / composition: common `Pagination`; cells render any node (e.g. `Badge`, action menus).
-- Used in (also): `AdminBookOrdersView`, `AdminPayoutRequestsView`, `AdminHelpCenterView` (numbered `pagination`); `AdminInstructorRequestsView`, `AdminRolePermissionView` still use `footerActions` + `summaryClassName`.
+- Used in (also): `AdminBookOrdersView`, `AdminPayoutRequestsView`, `AdminHelpCenterView`, `AdminInstructorRequestsView` (numbered `pagination`); `AdminRolePermissionView` still uses `footerActions` + `summaryClassName`.
 - Shared export: `DataTablePrevNext` — outlined orange Previous / Next buttons (`previousLabel`, `nextLabel`, `onPrevious`, `onNext`, `disablePrevious?`, `disableNext?`) to pass as `footerActions`. LAYOUT: inline `flex gap-2`, two `h-8` outlined brand-orange buttons.
 - Example usage:
   ```tsx
@@ -2973,14 +2973,14 @@ Before creating any component, agents must consult this catalog to match existin
 
 - Path: `src/features/admin/components/AdminInstructorRequestsView.tsx`
 - Type: feature
-- Purpose: Admin "Instructor Request" list — heading + subtitle, then a read-only common `DataTable` of instructor applicants (name, phone, email, address, speciality). No row actions or filter, as in the design. Client-side paging, 10 per page (footer is an addition to the design).
-- LAYOUT SIGNATURE: Stack (`flex flex-col gap-6 sm:gap-7`): (1) heading block — h1 + subtitle; (2) `DataTable` card with `#FFF2EB` header, 5 columns (name / phone / email `nowrap`; address and speciality wrap), footer strip with orange showing-results summary and `DataTablePrevNext` (Previous / Next).
+- Purpose: Admin "Instructor Request" list — heading + subtitle, then a read-only common `DataTable` of instructor applicants (name, phone, email, address, speciality). No row actions or filter, as in the design. Client-side paging, 10 per page with common numbered `Pagination`.
+- LAYOUT SIGNATURE: Stack (`flex flex-col gap-6 sm:gap-7`): (1) heading block — h1 + subtitle; (2) `DataTable` card with `#FFF2EB` header, 5 columns (name / phone / email `nowrap`; address and speciality wrap), footer strip with showing-results summary left and common numbered `Pagination` right (10/page).
 - Props / variants:
   | Prop        | Type                                 | Default                              | Description            |
   | :---------- | :----------------------------------- | :----------------------------------- | :--------------------- |
   | `data`      | `AdminInstructorRequestManagementDto`| `ADMIN_INSTRUCTOR_REQUESTS_MOCK_DATA`| Applicant rows        |
   | `className` | `string`                             | `undefined`                          | Outer styling overrides |
-- Slots / composition: `DataTable` (`summary` + `footerActions`), `DataTablePrevNext`.
+- Slots / composition: `DataTable` (`summary` + `pagination`).
 - Used in: `src/app/[locale]/(dashboard)/admin/dashboard/instructor-requests/page.tsx`
 
 ### NotificationsListView
