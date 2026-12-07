@@ -53,3 +53,9 @@ export type {
   AffiliatePurchasesCommissionsPageDataDto,
 } from "./purchasesCommissions";
 
+export type {
+  AffiliateOverviewMetricDto,
+  AffiliateOverviewMetricIcon,
+  AffiliateOverviewPageDataDto,
+} from "./overview";
+

@@ -2967,6 +2967,7 @@
     "metaDescription": "Review all attributed student purchases and your earned commissions.",
     "heading": "Student Purchases & Commissions",
     "subtitle": "All attributed purchases. Click a row to view details.",
+    "sectionSubtitle": "{count} attributed purchases · Click a row to view details",
     "export": "Export",
     "exportedToast": "Purchases exported successfully.",
     "paidAmount": "Paid amount",
@@ -2986,6 +2987,21 @@
     },
     "showingResults": "Showing {start} to {end} of {total} results",
     "emptyState": "No attributed purchases yet."
+  },
+  "affiliateOverview": {
+    "metaTitle": "Affiliate Overview — Affiliator Dashboard",
+    "metaDescription": "Track your referral performance, student purchases, and commission earnings.",
+    "heading": "Affiliate Overview",
+    "subtitle": "Track your referral performance, student purchases, and commission earnings.",
+    "chart": {
+      "heading": "Commission Earnings",
+      "aria": "Commission earnings by month for course and store",
+      "courseLegend": "Course Revenue",
+      "storeLegend": "Store Revenue",
+      "thisYear": "This year",
+      "thisMonth": "This month",
+      "periodLabel": "Commission period"
+    }
   },
   "adminRolePermission": {
     "metaTitle": "Role & Permission",

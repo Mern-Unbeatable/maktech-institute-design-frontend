@@ -61,18 +61,49 @@ export interface AdminRevenueOverviewCardProps {
   /** Monthly course + store revenue points. */
   points: AdminRevenuePointDto[];
   className?: string;
+  /** Override default "Revenue Overview" heading (e.g. affiliate "Commission Earnings"). */
+  heading?: string;
+  /** Override chart region aria-label. */
+  chartAria?: string;
+  /** Override Course Revenue legend label. */
+  courseLegend?: string;
+  /** Override Store Revenue legend label. */
+  storeLegend?: string;
+  /** Override period select labels. */
+  thisYearLabel?: string;
+  thisMonthLabel?: string;
+  periodLabel?: string;
 }
 
 /**
  * "Revenue Overview" card — period select, sticky Y-axis prices, scrollable Recharts line chart
- * (course vs store revenue per month), and a legend. Shared by the admin overview and analytics pages.
+ * (course vs store revenue per month), and a legend. Shared by admin overview/analytics and
+ * affiliate overview (via optional heading/legend props).
  * LAYOUT: White `rounded-[14px]` card → header (heading + period select) → chart (`h-[220→260px]`) → legend.
  */
-export function AdminRevenueOverviewCard({ points, className }: AdminRevenueOverviewCardProps) {
+export function AdminRevenueOverviewCard({
+  points,
+  className,
+  heading,
+  chartAria,
+  courseLegend,
+  storeLegend,
+  thisYearLabel,
+  thisMonthLabel,
+  periodLabel,
+}: AdminRevenueOverviewCardProps) {
   const t = useTranslations("adminDashboard");
   const locale = useLocale();
   const isBangla = locale === "bn";
   const [period, setPeriod] = useState<"this-year" | "this-month">("this-year");
+
+  const resolvedHeading = heading ?? t("revenue.heading");
+  const resolvedChartAria = chartAria ?? t("revenue.chartAria");
+  const resolvedCourseLegend = courseLegend ?? t("revenue.courseLegend");
+  const resolvedStoreLegend = storeLegend ?? t("revenue.storeLegend");
+  const resolvedThisYear = thisYearLabel ?? t("revenue.thisYear");
+  const resolvedThisMonth = thisMonthLabel ?? t("revenue.thisMonth");
+  const resolvedPeriodLabel = periodLabel ?? t("revenue.periodLabel");
 
   const revenueChartData = useMemo(
     () =>
@@ -97,11 +128,11 @@ export function AdminRevenueOverviewCard({ points, className }: AdminRevenueOver
           id="admin-revenue-heading"
           className="font-manrope text-sm font-semibold text-[#121212] sm:text-base"
         >
-          {t("revenue.heading")}
+          {resolvedHeading}
         </h2>
         <div className="relative">
           <label className="sr-only" htmlFor="admin-revenue-period">
-            {t("revenue.periodLabel")}
+            {resolvedPeriodLabel}
           </label>
           <select
             id="admin-revenue-period"
@@ -109,8 +140,8 @@ export function AdminRevenueOverviewCard({ points, className }: AdminRevenueOver
             onChange={(e) => setPeriod(e.target.value as "this-year" | "this-month")}
             className="font-plus-jakarta-sans appearance-none rounded-[6px] border-0 bg-[#F5F6F7] py-1.5 pr-8 pl-2.5 text-xs text-[#4A5154] outline-none sm:text-sm"
           >
-            <option value="this-year">{t("revenue.thisYear")}</option>
-            <option value="this-month">{t("revenue.thisMonth")}</option>
+            <option value="this-year">{resolvedThisYear}</option>
+            <option value="this-month">{resolvedThisMonth}</option>
           </select>
           <ChevronDown
             className="pointer-events-none absolute top-1/2 right-2 size-3.5 -translate-y-1/2 text-[#4A5154]"
@@ -122,7 +153,7 @@ export function AdminRevenueOverviewCard({ points, className }: AdminRevenueOver
       <div
         className="mt-5 min-w-0 overflow-x-auto overscroll-x-contain touch-pan-x pb-1 [scrollbar-width:thin]"
         role="region"
-        aria-label={t("revenue.chartAria")}
+        aria-label={resolvedChartAria}
       >
         {/* Sticky Y prices + scrollable plot below xl; full-width fluid chart from xl */}
         <div className="flex h-55 w-max max-w-none sm:h-60 lg:h-65 xl:w-full">
@@ -156,15 +187,15 @@ export function AdminRevenueOverviewCard({ points, className }: AdminRevenueOver
                   cursor={{ stroke: "rgba(66,47,138,0.55)", strokeWidth: 1.2 }}
                   content={
                     <RevenueTooltip
-                      courseLabel={t("revenue.courseLegend")}
-                      storeLabel={t("revenue.storeLegend")}
+                      courseLabel={resolvedCourseLegend}
+                      storeLabel={resolvedStoreLegend}
                     />
                   }
                 />
                 <Line
                   type="monotone"
                   dataKey="storeRevenue"
-                  name={t("revenue.storeLegend")}
+                  name={resolvedStoreLegend}
                   stroke={STORE_REVENUE_COLOR}
                   strokeWidth={2.5}
                   dot={false}
@@ -173,7 +204,7 @@ export function AdminRevenueOverviewCard({ points, className }: AdminRevenueOver
                 <Line
                   type="monotone"
                   dataKey="courseRevenue"
-                  name={t("revenue.courseLegend")}
+                  name={resolvedCourseLegend}
                   stroke={COURSE_REVENUE_COLOR}
                   strokeWidth={2.5}
                   dot={false}
@@ -189,13 +220,13 @@ export function AdminRevenueOverviewCard({ points, className }: AdminRevenueOver
         <div className="flex items-center gap-2">
           <span className="h-0.5 w-3.5 rounded-full bg-[#F59E0B]" aria-hidden="true" />
           <span className="font-plus-jakarta-sans text-xs text-[#F59E0B] sm:text-sm">
-            {t("revenue.courseLegend")}
+            {resolvedCourseLegend}
           </span>
         </div>
         <div className="flex items-center gap-2">
           <span className="h-0.5 w-3.5 rounded-full bg-[#10B981]" aria-hidden="true" />
           <span className="font-plus-jakarta-sans text-xs text-[#10B981] sm:text-sm">
-            {t("revenue.storeLegend")}
+            {resolvedStoreLegend}
           </span>
         </div>
       </div>

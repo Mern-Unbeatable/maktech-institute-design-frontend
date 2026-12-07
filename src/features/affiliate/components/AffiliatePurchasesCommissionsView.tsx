@@ -20,6 +20,11 @@ const TABLE_TOP_ID = "affiliate-purchases-commissions-top";
 
 export interface AffiliatePurchasesCommissionsViewProps {
   data?: AffiliatePurchasesCommissionsPageDataDto;
+  /**
+   * `page` — full dashboard page header (h1).
+   * `section` — embedded card for Overview (h2 + count subtitle inside white card).
+   */
+  variant?: "page" | "section";
   className?: string;
 }
 
@@ -30,17 +35,17 @@ function CourseTypePill({
   type: AffiliatePurchaseCourseType;
   label: string;
 }) {
-  // Figma type colors: Live Batch blue, Recorded purple, Offline green
+  // Figma type colors: Live Batch `#D8E4FD`, Recorded `#F4E4FE`, Offline `#CEFFD9`
   const styles: Record<AffiliatePurchaseCourseType, string> = {
-    live: "bg-[#E8F3FF] text-[#1B6BC7]",
-    recorded: "bg-[#F1EBFF] text-[#6B4BC7]",
-    offline: "bg-[#EAF8F1] text-[#168A59]",
+    live: "bg-[#D8E4FD] text-[#12161C]",
+    recorded: "bg-[#F4E4FE] text-[#12161C]",
+    offline: "bg-[#CEFFD9] text-[#12161C]",
   };
 
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full px-2.5 py-0.5 font-plus-jakarta-sans text-[11px] font-semibold whitespace-nowrap sm:text-xs",
+        "inline-flex items-center rounded-[6px] px-1.5 py-1.5 font-plus-jakarta-sans text-[11px] font-medium whitespace-nowrap sm:text-xs",
         styles[type],
       )}
     >
@@ -52,10 +57,11 @@ function CourseTypePill({
 /**
  * Affiliate Purchases & Commissions — header + Export, attributed purchases table
  * via common DataTable + numbered Pagination (7/page).
- * LAYOUT: Header (title/subtitle + Export) → DataTable.
+ * LAYOUT: Header (title/subtitle + Export) → DataTable. `variant="section"` wraps in a card for Overview.
  */
 export function AffiliatePurchasesCommissionsView({
   data = AFFILIATE_PURCHASES_COMMISSIONS_MOCK_DATA,
+  variant = "page",
   className,
 }: AffiliatePurchasesCommissionsViewProps) {
   const t = useTranslations("affiliatePurchasesCommissions");
@@ -191,10 +197,74 @@ export function AffiliatePurchasesCommissionsView({
     </p>
   );
 
+  const isSection = variant === "section";
+  const HeadingTag = isSection ? "h2" : "h1";
+  const subtitle = isSection
+    ? t("sectionSubtitle", { count: totalCount })
+    : t("subtitle");
+
+  const header = (
+    <div
+      className={cn(
+        "flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between",
+        isSection && "px-4 pt-5 sm:px-5 sm:pt-5",
+      )}
+    >
+      <div className="flex min-w-0 flex-col gap-1">
+        <HeadingTag
+          className="font-manrope text-xl font-bold tracking-tight text-neutral-900 sm:text-2xl"
+        >
+          {t("heading")}
+        </HeadingTag>
+        <p className="font-plus-jakarta-sans max-w-3xl text-xs text-[#6D6E72] sm:text-sm">
+          {subtitle}
+        </p>
+      </div>
+
+      <Button
+        type="button"
+        variant="lightOutline"
+        onClick={handleExportCsv}
+        className="h-9 shrink-0 gap-1.5 rounded-[9px] border-[#E9E7E3] px-3.5 font-plus-jakarta-sans text-xs font-bold text-[#3D3B39] shadow-none hover:border-[#FD640F] hover:text-[#FD640F]"
+      >
+        <Download className="size-3.5 shrink-0" aria-hidden />
+        <span>{t("export")}</span>
+      </Button>
+    </div>
+  );
+
+  const table = (
+    <div id={TABLE_TOP_ID} className={cn("scroll-mt-6", isSection && "mt-4")}>
+      <DataTable
+        columns={columns}
+        rows={pageRows}
+        getRowKey={(row) => row.id}
+        ariaLabel={t("heading")}
+        emptyState={emptyState}
+        summary={t("showingResults", {
+          start: startIdx,
+          end: endIdx,
+          total: totalCount,
+        })}
+        pagination={{
+          page: safePage,
+          totalPages,
+          onPageChange: setCurrentPage,
+          scrollToId: TABLE_TOP_ID,
+        }}
+        tableClassName="min-w-[860px]"
+        className={isSection ? "rounded-none shadow-none" : undefined}
+      />
+    </div>
+  );
+
   return (
     <div
       className={cn(
-        "flex w-full flex-col gap-6 font-plus-jakarta-sans sm:gap-7",
+        "flex w-full flex-col font-plus-jakarta-sans",
+        isSection
+          ? "overflow-hidden rounded-[12px] bg-white"
+          : "gap-6 sm:gap-7",
         className,
       )}
     >
@@ -205,48 +275,8 @@ export function AffiliatePurchasesCommissionsView({
         </div>
       ) : null}
 
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-        <div className="flex min-w-0 flex-col gap-1">
-          <h1 className="font-manrope text-xl font-bold tracking-tight text-neutral-900 sm:text-2xl">
-            {t("heading")}
-          </h1>
-          <p className="font-plus-jakarta-sans max-w-3xl text-xs text-neutral-500 sm:text-sm">
-            {t("subtitle")}
-          </p>
-        </div>
-
-        <Button
-          type="button"
-          variant="lightOutline"
-          onClick={handleExportCsv}
-          className="h-9 shrink-0 gap-1.5 rounded-[9px] border-[#E8E9ED] px-3.5 font-plus-jakarta-sans text-xs font-semibold text-[#121212] shadow-none hover:border-[#FD640F] hover:text-[#FD640F]"
-        >
-          <Download className="size-3.5 shrink-0" aria-hidden />
-          <span>{t("export")}</span>
-        </Button>
-      </div>
-
-      <div id={TABLE_TOP_ID} className="scroll-mt-6">
-        <DataTable
-          columns={columns}
-          rows={pageRows}
-          getRowKey={(row) => row.id}
-          ariaLabel={t("heading")}
-          emptyState={emptyState}
-          summary={t("showingResults", {
-            start: startIdx,
-            end: endIdx,
-            total: totalCount,
-          })}
-          pagination={{
-            page: safePage,
-            totalPages,
-            onPageChange: setCurrentPage,
-            scrollToId: TABLE_TOP_ID,
-          }}
-          tableClassName="min-w-[860px]"
-        />
-      </div>
+      {header}
+      {table}
     </div>
   );
 }

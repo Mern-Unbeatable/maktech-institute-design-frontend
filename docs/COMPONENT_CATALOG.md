@@ -2731,15 +2731,22 @@ Before creating any component, agents must consult this catalog to match existin
 
 - Path: `src/features/admin/components/AdminRevenueOverviewCard.tsx`
 - Type: feature
-- Purpose: "Revenue Overview" card — period select (This year / This month), monthly course vs store revenue Recharts `LineChart`, sticky Y-axis price labels, and legend.
+- Purpose: "Revenue Overview" card — period select (This year / This month), monthly course vs store revenue Recharts `LineChart`, sticky Y-axis price labels, and legend. Optional heading/legend props allow affiliate Overview to reuse as “Commission Earnings”.
 - LAYOUT SIGNATURE: White `rounded-[14px]` card (`p-4 sm:p-5 lg:p-6`) → header row (heading + period select) → chart block (`h-55 sm:h-60 lg:h-65`) with sticky left price column and horizontally scrollable plot (`w-150 sm:w-170` below xl, fluid `xl:w-auto`) → centred legend row.
 - Props / variants:
-  | Prop        | Type                        | Default     | Description                              |
-  | :---------- | :-------------------------- | :---------- | :--------------------------------------- |
-  | `points`    | `AdminRevenuePointDto[]`    | required    | Monthly course + store revenue           |
-  | `className` | `string`                    | `undefined` | Outer styling (e.g. `xl:col-span-2`)     |
-- Slots / composition: Recharts (`LineChart`, `Line`, `XAxis`, `YAxis`, `Tooltip`), `ChevronDown`; translations from `adminDashboard.revenue.*`.
-- Used in: `AdminDashboardOverviewView` (`xl:col-span-2`), `AdminAnalyticsView` (`xl:col-span-2`)
+  | Prop              | Type                     | Default     | Description                                      |
+  | :---------------- | :----------------------- | :---------- | :----------------------------------------------- |
+  | `points`          | `AdminRevenuePointDto[]` | required    | Monthly course + store revenue                   |
+  | `className`       | `string`                 | `undefined` | Outer styling (e.g. `xl:col-span-2`)             |
+  | `heading`         | `string`                 | admin i18n  | Optional title override (affiliate Commission)   |
+  | `chartAria`       | `string`                 | admin i18n  | Optional chart aria-label                        |
+  | `courseLegend`    | `string`                 | admin i18n  | Optional Course Revenue legend                   |
+  | `storeLegend`     | `string`                 | admin i18n  | Optional Store Revenue legend                    |
+  | `thisYearLabel`   | `string`                 | admin i18n  | Optional period option                            |
+  | `thisMonthLabel`  | `string`                 | admin i18n  | Optional period option                            |
+  | `periodLabel`     | `string`                 | admin i18n  | Optional select sr-only label                    |
+- Slots / composition: Recharts (`LineChart`, `Line`, `XAxis`, `YAxis`, `Tooltip`), `ChevronDown`; translations from `adminDashboard.revenue.*` (overridable).
+- Used in: `AdminDashboardOverviewView` (`xl:col-span-2`), `AdminAnalyticsView` (`xl:col-span-2`), `AffiliateOverviewView`
 
 ### AdminCourseTypeCard
 
@@ -3373,21 +3380,40 @@ Before creating any component, agents must consult this catalog to match existin
 - Slots / composition: `Badge`, `Button`, `Pagination`, Lucide icons (`Copy`, `Share2`, `CheckCircle2`, `Tag`).
 - Used in: `src/app/[locale]/(dashboard)/instructor/dashboard/affiliate/page.tsx`
 
+### AffiliateOverviewView
+
+- Path: `src/features/affiliate/components/AffiliateOverviewView.tsx`
+- Type: feature
+- Purpose: Affiliate Overview dashboard — 4 KPI cards, Commission Earnings line chart (shared `AdminRevenueOverviewCard`), and embedded purchases table.
+- LAYOUT SIGNATURE: Full-width stack on `#F7F7F5` (`flex flex-col gap-6 sm:gap-7`):
+  1. Header: Title (`font-manrope text-xl sm:text-2xl font-bold`, matches purchases-commissions) + subtitle (`text-xs sm:text-sm`).
+  2. KPI strip (`grid-cols-2` → `lg:grid-cols-4`): white `rounded-[14px] border-[#E9E9EC]` cards with peach `#FFF3EC` icon tiles + extrabold values (`text-xl sm:text-2xl`).
+  3. `AdminRevenueOverviewCard` with affiliate copy overrides (“Commission Earnings”, Course/Store legends).
+  4. `AffiliatePurchasesCommissionsView` `variant="section"` (card embed + common Pagination).
+- Props / variants:
+  | Prop        | Type                           | Default                        | Description |
+  | :---------- | :----------------------------- | :----------------------------- | :---------- |
+  | `data`      | `AffiliateOverviewPageDataDto` | `AFFILIATE_OVERVIEW_MOCK_DATA` | Overview dataset |
+  | `className` | `string`                       | `undefined`                    | Outer overrides |
+- Slots / composition: `AdminRevenueOverviewCard`, `AffiliatePurchasesCommissionsView`, Lucide icons.
+- Used in: `src/app/[locale]/(dashboard)/affiliate/dashboard/page.tsx`
+
 ### AffiliatePurchasesCommissionsView
 
 - Path: `src/features/affiliate/components/AffiliatePurchasesCommissionsView.tsx`
 - Type: feature
-- Purpose: Affiliate "Student Purchases & Commissions" page — Export CSV CTA and attributed purchases table via common `DataTable` + numbered `Pagination` (7/page).
-- LAYOUT SIGNATURE: Full-width stack on `#F7F7F5` (`flex flex-col gap-6 sm:gap-7`):
-  1. Header: Title (`font-manrope text-xl sm:text-2xl font-bold`) + subtitle left; outlined Export `Button` + `Download` icon right.
-  2. Common `DataTable`: columns Name / Course / Category / Type (Live Batch blue / Recorded purple / Offline green pills) / Course Price (+ “Paid amount” subtext) / Discount / Commission (green); footer summary + common numbered `Pagination` (7/page).
+- Purpose: Affiliate "Student Purchases & Commissions" — Export CSV CTA and attributed purchases table via common `DataTable` + numbered `Pagination` (7/page). Also embeds on Overview via `variant="section"`.
+- LAYOUT SIGNATURE: Full-width stack on `#F7F7F5` (`flex flex-col gap-6 sm:gap-7`) for `page`; white card for `section`:
+  1. Header: Title + subtitle (+ count subtitle in section) left; outlined Export `Button` + `Download` icon right.
+  2. Common `DataTable`: columns Name / Course / Category / Type pills (`#D8E4FD` Live / `#F4E4FE` Recorded / `#CEFFD9` Offline) / Course Price (+ “Paid amount”) / Discount / Commission (green); footer summary + common numbered `Pagination` (7/page).
 - Props / variants:
-  | Prop        | Type                                       | Default                                    | Description              |
-  | :---------- | :----------------------------------------- | :----------------------------------------- | :----------------------- |
-  | `data`      | `AffiliatePurchasesCommissionsPageDataDto` | `AFFILIATE_PURCHASES_COMMISSIONS_MOCK_DATA` | Purchase rows            |
-  | `className` | `string`                                   | `undefined`                                | Outer wrapper overrides  |
+  | Prop        | Type                                       | Default                                     | Description                         |
+  | :---------- | :----------------------------------------- | :------------------------------------------ | :---------------------------------- |
+  | `data`      | `AffiliatePurchasesCommissionsPageDataDto` | `AFFILIATE_PURCHASES_COMMISSIONS_MOCK_DATA` | Purchase rows                       |
+  | `variant`   | `"page" \| "section"`                      | `"page"`                                    | Page header vs Overview card embed  |
+  | `className` | `string`                                   | `undefined`                                 | Outer wrapper overrides             |
 - Slots / composition: `Button`, common `DataTable` (+ `Pagination`), Lucide `Download` / `CheckCircle2`.
-- Used in: `src/app/[locale]/(dashboard)/affiliate/dashboard/purchases-commissions/page.tsx`
+- Used in: `src/app/[locale]/(dashboard)/affiliate/dashboard/purchases-commissions/page.tsx`, `AffiliateOverviewView`
 
 ### AffiliatePaymentsEarningsView
 
