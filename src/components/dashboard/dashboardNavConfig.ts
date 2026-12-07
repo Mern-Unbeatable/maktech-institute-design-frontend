@@ -351,20 +351,6 @@ export const DASHBOARD_NAV_CONFIG: Record<UserRole, DashboardRoleNavConfig> = {
         icon: Users,
       },
       {
-        id: "chat",
-        name: "Chat",
-        nameBn: "চ্যাট",
-        href: "/admin/dashboard/chat",
-        icon: MessageSquare,
-      },
-      {
-        id: "certificates",
-        name: "Certificates",
-        nameBn: "সার্টিফিকেট",
-        href: "/admin/dashboard/certificates",
-        icon: GraduationCap,
-      },
-      {
         id: "store",
         name: "Store",
         nameBn: "স্টোর",
