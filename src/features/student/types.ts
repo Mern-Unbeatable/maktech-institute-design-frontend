@@ -1,3 +1,8 @@
+import type {
+  NotificationFeedCategory,
+  NotificationFeedItem,
+} from "@/components/common/NotificationsListView";
+
 export type LearningItemType =
   | "live_class"
   | "recording"
@@ -175,27 +180,11 @@ export interface StudentCommunityPostDto {
   comments?: CommunityCommentDto[];
 }
 
-export type StudentNotificationCategory =
-  | "live_classes"
-  | "recorded_videos"
-  | "resources"
-  | "tests_exams"
-  | "community";
+/** @deprecated Prefer `NotificationFeedCategory`. */
+export type StudentNotificationCategory = NotificationFeedCategory;
 
-export interface StudentNotificationDto {
-  id: string;
-  category: StudentNotificationCategory;
-  categoryLabel: string;
-  categoryLabelBn: string;
-  message: string;
-  messageBn: string;
-  timestamp: string;
-  timestampBn: string;
-  isRead: boolean;
-  actionLabel: string;
-  actionLabelBn: string;
-  actionHref: string;
-}
+/** @deprecated Prefer `NotificationFeedItem`. */
+export type StudentNotificationDto = NotificationFeedItem;
 
 export interface StudentProfileDto {
   fullName: string;

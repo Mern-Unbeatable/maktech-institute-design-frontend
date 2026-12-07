@@ -1612,29 +1612,6 @@ Before creating any component, agents must consult this catalog to match existin
   ```
 - Used in: `src/app/[locale]/(dashboard)/student/dashboard/progress/page.tsx`, `src/app/[locale]/(dashboard)/admin/dashboard/students/[id]/page.tsx`
 
-### StudentNotificationsView
-
-- Path: `src/features/student/components/StudentNotificationsView.tsx`
-- Type: feature
-- Purpose: Student portal notification center featuring category-tinted icons, category pill badges, unread dot indicators, contextual CTA navigation links, interactive "Mark all as read" button, individual item deletion, 6-item pagination, and toast confirmations matching Figma specifications.
-- LAYOUT SIGNATURE: Dedicated full-bleed dashboard notification view (`flex flex-col gap-6 sm:gap-7`):
-  1. Header row: Manrope 20px/24px bold heading (`font-manrope text-xl sm:text-2xl font-bold tracking-tight text-neutral-900`), Plus Jakarta Sans subtitle (`font-plus-jakarta-sans mt-0.5 text-xs text-neutral-500 sm:text-sm`), and "Mark all as read" button (`h-[38px] rounded-[10px] bg-white border border-[#E8E6E2] text-xs font-bold text-neutral-800`).
-  2. Notifications list card: White container with `rounded-[20px] sm:rounded-[24px]`, outline `#E8E6E2`, padding, containing rows divided by `#E8E6E2/80`.
-  3. Row layout: Left side contains an orange-tinted icon box (`size-10 rounded-xl bg-[#FFF4ED] text-[#FD640F]`), uppercase category pill (`bg-[#F4F4F5] text-[#666666] text-[9px] font-extrabold`), message with active unread orange dot indicator (`size-2 rounded-full bg-[#FD640F]`), and timestamp (`text-[10px] sm:text-xs text-[#999999]`). Right side contains an outline action button ("Open course", "Watch now", "View resource", "Take test", "View reply") and a delete trash button.
-  4. Pagination: Universal `<Pagination>` rendered when total notifications exceed 6 items.
-  5. Empty state: Friendly `BellOff` illustration when all notifications are cleared.
-- Props / variants:
-  | Prop                   | Type                       | Default                       | Description                           |
-  | :--------------------- | :------------------------- | :---------------------------- | :------------------------------------ |
-  | `initialNotifications` | `StudentNotificationDto[]` | `MOCK_STUDENT_NOTIFICATIONS`  | Seed notifications array              |
-  | `className`            | `string`                   | `undefined`                   | Custom outer wrapper CSS classes      |
-- Slots / composition: Header row, Mark all as read button, list container, notification rows, action links, trash action, empty state.
-- Example usage:
-  ```tsx
-  <StudentNotificationsView />
-  ```
-- Used in: `src/app/[locale]/(dashboard)/student/dashboard/notifications/page.tsx` (instructor and admin pages use `NotificationsListView`)
-
 ### ProfileSettingsView
 
 - Path: `src/components/common/ProfileSettingsView.tsx`
@@ -2987,20 +2964,22 @@ Before creating any component, agents must consult this catalog to match existin
 
 - Path: `src/components/common/NotificationsListView.tsx`
 - Type: common
-- Purpose: Shared "Notifications" feed — heading + subtitle, orange "Mark all read" (shown while any item is unread), then one white card listing activity. Unread rows get a peach tint and an orange dot. Rows show bell icon, title, message and time. No category badge, CTA, delete or pagination (not in the design). Page texts are passed as props so each role keeps its own translation namespace. Client state only.
-- LAYOUT SIGNATURE: Stack (`flex flex-col gap-6 sm:gap-7`): (1) header row — title block left, orange `Mark all read` button right (`sm:self-center`); (2) single card (`rounded-[20px] sm:rounded-3xl`, white, bordered) with a `divide-y` list; each row: unread dot | bell icon box (`size-8`) | title / message / time stacked.
+- Purpose: Shared notifications feed used by **student, instructor, and admin** — student feature set for everyone: category icon + pill, message, unread dot, CTA link, delete, Mark all as read, toast, empty state, common Pagination (6/page). Page texts are passed as props so each role keeps its own translation namespace.
+- LAYOUT SIGNATURE: Stack (`flex flex-col gap-6 sm:gap-7`): (1) header — title/subtitle left, outlined "Mark all as read" right; (2) white card (`rounded-[20px] sm:rounded-[24px]`, `#E8E6E2` outline) with rows (category icon box, category pill, message + unread dot, timestamp | CTA + delete); (3) common `<Pagination />` when > 6 items.
 - Props / variants:
-  | Prop              | Type                        | Default  | Description                           |
-  | :---------------- | :-------------------------- | :------- | :------------------------------------ |
-  | `notifications`   | `NotificationsListItem[]`   | required | Notification rows (initial state)     |
-  | `heading`         | `string`                    | required | Page h1                               |
-  | `subtitle`        | `string`                    | required | Text under the heading                |
-  | `markAllReadLabel`| `string`                    | required | Label of the orange action button     |
-  | `unreadLabel`     | `string`                    | required | Screen-reader text for unread rows    |
-  | `emptyText`       | `string`                    | required | Shown when the list is empty          |
-  | `className`       | `string`                    | `undefined` | Outer styling overrides            |
-- Slots / composition: Plain markup (lucide `Bell`, `Check`); not built on `DataTable`.
-- Used in: `src/app/[locale]/(dashboard)/instructor/dashboard/notifications/page.tsx`, `src/app/[locale]/(dashboard)/admin/dashboard/notifications/page.tsx`
+  | Prop                       | Type                       | Default     | Description                    |
+  | :------------------------- | :------------------------- | :---------- | :----------------------------- |
+  | `notifications`            | `NotificationFeedItem[]`   | required    | Feed rows                      |
+  | `heading` / `subtitle`     | `string`                   | required    | Page header copy               |
+  | `markAllAsReadLabel`       | `string`                   | required    | Mark-all button label          |
+  | `allMarkedReadToast`       | `string`                   | required    | Toast after mark-all           |
+  | `emptyTitle` / `emptyDescription` | `string`            | required    | Empty state copy               |
+  | `deleteNotificationLabel`  | `string`                   | required    | Delete button a11y label       |
+  | `deletedToast`             | `string`                   | required    | Toast after delete             |
+  | `unreadLabel`              | `string`                   | required    | Unread dot a11y label          |
+  | `className`                | `string`                   | `undefined` | Outer overrides                |
+- Slots / composition: Lucide icons, `Link`, common `Pagination`.
+- Used in: admin / instructor / student `dashboard/notifications` pages
 
 ### AdminNotifications (route data)
 
@@ -3021,7 +3000,7 @@ Before creating any component, agents must consult this catalog to match existin
   | `data`      | `AdminRolePermissionManagementDto`  | `ADMIN_ROLE_PERMISSION_MOCK_DATA`  | Moderator rows        |
   | `className` | `string`                            | `undefined`                        | Outer styling overrides |
 - Slots / composition: `AdminRoleInviteCard`, Lucide `Search`, `DataTable` (`summary` + `pagination`), `Badge` (`live` / `neutral`), `AdminModeratorAccessModal`.
-- Used in: `src/app/[locale]/(dashboard)/admin/dashboard/settings/page.tsx`
+- Used in: `src/app/[locale]/(dashboard)/admin/dashboard/role-permission/page.tsx`
 
 ### AdminRoleInviteCard
 

@@ -6,7 +6,7 @@ import { ADMIN_ROLE_PERMISSION_MOCK_DATA } from "@/features/admin/mocks/adminRol
 import { routing } from "@/i18n/routing";
 import { buildMetadata } from "@/lib/seo";
 
-interface AdminSettingsPageProps {
+interface AdminRolePermissionPageProps {
   params: Promise<{ locale: string }>;
 }
 
@@ -14,19 +14,23 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-export async function generateMetadata({ params }: AdminSettingsPageProps): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: AdminRolePermissionPageProps): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "adminRolePermission" });
 
   return buildMetadata({
     title: t("metaTitle"),
     description: t("metaDescription"),
-    pathname: "/admin/dashboard/settings",
+    pathname: "/admin/dashboard/role-permission",
     locale,
   });
 }
 
-export default async function AdminSettingsPage({ params }: AdminSettingsPageProps) {
+export default async function AdminRolePermissionPage({
+  params,
+}: AdminRolePermissionPageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
 

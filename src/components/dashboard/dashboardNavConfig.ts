@@ -400,10 +400,10 @@ export const DASHBOARD_NAV_CONFIG: Record<UserRole, DashboardRoleNavConfig> = {
         icon: CircleHelp,
       },
       {
-        id: "settings",
-        name: "Settings",
-        nameBn: "সেটিংস",
-        href: "/admin/dashboard/settings",
+        id: "role-permission",
+        name: "Role & Permission",
+        nameBn: "রোল ও পারমিশন",
+        href: "/admin/dashboard/role-permission",
         icon: Settings,
       },
       {

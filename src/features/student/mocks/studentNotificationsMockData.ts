@@ -1,6 +1,6 @@
-import type { StudentNotificationDto } from "../types";
+import type { NotificationFeedItem } from "@/components/common/NotificationsListView";
 
-export const MOCK_STUDENT_NOTIFICATIONS: StudentNotificationDto[] = [
+export const STUDENT_NOTIFICATIONS_MOCK_DATA: NotificationFeedItem[] = [
   {
     id: "notif-1",
     category: "live_classes",
@@ -129,3 +129,5 @@ export const MOCK_STUDENT_NOTIFICATIONS: StudentNotificationDto[] = [
   },
 ];
 
+/** @deprecated Prefer `STUDENT_NOTIFICATIONS_MOCK_DATA`. */
+export const MOCK_STUDENT_NOTIFICATIONS = STUDENT_NOTIFICATIONS_MOCK_DATA;

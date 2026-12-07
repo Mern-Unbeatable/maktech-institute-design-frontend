@@ -41,9 +41,13 @@ export default async function AdminNotificationsPage({
         notifications={ADMIN_NOTIFICATIONS_MOCK_DATA}
         heading={t("heading")}
         subtitle={t("subtitle")}
-        markAllReadLabel={t("markAllRead")}
+        markAllAsReadLabel={t("markAllAsRead")}
+        allMarkedReadToast={t("allMarkedReadToast")}
+        emptyTitle={t("emptyTitle")}
+        emptyDescription={t("emptyDescription")}
+        deleteNotificationLabel={t("deleteNotification")}
+        deletedToast={t("deletedToast")}
         unreadLabel={t("unread")}
-        emptyText={t("emptyText")}
       />
     </div>
   );

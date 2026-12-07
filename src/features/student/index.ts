@@ -23,8 +23,6 @@ export type { StudentEBooksViewProps } from "./components/StudentEBooksView";
 export { StudentEBooksView } from "./components/StudentEBooksView";
 export type { StudentModulesAccordionProps } from "./components/StudentModulesAccordion";
 export { StudentModulesAccordion } from "./components/StudentModulesAccordion";
-export type { StudentNotificationsViewProps } from "./components/StudentNotificationsView";
-export { StudentNotificationsView } from "./components/StudentNotificationsView";
 export type {
   StudentProgressProfile,
   StudentProgressViewProps,

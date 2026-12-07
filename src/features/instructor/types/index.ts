@@ -1,15 +1,8 @@
+import type { NotificationFeedItem } from "@/components/common/NotificationsListView";
 import type { StudentCommunityPostDto, StudentResourceDto } from "@/features/student/types";
 
-export interface InstructorNotificationDto {
-  id: string;
-  title: string;
-  titleBn: string;
-  message: string;
-  messageBn: string;
-  timestamp: string;
-  timestampBn: string;
-  isRead: boolean;
-}
+/** @deprecated Prefer `NotificationFeedItem` from the shared notifications view. */
+export type InstructorNotificationDto = NotificationFeedItem;
 
 export interface InstructorBenefitDto {
   id: string;

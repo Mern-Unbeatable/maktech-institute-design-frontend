@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
-import { DashboardComingSoonGate } from "@/components/dashboard/DashboardComingSoonGate";
 import { NotificationsListView } from "@/components/common/NotificationsListView";
 import { INSTRUCTOR_NOTIFICATIONS_MOCK_DATA } from "@/features/instructor/mocks/instructorNotificationsMockData";
 import { routing } from "@/i18n/routing";
@@ -37,21 +36,19 @@ export default async function InstructorNotificationsPage({
   const t = await getTranslations("instructorNotifications");
 
   return (
-    <div className="w-full min-h-screen bg-[#F7F7F5] p-4 sm:p-6 lg:p-8">
-      <DashboardComingSoonGate
-        role="instructor"
-        pageId="notifications"
-        title="Notifications"
-      >
-        <NotificationsListView
-          notifications={INSTRUCTOR_NOTIFICATIONS_MOCK_DATA}
-          heading={t("heading")}
-          subtitle={t("subtitle")}
-          markAllReadLabel={t("markAllRead")}
-          unreadLabel={t("unread")}
-          emptyText={t("emptyText")}
-        />
-      </DashboardComingSoonGate>
+    <div className="w-full bg-[#F7F7F5] p-4 sm:p-6 lg:p-8">
+      <NotificationsListView
+        notifications={INSTRUCTOR_NOTIFICATIONS_MOCK_DATA}
+        heading={t("heading")}
+        subtitle={t("subtitle")}
+        markAllAsReadLabel={t("markAllAsRead")}
+        allMarkedReadToast={t("allMarkedReadToast")}
+        emptyTitle={t("emptyTitle")}
+        emptyDescription={t("emptyDescription")}
+        deleteNotificationLabel={t("deleteNotification")}
+        deletedToast={t("deletedToast")}
+        unreadLabel={t("unread")}
+      />
     </div>
   );
 }
