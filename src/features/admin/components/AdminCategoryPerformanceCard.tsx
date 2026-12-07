@@ -52,26 +52,26 @@ export function AdminCategoryPerformanceCard({
     <section
       aria-labelledby="admin-category-performance-heading"
       className={cn(
-        "flex min-w-0 flex-col overflow-hidden rounded-[14px] border border-[#E9E9EC] bg-white shadow-[0px_8px_24px_rgba(18,18,18,0.04),0px_1px_2px_rgba(18,18,18,0.03)]",
+        "flex min-w-0 flex-col overflow-x-clip rounded-[14px] border border-[#E9E9EC] bg-white shadow-[0px_8px_24px_rgba(18,18,18,0.04),0px_1px_2px_rgba(18,18,18,0.03)]",
         className,
       )}
     >
-      <div className="flex items-start justify-between gap-3 border-b border-[#EFEDEF] px-4 py-4 sm:px-5">
-        <div className="min-w-0">
+      <div className="flex flex-col gap-3 border-b border-[#EFEDEF] px-4 py-4 sm:flex-row sm:items-start sm:justify-between sm:px-5">
+        <div className="min-w-0 flex-1">
           <h2
             id="admin-category-performance-heading"
-            className="font-manrope text-sm font-semibold text-[#121212] sm:text-base"
+            className="font-manrope text-sm font-semibold leading-snug text-[#121212] sm:text-base"
           >
             {t("heading")}
           </h2>
-          <p className="font-plus-jakarta-sans mt-0.5 text-xs text-[#6D6F78]">
+          <p className="font-plus-jakarta-sans mt-0.5 text-xs leading-snug text-[#6D6F78]">
             {t("subtitle")}
           </p>
         </div>
         <div
           role="group"
           aria-label={t("kindsLabel")}
-          className="inline-flex shrink-0 gap-1 rounded-full bg-[#F5F6F7] p-1"
+          className="grid w-full grid-cols-2 gap-1 self-start rounded-full bg-[#F5F6F7] p-1 sm:inline-grid sm:w-auto"
         >
           {kindOptions.map((option) => {
             const isActive = kind === option.value;
@@ -82,7 +82,7 @@ export function AdminCategoryPerformanceCard({
                 aria-pressed={isActive}
                 onClick={() => setKind(option.value)}
                 className={cn(
-                  "font-plus-jakarta-sans cursor-pointer rounded-full px-3 py-1.5 text-xs font-semibold transition-colors sm:text-sm",
+                  "font-plus-jakarta-sans cursor-pointer rounded-full px-2 py-1.5 text-center text-[11px] font-semibold leading-tight transition-colors sm:px-3 sm:text-sm",
                   isActive
                     ? "bg-white text-[#121212] shadow-sm"
                     : "text-[#6D6F78] hover:text-[#121212]",
@@ -95,7 +95,7 @@ export function AdminCategoryPerformanceCard({
         </div>
       </div>
 
-      <ul className="flex flex-col gap-5 px-4 py-5 sm:px-5">
+      <ul className="flex flex-col gap-5 px-4 pt-5 pb-5 sm:px-5 sm:pb-6">
         {visibleCategories.length === 0 ? (
           <li className="font-plus-jakarta-sans py-6 text-center text-sm text-[#6D6F78]">
             {t("empty")}
@@ -106,8 +106,8 @@ export function AdminCategoryPerformanceCard({
               isBangla && category.labelBn ? category.labelBn : category.label;
             return (
               <li key={category.id} className="flex flex-col gap-2">
-                <div className="flex items-center justify-between gap-3">
-                  <p className="font-manrope text-sm font-semibold text-[#121212]">
+                <div className="flex items-start justify-between gap-3">
+                  <p className="font-manrope min-w-0 break-words text-sm font-semibold leading-snug text-[#121212]">
                     {label}
                   </p>
                   <p className="font-manrope shrink-0 text-sm font-semibold text-[#121212] tabular-nums">
@@ -127,7 +127,7 @@ export function AdminCategoryPerformanceCard({
                     style={{ width: `${Math.min(100, Math.max(0, category.percent))}%` }}
                   />
                 </div>
-                <p className="font-plus-jakarta-sans text-xs text-[#6D6F78]">
+                <p className="font-plus-jakarta-sans text-xs leading-snug text-[#6D6F78]">
                   {t("meta", {
                     sales: numberFormatter.format(category.sales),
                     aov: numberFormatter.format(category.aov),
