@@ -2,13 +2,13 @@
 
 import "sweetalert2/dist/sweetalert2.min.css";
 
+import { Search } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useMemo, useState } from "react";
 import Swal from "sweetalert2";
 
 import { DataTable, type DataTableColumn } from "@/components/common/DataTable";
 import { RowActionMenu } from "@/components/common/RowActionMenu";
-import { TableSortSelect } from "@/components/common/TableSortSelect";
 import { Badge, type BadgeProps } from "@/components/ui/Badge";
 import { cn } from "@/lib/utils/cn";
 
@@ -20,13 +20,15 @@ import type {
 } from "../types";
 import { AdminHelpRequestDetailsModal } from "./AdminHelpRequestDetailsModal";
 
-const ITEMS_PER_PAGE = 10;
+const ITEMS_PER_PAGE = 9;
+const TABLE_TOP_ID = "admin-help-center-table-top";
 
 type StatusFilter = "all" | AdminHelpRequestStatus;
 
-const STATUS_FILTERS: readonly StatusFilter[] = ["all", "new", "resolved", "rejected"];
-
-const STATUS_BADGE_VARIANT: Record<AdminHelpRequestStatus, NonNullable<BadgeProps["variant"]>> = {
+const STATUS_BADGE_VARIANT: Record<
+  AdminHelpRequestStatus,
+  NonNullable<BadgeProps["variant"]>
+> = {
   new: "info",
   resolved: "success",
   rejected: "danger",
@@ -38,10 +40,11 @@ export interface AdminHelpCenterViewProps {
 }
 
 /**
- * Admin "Help Center" table — heading + subtitle, a "Sort by" status filter, then a common
- * `DataTable` of help requests (name, email, phone, subject, status badge, ⋮ row menu with
- * See Details / Delete / Resolved / Rejected). Footer shows the summary with common numbered pagination.
- * LAYOUT: Header → filter row → DataTable card (peach header, summary + `Pagination` footer).
+ * Admin "Help Center" table — heading + subtitle, search + status filter + Reset
+ * (matches Promo Code / Payout filter bar), then a common `DataTable` of help requests
+ * (name, email, phone, subject, status badge, ⋮ row menu with See Details / Delete /
+ * Resolved / Rejected). Footer shows summary with common numbered pagination (9/page).
+ * LAYOUT: Header → search + status + Reset → DataTable card.
  */
 export function AdminHelpCenterView({
   data = ADMIN_HELP_CENTER_MOCK_DATA,
@@ -51,6 +54,7 @@ export function AdminHelpCenterView({
   const locale = useLocale();
   const isBangla = locale === "bn";
 
+  const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
   const [currentPage, setCurrentPage] = useState(1);
   // Local, mock-first copy of the rows so status changes and deletes show up immediately.
@@ -59,7 +63,10 @@ export function AdminHelpCenterView({
 
   // Looked up from live rows so the modal reflects any status change made after opening.
   const selectedRequest = useMemo(
-    () => (selectedId ? (requests.find((request) => request.id === selectedId) ?? null) : null),
+    () =>
+      selectedId
+        ? (requests.find((request) => request.id === selectedId) ?? null)
+        : null,
     [requests, selectedId],
   );
 
@@ -70,13 +77,25 @@ export function AdminHelpCenterView({
     [isBangla],
   );
 
-  const filteredRequests = useMemo(
-    () =>
-      statusFilter === "all"
-        ? requests
-        : requests.filter((request) => request.status === statusFilter),
-    [requests, statusFilter],
-  );
+  const filteredRequests = useMemo(() => {
+    const query = search.trim().toLowerCase();
+    return requests.filter((request) => {
+      if (statusFilter !== "all" && request.status !== statusFilter) return false;
+      if (!query) return true;
+      return (
+        request.name.toLowerCase().includes(query) ||
+        request.email.toLowerCase().includes(query) ||
+        request.phone.toLowerCase().includes(query) ||
+        request.subject.toLowerCase().includes(query)
+      );
+    });
+  }, [requests, search, statusFilter]);
+
+  const resetFilters = () => {
+    setSearch("");
+    setStatusFilter("all");
+    setCurrentPage(1);
+  };
 
   const totalCount = filteredRequests.length;
   const totalPages = Math.max(1, Math.ceil(totalCount / ITEMS_PER_PAGE));
@@ -92,7 +111,9 @@ export function AdminHelpCenterView({
 
   const handleStatusChange = (id: string, status: AdminHelpRequestStatus) => {
     setRequests((prev) =>
-      prev.map((request) => (request.id === id ? { ...request, status } : request)),
+      prev.map((request) =>
+        request.id === id ? { ...request, status } : request,
+      ),
     );
   };
 
@@ -124,11 +145,6 @@ export function AdminHelpCenterView({
       showConfirmButton: false,
     });
   };
-
-  const filterOptions = STATUS_FILTERS.map((filter) => ({
-    value: filter,
-    label: t(`filter.${filter}`),
-  }));
 
   const columns: DataTableColumn<AdminHelpRequestDto>[] = [
     {
@@ -176,7 +192,8 @@ export function AdminHelpCenterView({
       cell: (request) => {
         const rowIndex = pageRequests.indexOf(request);
         // Bottom rows open upward so the menu is not clipped by the table.
-        const opensUpward = pageRequests.length > 3 && rowIndex >= pageRequests.length - 2;
+        const opensUpward =
+          pageRequests.length > 3 && rowIndex >= pageRequests.length - 2;
 
         return (
           <RowActionMenu
@@ -228,16 +245,51 @@ export function AdminHelpCenterView({
         </p>
       </div>
 
-      <TableSortSelect
-        id="admin-help-status-filter"
-        label={t("sortLabel")}
-        value={statusFilter}
-        options={filterOptions}
-        onChange={(value) => {
-          setStatusFilter(value as StatusFilter);
-          setCurrentPage(1);
-        }}
-      />
+      <div
+        id={TABLE_TOP_ID}
+        className="scroll-mt-6 flex flex-col gap-3 border-b border-[#E8E9ED] pb-4 sm:flex-row sm:items-center sm:gap-2"
+      >
+        <label className="relative flex min-h-[44px] min-w-0 flex-1 items-center gap-2 rounded-[8px] border border-[#E8E9ED] bg-white px-3">
+          <Search
+            className="size-4 shrink-0 text-[#8C919B]"
+            aria-hidden="true"
+          />
+          <span className="sr-only">{t("searchLabel")}</span>
+          <input
+            type="search"
+            value={search}
+            onChange={(e) => {
+              setSearch(e.target.value);
+              setCurrentPage(1);
+            }}
+            placeholder={t("searchPlaceholder")}
+            className="font-plus-jakarta-sans w-full min-w-0 bg-transparent py-2.5 text-sm text-[#121212] outline-none placeholder:text-[#121212]/50"
+          />
+        </label>
+
+        <select
+          value={statusFilter}
+          onChange={(e) => {
+            setStatusFilter(e.target.value as StatusFilter);
+            setCurrentPage(1);
+          }}
+          aria-label={t("statusLabel")}
+          className="font-plus-jakarta-sans h-11 w-full shrink-0 cursor-pointer rounded-[8px] border border-[#E8E9ED] bg-white px-3 text-sm text-[#5F6571] outline-none sm:w-[166px]"
+        >
+          <option value="all">{t("filter.all")}</option>
+          <option value="new">{t("filter.new")}</option>
+          <option value="resolved">{t("filter.resolved")}</option>
+          <option value="rejected">{t("filter.rejected")}</option>
+        </select>
+
+        <button
+          type="button"
+          onClick={resetFilters}
+          className="font-plus-jakarta-sans inline-flex h-11 shrink-0 cursor-pointer items-center justify-center rounded-[8px] border border-[#E8E9ED] bg-white px-4 text-xs font-bold text-[#343841] transition-colors hover:bg-neutral-50"
+        >
+          {t("reset")}
+        </button>
+      </div>
 
       <DataTable
         ariaLabel={t("heading")}
@@ -261,7 +313,10 @@ export function AdminHelpCenterView({
         }}
       />
 
-      <AdminHelpRequestDetailsModal request={selectedRequest} onClose={handleCloseDetails} />
+      <AdminHelpRequestDetailsModal
+        request={selectedRequest}
+        onClose={handleCloseDetails}
+      />
     </div>
   );
 }

@@ -2932,7 +2932,7 @@ Before creating any component, agents must consult this catalog to match existin
   | `onChange`  | `(value: string) => void`      | required    | Change handler                 |
   | `options`   | `{ value, label }[]`           | required    | Select options                 |
   | `className` | `string`                       | `undefined` | Wrapper overrides              |
-- Used in: `AdminHelpCenterView`
+- Used in: _(none currently; kept for compact status filters)_
 
 ### Modal
 
@@ -3070,14 +3070,14 @@ Before creating any component, agents must consult this catalog to match existin
 
 - Path: `src/features/admin/components/AdminHelpCenterView.tsx`
 - Type: feature
-- Purpose: Admin "Help Center" table — heading + subtitle, "Sort by" status filter, then a common `DataTable` of help requests (name, email, phone, subject, status badge, row menu). Row menu: See Details (opens `AdminHelpRequestDetailsModal`), Delete (SweetAlert confirm), Resolved, Rejected. Client-side paging, 10 per page.
-- LAYOUT SIGNATURE: Stack (`flex flex-col gap-6 sm:gap-7`): (1) heading block — h1 + subtitle; (2) `TableSortSelect` (All Status / New / Resolved / Rejected); (3) `DataTable` card with `#FFF2EB` header, 6 columns (`status` uses `Badge` — New `info`, Resolved `success`, Rejected `danger`; `action` is a `RowActionMenu`), footer strip with summary left and common numbered `Pagination` (first / prev / pages / next / last) right.
+- Purpose: Admin "Help Center" table — heading + subtitle, search + status filter + Reset (matches Promo Code / Payout filter bar), then a common `DataTable` of help requests (name, email, phone, subject, status badge, row menu). Row menu: See Details (opens `AdminHelpRequestDetailsModal`), Delete (SweetAlert confirm), Resolved, Rejected. Client-side paging, 9 per page.
+- LAYOUT SIGNATURE: Stack (`flex flex-col gap-6 sm:gap-7`): (1) heading block — h1 + subtitle; (2) filter bar — search (`flex-1`) + status select (`sm:w-[166px]`) + Reset, with `border-b border-[#E8E9ED] pb-4`; (3) `DataTable` card with `#FFF2EB` header, 6 columns (`status` uses `Badge` — New `info`, Resolved `success`, Rejected `danger`; `action` is a `RowActionMenu`), footer strip with summary left and common numbered `Pagination` right (9/page).
 - Props / variants:
   | Prop        | Type                           | Default                       | Description              |
   | :---------- | :----------------------------- | :---------------------------- | :----------------------- |
   | `data`      | `AdminHelpCenterManagementDto` | `ADMIN_HELP_CENTER_MOCK_DATA` | Help request rows        |
   | `className` | `string`                       | `undefined`                   | Outer styling overrides  |
-- Slots / composition: `DataTable` (`pagination`), `RowActionMenu`, `TableSortSelect`, `Badge`, `AdminHelpRequestDetailsModal`; SweetAlert2 confirm/success dialogs.
+- Slots / composition: `DataTable` (`pagination`), `RowActionMenu`, `Badge`, Lucide `Search`, `AdminHelpRequestDetailsModal`; SweetAlert2 confirm/success dialogs.
 - Used in: `src/app/[locale]/(dashboard)/admin/dashboard/help-center/page.tsx`
 
 ### AdminPayoutRequestsView

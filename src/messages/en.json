@@ -2953,7 +2953,10 @@
     "metaDescription": "Manage help center requests: review, resolve, reject or delete them.",
     "heading": "Help Center",
     "subtitle": "Manage Help Center",
-    "sortLabel": "Sort by",
+    "searchLabel": "Search help requests",
+    "searchPlaceholder": "Search by name, email, phone, or subject…",
+    "statusLabel": "Filter by status",
+    "reset": "Reset",
     "filter": {
       "all": "All Status",
       "new": "New",
