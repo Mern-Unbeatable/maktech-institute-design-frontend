@@ -69,12 +69,17 @@ export function AdminAnalyticsView({
   };
 
   return (
-    <div className={cn("flex w-full min-w-0 flex-col gap-7 sm:gap-8", className)}>
+    <div
+      className={cn(
+        "flex w-full min-w-0 flex-col gap-6 font-plus-jakarta-sans sm:gap-7",
+        className,
+      )}
+    >
       <div className="flex min-w-0 flex-col gap-1">
-        <h1 className="font-manrope text-2xl font-bold tracking-tight text-neutral-900 sm:text-3xl">
+        <h1 className="font-manrope text-xl font-bold tracking-tight text-neutral-900 sm:text-2xl">
           {t("heading")}
         </h1>
-        <p className="font-plus-jakarta-sans text-xs text-neutral-500 sm:text-sm">
+        <p className="font-plus-jakarta-sans mt-0.5 max-w-3xl text-xs text-neutral-500 sm:text-sm">
           {t("subtitle")}
         </p>
       </div>

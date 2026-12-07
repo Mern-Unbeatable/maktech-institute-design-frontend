@@ -2778,7 +2778,7 @@ Before creating any component, agents must consult this catalog to match existin
 - Path: `src/features/admin/components/AdminAnalyticsView.tsx`
 - Type: feature
 - Purpose: Admin analytics page — "Your business at a glance" heading, 7 headline stat tiles with icons, revenue line chart and course-type donut.
-- LAYOUT SIGNATURE: Stack on `#F7F7F5` (`flex flex-col gap-7 sm:gap-8`): (1) Manrope heading `text-2xl sm:text-3xl font-bold` + subtitle; (2) 7 `StatTile`s in `grid-cols-2 sm:grid-cols-4 2xl:grid-cols-7`; (3) charts row `grid-cols-1 xl:grid-cols-3` — `AdminRevenueOverviewCard` (`xl:col-span-2`) + `AdminCourseTypeCard`.
+- LAYOUT SIGNATURE: Stack on `#F7F7F5` (`flex flex-col gap-6 sm:gap-7`, Plus Jakarta base): (1) Manrope heading `text-xl sm:text-2xl font-bold` + subtitle `text-xs sm:text-sm` (matches Book Orders / Instructor Management); (2) 7 `StatTile`s in `grid-cols-2 sm:grid-cols-4 2xl:grid-cols-7`; (3) charts row `grid-cols-1 xl:grid-cols-3` — `AdminRevenueOverviewCard` (`xl:col-span-2`) + `AdminCourseTypeCard`.
 - Props / variants:
   | Prop        | Type                | Default                       | Description          |
   | :---------- | :------------------ | :---------------------------- | :------------------- |
