@@ -2653,6 +2653,8 @@
       "lengthPlaceholder": "412 Pages",
       "writtenByLabel": "Written By",
       "writtenByPlaceholder": "Author name",
+      "publisherLabel": "Publisher Name",
+      "publisherPlaceholder": "Publisher name",
       "priceLabel": "Price",
       "pricePlaceholder": "BDT",
       "titleLabel": "Title",

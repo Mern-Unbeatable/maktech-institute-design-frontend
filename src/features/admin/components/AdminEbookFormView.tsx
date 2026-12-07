@@ -28,10 +28,10 @@ const INPUT_CLASS =
 const LABEL_TEXT_CLASS = "font-plus-jakarta-sans text-xs font-medium text-[#1F2937]";
 
 /**
- * Create New E-book form — book meta row (category, language, length, author, price),
+ * Create New E-book form — book meta row (category, language, length, author, publisher, price),
  * title, three rich-text descriptions, book file + cover-image uploads with thumbnail preview,
  * and Draft / Upload footer. Local state only (no API yet).
- * LAYOUT: Header → meta grid (5-up on lg) → title → rich text blocks → file dropzone →
+ * LAYOUT: Header → meta grid (6-up on lg) → title → rich text blocks → file dropzone →
  * image dropzone + thumbnails → footer actions.
  */
 export function AdminEbookFormView({ className }: AdminEbookFormViewProps) {
@@ -41,6 +41,7 @@ export function AdminEbookFormView({ className }: AdminEbookFormViewProps) {
   const [language, setLanguage] = useState("");
   const [length, setLength] = useState("");
   const [writtenBy, setWrittenBy] = useState("");
+  const [publisher, setPublisher] = useState("");
   const [price, setPrice] = useState("");
   const [title, setTitle] = useState("");
   const [shortDescription, setShortDescription] = useState("");
@@ -113,7 +114,7 @@ export function AdminEbookFormView({ className }: AdminEbookFormViewProps) {
         onSubmit={handleSubmit}
         className="flex flex-col gap-5"
       >
-        <div className="grid grid-cols-2 gap-x-4 gap-y-4 md:grid-cols-3 lg:grid-cols-5">
+        <div className="grid grid-cols-2 gap-x-4 gap-y-4 md:grid-cols-3 lg:grid-cols-6">
           <label className="flex flex-col gap-1.5">
             <span className={LABEL_TEXT_CLASS}>{t("categoryLabel")}</span>
             <select
@@ -161,6 +162,17 @@ export function AdminEbookFormView({ className }: AdminEbookFormViewProps) {
               value={writtenBy}
               onChange={(event) => setWrittenBy(event.target.value)}
               placeholder={t("writtenByPlaceholder")}
+              className={INPUT_CLASS}
+            />
+          </label>
+
+          <label className="flex flex-col gap-1.5">
+            <span className={LABEL_TEXT_CLASS}>{t("publisherLabel")}</span>
+            <input
+              type="text"
+              value={publisher}
+              onChange={(event) => setPublisher(event.target.value)}
+              placeholder={t("publisherPlaceholder")}
               className={INPUT_CLASS}
             />
           </label>
