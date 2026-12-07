@@ -279,7 +279,10 @@ export type AdminPayoutRequestStatus = "pending" | "approved" | "paid" | "reject
 export interface AdminPayoutRequestDto {
   id: string;
   name: string;
+  nameBn?: string;
   email: string;
+  /** Whether the payout belongs to an instructor or an affiliate partner. */
+  role: AdminAffiliateRole;
   /** USD */
   totalEarnings: number;
   /** USD */

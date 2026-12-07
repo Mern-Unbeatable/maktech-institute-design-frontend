@@ -2999,7 +2999,11 @@
     "metaDescription": "Manage and track payout requests, review payment details, and monitor earnings and withdrawal activities.",
     "heading": "Payout Requests",
     "subtitle": "Manage and track payout requests, review payment details, and monitor your earnings and withdrawal activities.",
-    "sortLabel": "Sort by",
+    "searchLabel": "Search payout requests",
+    "searchPlaceholder": "Search by name, email, or account…",
+    "statusLabel": "Filter by status",
+    "roleLabel": "Filter by role",
+    "reset": "Reset",
     "filter": {
       "all": "All Requests",
       "pending": "Pending",
@@ -3007,8 +3011,16 @@
       "paid": "Paid",
       "rejected": "Rejected"
     },
+    "roleFilter": {
+      "all": "All Roles"
+    },
+    "roles": {
+      "instructor": "Instructor",
+      "affiliate": "Affiliate"
+    },
     "columns": {
       "name": "Name",
+      "email": "Email",
       "totalEarnings": "Total earnings",
       "requested": "Requested",
       "pending": "Pending",

@@ -2932,7 +2932,7 @@ Before creating any component, agents must consult this catalog to match existin
   | `onChange`  | `(value: string) => void`      | required    | Change handler                 |
   | `options`   | `{ value, label }[]`           | required    | Select options                 |
   | `className` | `string`                       | `undefined` | Wrapper overrides              |
-- Used in: `AdminPayoutRequestsView`, `AdminHelpCenterView`
+- Used in: `AdminHelpCenterView`
 
 ### Modal
 
@@ -3084,14 +3084,14 @@ Before creating any component, agents must consult this catalog to match existin
 
 - Path: `src/features/admin/components/AdminPayoutRequestsView.tsx`
 - Type: feature
-- Purpose: Admin "Payout Requests" table — heading + subtitle, a "Sort by" status filter, then a common `DataTable` of payout requests (name/email, total earnings, requested, pending, account number, request date, status badge, row action). Client-side paging, 10 per page.
-- LAYOUT SIGNATURE: Stack (`flex flex-col gap-6 sm:gap-7`): (1) heading block — h1 + subtitle; (2) compact filter row — uppercase `SORT BY` label + `h-8` outlined select; (3) `DataTable` card with `#FFF2EB` header, 8 columns (`name` stacks name over email; `status` uses `Badge` — Paid `success`, Rejected `danger`, Approved `info`, Pending `pending`; `action` is a centred `RowActionMenu` with four radio-style status items (Pending / Approved / Paid / Rejected), current status checked; menu flips upward when there is no room below), footer strip with summary left and common numbered `Pagination` right.
+- Purpose: Admin "Payout Requests" table — heading + subtitle, search + status/role filters + Reset (matches Promo Code Management), then a common `DataTable` of payout requests (name + role, email, total earnings, requested, pending, account number, request date, status badge, row action). Client-side paging, 8 per page.
+- LAYOUT SIGNATURE: Stack (`flex flex-col gap-6 sm:gap-7`): (1) heading block — h1 + subtitle; (2) filter bar matching Promo Codes — search (`flex-1`) + status select + role select (`sm:w-[166px]` each) + Reset, with `border-b border-[#E8E9ED] pb-4`; (3) `DataTable` card with `#FFF2EB` header, 9 columns (`name` shows name + `(Instructor|Affiliate)` like Affiliates; separate `email` column; `status` uses `Badge` — Paid `success`, Rejected `danger`, Approved `info`, Pending `pending`; `action` is a centred `RowActionMenu` with four radio-style status items, current status checked; menu flips upward when there is no room below), footer strip with summary left and common numbered `Pagination` right (8/page).
 - Props / variants:
   | Prop        | Type                             | Default                         | Description                 |
   | :---------- | :------------------------------- | :------------------------------ | :-------------------------- |
   | `data`      | `AdminPayoutRequestManagementDto`| `ADMIN_PAYOUT_REQUESTS_MOCK_DATA`| Payout request rows         |
   | `className` | `string`                         | `undefined`                     | Outer styling overrides     |
-- Slots / composition: `DataTable` (`pagination`), `RowActionMenu`, `TableSortSelect`, `Badge`; `Intl.NumberFormat` (`bn-BD` / `en-US`) for amounts; dates as `M/D/YYYY` (UTC).
+- Slots / composition: `DataTable` (`pagination`), `RowActionMenu`, `Badge`, Lucide `Search`; `Intl.NumberFormat` (`bn-BD` / `en-US`) for amounts; dates as `M/D/YYYY` (UTC).
 - Used in: `src/app/[locale]/(dashboard)/admin/dashboard/payouts/page.tsx`
 
 ### EBookCard

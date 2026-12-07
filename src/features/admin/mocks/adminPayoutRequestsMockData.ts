@@ -1,12 +1,14 @@
 import type { AdminPayoutRequestManagementDto } from "../types";
 
-/** Mock rows transcribed from the "Payout Requests" design. */
+/** Mock rows transcribed from the "Payout Requests" design, with role for Name column. */
 export const ADMIN_PAYOUT_REQUESTS_MOCK_DATA: AdminPayoutRequestManagementDto = {
   requests: [
     {
       id: "payout-1",
       name: "Rajesh Kumar",
+      nameBn: "রাজেশ কুমার",
       email: "rajesh@jrk.com",
+      role: "instructor",
       totalEarnings: 28500,
       requested: 48500,
       pending: 20000,
@@ -17,7 +19,9 @@ export const ADMIN_PAYOUT_REQUESTS_MOCK_DATA: AdminPayoutRequestManagementDto = 
     {
       id: "payout-2",
       name: "Aisha Verma",
+      nameBn: "আয়েশা ভার্মা",
       email: "verma@freight.com",
+      role: "affiliate",
       totalEarnings: 27200,
       requested: 37200,
       pending: 10000,
@@ -28,7 +32,9 @@ export const ADMIN_PAYOUT_REQUESTS_MOCK_DATA: AdminPayoutRequestManagementDto = 
     {
       id: "payout-3",
       name: "Priya Nair",
+      nameBn: "প্রিয়া নায়ার",
       email: "priya1@ikl.com",
+      role: "instructor",
       totalEarnings: 26500,
       requested: 42500,
       pending: 26500,
@@ -39,7 +45,9 @@ export const ADMIN_PAYOUT_REQUESTS_MOCK_DATA: AdminPayoutRequestManagementDto = 
     {
       id: "payout-4",
       name: "Neha Iyer",
+      nameBn: "নেহা আইয়ার",
       email: "iyer@nti.com",
+      role: "affiliate",
       totalEarnings: 32500,
       requested: 32500,
       pending: 26500,
@@ -50,7 +58,9 @@ export const ADMIN_PAYOUT_REQUESTS_MOCK_DATA: AdminPayoutRequestManagementDto = 
     {
       id: "payout-5",
       name: "Deepa Joshi",
+      nameBn: "দীপা জোশি",
       email: "joshi@jtrs.com",
+      role: "instructor",
       totalEarnings: 24700,
       requested: 45700,
       pending: 21000,
@@ -61,7 +71,9 @@ export const ADMIN_PAYOUT_REQUESTS_MOCK_DATA: AdminPayoutRequestManagementDto = 
     {
       id: "payout-6",
       name: "Kavya Reddy",
+      nameBn: "কাব্য রেড্ডি",
       email: "reddy@exp.com",
+      role: "affiliate",
       totalEarnings: 24500,
       requested: 34500,
       pending: 10000,
@@ -69,11 +81,12 @@ export const ADMIN_PAYOUT_REQUESTS_MOCK_DATA: AdminPayoutRequestManagementDto = 
       requestedAt: "2026-06-20T00:00:00.000Z",
       status: "pending",
     },
-    // Extra placeholder rows (not in the design) so the 2-page pagination can be exercised.
     {
       id: "payout-7",
       name: "Rohan Mehta",
+      nameBn: "রোহন মেহতা",
       email: "mehta@rmx.com",
+      role: "instructor",
       totalEarnings: 29800,
       requested: 39800,
       pending: 10000,
@@ -84,7 +97,9 @@ export const ADMIN_PAYOUT_REQUESTS_MOCK_DATA: AdminPayoutRequestManagementDto = 
     {
       id: "payout-8",
       name: "Sneha Kapoor",
+      nameBn: "স্নেহা কাপুর",
       email: "kapoor@skp.com",
+      role: "affiliate",
       totalEarnings: 31200,
       requested: 41200,
       pending: 10000,
@@ -95,7 +110,9 @@ export const ADMIN_PAYOUT_REQUESTS_MOCK_DATA: AdminPayoutRequestManagementDto = 
     {
       id: "payout-9",
       name: "Arjun Patel",
+      nameBn: "অর্জুন প্যাটেল",
       email: "patel@apl.com",
+      role: "instructor",
       totalEarnings: 22400,
       requested: 32400,
       pending: 10000,
@@ -106,7 +123,9 @@ export const ADMIN_PAYOUT_REQUESTS_MOCK_DATA: AdminPayoutRequestManagementDto = 
     {
       id: "payout-10",
       name: "Meera Shah",
+      nameBn: "মীরা শাহ",
       email: "shah@msh.com",
+      role: "affiliate",
       totalEarnings: 25600,
       requested: 35600,
       pending: 10000,
@@ -117,7 +136,9 @@ export const ADMIN_PAYOUT_REQUESTS_MOCK_DATA: AdminPayoutRequestManagementDto = 
     {
       id: "payout-11",
       name: "Vikram Rao",
+      nameBn: "বিক্রম রাও",
       email: "rao@vrx.com",
+      role: "instructor",
       totalEarnings: 27100,
       requested: 37100,
       pending: 10000,
@@ -128,7 +149,9 @@ export const ADMIN_PAYOUT_REQUESTS_MOCK_DATA: AdminPayoutRequestManagementDto = 
     {
       id: "payout-12",
       name: "Ananya Das",
+      nameBn: "অনন্যা দাস",
       email: "das@and.com",
+      role: "affiliate",
       totalEarnings: 30300,
       requested: 40300,
       pending: 10000,

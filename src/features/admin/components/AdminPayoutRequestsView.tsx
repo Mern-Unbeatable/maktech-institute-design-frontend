@@ -1,26 +1,27 @@
 "use client";
 
+import { Search } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 
 import { DataTable, type DataTableColumn } from "@/components/common/DataTable";
 import { RowActionMenu } from "@/components/common/RowActionMenu";
-import { TableSortSelect } from "@/components/common/TableSortSelect";
 import { Badge, type BadgeProps } from "@/components/ui/Badge";
 import { cn } from "@/lib/utils/cn";
 
 import { ADMIN_PAYOUT_REQUESTS_MOCK_DATA } from "../mocks/adminPayoutRequestsMockData";
 import type {
+  AdminAffiliateRole,
   AdminPayoutRequestDto,
   AdminPayoutRequestManagementDto,
   AdminPayoutRequestStatus,
 } from "../types";
 
-const ITEMS_PER_PAGE = 10;
+const ITEMS_PER_PAGE = 8;
+const TABLE_TOP_ID = "admin-payouts-table-top";
 
 type StatusFilter = "all" | AdminPayoutRequestStatus;
-
-const STATUS_FILTERS: readonly StatusFilter[] = ["all", "pending", "approved", "paid", "rejected"];
+type RoleFilter = "all" | AdminAffiliateRole;
 
 /** Statuses an admin can move a request to from the row action menu. */
 const STATUS_OPTIONS: readonly AdminPayoutRequestStatus[] = [
@@ -30,7 +31,10 @@ const STATUS_OPTIONS: readonly AdminPayoutRequestStatus[] = [
   "rejected",
 ];
 
-const STATUS_BADGE_VARIANT: Record<AdminPayoutRequestStatus, NonNullable<BadgeProps["variant"]>> = {
+const STATUS_BADGE_VARIANT: Record<
+  AdminPayoutRequestStatus,
+  NonNullable<BadgeProps["variant"]>
+> = {
   paid: "success",
   rejected: "danger",
   approved: "info",
@@ -43,10 +47,11 @@ export interface AdminPayoutRequestsViewProps {
 }
 
 /**
- * Admin "Payout Requests" table — heading + subtitle, a "Sort by" status filter, then a common
- * `DataTable` with name/email, USD earnings and requests, BDT pending amount, account, request date,
- * a status badge and a status-change row menu. Footer shows the result summary with Previous / Next.
- * LAYOUT: Header → filter row → DataTable card (peach header, summary + Previous/Next footer).
+ * Admin "Payout Requests" table — heading, search + status/role filters + Reset
+ * (matches Promo Code Management), then a common `DataTable` with name (+ role),
+ * email, USD earnings/requests, BDT pending, account, date, status badge, and
+ * status-change row menu. Footer shows summary + numbered pagination (8/page).
+ * LAYOUT: Header → search + filters + Reset → DataTable card.
  */
 export function AdminPayoutRequestsView({
   data = ADMIN_PAYOUT_REQUESTS_MOCK_DATA,
@@ -56,7 +61,9 @@ export function AdminPayoutRequestsView({
   const locale = useLocale();
   const isBangla = locale === "bn";
 
+  const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
+  const [roleFilter, setRoleFilter] = useState<RoleFilter>("all");
   const [currentPage, setCurrentPage] = useState(1);
   // Local, mock-first copy of the rows so status changes show up immediately.
   const [requests, setRequests] = useState(data.requests);
@@ -78,13 +85,31 @@ export function AdminPayoutRequestsView({
     [],
   );
 
-  const filteredRequests = useMemo(
-    () =>
-      statusFilter === "all"
-        ? requests
-        : requests.filter((request) => request.status === statusFilter),
-    [requests, statusFilter],
-  );
+  const getName = (request: AdminPayoutRequestDto) =>
+    isBangla && request.nameBn ? request.nameBn : request.name;
+
+  const filteredRequests = useMemo(() => {
+    const query = search.trim().toLowerCase();
+    return requests.filter((request) => {
+      if (statusFilter !== "all" && request.status !== statusFilter) return false;
+      if (roleFilter !== "all" && request.role !== roleFilter) return false;
+      if (!query) return true;
+      const displayName =
+        isBangla && request.nameBn ? request.nameBn : request.name;
+      return (
+        displayName.toLowerCase().includes(query) ||
+        request.email.toLowerCase().includes(query) ||
+        request.accountNumber.toLowerCase().includes(query)
+      );
+    });
+  }, [requests, search, statusFilter, roleFilter, isBangla]);
+
+  const resetFilters = () => {
+    setSearch("");
+    setStatusFilter("all");
+    setRoleFilter("all");
+    setCurrentPage(1);
+  };
 
   const totalCount = filteredRequests.length;
   const totalPages = Math.max(1, Math.ceil(totalCount / ITEMS_PER_PAGE));
@@ -107,11 +132,6 @@ export function AdminPayoutRequestsView({
     );
   };
 
-  const filterOptions = STATUS_FILTERS.map((filter) => ({
-    value: filter,
-    label: t(`filter.${filter}`),
-  }));
-
   const columns: DataTableColumn<AdminPayoutRequestDto>[] = [
     {
       id: "name",
@@ -119,13 +139,19 @@ export function AdminPayoutRequestsView({
       emphasis: "none",
       nowrap: true,
       cell: (request) => (
-        <div className="flex flex-col gap-0.5">
-          <span className="text-[13px] leading-snug font-medium text-[#0C0C0C] sm:text-sm">
-            {request.name}
+        <>
+          {getName(request)}{" "}
+          <span className="text-[10px] font-semibold text-[#FD640F]">
+            ({t(`roles.${request.role}`)})
           </span>
-          <span className="text-[11px] leading-snug text-[#6D6F78]">{request.email}</span>
-        </div>
+        </>
       ),
+    },
+    {
+      id: "email",
+      header: t("columns.email"),
+      nowrap: true,
+      cell: (request) => request.email,
     },
     {
       id: "totalEarnings",
@@ -182,7 +208,8 @@ export function AdminPayoutRequestsView({
       cell: (request) => {
         const rowIndex = pageRequests.indexOf(request);
         // Bottom rows open upward so the menu is not clipped by the table.
-        const opensUpward = pageRequests.length > 3 && rowIndex >= pageRequests.length - 2;
+        const opensUpward =
+          pageRequests.length > 3 && rowIndex >= pageRequests.length - 2;
 
         return (
           <RowActionMenu
@@ -217,16 +244,66 @@ export function AdminPayoutRequestsView({
         </p>
       </div>
 
-      <TableSortSelect
-        id="admin-payout-status-filter"
-        label={t("sortLabel")}
-        value={statusFilter}
-        options={filterOptions}
-        onChange={(value) => {
-          setStatusFilter(value as StatusFilter);
-          setCurrentPage(1);
-        }}
-      />
+      <div
+        id={TABLE_TOP_ID}
+        className="scroll-mt-6 flex flex-col gap-3 border-b border-[#E8E9ED] pb-4 sm:flex-row sm:items-center sm:gap-2"
+      >
+        <label className="relative flex min-h-[44px] min-w-0 flex-1 items-center gap-2 rounded-[8px] border border-[#E8E9ED] bg-white px-3">
+          <Search
+            className="size-4 shrink-0 text-[#8C919B]"
+            aria-hidden="true"
+          />
+          <span className="sr-only">{t("searchLabel")}</span>
+          <input
+            type="search"
+            value={search}
+            onChange={(e) => {
+              setSearch(e.target.value);
+              setCurrentPage(1);
+            }}
+            placeholder={t("searchPlaceholder")}
+            className="font-plus-jakarta-sans w-full min-w-0 bg-transparent py-2.5 text-sm text-[#121212] outline-none placeholder:text-[#121212]/50"
+          />
+        </label>
+
+        <select
+          value={statusFilter}
+          onChange={(e) => {
+            setStatusFilter(e.target.value as StatusFilter);
+            setCurrentPage(1);
+          }}
+          aria-label={t("statusLabel")}
+          className="font-plus-jakarta-sans h-11 w-full shrink-0 cursor-pointer rounded-[8px] border border-[#E8E9ED] bg-white px-3 text-sm text-[#5F6571] outline-none sm:w-[166px]"
+        >
+          <option value="all">{t("filter.all")}</option>
+          <option value="pending">{t("filter.pending")}</option>
+          <option value="approved">{t("filter.approved")}</option>
+          <option value="paid">{t("filter.paid")}</option>
+          <option value="rejected">{t("filter.rejected")}</option>
+        </select>
+
+        <select
+          value={roleFilter}
+          onChange={(e) => {
+            setRoleFilter(e.target.value as RoleFilter);
+            setCurrentPage(1);
+          }}
+          aria-label={t("roleLabel")}
+          className="font-plus-jakarta-sans h-11 w-full shrink-0 cursor-pointer rounded-[8px] border border-[#E8E9ED] bg-white px-3 text-sm text-[#5F6571] outline-none sm:w-[166px]"
+        >
+          <option value="all">{t("roleFilter.all")}</option>
+          <option value="instructor">{t("roles.instructor")}</option>
+          <option value="affiliate">{t("roles.affiliate")}</option>
+        </select>
+
+        <button
+          type="button"
+          onClick={resetFilters}
+          className="font-plus-jakarta-sans inline-flex h-11 shrink-0 cursor-pointer items-center justify-center rounded-[8px] border border-[#E8E9ED] bg-white px-4 text-xs font-bold text-[#343841] transition-colors hover:bg-neutral-50"
+        >
+          {t("reset")}
+        </button>
+      </div>
 
       <DataTable
         ariaLabel={t("heading")}
