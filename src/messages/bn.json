@@ -2962,6 +2962,31 @@
     "showingResults": "{total}-এর মধ্যে {start} থেকে {end} দেখানো হচ্ছে",
     "emptyState": "এখনো কোনো উত্তোলনের ইতিহাস নেই।"
   },
+  "affiliatePurchasesCommissions": {
+    "metaTitle": "ক্রয় ও কমিশন — অ্যাফিলিয়েটর ড্যাশবোর্ড",
+    "metaDescription": "সব অ্যাট্রিবিউটেড শিক্ষার্থী ক্রয় এবং আপনার অর্জিত কমিশন দেখুন।",
+    "heading": "শিক্ষার্থী ক্রয় ও কমিশন",
+    "subtitle": "সব অ্যাট্রিবিউটেড ক্রয়। বিস্তারিত দেখতে একটি সারি ক্লিক করুন।",
+    "export": "এক্সপোর্ট",
+    "exportedToast": "ক্রয় সফলভাবে এক্সপোর্ট হয়েছে।",
+    "paidAmount": "পরিশোধিত পরিমাণ",
+    "types": {
+      "live": "লাইভ ব্যাচ",
+      "recorded": "রেকর্ডেড",
+      "offline": "অফলাইন"
+    },
+    "columns": {
+      "name": "নাম",
+      "course": "কোর্স",
+      "category": "ক্যাটাগরি",
+      "type": "ধরন",
+      "coursePrice": "কোর্স মূল্য",
+      "discount": "ডিসকাউন্ট",
+      "commission": "কমিশন"
+    },
+    "showingResults": "{total}-এর মধ্যে {start} থেকে {end} দেখানো হচ্ছে",
+    "emptyState": "এখনো কোনো অ্যাট্রিবিউটেড ক্রয় নেই।"
+  },
   "adminRolePermission": {
     "metaTitle": "রোল ও পারমিশন",
     "metaDescription": "টিম সদস্যদের আমন্ত্রণ জানান এবং মডারেটরের অ্যাক্সেস অনুমতি পরিচালনা করুন।",

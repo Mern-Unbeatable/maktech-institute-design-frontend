@@ -2962,6 +2962,31 @@
     "showingResults": "Showing {start} to {end} of {total} results",
     "emptyState": "No withdrawal history yet."
   },
+  "affiliatePurchasesCommissions": {
+    "metaTitle": "Purchases & Commissions — Affiliator Dashboard",
+    "metaDescription": "Review all attributed student purchases and your earned commissions.",
+    "heading": "Student Purchases & Commissions",
+    "subtitle": "All attributed purchases. Click a row to view details.",
+    "export": "Export",
+    "exportedToast": "Purchases exported successfully.",
+    "paidAmount": "Paid amount",
+    "types": {
+      "live": "Live Batch",
+      "recorded": "Recorded",
+      "offline": "Offline"
+    },
+    "columns": {
+      "name": "Name",
+      "course": "Course",
+      "category": "Category",
+      "type": "Type",
+      "coursePrice": "Course Price",
+      "discount": "Discount",
+      "commission": "Commission"
+    },
+    "showingResults": "Showing {start} to {end} of {total} results",
+    "emptyState": "No attributed purchases yet."
+  },
   "adminRolePermission": {
     "metaTitle": "Role & Permission",
     "metaDescription": "Invite team members and manage moderator access permissions.",

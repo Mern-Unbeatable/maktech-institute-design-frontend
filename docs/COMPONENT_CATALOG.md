@@ -3373,6 +3373,22 @@ Before creating any component, agents must consult this catalog to match existin
 - Slots / composition: `Badge`, `Button`, `Pagination`, Lucide icons (`Copy`, `Share2`, `CheckCircle2`, `Tag`).
 - Used in: `src/app/[locale]/(dashboard)/instructor/dashboard/affiliate/page.tsx`
 
+### AffiliatePurchasesCommissionsView
+
+- Path: `src/features/affiliate/components/AffiliatePurchasesCommissionsView.tsx`
+- Type: feature
+- Purpose: Affiliate "Student Purchases & Commissions" page — Export CSV CTA and attributed purchases table via common `DataTable` + numbered `Pagination` (7/page).
+- LAYOUT SIGNATURE: Full-width stack on `#F7F7F5` (`flex flex-col gap-6 sm:gap-7`):
+  1. Header: Title (`font-manrope text-xl sm:text-2xl font-bold`) + subtitle left; outlined Export `Button` + `Download` icon right.
+  2. Common `DataTable`: columns Name / Course / Category / Type (Live Batch blue / Recorded purple / Offline green pills) / Course Price (+ “Paid amount” subtext) / Discount / Commission (green); footer summary + common numbered `Pagination` (7/page).
+- Props / variants:
+  | Prop        | Type                                       | Default                                    | Description              |
+  | :---------- | :----------------------------------------- | :----------------------------------------- | :----------------------- |
+  | `data`      | `AffiliatePurchasesCommissionsPageDataDto` | `AFFILIATE_PURCHASES_COMMISSIONS_MOCK_DATA` | Purchase rows            |
+  | `className` | `string`                                   | `undefined`                                | Outer wrapper overrides  |
+- Slots / composition: `Button`, common `DataTable` (+ `Pagination`), Lucide `Download` / `CheckCircle2`.
+- Used in: `src/app/[locale]/(dashboard)/affiliate/dashboard/purchases-commissions/page.tsx`
+
 ### AffiliatePaymentsEarningsView
 
 - Path: `src/features/affiliate/components/AffiliatePaymentsEarningsView.tsx`

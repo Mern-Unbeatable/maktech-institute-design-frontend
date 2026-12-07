@@ -47,3 +47,9 @@ export type {
   AffiliateWithdrawalStatus,
 } from "./paymentsEarnings";
 
+export type {
+  AffiliatePurchaseCommissionRowDto,
+  AffiliatePurchaseCourseType,
+  AffiliatePurchasesCommissionsPageDataDto,
+} from "./purchasesCommissions";
+
