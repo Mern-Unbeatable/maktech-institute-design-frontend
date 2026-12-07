@@ -1,6 +1,6 @@
 "use client";
 
-import { MoreVertical, Plus, Ticket } from "lucide-react";
+import { MoreVertical, Plus, Search, Ticket } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import {
   useCallback,
@@ -30,7 +30,7 @@ import { AdminPromoCodeDetailsModal } from "./AdminPromoCodeDetailsModal";
 export type AdminPromoStatusFilter = "all" | AdminPromoCodeStatus;
 export type AdminPromoExpiryFilter = "all" | "expired" | "notExpired";
 
-const ITEMS_PER_PAGE = 8;
+const ITEMS_PER_PAGE = 9;
 const TABLE_TOP_ID = "admin-promo-codes-table-top";
 
 const STATUS_OPTIONS: AdminPromoCodeStatus[] = ["active", "disabled", "expired"];
@@ -50,9 +50,10 @@ export interface AdminPromoCodeManagementViewProps {
 
 /**
  * Admin Promo Code Management — header + Create CTA (links to the create form),
- * status & expiry filters, common `DataTable` (Code / Type / Value / Status / Expiry / ⋮ Action),
- * "See Details" opens the Promo Code Details modal, common Pagination (10/page).
- * LAYOUT: Header row → filter row → table → footer.
+ * search + status & expiry filters + Reset (matches Instructor/Affiliate filter bar),
+ * common `DataTable` (Code / Type / Value / Status / Expiry / ⋮ Action),
+ * "See Details" opens the Promo Code Details modal, common Pagination (7/page).
+ * LAYOUT: Header row → search + filters + Reset → table → footer.
  */
 export function AdminPromoCodeManagementView({
   data = ADMIN_PROMO_CODES_MOCK_DATA,
@@ -63,6 +64,7 @@ export function AdminPromoCodeManagementView({
   const isBangla = locale === "bn";
 
   const [promoCodes, setPromoCodes] = useState(data.promoCodes);
+  const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<AdminPromoStatusFilter>("all");
   const [expiryFilter, setExpiryFilter] = useState<AdminPromoExpiryFilter>("all");
   const [currentPage, setCurrentPage] = useState(1);
@@ -90,16 +92,27 @@ export function AdminPromoCodeManagementView({
     [isBangla],
   );
 
-  const filteredPromoCodes = useMemo(
-    () =>
-      promoCodes.filter((promo) => {
-        if (statusFilter !== "all" && promo.status !== statusFilter) return false;
-        if (expiryFilter === "expired" && promo.status !== "expired") return false;
-        if (expiryFilter === "notExpired" && promo.status === "expired") return false;
-        return true;
-      }),
-    [promoCodes, statusFilter, expiryFilter],
-  );
+  const filteredPromoCodes = useMemo(() => {
+    const query = search.trim().toLowerCase();
+    return promoCodes.filter((promo) => {
+      if (statusFilter !== "all" && promo.status !== statusFilter) return false;
+      if (expiryFilter === "expired" && promo.status !== "expired") return false;
+      if (expiryFilter === "notExpired" && promo.status === "expired") return false;
+      if (!query) return true;
+      return (
+        promo.code.toLowerCase().includes(query) ||
+        promo.name.toLowerCase().includes(query) ||
+        promo.applicableCategory.toLowerCase().includes(query)
+      );
+    });
+  }, [promoCodes, search, statusFilter, expiryFilter]);
+
+  const resetFilters = () => {
+    setSearch("");
+    setStatusFilter("all");
+    setExpiryFilter("all");
+    setCurrentPage(1);
+  };
 
   const totalCount = filteredPromoCodes.length;
   const totalPages = Math.max(1, Math.ceil(totalCount / ITEMS_PER_PAGE));
@@ -333,8 +346,26 @@ export function AdminPromoCodeManagementView({
 
       <div
         id={TABLE_TOP_ID}
-        className="scroll-mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-end sm:gap-2"
+        className="scroll-mt-6 flex flex-col gap-3 border-b border-[#E8E9ED] pb-4 sm:flex-row sm:items-center sm:gap-2"
       >
+        <label className="relative flex min-h-[44px] min-w-0 flex-1 items-center gap-2 rounded-[8px] border border-[#E8E9ED] bg-white px-3">
+          <Search
+            className="size-4 shrink-0 text-[#8C919B]"
+            aria-hidden="true"
+          />
+          <span className="sr-only">{t("searchLabel")}</span>
+          <input
+            type="search"
+            value={search}
+            onChange={(e) => {
+              setSearch(e.target.value);
+              setCurrentPage(1);
+            }}
+            placeholder={t("searchPlaceholder")}
+            className="font-plus-jakarta-sans w-full min-w-0 bg-transparent py-2.5 text-sm text-[#121212] outline-none placeholder:text-[#121212]/50"
+          />
+        </label>
+
         <select
           value={statusFilter}
           onChange={(e) => {
@@ -342,7 +373,7 @@ export function AdminPromoCodeManagementView({
             setCurrentPage(1);
           }}
           aria-label={t("statusLabel")}
-          className="font-plus-jakarta-sans h-11 w-full shrink-0 cursor-pointer rounded-[8px] border border-[#E8E9ED] bg-white px-3 text-sm text-[#5F6571] outline-none sm:w-41.5"
+          className="font-plus-jakarta-sans h-11 w-full shrink-0 cursor-pointer rounded-[8px] border border-[#E8E9ED] bg-white px-3 text-sm text-[#5F6571] outline-none sm:w-[166px]"
         >
           <option value="all">{t("status.all")}</option>
           <option value="active">{t("status.active")}</option>
@@ -357,12 +388,20 @@ export function AdminPromoCodeManagementView({
             setCurrentPage(1);
           }}
           aria-label={t("expiryLabel")}
-          className="font-plus-jakarta-sans h-11 w-full shrink-0 cursor-pointer rounded-[8px] border border-[#E8E9ED] bg-white px-3 text-sm text-[#5F6571] outline-none sm:w-41.5"
+          className="font-plus-jakarta-sans h-11 w-full shrink-0 cursor-pointer rounded-[8px] border border-[#E8E9ED] bg-white px-3 text-sm text-[#5F6571] outline-none sm:w-[166px]"
         >
           <option value="all">{t("expiry.all")}</option>
           <option value="expired">{t("expiry.expired")}</option>
           <option value="notExpired">{t("expiry.notExpired")}</option>
         </select>
+
+        <button
+          type="button"
+          onClick={resetFilters}
+          className="font-plus-jakarta-sans inline-flex h-11 shrink-0 cursor-pointer items-center justify-center rounded-[8px] border border-[#E8E9ED] bg-white px-4 text-xs font-bold text-[#343841] transition-colors hover:bg-neutral-50"
+        >
+          {t("reset")}
+        </button>
       </div>
 
       <DataTable

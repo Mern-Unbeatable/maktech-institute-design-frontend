@@ -2958,8 +2958,11 @@
     "createPromoCode": "Create Promo Code",
     "statusLabel": "Promo code status",
     "expiryLabel": "Promo code expiry",
+    "searchLabel": "Search promo codes",
+    "searchPlaceholder": "Search by code, name, or category...",
+    "reset": "Reset",
     "emptyTitle": "No promo codes found",
-    "emptyDescription": "Try adjusting your status or expiry filter.",
+    "emptyDescription": "Try adjusting your search or filters.",
     "showingResults": "Showing {start} to {end} of {total} results",
     "status": {
       "all": "All Status",
