@@ -13,10 +13,8 @@ interface AffiliateSubpageProps {
 
 export function generateStaticParams() {
   const slugs = [
-    "links",
-    "conversions",
-    "payouts",
-    "assets",
+    "payments-earnings",
+    "purchases-commissions",
     "notifications",
     "profile",
   ];

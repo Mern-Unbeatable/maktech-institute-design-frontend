@@ -42,10 +42,8 @@ export const STUDENT_PAGE_FLAGS = {
 
 export const AFFILIATE_PAGE_FLAGS = {
   overview: true,
-  links: true,
-  conversions: true,
-  payouts: true,
-  assets: true,
+  "payments-earnings": true,
+  "purchases-commissions": true,
   notifications: true,
   profile: true,
 } as const;
@@ -68,7 +66,7 @@ export const ADMIN_PAGE_FLAGS = {
   "help-center": true,
   "instructor-requests": true,
   faq: true,
-  settings: true,
+  "role-permission": true,
   notifications: true,
   profile: true,
 } as const;
