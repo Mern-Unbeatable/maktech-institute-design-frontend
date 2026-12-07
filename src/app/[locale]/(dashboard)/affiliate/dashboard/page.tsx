@@ -22,7 +22,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: DashboardPageProps): Promise<Metadata> {
   const { locale } = await params;
   return buildMetadata({
-    title: locale === "bn" ? "অ্যাফিলিয়েট ড্যাশবোর্ড — ম্যাকটেক" : "Affiliate Dashboard — MakTech Institute",
+    title: locale === "bn" ? "অ্যাফিলিয়েটর ড্যাশবোর্ড — ম্যাকটেক" : "Affiliator Dashboard — MakTech Institute",
     description: "Track your referral links, conversion statistics and monthly commission earnings.",
     pathname: "/affiliate/dashboard",
     locale,

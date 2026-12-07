@@ -234,8 +234,8 @@ export const DASHBOARD_NAV_CONFIG: Record<UserRole, DashboardRoleNavConfig> = {
 
   affiliate: {
     role: "affiliate",
-    sectionTitle: "AFFILIATE NAVIGATION",
-    sectionTitleBn: "অ্যাফিলিয়েট মেনু",
+    sectionTitle: "Affiliator Dashboard",
+    sectionTitleBn: "অ্যাফিলিয়েটর ড্যাশবোর্ড",
     items: [
       {
         id: "overview",
