@@ -27,7 +27,7 @@ import type {
 
 export type AdminAffiliateStatusFilter = "all" | AdminAffiliateStatus;
 
-const ITEMS_PER_PAGE = 9;
+const ITEMS_PER_PAGE = 7;
 const TABLE_TOP_ID = "admin-affiliates-table-top";
 
 const STATUS_BADGE_VARIANT = {
@@ -44,7 +44,7 @@ export interface AdminAffiliateManagementViewProps {
 /**
  * Admin Affiliate Management — header, KPI strip, status filter, common `DataTable`
  * (Name / Email / Phone / Promo / Discount / Commission / Status / ⋮ Action) + common Pagination.
- * LAYOUT: Header → stats → status filter → table → footer.
+ * LAYOUT: Header → stats → right-aligned status filter → table (7/page) → footer.
  */
 export function AdminAffiliateManagementView({
   data = ADMIN_AFFILIATES_MOCK_DATA,
@@ -328,7 +328,7 @@ export function AdminAffiliateManagementView({
         ))}
       </div>
 
-      <div id={TABLE_TOP_ID} className="scroll-mt-6 flex">
+      <div id={TABLE_TOP_ID} className="scroll-mt-6 flex justify-end">
         <select
           value={statusFilter}
           onChange={(e) => {
