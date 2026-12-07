@@ -2771,6 +2771,53 @@
       "meta": "{sales}টি সেল · ৳{aov} AOV",
       "barAria": "{category} আয়ের অংশ",
       "empty": "এই টাইপে কোনো ক্যাটাগরি ডেটা নেই।"
+    },
+    "affiliatePerformance": {
+      "heading": "অ্যাফিলিয়েট পারফরম্যান্স",
+      "subtitle": "রেফার্ড সেল অনুযায়ী র‍্যাঙ্ক করা।",
+      "limitLabel": "কতজন অ্যাফিলিয়েট দেখাবে",
+      "top5": "টপ ৫",
+      "top10": "টপ ১০",
+      "filtersLabel": "অ্যাফিলিয়েট স্ট্যাটাস ফিল্টার",
+      "filters": {
+        "all": "সব",
+        "active": "সক্রিয়",
+        "new": "নতুন",
+        "suspended": "সাসপেন্ডেড"
+      },
+      "statuses": {
+        "active": "সক্রিয়",
+        "new": "নতুন",
+        "suspended": "সাসপেন্ডেড"
+      },
+      "roles": {
+        "affiliate": "অ্যাফিলিয়েট",
+        "instructor": "ইন্সট্রাক্টর"
+      },
+      "commissionPaid": "কমিশন পরিশোধিত",
+      "commissionPending": "কমিশন পেন্ডিং",
+      "referredSales": "৳{amount} রেফার্ড",
+      "commissionLabel": "কমিশন",
+      "empty": "এই ফিল্টারে কোনো অ্যাফিলিয়েট নেই।"
+    },
+    "promoEffectiveness": {
+      "heading": "প্রোমো কোড ইফেক্টিভনেস",
+      "subtitle": "অ্যাট্রিবিউটেড আয় অনুযায়ী র‍্যাঙ্ক করা।",
+      "limitLabel": "কতগুলো প্রোমো কোড দেখাবে",
+      "top5": "টপ ৫",
+      "top10": "টপ ১০",
+      "filtersLabel": "প্রোমো স্ট্যাটাস ফিল্টার",
+      "filters": {
+        "all": "সব",
+        "active": "সক্রিয়",
+        "expired": "মেয়াদোত্তীর্ণ",
+        "disabled": "নিষ্ক্রিয়"
+      },
+      "activeCodes": "সক্রিয় কোড",
+      "expiredCodes": "মেয়াদোত্তীর্ণ কোড",
+      "redemptions": "{count}টি রিডেম্পশন",
+      "discount": "ছাড় ৳{amount}",
+      "empty": "এই ফিল্টারে কোনো প্রোমো কোড নেই।"
     }
   },
   "adminInstructorRequests": {

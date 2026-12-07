@@ -10,6 +10,8 @@ export * from "./components/AdminCourseTypeCard";
 export * from "./components/AdminAnalyticsView";
 export * from "./components/AdminTopProductsCard";
 export * from "./components/AdminCategoryPerformanceCard";
+export * from "./components/AdminAffiliatePerformanceCard";
+export * from "./components/AdminPromoEffectivenessCard";
 export * from "./components/AdminHelpCenterView";
 export * from "./components/AdminInstructorRequestsView";
 export * from "./components/AdminFaqManagementView";

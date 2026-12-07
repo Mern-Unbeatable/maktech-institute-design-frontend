@@ -346,6 +346,39 @@ export interface AdminCategoryPerformanceDto {
   percent: number;
 }
 
+/** One ranked affiliate row on the analytics "Affiliate performance" card. */
+export interface AdminAffiliatePerformanceDto {
+  id: string;
+  name: string;
+  nameBn?: string;
+  role: AdminAffiliateRole;
+  status: AdminAffiliateStatus;
+  /** Two-letter avatar initials. */
+  initials: string;
+  /** Referred sales revenue in BDT. */
+  referredSales: number;
+  /** Total commission earned in BDT. */
+  commission: number;
+  /** Commission already paid out in BDT. */
+  commissionPaid: number;
+  /** Commission still pending in BDT. */
+  commissionPending: number;
+}
+
+/** One ranked promo row on the analytics "Promo code effectiveness" card. */
+export interface AdminPromoEffectivenessDto {
+  id: string;
+  code: string;
+  name: string;
+  nameBn?: string;
+  status: AdminPromoCodeStatus;
+  redemptions: number;
+  /** Total discount given in BDT. */
+  discountGiven: number;
+  /** Revenue attributed to this promo in BDT. */
+  revenueAttributed: number;
+}
+
 export interface AdminAnalyticsDto {
   stats: AdminAnalyticsStatDto[];
   revenuePoints: AdminRevenuePointDto[];
@@ -353,6 +386,8 @@ export interface AdminAnalyticsDto {
   paidEnrollmentsValue: string;
   topProducts: AdminTopProductDto[];
   categoryPerformance: AdminCategoryPerformanceDto[];
+  affiliatePerformance: AdminAffiliatePerformanceDto[];
+  promoEffectiveness: AdminPromoEffectivenessDto[];
 }
 
 /** One row of the admin "Regular Customer Orders" table. */

@@ -2777,14 +2777,14 @@ Before creating any component, agents must consult this catalog to match existin
 
 - Path: `src/features/admin/components/AdminAnalyticsView.tsx`
 - Type: feature
-- Purpose: Admin analytics page — "Your business at a glance" heading, 7 headline stat tiles with icons, revenue line chart, course-type donut, top products list, and category performance bars.
-- LAYOUT SIGNATURE: Stack on `#F7F7F5` (`flex flex-col gap-6 sm:gap-7`, Plus Jakarta base): (1) Manrope heading `text-xl sm:text-2xl font-bold` + subtitle `text-xs sm:text-sm` (matches Book Orders / Instructor Management); (2) 7 `StatTile`s in `grid-cols-2 sm:grid-cols-4 2xl:grid-cols-7`; (3) charts row `grid-cols-1 xl:grid-cols-3` — `AdminRevenueOverviewCard` (`xl:col-span-2`) + `AdminCourseTypeCard`; (4) `lg:grid-cols-2` — `AdminTopProductsCard` + `AdminCategoryPerformanceCard`.
+- Purpose: Admin analytics page — "Your business at a glance" heading, 7 headline stat tiles with icons, revenue line chart, course-type donut, top products, category performance, affiliate performance, and promo effectiveness.
+- LAYOUT SIGNATURE: Stack on `#F7F7F5` (`flex flex-col gap-6 sm:gap-7`, Plus Jakarta base): (1) Manrope heading `text-xl sm:text-2xl font-bold` + subtitle `text-xs sm:text-sm` (matches Book Orders / Instructor Management); (2) 7 `StatTile`s in `grid-cols-2 sm:grid-cols-4 2xl:grid-cols-7`; (3) charts row `grid-cols-1 xl:grid-cols-3` — `AdminRevenueOverviewCard` (`xl:col-span-2`) + `AdminCourseTypeCard`; (4) `lg:grid-cols-2` — `AdminTopProductsCard` + `AdminCategoryPerformanceCard`; (5) `lg:grid-cols-2` — `AdminAffiliatePerformanceCard` + `AdminPromoEffectivenessCard`.
 - Props / variants:
   | Prop        | Type                | Default                       | Description          |
   | :---------- | :------------------ | :---------------------------- | :------------------- |
   | `data`      | `AdminAnalyticsDto` | `ADMIN_ANALYTICS_MOCK_DATA`   | Analytics dataset    |
   | `className` | `string`            | `undefined`                   | Outer styling        |
-- Slots / composition: `StatTile` (with icon), `AdminRevenueOverviewCard`, `AdminCourseTypeCard`, `AdminTopProductsCard`, `AdminCategoryPerformanceCard`; `Intl.NumberFormat` (`bn-BD` / `en-US`) for values; translations from `adminAnalytics.*`.
+- Slots / composition: `StatTile` (with icon), `AdminRevenueOverviewCard`, `AdminCourseTypeCard`, `AdminTopProductsCard`, `AdminCategoryPerformanceCard`, `AdminAffiliatePerformanceCard`, `AdminPromoEffectivenessCard`; `Intl.NumberFormat` (`bn-BD` / `en-US`) for values; translations from `adminAnalytics.*`.
 - Used in: `src/app/[locale]/(dashboard)/admin/dashboard/analytics/page.tsx`
 
 ### AdminTopProductsCard
@@ -2811,6 +2811,32 @@ Before creating any component, agents must consult this catalog to match existin
   | :----------- | :-------------------------------- | :---------- | :-------------------- |
   | `categories` | `AdminCategoryPerformanceDto[]`   | required    | Category rows by kind |
   | `className`  | `string`                          | `undefined` | Outer overrides       |
+- Used in: `AdminAnalyticsView`
+
+### AdminAffiliatePerformanceCard
+
+- Path: `src/features/admin/components/AdminAffiliatePerformanceCard.tsx`
+- Type: feature
+- Purpose: Analytics "Affiliate performance" card — All/Active/New/Suspended pills, commission paid vs pending summary, Top 5/10 ranked affiliates by referred sales.
+- LAYOUT SIGNATURE: White `rounded-[14px] border-[#E9E9EC]` card → header (title/subtitle + Top N) → status pills (`bg-[#F5F6F7]`) → 2-up paid (`#FFF3EB`) / pending (`#F5F6F7`) summary → ranked rows (rank, orange/dark gradient avatar, name + status dot, role · referred sales, commission).
+- Props / variants:
+  | Prop         | Type                               | Default     | Description             |
+  | :----------- | :--------------------------------- | :---------- | :---------------------- |
+  | `affiliates` | `AdminAffiliatePerformanceDto[]`   | required    | Rankable affiliate rows |
+  | `className`  | `string`                           | `undefined` | Outer overrides         |
+- Used in: `AdminAnalyticsView`
+
+### AdminPromoEffectivenessCard
+
+- Path: `src/features/admin/components/AdminPromoEffectivenessCard.tsx`
+- Type: feature
+- Purpose: Analytics "Promo code effectiveness" card — All/Active/Expired/Disabled pills, active vs expired count strip, Top 5/10 ranked codes by attributed revenue with discount given.
+- LAYOUT SIGNATURE: White `rounded-[14px] border-[#E9E9EC]` card → header (title/subtitle + Top N) → status pills → 2-up active/expired summary → ranked rows (rank, peach code chip, code + name · redemptions, revenue + discount meta).
+- Props / variants:
+  | Prop        | Type                             | Default     | Description         |
+  | :---------- | :------------------------------- | :---------- | :------------------ |
+  | `promos`    | `AdminPromoEffectivenessDto[]`   | required    | Rankable promo rows |
+  | `className` | `string`                         | `undefined` | Outer overrides     |
 - Used in: `AdminAnalyticsView`
 
 ### AdminEbookStoreView

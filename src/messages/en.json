@@ -2771,6 +2771,53 @@
       "meta": "{sales} sales · ৳{aov} AOV",
       "barAria": "{category} revenue share",
       "empty": "No category data for this type."
+    },
+    "affiliatePerformance": {
+      "heading": "Affiliate performance",
+      "subtitle": "Ranked by referred sales.",
+      "limitLabel": "How many affiliates to show",
+      "top5": "Top 5",
+      "top10": "Top 10",
+      "filtersLabel": "Affiliate status filter",
+      "filters": {
+        "all": "All",
+        "active": "Active",
+        "new": "New",
+        "suspended": "Suspended"
+      },
+      "statuses": {
+        "active": "Active",
+        "new": "New",
+        "suspended": "Suspended"
+      },
+      "roles": {
+        "affiliate": "Affiliate",
+        "instructor": "Instructor"
+      },
+      "commissionPaid": "Commission paid",
+      "commissionPending": "Commission pending",
+      "referredSales": "৳{amount} referred",
+      "commissionLabel": "Commission",
+      "empty": "No affiliates match this filter."
+    },
+    "promoEffectiveness": {
+      "heading": "Promo code effectiveness",
+      "subtitle": "Ranked by attributed revenue.",
+      "limitLabel": "How many promo codes to show",
+      "top5": "Top 5",
+      "top10": "Top 10",
+      "filtersLabel": "Promo status filter",
+      "filters": {
+        "all": "All",
+        "active": "Active",
+        "expired": "Expired",
+        "disabled": "Disabled"
+      },
+      "activeCodes": "Active codes",
+      "expiredCodes": "Expired codes",
+      "redemptions": "{count} redemptions",
+      "discount": "Discount ৳{amount}",
+      "empty": "No promo codes match this filter."
     }
   },
   "adminInstructorRequests": {

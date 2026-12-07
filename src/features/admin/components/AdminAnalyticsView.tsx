@@ -22,8 +22,10 @@ import type {
   AdminAnalyticsStatDto,
 } from "../types";
 
+import { AdminAffiliatePerformanceCard } from "./AdminAffiliatePerformanceCard";
 import { AdminCategoryPerformanceCard } from "./AdminCategoryPerformanceCard";
 import { AdminCourseTypeCard } from "./AdminCourseTypeCard";
+import { AdminPromoEffectivenessCard } from "./AdminPromoEffectivenessCard";
 import { AdminRevenueOverviewCard } from "./AdminRevenueOverviewCard";
 import { AdminTopProductsCard } from "./AdminTopProductsCard";
 
@@ -43,8 +45,9 @@ export interface AdminAnalyticsViewProps {
 
 /**
  * Admin analytics page — heading, 7 headline StatTiles (with icons), revenue + course-type charts,
- * then top products + category performance cards.
- * LAYOUT: Header → stats → charts `xl:grid-cols-3` → products/categories `lg:grid-cols-2`.
+ * top products + category performance, then affiliate + promo effectiveness cards.
+ * LAYOUT: Header → stats → charts `xl:grid-cols-3` → products/categories `lg:grid-cols-2` →
+ * affiliates/promos `lg:grid-cols-2`.
  */
 export function AdminAnalyticsView({
   data = ADMIN_ANALYTICS_MOCK_DATA,
@@ -111,6 +114,11 @@ export function AdminAnalyticsView({
       <div className="grid min-w-0 grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-2">
         <AdminTopProductsCard products={data.topProducts} />
         <AdminCategoryPerformanceCard categories={data.categoryPerformance} />
+      </div>
+
+      <div className="grid min-w-0 grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-2">
+        <AdminAffiliatePerformanceCard affiliates={data.affiliatePerformance} />
+        <AdminPromoEffectivenessCard promos={data.promoEffectiveness} />
       </div>
     </div>
   );
