@@ -1,16 +1,12 @@
 "use client";
 
-import { Pencil } from "lucide-react";
+import { Pencil, Search } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import Swal from "sweetalert2";
 import "sweetalert2/dist/sweetalert2.min.css";
 
-import {
-  DataTable,
-  DataTablePrevNext,
-  type DataTableColumn,
-} from "@/components/common/DataTable";
+import { DataTable, type DataTableColumn } from "@/components/common/DataTable";
 import { Badge } from "@/components/ui/Badge";
 import { cn } from "@/lib/utils/cn";
 
@@ -25,7 +21,8 @@ import type {
 import { AdminModeratorAccessModal } from "./AdminModeratorAccessModal";
 import { AdminRoleInviteCard } from "./AdminRoleInviteCard";
 
-const ITEMS_PER_PAGE = 10;
+const ITEMS_PER_PAGE = 7;
+const TABLE_TOP_ID = "admin-settings-moderators-table-top";
 
 export interface AdminRolePermissionViewProps {
   data?: AdminRolePermissionManagementDto;
@@ -34,9 +31,9 @@ export interface AdminRolePermissionViewProps {
 
 /**
  * Admin "Role & Permission Strategy" — heading + subtitle, the "Invite your team" card, then the
- * "Moderator Management" table (name, email, access, status, edit action) with Previous / Next.
- * Clicking the edit action opens the "Moderator access" dialog. Client state only.
- * LAYOUT: h1 block → invite card → h2 + count → DataTable card (summary + Previous/Next footer).
+ * "Moderator Management" search + Reset bar and table (name, email, access, status, edit action)
+ * with common numbered `Pagination` (7/page). Clicking edit opens the "Moderator access" dialog.
+ * LAYOUT: h1 block → invite card → h2 + count → search + Reset → DataTable card.
  */
 export function AdminRolePermissionView({
   data = ADMIN_ROLE_PERMISSION_MOCK_DATA,
@@ -47,6 +44,7 @@ export function AdminRolePermissionView({
   const isBangla = locale === "bn";
 
   const [moderators, setModerators] = useState<AdminModeratorDto[]>(data.moderators);
+  const [search, setSearch] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
   const [editingId, setEditingId] = useState<string | null>(null);
 
@@ -57,7 +55,30 @@ export function AdminRolePermissionView({
 
   const editingModerator = moderators.find((item) => item.id === editingId) ?? null;
 
-  const totalCount = moderators.length;
+  const filteredModerators = useMemo(() => {
+    const query = search.trim().toLowerCase();
+    if (!query) return moderators;
+    return moderators.filter((moderator) => {
+      const accessLabels = moderator.accessIds
+        .map((id) => t(`access.${id}`))
+        .join(" ")
+        .toLowerCase();
+      const statusLabel = t(`status.${moderator.status}`).toLowerCase();
+      return (
+        moderator.name.toLowerCase().includes(query) ||
+        moderator.email.toLowerCase().includes(query) ||
+        accessLabels.includes(query) ||
+        statusLabel.includes(query)
+      );
+    });
+  }, [moderators, search, t]);
+
+  const resetSearch = () => {
+    setSearch("");
+    setCurrentPage(1);
+  };
+
+  const totalCount = filteredModerators.length;
   const totalPages = Math.max(1, Math.ceil(totalCount / ITEMS_PER_PAGE));
   const safePage = Math.min(currentPage, totalPages);
   const startIdx = totalCount === 0 ? 0 : (safePage - 1) * ITEMS_PER_PAGE + 1;
@@ -65,8 +86,8 @@ export function AdminRolePermissionView({
 
   const pageModerators = useMemo(() => {
     const start = (safePage - 1) * ITEMS_PER_PAGE;
-    return moderators.slice(start, start + ITEMS_PER_PAGE);
-  }, [moderators, safePage]);
+    return filteredModerators.slice(start, start + ITEMS_PER_PAGE);
+  }, [filteredModerators, safePage]);
 
   const handleInvite = async (email: string) => {
     await Swal.fire({
@@ -159,8 +180,41 @@ export function AdminRolePermissionView({
             {t("moderators.heading")}
           </h2>
           <p className="text-sm text-neutral-500">
-            {t("moderators.count", { count: numberFormatter.format(totalCount) })}
+            {t("moderators.count", {
+              count: numberFormatter.format(moderators.length),
+            })}
           </p>
+        </div>
+
+        <div
+          id={TABLE_TOP_ID}
+          className="scroll-mt-6 flex flex-col gap-3 border-b border-[#E8E9ED] pb-4 sm:flex-row sm:items-center sm:gap-2"
+        >
+          <label className="relative flex min-h-[44px] min-w-0 flex-1 items-center gap-2 rounded-[8px] border border-[#E8E9ED] bg-white px-3">
+            <Search
+              className="size-4 shrink-0 text-[#8C919B]"
+              aria-hidden="true"
+            />
+            <span className="sr-only">{t("searchLabel")}</span>
+            <input
+              type="search"
+              value={search}
+              onChange={(e) => {
+                setSearch(e.target.value);
+                setCurrentPage(1);
+              }}
+              placeholder={t("searchPlaceholder")}
+              className="font-plus-jakarta-sans w-full min-w-0 bg-transparent py-2.5 text-sm text-[#121212] outline-none placeholder:text-[#121212]/50"
+            />
+          </label>
+
+          <button
+            type="button"
+            onClick={resetSearch}
+            className="font-plus-jakarta-sans inline-flex h-11 shrink-0 cursor-pointer items-center justify-center rounded-[8px] border border-[#E8E9ED] bg-white px-4 text-xs font-bold text-[#343841] transition-colors hover:bg-neutral-50"
+          >
+            {t("reset")}
+          </button>
         </div>
 
         <DataTable
@@ -176,17 +230,12 @@ export function AdminRolePermissionView({
             end: numberFormatter.format(endIdx),
             total: numberFormatter.format(totalCount),
           })}
-          summaryClassName="text-[#FD640F] sm:text-[#FD640F]"
-          footerActions={
-            <DataTablePrevNext
-              previousLabel={t("previous")}
-              nextLabel={t("next")}
-              onPrevious={() => setCurrentPage(Math.max(1, safePage - 1))}
-              onNext={() => setCurrentPage(Math.min(totalPages, safePage + 1))}
-              disablePrevious={safePage <= 1}
-              disableNext={safePage >= totalPages}
-            />
-          }
+          pagination={{
+            page: safePage,
+            totalPages,
+            onPageChange: setCurrentPage,
+            scrollToId: TABLE_TOP_ID,
+          }}
         />
       </div>
 

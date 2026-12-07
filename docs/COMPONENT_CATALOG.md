@@ -1700,7 +1700,7 @@ Before creating any component, agents must consult this catalog to match existin
   | `tableClassName` | `string`                          | `undefined` | Override table min-width                          |
   | `className`      | `string`                          | `undefined` | Outer card overrides                              |
 - Slots / composition: common `Pagination`; cells render any node (e.g. `Badge`, action menus).
-- Used in (also): `AdminBookOrdersView`, `AdminPayoutRequestsView`, `AdminHelpCenterView`, `AdminInstructorRequestsView` (numbered `pagination`); `AdminRolePermissionView` still uses `footerActions` + `summaryClassName`.
+- Used in (also): `AdminBookOrdersView`, `AdminPayoutRequestsView`, `AdminHelpCenterView`, `AdminInstructorRequestsView`, `AdminRolePermissionView` (numbered `pagination`).
 - Shared export: `DataTablePrevNext` — outlined orange Previous / Next buttons (`previousLabel`, `nextLabel`, `onPrevious`, `onNext`, `disablePrevious?`, `disableNext?`) to pass as `footerActions`. LAYOUT: inline `flex gap-2`, two `h-8` outlined brand-orange buttons.
 - Example usage:
   ```tsx
@@ -3013,14 +3013,14 @@ Before creating any component, agents must consult this catalog to match existin
 
 - Path: `src/features/admin/components/AdminRolePermissionView.tsx`
 - Type: feature
-- Purpose: Admin "Role & Permission Strategy" (Settings) — h1 + subtitle, the invite card, then a "Moderator Management" common `DataTable` (name, email, access, status badge, edit action) with 10 per page and `DataTablePrevNext`. Edit opens `AdminModeratorAccessModal`. Send Invite shows a success toast and clears the form (no real invite yet). Client state only.
-- LAYOUT SIGNATURE: Stack (`flex flex-col gap-6 sm:gap-7`): (1) h1 + subtitle; (2) `AdminRoleInviteCard`; (3) h2 + count line, then `DataTable` card (5 columns, orange summary + Previous/Next footer).
+- Purpose: Admin "Role & Permission Strategy" (Settings) — h1 + subtitle, the invite card, then a "Moderator Management" search + Reset bar and common `DataTable` (name, email, access, status badge, edit action) with 7 per page and common numbered `Pagination`. Edit opens `AdminModeratorAccessModal`. Send Invite shows a success toast and clears the form (no real invite yet). Client state only.
+- LAYOUT SIGNATURE: Stack (`flex flex-col gap-6 sm:gap-7`): (1) h1 + subtitle; (2) `AdminRoleInviteCard`; (3) h2 + count line; (4) filter bar — search (`flex-1`) + Reset, with `border-b border-[#E8E9ED] pb-4`; (5) `DataTable` card (5 columns, summary left + common numbered `Pagination` right, 7/page).
 - Props / variants:
   | Prop        | Type                                | Default                            | Description           |
   | :---------- | :---------------------------------- | :--------------------------------- | :-------------------- |
   | `data`      | `AdminRolePermissionManagementDto`  | `ADMIN_ROLE_PERMISSION_MOCK_DATA`  | Moderator rows        |
   | `className` | `string`                            | `undefined`                        | Outer styling overrides |
-- Slots / composition: `AdminRoleInviteCard`, `DataTable` (`summary` + `footerActions`), `DataTablePrevNext`, `Badge` (`live` / `neutral`), `AdminModeratorAccessModal`.
+- Slots / composition: `AdminRoleInviteCard`, Lucide `Search`, `DataTable` (`summary` + `pagination`), `Badge` (`live` / `neutral`), `AdminModeratorAccessModal`.
 - Used in: `src/app/[locale]/(dashboard)/admin/dashboard/settings/page.tsx`
 
 ### AdminRoleInviteCard

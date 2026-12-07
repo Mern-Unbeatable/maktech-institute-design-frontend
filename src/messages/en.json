@@ -2911,6 +2911,9 @@
       "heading": "Moderator Management",
       "count": "{count} moderator"
     },
+    "searchLabel": "Search moderators",
+    "searchPlaceholder": "Search by name, email, access, or status…",
+    "reset": "Reset",
     "columns": {
       "name": "Moderator name",
       "email": "Email",
