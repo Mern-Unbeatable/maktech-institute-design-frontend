@@ -3,11 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 
-import {
-  DataTable,
-  type DataTableColumn,
-  DataTablePrevNext,
-} from "@/components/common/DataTable";
+import { DataTable, type DataTableColumn } from "@/components/common/DataTable";
 import { cn } from "@/lib/utils/cn";
 
 import { ADMIN_BOOK_ORDERS_MOCK_DATA } from "../mocks/adminBookOrdersMockData";
@@ -120,17 +116,6 @@ export function AdminBookOrdersView({
     },
   ];
 
-  const footerActions = (
-    <DataTablePrevNext
-      previousLabel={t("previous")}
-      nextLabel={t("next")}
-      onPrevious={() => setCurrentPage(Math.max(1, safePage - 1))}
-      onNext={() => setCurrentPage(Math.min(totalPages, safePage + 1))}
-      disablePrevious={safePage <= 1}
-      disableNext={safePage >= totalPages}
-    />
-  );
-
   return (
     <div className={cn("flex w-full flex-col gap-6 font-plus-jakarta-sans sm:gap-7", className)}>
       <div className="flex flex-col gap-1">
@@ -157,8 +142,11 @@ export function AdminBookOrdersView({
           end: numberFormatter.format(endIdx),
           total: numberFormatter.format(totalCount),
         })}
-        summaryClassName="text-[#FD640F] sm:text-[#FD640F]"
-        footerActions={footerActions}
+        pagination={{
+          page: safePage,
+          totalPages,
+          onPageChange: setCurrentPage,
+        }}
       />
     </div>
   );

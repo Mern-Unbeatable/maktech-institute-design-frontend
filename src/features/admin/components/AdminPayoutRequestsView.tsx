@@ -3,11 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 
-import {
-  DataTable,
-  DataTablePrevNext,
-  type DataTableColumn,
-} from "@/components/common/DataTable";
+import { DataTable, type DataTableColumn } from "@/components/common/DataTable";
 import { RowActionMenu } from "@/components/common/RowActionMenu";
 import { TableSortSelect } from "@/components/common/TableSortSelect";
 import { Badge, type BadgeProps } from "@/components/ui/Badge";
@@ -247,17 +243,11 @@ export function AdminPayoutRequestsView({
           end: numberFormatter.format(endIdx),
           total: numberFormatter.format(totalCount),
         })}
-        summaryClassName="text-[#FD640F] sm:text-[#FD640F]"
-        footerActions={
-          <DataTablePrevNext
-            previousLabel={t("previous")}
-            nextLabel={t("next")}
-            onPrevious={() => setCurrentPage(Math.max(1, safePage - 1))}
-            onNext={() => setCurrentPage(Math.min(totalPages, safePage + 1))}
-            disablePrevious={safePage <= 1}
-            disableNext={safePage >= totalPages}
-          />
-        }
+        pagination={{
+          page: safePage,
+          totalPages,
+          onPageChange: setCurrentPage,
+        }}
       />
     </div>
   );

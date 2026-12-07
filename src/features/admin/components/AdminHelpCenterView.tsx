@@ -1,28 +1,24 @@
 "use client";
 
+import "sweetalert2/dist/sweetalert2.min.css";
+
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useMemo, useState } from "react";
 import Swal from "sweetalert2";
-import "sweetalert2/dist/sweetalert2.min.css";
 
-import {
-  DataTable,
-  DataTablePrevNext,
-  type DataTableColumn,
-} from "@/components/common/DataTable";
+import { DataTable, type DataTableColumn } from "@/components/common/DataTable";
 import { RowActionMenu } from "@/components/common/RowActionMenu";
 import { TableSortSelect } from "@/components/common/TableSortSelect";
 import { Badge, type BadgeProps } from "@/components/ui/Badge";
 import { cn } from "@/lib/utils/cn";
 
 import { ADMIN_HELP_CENTER_MOCK_DATA } from "../mocks/adminHelpCenterMockData";
-
-import { AdminHelpRequestDetailsModal } from "./AdminHelpRequestDetailsModal";
 import type {
   AdminHelpCenterManagementDto,
   AdminHelpRequestDto,
   AdminHelpRequestStatus,
 } from "../types";
+import { AdminHelpRequestDetailsModal } from "./AdminHelpRequestDetailsModal";
 
 const ITEMS_PER_PAGE = 10;
 
@@ -44,8 +40,8 @@ export interface AdminHelpCenterViewProps {
 /**
  * Admin "Help Center" table — heading + subtitle, a "Sort by" status filter, then a common
  * `DataTable` of help requests (name, email, phone, subject, status badge, ⋮ row menu with
- * See Details / Delete / Resolved / Rejected). Footer shows the summary with Previous / Next.
- * LAYOUT: Header → filter row → DataTable card (peach header, summary + Previous/Next footer).
+ * See Details / Delete / Resolved / Rejected). Footer shows the summary with common numbered pagination.
+ * LAYOUT: Header → filter row → DataTable card (peach header, summary + `Pagination` footer).
  */
 export function AdminHelpCenterView({
   data = ADMIN_HELP_CENTER_MOCK_DATA,
@@ -258,17 +254,11 @@ export function AdminHelpCenterView({
           end: numberFormatter.format(endIdx),
           total: numberFormatter.format(totalCount),
         })}
-        summaryClassName="text-[#FD640F] sm:text-[#FD640F]"
-        footerActions={
-          <DataTablePrevNext
-            previousLabel={t("previous")}
-            nextLabel={t("next")}
-            onPrevious={() => setCurrentPage(Math.max(1, safePage - 1))}
-            onNext={() => setCurrentPage(Math.min(totalPages, safePage + 1))}
-            disablePrevious={safePage <= 1}
-            disableNext={safePage >= totalPages}
-          />
-        }
+        pagination={{
+          page: safePage,
+          totalPages,
+          onPageChange: setCurrentPage,
+        }}
       />
 
       <AdminHelpRequestDetailsModal request={selectedRequest} onClose={handleCloseDetails} />
