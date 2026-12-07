@@ -2740,6 +2740,37 @@
       "totalPurchases": "মোট ক্রয়",
       "totalStudents": "মোট শিক্ষার্থী",
       "averageOrderValue": "গড় অর্ডার মূল্য"
+    },
+    "topProducts": {
+      "heading": "টপ পারফর্মিং প্রোডাক্ট",
+      "subtitle": "মোট আয় অনুযায়ী র‍্যাঙ্ক করা।",
+      "limitLabel": "কতগুলো প্রোডাক্ট দেখাবে",
+      "top5": "টপ ৫",
+      "top10": "টপ ১০",
+      "filtersLabel": "প্রোডাক্ট টাইপ ফিল্টার",
+      "filters": {
+        "all": "সব প্রোডাক্ট",
+        "courses": "কোর্স",
+        "ebooks": "ই-বুক"
+      },
+      "kinds": {
+        "course": "কোর্স",
+        "ebook": "ই-বুক"
+      },
+      "purchases": "{count}টি ক্রয়",
+      "empty": "এই ফিল্টারে কোনো প্রোডাক্ট নেই।"
+    },
+    "categoryPerformance": {
+      "heading": "ক্যাটাগরি পারফরম্যান্স",
+      "subtitle": "ক্যাটাগরি অনুযায়ী আয়ের বণ্টন।",
+      "kindsLabel": "ক্যাটাগরি প্রোডাক্ট টাইপ",
+      "kinds": {
+        "courses": "কোর্স",
+        "ebooks": "ই-বুক"
+      },
+      "meta": "{sales}টি সেল · ৳{aov} AOV",
+      "barAria": "{category} আয়ের অংশ",
+      "empty": "এই টাইপে কোনো ক্যাটাগরি ডেটা নেই।"
     }
   },
   "adminInstructorRequests": {

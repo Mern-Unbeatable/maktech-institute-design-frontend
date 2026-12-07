@@ -2777,15 +2777,41 @@ Before creating any component, agents must consult this catalog to match existin
 
 - Path: `src/features/admin/components/AdminAnalyticsView.tsx`
 - Type: feature
-- Purpose: Admin analytics page — "Your business at a glance" heading, 7 headline stat tiles with icons, revenue line chart and course-type donut.
-- LAYOUT SIGNATURE: Stack on `#F7F7F5` (`flex flex-col gap-6 sm:gap-7`, Plus Jakarta base): (1) Manrope heading `text-xl sm:text-2xl font-bold` + subtitle `text-xs sm:text-sm` (matches Book Orders / Instructor Management); (2) 7 `StatTile`s in `grid-cols-2 sm:grid-cols-4 2xl:grid-cols-7`; (3) charts row `grid-cols-1 xl:grid-cols-3` — `AdminRevenueOverviewCard` (`xl:col-span-2`) + `AdminCourseTypeCard`.
+- Purpose: Admin analytics page — "Your business at a glance" heading, 7 headline stat tiles with icons, revenue line chart, course-type donut, top products list, and category performance bars.
+- LAYOUT SIGNATURE: Stack on `#F7F7F5` (`flex flex-col gap-6 sm:gap-7`, Plus Jakarta base): (1) Manrope heading `text-xl sm:text-2xl font-bold` + subtitle `text-xs sm:text-sm` (matches Book Orders / Instructor Management); (2) 7 `StatTile`s in `grid-cols-2 sm:grid-cols-4 2xl:grid-cols-7`; (3) charts row `grid-cols-1 xl:grid-cols-3` — `AdminRevenueOverviewCard` (`xl:col-span-2`) + `AdminCourseTypeCard`; (4) `lg:grid-cols-2` — `AdminTopProductsCard` + `AdminCategoryPerformanceCard`.
 - Props / variants:
   | Prop        | Type                | Default                       | Description          |
   | :---------- | :------------------ | :---------------------------- | :------------------- |
   | `data`      | `AdminAnalyticsDto` | `ADMIN_ANALYTICS_MOCK_DATA`   | Analytics dataset    |
   | `className` | `string`            | `undefined`                   | Outer styling        |
-- Slots / composition: `StatTile` (with icon), `AdminRevenueOverviewCard`, `AdminCourseTypeCard`; `Intl.NumberFormat` (`bn-BD` / `en-US`) for values; translations from `adminAnalytics.*`.
+- Slots / composition: `StatTile` (with icon), `AdminRevenueOverviewCard`, `AdminCourseTypeCard`, `AdminTopProductsCard`, `AdminCategoryPerformanceCard`; `Intl.NumberFormat` (`bn-BD` / `en-US`) for values; translations from `adminAnalytics.*`.
 - Used in: `src/app/[locale]/(dashboard)/admin/dashboard/analytics/page.tsx`
+
+### AdminTopProductsCard
+
+- Path: `src/features/admin/components/AdminTopProductsCard.tsx`
+- Type: feature
+- Purpose: Analytics "Top performing products" card — All/Courses/E-books pills, Top 5/10 select, ranked product rows with initials avatar, purchases, and revenue.
+- LAYOUT SIGNATURE: White `rounded-[14px] border-[#E9E9EC]` card → header (Manrope title + subtitle + Top N select) → pill filter (`bg-[#F5F6F7]`) → ranked list rows (rank, orange/dark gradient avatar, name, kind · purchases, `৳` revenue).
+- Props / variants:
+  | Prop        | Type                   | Default     | Description        |
+  | :---------- | :--------------------- | :---------- | :----------------- |
+  | `products`  | `AdminTopProductDto[]` | required    | Rankable products  |
+  | `className` | `string`               | `undefined` | Outer overrides    |
+- Used in: `AdminAnalyticsView`
+
+### AdminCategoryPerformanceCard
+
+- Path: `src/features/admin/components/AdminCategoryPerformanceCard.tsx`
+- Type: feature
+- Purpose: Analytics "Category performance" card — Courses/E-books toggle and orange progress bars with sales · AOV + revenue.
+- LAYOUT SIGNATURE: White `rounded-[14px] border-[#E9E9EC]` card → header (title/subtitle + kind pills) → rows (label + revenue, `#FD640F`→`#FF8A4C` progress bar on `#F0F1F3` track, sales · AOV meta).
+- Props / variants:
+  | Prop         | Type                              | Default     | Description           |
+  | :----------- | :-------------------------------- | :---------- | :-------------------- |
+  | `categories` | `AdminCategoryPerformanceDto[]`   | required    | Category rows by kind |
+  | `className`  | `string`                          | `undefined` | Outer overrides       |
+- Used in: `AdminAnalyticsView`
 
 ### AdminEbookStoreView
 

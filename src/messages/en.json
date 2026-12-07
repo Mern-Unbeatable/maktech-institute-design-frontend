@@ -2740,6 +2740,37 @@
       "totalPurchases": "Total purchases",
       "totalStudents": "Total students",
       "averageOrderValue": "Average order value"
+    },
+    "topProducts": {
+      "heading": "Top performing products",
+      "subtitle": "Ranked by total revenue.",
+      "limitLabel": "How many products to show",
+      "top5": "Top 5",
+      "top10": "Top 10",
+      "filtersLabel": "Product type filter",
+      "filters": {
+        "all": "All Products",
+        "courses": "Courses",
+        "ebooks": "E-books"
+      },
+      "kinds": {
+        "course": "Course",
+        "ebook": "E-book"
+      },
+      "purchases": "{count} purchases",
+      "empty": "No products match this filter."
+    },
+    "categoryPerformance": {
+      "heading": "Category performance",
+      "subtitle": "Revenue distribution by category.",
+      "kindsLabel": "Category product type",
+      "kinds": {
+        "courses": "Courses",
+        "ebooks": "E-books"
+      },
+      "meta": "{sales} sales · ৳{aov} AOV",
+      "barAria": "{category} revenue share",
+      "empty": "No category data for this type."
     }
   },
   "adminInstructorRequests": {

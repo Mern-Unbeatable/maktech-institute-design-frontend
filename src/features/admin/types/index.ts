@@ -315,11 +315,44 @@ export interface AdminAnalyticsStatDto {
   iconName: AdminAnalyticsIconName;
 }
 
+/** Product kind used by the analytics top-products / category-performance filters. */
+export type AdminAnalyticsProductKind = "course" | "ebook";
+
+/** One ranked product row on the analytics "Top performing products" card. */
+export interface AdminTopProductDto {
+  id: string;
+  name: string;
+  nameBn?: string;
+  kind: AdminAnalyticsProductKind;
+  /** Two-letter avatar initials shown in the product tile. */
+  initials: string;
+  purchases: number;
+  /** Revenue in BDT (integer taka). */
+  revenue: number;
+}
+
+/** One category bar on the analytics "Category performance" card. */
+export interface AdminCategoryPerformanceDto {
+  id: string;
+  label: string;
+  labelBn?: string;
+  kind: AdminAnalyticsProductKind;
+  sales: number;
+  /** Average order value in BDT. */
+  aov: number;
+  /** Revenue in BDT (integer taka). */
+  revenue: number;
+  /** 0–100 fill percent for the progress bar. */
+  percent: number;
+}
+
 export interface AdminAnalyticsDto {
   stats: AdminAnalyticsStatDto[];
   revenuePoints: AdminRevenuePointDto[];
   courseTypeSlices: AdminCourseTypeSliceDto[];
   paidEnrollmentsValue: string;
+  topProducts: AdminTopProductDto[];
+  categoryPerformance: AdminCategoryPerformanceDto[];
 }
 
 /** One row of the admin "Regular Customer Orders" table. */

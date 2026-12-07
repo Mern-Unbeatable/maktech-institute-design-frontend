@@ -22,8 +22,10 @@ import type {
   AdminAnalyticsStatDto,
 } from "../types";
 
+import { AdminCategoryPerformanceCard } from "./AdminCategoryPerformanceCard";
 import { AdminCourseTypeCard } from "./AdminCourseTypeCard";
 import { AdminRevenueOverviewCard } from "./AdminRevenueOverviewCard";
+import { AdminTopProductsCard } from "./AdminTopProductsCard";
 
 const STAT_ICONS: Record<AdminAnalyticsIconName, LucideIcon> = {
   BarChart3,
@@ -40,9 +42,9 @@ export interface AdminAnalyticsViewProps {
 }
 
 /**
- * Admin analytics page — heading, 7 headline StatTiles (with icons), then the shared
- * revenue line chart (2/3) and course-type donut (1/3).
- * LAYOUT: Header block → stat grid `grid-cols-2 sm:grid-cols-4 2xl:grid-cols-7` → charts `xl:grid-cols-3`.
+ * Admin analytics page — heading, 7 headline StatTiles (with icons), revenue + course-type charts,
+ * then top products + category performance cards.
+ * LAYOUT: Header → stats → charts `xl:grid-cols-3` → products/categories `lg:grid-cols-2`.
  */
 export function AdminAnalyticsView({
   data = ADMIN_ANALYTICS_MOCK_DATA,
@@ -104,6 +106,11 @@ export function AdminAnalyticsView({
           slices={data.courseTypeSlices}
           paidEnrollmentsValue={data.paidEnrollmentsValue}
         />
+      </div>
+
+      <div className="grid min-w-0 grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-2">
+        <AdminTopProductsCard products={data.topProducts} />
+        <AdminCategoryPerformanceCard categories={data.categoryPerformance} />
       </div>
     </div>
   );
