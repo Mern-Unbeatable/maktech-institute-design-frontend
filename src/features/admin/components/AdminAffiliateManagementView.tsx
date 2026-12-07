@@ -1,6 +1,6 @@
 "use client";
 
-import { MoreVertical, Users } from "lucide-react";
+import { MoreVertical, Search, Users } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import {
   useEffect,
@@ -42,9 +42,9 @@ export interface AdminAffiliateManagementViewProps {
 }
 
 /**
- * Admin Affiliate Management — header, KPI strip, status filter, common `DataTable`
+ * Admin Affiliate Management — header, KPI strip, search + status filter, common `DataTable`
  * (Name / Email / Phone / Promo / Discount / Commission / Status / ⋮ Action) + common Pagination.
- * LAYOUT: Header → stats → right-aligned status filter → table (7/page) → footer.
+ * LAYOUT: Header → stats → search + status filter + Reset (matches Instructor Management) → table (7/page) → footer.
  */
 export function AdminAffiliateManagementView({
   data = ADMIN_AFFILIATES_MOCK_DATA,
@@ -55,6 +55,7 @@ export function AdminAffiliateManagementView({
   const isBangla = locale === "bn";
 
   const [affiliates, setAffiliates] = useState(data.affiliates);
+  const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] =
     useState<AdminAffiliateStatusFilter>("all");
   const [currentPage, setCurrentPage] = useState(1);
@@ -94,14 +95,28 @@ export function AdminAffiliateManagementView({
   const getName = (affiliate: AdminManagedAffiliateDto) =>
     isBangla && affiliate.nameBn ? affiliate.nameBn : affiliate.name;
 
-  const filteredAffiliates = useMemo(
-    () =>
-      affiliates.filter(
-        (affiliate) =>
-          statusFilter === "all" || affiliate.status === statusFilter,
-      ),
-    [affiliates, statusFilter],
-  );
+  const filteredAffiliates = useMemo(() => {
+    const query = search.trim().toLowerCase();
+    return affiliates.filter((affiliate) => {
+      if (statusFilter !== "all" && affiliate.status !== statusFilter) {
+        return false;
+      }
+      if (!query) return true;
+      const name = getName(affiliate).toLowerCase();
+      return (
+        name.includes(query) ||
+        affiliate.email.toLowerCase().includes(query) ||
+        affiliate.phone.toLowerCase().includes(query) ||
+        affiliate.promoName.toLowerCase().includes(query)
+      );
+    });
+  }, [affiliates, search, statusFilter, isBangla]);
+
+  const resetFilters = () => {
+    setSearch("");
+    setStatusFilter("all");
+    setCurrentPage(1);
+  };
 
   const totalCount = filteredAffiliates.length;
   const totalPages = Math.max(1, Math.ceil(totalCount / ITEMS_PER_PAGE));
@@ -328,7 +343,28 @@ export function AdminAffiliateManagementView({
         ))}
       </div>
 
-      <div id={TABLE_TOP_ID} className="scroll-mt-6 flex justify-end">
+      <div
+        id={TABLE_TOP_ID}
+        className="scroll-mt-6 flex flex-col gap-3 border-b border-[#E8E9ED] pb-4 sm:flex-row sm:items-center sm:gap-2"
+      >
+        <label className="relative flex min-h-[44px] min-w-0 flex-1 items-center gap-2 rounded-[8px] border border-[#E8E9ED] bg-white px-3">
+          <Search
+            className="size-4 shrink-0 text-[#8C919B]"
+            aria-hidden="true"
+          />
+          <span className="sr-only">{t("searchLabel")}</span>
+          <input
+            type="search"
+            value={search}
+            onChange={(e) => {
+              setSearch(e.target.value);
+              setCurrentPage(1);
+            }}
+            placeholder={t("searchPlaceholder")}
+            className="font-plus-jakarta-sans w-full min-w-0 bg-transparent py-2.5 text-sm text-[#121212] outline-none placeholder:text-[#121212]/50"
+          />
+        </label>
+
         <select
           value={statusFilter}
           onChange={(e) => {
@@ -336,13 +372,21 @@ export function AdminAffiliateManagementView({
             setCurrentPage(1);
           }}
           aria-label={t("statusLabel")}
-          className="font-plus-jakarta-sans h-11 w-full shrink-0 cursor-pointer rounded-[8px] border border-[#E8E9ED] bg-white px-3 text-sm text-[#5F6571] outline-none sm:w-41.5"
+          className="font-plus-jakarta-sans h-11 w-full shrink-0 cursor-pointer rounded-[8px] border border-[#E8E9ED] bg-white px-3 text-sm text-[#5F6571] outline-none sm:w-[166px]"
         >
           <option value="all">{t("status.all")}</option>
           <option value="new">{t("status.new")}</option>
           <option value="active">{t("status.active")}</option>
           <option value="suspended">{t("status.suspended")}</option>
         </select>
+
+        <button
+          type="button"
+          onClick={resetFilters}
+          className="font-plus-jakarta-sans inline-flex h-11 shrink-0 cursor-pointer items-center justify-center rounded-[8px] border border-[#E8E9ED] bg-white px-4 text-xs font-bold text-[#343841] transition-colors hover:bg-neutral-50"
+        >
+          {t("reset")}
+        </button>
       </div>
 
       <DataTable

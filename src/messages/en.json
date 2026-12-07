@@ -2557,8 +2557,11 @@
     "heading": "Affiliate management",
     "subtitle": "Manage referral partners, commissions, and withdrawal requests.",
     "statusLabel": "Affiliate status",
+    "searchLabel": "Search affiliates",
+    "searchPlaceholder": "Search by name, email, phone, or promo...",
+    "reset": "Reset",
     "emptyTitle": "No affiliates found",
-    "emptyDescription": "Try adjusting your status filter.",
+    "emptyDescription": "Try adjusting your search or status filter.",
     "showingResults": "Showing {start} to {end} of {total} results",
     "status": {
       "all": "All Status",
