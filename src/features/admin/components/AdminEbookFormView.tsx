@@ -195,7 +195,6 @@ export function AdminEbookFormView({ className }: AdminEbookFormViewProps) {
             value={shortDescription}
             onChange={setShortDescription}
             placeholder={t("richTextPlaceholder")}
-            toolbar="basic"
             aria-label={t("shortDescriptionLabel")}
           />
         </div>
@@ -206,7 +205,6 @@ export function AdminEbookFormView({ className }: AdminEbookFormViewProps) {
             value={aboutBook}
             onChange={setAboutBook}
             placeholder={t("richTextPlaceholder")}
-            toolbar="basic"
             aria-label={t("aboutBookLabel")}
           />
         </div>
@@ -217,7 +215,6 @@ export function AdminEbookFormView({ className }: AdminEbookFormViewProps) {
             value={whatYouWillLearn}
             onChange={setWhatYouWillLearn}
             placeholder={t("richTextPlaceholder")}
-            toolbar="basic"
             aria-label={t("whatYouWillLearnLabel")}
           />
         </div>
