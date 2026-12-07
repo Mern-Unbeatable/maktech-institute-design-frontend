@@ -103,7 +103,7 @@ export function AdminTopProductsCard({
         <div
           role="group"
           aria-label={t("filtersLabel")}
-          className="inline-flex max-w-full flex-wrap gap-1 rounded-full bg-[#F5F6F7] p-1"
+          className="flex w-full gap-1 overflow-x-auto rounded-full bg-[#F5F6F7] p-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {kindFilters.map((filter) => {
             const isActive = kindFilter === filter.value;
@@ -114,7 +114,7 @@ export function AdminTopProductsCard({
                 aria-pressed={isActive}
                 onClick={() => setKindFilter(filter.value)}
                 className={cn(
-                  "font-plus-jakarta-sans cursor-pointer rounded-full px-3 py-1.5 text-xs font-semibold transition-colors sm:text-sm",
+                  "font-plus-jakarta-sans min-w-0 flex-1 cursor-pointer whitespace-nowrap rounded-full px-2 py-1.5 text-[11px] font-semibold transition-colors sm:px-3 sm:text-sm",
                   isActive
                     ? "bg-white text-[#121212] shadow-sm"
                     : "text-[#6D6F78] hover:text-[#121212]",
