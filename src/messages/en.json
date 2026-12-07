@@ -2938,6 +2938,30 @@
     "deletedToast": "Notification removed",
     "unread": "Unread"
   },
+  "affiliatePaymentsEarnings": {
+    "metaTitle": "Payments & Earnings — Affiliator Dashboard",
+    "metaDescription": "Manage your commission balance, withdraw earnings, and track payment history.",
+    "heading": "Payments & Earnings",
+    "subtitle": "Manage your commission balance, withdraw earnings, and track payment history.",
+    "promoCodeLabel": "Promo code",
+    "copyPromoAria": "Copy promo code",
+    "copiedToast": "Promo code copied to clipboard.",
+    "copyFailedToast": "Could not copy promo code. Please try again.",
+    "withdrawNow": "Withdraw now",
+    "withdrawToast": "Withdrawal request submitted for Admin review.",
+    "historyHeading": "Withdrawal History",
+    "historySubtitle": "Track the progress of your payout requests.",
+    "columns": {
+      "withdrawalId": "Withdrawal ID",
+      "paymentMethod": "Payment method",
+      "accountNumber": "Account number",
+      "requestedAmount": "Requested amount",
+      "requestDate": "Request date",
+      "status": "Status"
+    },
+    "showingResults": "Showing {start} to {end} of {total} results",
+    "emptyState": "No withdrawal history yet."
+  },
   "adminRolePermission": {
     "metaTitle": "Role & Permission",
     "metaDescription": "Invite team members and manage moderator access permissions.",

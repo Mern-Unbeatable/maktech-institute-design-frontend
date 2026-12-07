@@ -12,7 +12,7 @@ interface AffiliateSubpageProps {
 }
 
 export function generateStaticParams() {
-  const slugs = ["payments-earnings", "purchases-commissions"];
+  const slugs = ["purchases-commissions"];
 
   return routing.locales.flatMap((locale) =>
     slugs.map((slug) => ({ locale, slug })),

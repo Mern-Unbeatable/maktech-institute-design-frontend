@@ -38,3 +38,12 @@ export interface AffiliateSubmissionResponseDto {
   message: string;
 }
 
+export type {
+  AffiliateEarningsMetricDto,
+  AffiliateEarningsMetricIcon,
+  AffiliatePaymentMethod,
+  AffiliatePaymentsEarningsPageDataDto,
+  AffiliateWithdrawalRowDto,
+  AffiliateWithdrawalStatus,
+} from "./paymentsEarnings";
+

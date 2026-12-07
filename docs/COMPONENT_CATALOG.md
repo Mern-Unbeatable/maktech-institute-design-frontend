@@ -3373,6 +3373,23 @@ Before creating any component, agents must consult this catalog to match existin
 - Slots / composition: `Badge`, `Button`, `Pagination`, Lucide icons (`Copy`, `Share2`, `CheckCircle2`, `Tag`).
 - Used in: `src/app/[locale]/(dashboard)/instructor/dashboard/affiliate/page.tsx`
 
+### AffiliatePaymentsEarningsView
+
+- Path: `src/features/affiliate/components/AffiliatePaymentsEarningsView.tsx`
+- Type: feature
+- Purpose: Affiliate "Payments & Earnings" page — promo-code chip + Withdraw CTA, 5 KPI metric cards, and Withdrawal History via common `DataTable` (7/page). Typography matches admin instructor-requests / portal dashboard scale (not raw Figma 40/20/32).
+- LAYOUT SIGNATURE: Full-width stack on `#F7F7F5` (`flex flex-col gap-6 sm:gap-7`):
+  1. Header: Title (`font-manrope text-xl sm:text-2xl font-bold`) + subtitle (`text-xs sm:text-sm`) left; peach promo chip (`#FFF1E8` / `#FFD8C1`, copy button) + orange `Withdraw now` `Button` right.
+  2. KPI strip (`grid` 2 → 3 → 5 cols): White `rounded-[16px] border-[#E9E7E3] p-4 sm:p-[19px]` cards with uppercase label, extrabold value (`text-xl sm:text-2xl`), absolute tinted icon tile (Wallet / Available / Clock / Withdrawn / Referrals).
+  3. Withdrawal History card: heading + subtitle, then common `DataTable` (Withdrawal ID, Payment method with bKash/Nagad glyph, Account number, Amount, Date, Status pill Paid/Rejected/Pending) + summary + numbered `Pagination` (7/page).
+- Props / variants:
+  | Prop        | Type                                   | Default                                 | Description                |
+  | :---------- | :------------------------------------- | :-------------------------------------- | :------------------------- |
+  | `data`      | `AffiliatePaymentsEarningsPageDataDto` | `AFFILIATE_PAYMENTS_EARNINGS_MOCK_DATA` | Metrics + withdrawal rows  |
+  | `className` | `string`                               | `undefined`                             | Outer wrapper overrides    |
+- Slots / composition: `Button`, common `DataTable` (+ `Pagination`), Lucide icons (`Copy`, `Wallet`, `HandCoins`, `Clock`, `CheckCircle2`, `UserPlus`).
+- Used in: `src/app/[locale]/(dashboard)/affiliate/dashboard/payments-earnings/page.tsx`
+
 ### InstructorEarningsView
 
 - Path: `src/features/instructor/components/InstructorEarningsView.tsx`
