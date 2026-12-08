@@ -3514,8 +3514,8 @@ Before creating any component, agents must consult this catalog to match existin
 
 - Path: `src/features/sae-landing/components/SaeAdmissionFinder.tsx`
 - Type: feature
-- Purpose: Hero side card — locked track + department select with recommended batch hint.
-- LAYOUT SIGNATURE: White rounded card → header (eyebrow + title left, Badge right) → read-only track box → department select + hint → full-width CTA → footnote.
+- Purpose: Hero side card — locked track + department select with recommended batch hint. CTA downloads the SAE syllabus PDF from `data.syllabusPdfHref`.
+- LAYOUT SIGNATURE: White rounded card → header (eyebrow + title left, Badge right) → read-only track box → department select + hint → full-width CTA (PDF download) → footnote.
 - Used in: `SaeHeroSection`.
 
 ### SaeCountdownCells

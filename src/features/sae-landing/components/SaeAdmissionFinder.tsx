@@ -13,13 +13,14 @@ export interface SaeAdmissionFinderProps {
   departments: SaeDepartmentOptionDto[];
   department: SaeDepartment;
   onDepartmentChange: (department: SaeDepartment) => void;
-  onSubmit: () => void;
+  /** Optional callback after the syllabus PDF download is triggered. */
+  onSubmit?: () => void;
 }
 
 /**
  * Hero side card — track + department picker.
  * LAYOUT: White rounded card → header (eyebrow + title left, Badge right) → read-only track box (label, name, Badge)
- * → department select + recommended batch hint → full-width CTA → footnote.
+ * → department select + recommended batch hint → full-width CTA (downloads syllabus PDF) → footnote.
  */
 export function SaeAdmissionFinder({
   data,
@@ -29,6 +30,17 @@ export function SaeAdmissionFinder({
   onSubmit,
 }: SaeAdmissionFinderProps) {
   const selected = departments.find((option) => option.value === department);
+
+  const handleCtaClick = () => {
+    const link = document.createElement("a");
+    link.href = data.syllabusPdfHref;
+    link.download = data.syllabusPdfFileName;
+    link.rel = "noopener";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    onSubmit?.();
+  };
 
   return (
     <div className="font-plus-jakarta-sans border-brand-border-subtle text-brand-hero-dark rounded-2xl border bg-white p-5 shadow-2xl sm:p-6">
@@ -94,7 +106,7 @@ export function SaeAdmissionFinder({
 
         <Button
           type="button"
-          onClick={onSubmit}
+          onClick={handleCtaClick}
           className="w-full rounded-xl py-3.5 text-sm font-bold sm:text-base"
         >
           {data.cta}

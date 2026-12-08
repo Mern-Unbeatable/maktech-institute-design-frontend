@@ -143,6 +143,8 @@ export const mockSaeLandingDataBn: SaeLandingPageDataDto = {
     departmentLabel: "আপনার ইঞ্জিনিয়ারিং ডিপার্টমেন্ট সিলেক্ট করুন",
     recommendedLabel: "রেকমেন্ডেড ব্যাচ:",
     cta: "SAE ব্যাচের সিলেবাস ও ভর্তি ডিটেইলস নিন",
+    syllabusPdfHref: "/sae/MAKTECH_SAE_Topic_Based_Short_Suggestion.pdf",
+    syllabusPdfFileName: "MAKTECH_SAE_Topic_Based_Short_Suggestion.pdf",
     footnote: [
       { text: "অন্যান্য পদের সার্কুলার তথ্য দেখতে নিচের " },
       { text: "চলমান সার্কুলার বোর্ড", tone: "link", href: "#running-circulars" },
@@ -599,6 +601,8 @@ export const mockSaeLandingDataEn: SaeLandingPageDataDto = {
     departmentLabel: "Select your engineering department",
     recommendedLabel: "Recommended batch:",
     cta: "Get SAE batch syllabus & admission details",
+    syllabusPdfHref: "/sae/MAKTECH_SAE_Topic_Based_Short_Suggestion.pdf",
+    syllabusPdfFileName: "MAKTECH_SAE_Topic_Based_Short_Suggestion.pdf",
     footnote: [
       { text: "To see circular information for other posts, check the " },
       { text: "Running Circular Board", tone: "link", href: "#running-circulars" },

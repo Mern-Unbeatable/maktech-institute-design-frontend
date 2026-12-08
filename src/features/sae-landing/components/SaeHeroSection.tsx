@@ -25,7 +25,8 @@ export interface SaeHeroSectionProps {
   onFinderDepartmentChange: (department: SaeDepartment) => void;
   onPrimaryCta: () => void;
   onSecondaryCta: () => void;
-  onFinderSubmit: () => void;
+  /** Optional post-download hook for the finder CTA (PDF download is handled inside the finder). */
+  onFinderSubmit?: () => void;
 }
 
 /**

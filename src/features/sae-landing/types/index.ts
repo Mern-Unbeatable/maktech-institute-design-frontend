@@ -73,6 +73,10 @@ export interface SaeFinderDto {
   departmentLabel: string;
   recommendedLabel: string;
   cta: string;
+  /** Public URL for the syllabus / admission details PDF download. */
+  syllabusPdfHref: string;
+  /** Suggested filename for the downloaded PDF. */
+  syllabusPdfFileName: string;
   footnote: SaeRichTextDto;
 }
 
