@@ -25,6 +25,10 @@
       "navBadge": "শীঘ্রই"
     }
   },
+  "floatingActions": {
+    "whatsapp": "WhatsApp-এ চ্যাট করুন",
+    "scrollToTop": "উপরে ফিরে যান"
+  },
   "navigation": {
     "home": "হোম",
     "products": "প্রোডাক্ট এবং কোর্সসমূহ",

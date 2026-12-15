@@ -11,6 +11,8 @@ export const siteConfig = {
   links: {
     twitter: "https://twitter.com/maktech",
     github: "https://github.com/maktech",
+    /** Public WhatsApp chat (digits only after country code for wa.me). */
+    whatsapp: "https://wa.me/8801897669232",
   },
 } as const;
 

@@ -1,4 +1,5 @@
-import { ScrollToTopButton, ScrollToTopOnRouteChange } from "@/components/common";
+import { MarketingFloatingActions } from "@/components/common/MarketingFloatingActions";
+import { ScrollToTopOnRouteChange } from "@/components/common/ScrollToTopOnRouteChange";
 import { Footer, Header } from "@/components/layout";
 
 interface MarketingLayoutProps {
@@ -16,8 +17,7 @@ export default function MarketingLayout({ children }: MarketingLayoutProps) {
       */}
       {children}
       <Footer />
-      <ScrollToTopButton />
+      <MarketingFloatingActions />
     </>
   );
 }
-

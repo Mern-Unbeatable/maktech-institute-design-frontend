@@ -25,6 +25,10 @@
       "navBadge": "Soon"
     }
   },
+  "floatingActions": {
+    "whatsapp": "Chat on WhatsApp",
+    "scrollToTop": "Back to top"
+  },
   "navigation": {
     "home": "Home",
     "products": "Products & Courses",

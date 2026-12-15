@@ -2020,19 +2020,47 @@ Before creating any component, agents must consult this catalog to match existin
 - Slots / composition: Notice box, 13 clause articles, version badge.
 - Used in: `src/features/terms/components/TermsView.tsx`
 
+### MarketingFloatingActions
+
+- Path: `src/components/common/MarketingFloatingActions.tsx`
+- Type: common
+- Purpose: Public marketing floating stack — WhatsApp always visible; scroll-to-top appears only when `#site-footer` is in view.
+- LAYOUT SIGNATURE: Fixed column-reverse stack (`bottom-6 right-6 z-40 gap-3`) so WhatsApp stays in the bottom slot and scroll-to-top stacks above it near the footer.
+- Props / variants:
+  | Prop        | Type     | Default     | Description           |
+  | :---------- | :------- | :---------- | :-------------------- |
+  | `className` | `string` | `undefined` | Outer stack overrides |
+- Slots / composition: `WhatsAppFloatingButton`, `ScrollToTopButton` (`visibilityMode="footer"`).
+- Used in: `src/app/[locale]/(marketing)/layout.tsx`
+
+### WhatsAppFloatingButton
+
+- Path: `src/components/common/WhatsAppFloatingButton.tsx`
+- Type: common
+- Purpose: Fixed WhatsApp chat FAB linking to `siteConfig.links.whatsapp` (`wa.me`).
+- LAYOUT SIGNATURE: Circular green `#25D366` button (`size-11 sm:size-12`), WhatsApp glyph SVG, opens new tab.
+- Props / variants:
+  | Prop        | Type     | Default                     | Description     |
+  | :---------- | :------- | :-------------------------- | :-------------- |
+  | `href`      | `string` | `siteConfig.links.whatsapp` | Chat URL        |
+  | `className` | `string` | `undefined`                 | Style overrides |
+- Used in: `MarketingFloatingActions`
+
 ### ScrollToTopButton
 
 - Path: `src/components/common/ScrollToTopButton.tsx`
 - Type: common
-- Purpose: Universal floating scroll-to-top circular trigger button appearing automatically when scrolling down on any page.
-- LAYOUT SIGNATURE: Floating circular button (`fixed bottom-6 right-6 z-40 size-11 sm:size-12 rounded-full bg-[#121212]/90 border border-white/15 text-white shadow-2xl backdrop-blur-md hover:bg-[#FD640F] hover:border-[#FD640F]`): Smooth visibility transition based on scroll position (`scrollY > 300`), Lucide `ArrowUp` icon with hover lift animation, and smooth scroll to top onClick.
+- Purpose: Floating scroll-to-top FAB; appears after scroll threshold or only when the site footer is intersecting.
+- LAYOUT SIGNATURE: Circular dark FAB (`size-11 sm:size-12`); Lucide `ArrowUp`; visibility via scrollY or IntersectionObserver on `#site-footer`.
 - Props / variants:
-  | Prop        | Type     | Default     | Description                                  |
-  | :---------- | :------- | :---------- | :------------------------------------------- |
-  | `threshold` | `number` | `300`       | Pixel scroll offset before button becomes visible |
-  | `className` | `string` | `undefined` | Custom outer styling overrides               |
+  | Prop             | Type                   | Default          | Description                                 |
+  | :--------------- | :--------------------- | :--------------- | :------------------------------------------ |
+  | `visibilityMode` | `"scroll" \| "footer"` | `"scroll"`       | When the button becomes visible             |
+  | `threshold`      | `number`               | `300`            | Scroll offset for scroll mode               |
+  | `footerSelector` | `string`               | `"#site-footer"` | Footer selector for footer mode             |
+  | `className`      | `string`               | `undefined`      | Custom outer styling overrides              |
 - Slots / composition: Floating circular trigger, ArrowUp icon.
-- Used in: `src/app/[locale]/(marketing)/layout.tsx`
+- Used in: `MarketingFloatingActions` (footer mode).
 
 ### TermsView
 

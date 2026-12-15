@@ -105,6 +105,7 @@ export function Footer({ className }: FooterProps) {
 
   return (
     <footer
+      id="site-footer"
       className={cn(
         "relative w-full overflow-hidden bg-[#1c1c1c] pt-10 transition-colors",
         className,
