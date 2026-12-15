@@ -1169,7 +1169,7 @@ Before creating any component, agents must consult this catalog to match existin
 - Path: `src/features/home/components/TestimonialCard.tsx`
 - Type: feature
 - Purpose: Atomic testimonial review card matching exact Figma vector styling.
-- LAYOUT SIGNATURE: Dark gray background (`#2A2A2A`), 20px rounded corners (`rounded-[20px]`), 20px padding (`p-5`), `#D8D8D8` 16px quote text, bottom row with 50x50 circular user avatar, `#D8D8D8` author name, white font-medium role, and `#D8D8D8` company name.
+- LAYOUT SIGNATURE: Dark gray background (`#2A2A2A`), 20px rounded corners (`rounded-[20px]`), 20px padding (`p-5`), `#D8D8D8` 16px quote text, bottom row with 50x50 circular user avatar, `#D8D8D8` author name, white font-medium role.
 - Props / variants:
   | Prop          | Type             | Default     | Description                 |
   | :------------ | :--------------- | :---------- | :-------------------------- |

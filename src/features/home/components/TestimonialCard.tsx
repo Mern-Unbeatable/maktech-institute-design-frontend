@@ -18,10 +18,10 @@ export interface TestimonialCardProps {
  * - Padding: 20px (p-5)
  * - Quote: #D8D8D8, 16px, 400, leading-6
  * - Avatar: 50x50 rounded circle
- * - Author: Name #D8D8D8 (400), Role #FFFFFF (500), Company #D8D8D8 (400)
+ * - Author: Name #D8D8D8 (400), Role #FFFFFF (500)
  */
 export function TestimonialCard({ testimonial, className }: TestimonialCardProps) {
-  const { quote, name, role, company, message, avatar } = testimonial;
+  const { quote, name, role, message, avatar } = testimonial;
 
   return (
     <article
@@ -41,7 +41,7 @@ export function TestimonialCard({ testimonial, className }: TestimonialCardProps
         ) : null}
       </div>
 
-      {/* Author Info */}
+      {/* Author Info — name + role only (story tags stay in data, not inline after role). */}
       <div className="flex items-center gap-5">
         <Image
           src={avatar}
@@ -52,12 +52,7 @@ export function TestimonialCard({ testimonial, className }: TestimonialCardProps
         />
         <div className="flex flex-col items-start leading-6">
           <span className="text-base font-normal text-[#D8D8D8] capitalize">{name}</span>
-          <div className="text-base">
-            <span className="font-medium text-white capitalize">{role}</span>
-            {company ? (
-              <span className="font-normal text-[#D8D8D8]">, {company}</span>
-            ) : null}
-          </div>
+          <span className="text-base font-medium text-white capitalize">{role}</span>
         </div>
       </div>
     </article>
