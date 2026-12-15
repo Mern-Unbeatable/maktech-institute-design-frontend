@@ -323,6 +323,13 @@ export const DASHBOARD_NAV_CONFIG: Record<UserRole, DashboardRoleNavConfig> = {
         icon: Percent,
       },
       {
+        id: "upsell-offers",
+        name: "Upsell Offers",
+        nameBn: "আপসেল অফার",
+        href: "/admin/dashboard/upsell-offers",
+        icon: Sparkles,
+      },
+      {
         id: "categories",
         name: "Categories",
         nameBn: "ক্যাটাগরি",

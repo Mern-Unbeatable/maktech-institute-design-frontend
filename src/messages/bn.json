@@ -3272,5 +3272,75 @@
       "coursePlaceholder": "কোর্স নির্বাচন করুন",
       "removeCourse": "{name} সরান"
     }
+  },
+  "adminUpsellOffers": {
+    "metaTitle": "আপসেল অফার — অ্যাডমিন ড্যাশবোর্ড",
+    "metaDescription": "চেকআউটে দেখানো আপসেল অফার তৈরি ও পরিচালনা করুন।",
+    "heading": "আপসেল অফার",
+    "subtitle": "স্টুডেন্ট কোনো ক্যাটাগরি বা নির্দিষ্ট কোর্স কিনলে চেকআউটে কোন বোনাস কোর্স দেখাবে তা নিয়ন্ত্রণ করুন।",
+    "createOffer": "আপসেল অফার তৈরি করুন",
+    "searchLabel": "আপসেল অফার খুঁজুন",
+    "searchPlaceholder": "কোর্স, ক্যাটাগরি বা ট্রিগার দিয়ে খুঁজুন...",
+    "statusLabel": "অফার স্ট্যাটাস",
+    "reset": "রিসেট",
+    "emptyTitle": "কোনো আপসেল অফার পাওয়া যায়নি",
+    "emptyDescription": "সার্চ বা ফিল্টার পরিবর্তন করুন, অথবা নতুন অফার তৈরি করুন।",
+    "showingResults": "{total}টির মধ্যে {start} থেকে {end} দেখানো হচ্ছে",
+    "status": {
+      "all": "সব স্ট্যাটাস",
+      "active": "সক্রিয়",
+      "disabled": "নিষ্ক্রিয়"
+    },
+    "triggerType": {
+      "category": "ক্যাটাগরি",
+      "course": "কোর্স"
+    },
+    "columns": {
+      "trigger": "ট্রিগার",
+      "offerCourse": "অফার কোর্স",
+      "originalPrice": "মূল মূল্য",
+      "upsellPrice": "আপসেল মূল্য",
+      "discount": "ডিসকাউন্ট",
+      "status": "স্ট্যাটাস",
+      "action": "অ্যাকশন"
+    },
+    "actions": {
+      "openMenu": "আপসেল অফার অ্যাকশন খুলুন",
+      "menuLabel": "আপসেল অফার অ্যাকশন",
+      "edit": "সম্পাদনা করুন",
+      "delete": "মুছুন",
+      "setActive": "সক্রিয় করুন",
+      "setDisabled": "নিষ্ক্রিয় করুন",
+      "deleteConfirmTitle": "আপসেল অফার মুছবেন?",
+      "deleteConfirmText": "আপনি কি নিশ্চিত যে {title} এর অফার মুছতে চান? এই কাজটি পূর্বাবস্থায় ফেরানো যাবে না।",
+      "deleteConfirm": "হ্যাঁ, মুছুন",
+      "deleteCancel": "বাতিল",
+      "deleteSuccessTitle": "মুছে ফেলা হয়েছে",
+      "deleteSuccessText": "{title} এর অফার সরিয়ে দেওয়া হয়েছে।"
+    },
+    "form": {
+      "createTitle": "আপসেল অফার তৈরি করুন",
+      "editTitle": "আপসেল অফার সম্পাদনা",
+      "description": "কখন অফার দেখাবে এবং চেকআউটে কোন কোর্স বিশেষ মূল্যে বিক্রি হবে তা বেছে নিন।",
+      "closeAria": "আপসেল অফার ফর্ম বন্ধ করুন",
+      "triggerType": "ট্রিগার টাইপ",
+      "triggerCategory": "ট্রিগার ক্যাটাগরি",
+      "triggerCourse": "ট্রিগার কোর্স",
+      "offerCourse": "অফার কোর্স",
+      "originalPrice": "মূল মূল্য (৳)",
+      "discountedPrice": "আপসেল মূল্য (৳)",
+      "discountPreview": "চেকআউটে শিক্ষার্থীরা প্রায় {percent}% সাশ্রয় পাবে।",
+      "status": "স্ট্যাটাস",
+      "cancel": "বাতিল",
+      "create": "অফার তৈরি করুন",
+      "save": "পরিবর্তন সংরক্ষণ",
+      "errors": {
+        "offerRequired": "একটি অফার কোর্স নির্বাচন করুন।",
+        "originalPrice": "শূন্যের বেশি একটি বৈধ মূল মূল্য দিন।",
+        "discountedPrice": "আপসেল মূল্য শূন্যের বেশি এবং মূল মূল্যের কম হতে হবে।",
+        "sameCourse": "ট্রিগার কোর্স ও অফার কোর্স আলাদা হতে হবে।",
+        "triggerRequired": "একটি বৈধ ট্রিগার নির্বাচন করুন।"
+      }
+    }
   }
 }

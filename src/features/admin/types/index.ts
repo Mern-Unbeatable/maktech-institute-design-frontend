@@ -511,3 +511,60 @@ export interface AdminModeratorDto {
 export interface AdminRolePermissionManagementDto {
   moderators: AdminModeratorDto[];
 }
+
+/** Checkout upsell rule — when cart matches trigger, offer another course at a special price. */
+export type AdminUpsellTriggerType = "category" | "course";
+
+export type AdminUpsellStatus = "active" | "disabled";
+
+export interface AdminUpsellCourseOptionDto {
+  id: string;
+  slug: string;
+  title: string;
+  titleBn: string;
+  categoryId: string;
+  categoryLabel: string;
+  /** Key used by checkout matching (e.g. "digital-marketing", "full-stack"). */
+  categoryKey: string;
+  defaultPrice: number;
+  thumbnail: string;
+}
+
+export interface AdminUpsellCategoryOptionDto {
+  id: string;
+  label: string;
+  labelBn: string;
+  categoryKey: string;
+}
+
+export interface AdminUpsellOfferDto {
+  id: string;
+  triggerType: AdminUpsellTriggerType;
+  /** Present when triggerType === "category". */
+  triggerCategoryId?: string;
+  triggerCategoryLabel: string;
+  triggerCategoryLabelBn: string;
+  triggerCategoryKey: string;
+  /** Present when triggerType === "course". */
+  triggerCourseId?: string;
+  triggerCourseTitle?: string;
+  triggerCourseTitleBn?: string;
+  offerCourseId: string;
+  offerCourseSlug: string;
+  offerCourseTitle: string;
+  offerCourseTitleBn: string;
+  offerDescription: string;
+  offerDescriptionBn: string;
+  offerFeatures: string;
+  offerFeaturesBn: string;
+  originalPrice: number;
+  discountedPrice: number;
+  status: AdminUpsellStatus;
+  thumbnail: string;
+}
+
+export interface AdminUpsellOfferManagementDto {
+  offers: AdminUpsellOfferDto[];
+  courseOptions: AdminUpsellCourseOptionDto[];
+  categoryOptions: AdminUpsellCategoryOptionDto[];
+}

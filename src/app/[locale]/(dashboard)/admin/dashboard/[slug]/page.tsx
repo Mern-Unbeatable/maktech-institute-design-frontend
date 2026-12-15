@@ -15,6 +15,7 @@ export function generateStaticParams() {
   const slugs = [
     "affiliates",
     "promo-codes",
+    "upsell-offers",
     "categories",
     "community",
     "chat",

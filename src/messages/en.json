@@ -3272,5 +3272,75 @@
       "coursePlaceholder": "Select course",
       "removeCourse": "Remove {name}"
     }
+  },
+  "adminUpsellOffers": {
+    "metaTitle": "Upsell Offers — Admin Dashboard",
+    "metaDescription": "Create and manage checkout upsell offers that appear when students buy related courses.",
+    "heading": "Upsell Offers",
+    "subtitle": "Control which bonus course appears at checkout when a student buys from a category or specific course.",
+    "createOffer": "Create Upsell Offer",
+    "searchLabel": "Search upsell offers",
+    "searchPlaceholder": "Search by course, category, or trigger...",
+    "statusLabel": "Offer status",
+    "reset": "Reset",
+    "emptyTitle": "No upsell offers found",
+    "emptyDescription": "Try adjusting your search or filters, or create a new offer.",
+    "showingResults": "Showing {start} to {end} of {total} results",
+    "status": {
+      "all": "All Status",
+      "active": "Active",
+      "disabled": "Disabled"
+    },
+    "triggerType": {
+      "category": "Category",
+      "course": "Course"
+    },
+    "columns": {
+      "trigger": "Trigger",
+      "offerCourse": "Offer Course",
+      "originalPrice": "Original Price",
+      "upsellPrice": "Upsell Price",
+      "discount": "Discount",
+      "status": "Status",
+      "action": "Action"
+    },
+    "actions": {
+      "openMenu": "Open upsell offer actions",
+      "menuLabel": "Upsell offer actions",
+      "edit": "Edit",
+      "delete": "Delete",
+      "setActive": "Set Active",
+      "setDisabled": "Set Disabled",
+      "deleteConfirmTitle": "Delete upsell offer?",
+      "deleteConfirmText": "Are you sure you want to delete the offer for {title}? This action cannot be undone.",
+      "deleteConfirm": "Yes, delete",
+      "deleteCancel": "Cancel",
+      "deleteSuccessTitle": "Deleted",
+      "deleteSuccessText": "The offer for {title} has been removed."
+    },
+    "form": {
+      "createTitle": "Create Upsell Offer",
+      "editTitle": "Edit Upsell Offer",
+      "description": "Choose when the offer appears and which course is sold at the special checkout price.",
+      "closeAria": "Close upsell offer form",
+      "triggerType": "Trigger type",
+      "triggerCategory": "Trigger category",
+      "triggerCourse": "Trigger course",
+      "offerCourse": "Offer course",
+      "originalPrice": "Original price (৳)",
+      "discountedPrice": "Upsell price (৳)",
+      "discountPreview": "Students save about {percent}% at checkout.",
+      "status": "Status",
+      "cancel": "Cancel",
+      "create": "Create Offer",
+      "save": "Save Changes",
+      "errors": {
+        "offerRequired": "Select an offer course.",
+        "originalPrice": "Enter a valid original price greater than zero.",
+        "discountedPrice": "Upsell price must be greater than zero and less than the original price.",
+        "sameCourse": "Trigger course and offer course must be different.",
+        "triggerRequired": "Select a valid trigger."
+      }
+    }
   }
 }

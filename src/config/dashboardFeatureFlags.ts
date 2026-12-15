@@ -55,6 +55,7 @@ export const ADMIN_PAGE_FLAGS = {
   instructors: true,
   affiliates: true,
   "promo-codes": true,
+  "upsell-offers": true,
   categories: true,
   community: true,
   chat: true,

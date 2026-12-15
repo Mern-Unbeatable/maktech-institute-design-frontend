@@ -2639,6 +2639,39 @@ Before creating any component, agents must consult this catalog to match existin
 - Slots / composition: common `DataTable`, `Badge` (`action`), Lucide `Mail`/`Phone`/`CalendarDays`.
 - Used in: `src/app/[locale]/(dashboard)/admin/dashboard/affiliates/[id]/page.tsx`
 
+### AdminUpsellOffersView
+
+- Path: `src/features/admin/components/AdminUpsellOffersView.tsx`
+- Type: feature
+- Purpose: Admin Checkout Upsell Offers — manage “buy from category/course → offer another course at ৳X” rules shown at checkout. Header + Create CTA, search + status filter + Reset, `DataTable` (Trigger / Offer Course / Original / Upsell / Discount / Status / Action) with ⋮ menu (Edit / Active / Disabled / Delete), Create/Edit modal.
+- LAYOUT SIGNATURE: Full-width stack (`flex flex-col gap-6 sm:gap-7`) on `#F7F7F5`: (1) header — Manrope title + subtitle, orange Create CTA; (2) filter bar — search + status select + Reset (`border-b border-[#E8E9ED]`); (3) `DataTable` with common pagination (7/page); (4) shared `Modal` form for create/edit.
+- Props / variants:
+  | Prop        | Type                            | Default                         | Description        |
+  | :---------- | :------------------------------ | :------------------------------ | :----------------- |
+  | `data`      | `AdminUpsellOfferManagementDto` | `ADMIN_UPSELL_OFFERS_MOCK_DATA` | Offers + options   |
+  | `className` | `string`                        | `undefined`                     | Outer styling      |
+- Slots / composition: `DataTable`, `RowActionMenu`, `Badge`, `AdminUpsellOfferFormModal`, SweetAlert2 delete confirm, Lucide `Plus`/`Search`/`Sparkles`.
+- Used in: `src/app/[locale]/(dashboard)/admin/dashboard/upsell-offers/page.tsx`
+
+### AdminUpsellOfferFormModal
+
+- Path: `src/features/admin/components/AdminUpsellOfferFormModal.tsx`
+- Type: feature
+- Purpose: Create/Edit checkout upsell rule — trigger type (category/course), trigger select, offer course, original + discounted prices, status.
+- LAYOUT SIGNATURE: Shared `Modal` (`max-w-lg`) → trigger type toggle (2-col) → conditional trigger select → offer course select → price row → discount preview → status → Cancel/Save.
+- Props / variants:
+  | Prop             | Type                              | Default  | Description              |
+  | :--------------- | :-------------------------------- | :------- | :----------------------- |
+  | `open`           | `boolean`                         | required | Dialog visibility        |
+  | `mode`           | `"create" \| "edit"`              | required | Form mode                |
+  | `initialOffer`   | `AdminUpsellOfferDto \| null`     | optional | Prefill when editing     |
+  | `courseOptions`  | `AdminUpsellCourseOptionDto[]`    | required | Course select options    |
+  | `categoryOptions`| `AdminUpsellCategoryOptionDto[]`  | required | Category select options  |
+  | `onClose`        | `() => void`                      | required | Dismiss                  |
+  | `onSave`         | `(offer) => void`                 | required | Persist handler          |
+- Slots / composition: `Modal`, `Button`.
+- Used in: `AdminUpsellOffersView`
+
 ### AdminPromoCodeManagementView
 
 - Path: `src/features/admin/components/AdminPromoCodeManagementView.tsx`

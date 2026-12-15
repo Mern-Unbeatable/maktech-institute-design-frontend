@@ -1,0 +1,147 @@
+import type {
+  AdminUpsellCourseOptionDto,
+  AdminUpsellOfferManagementDto,
+} from "../types";
+
+export const ADMIN_UPSELL_COURSE_OPTIONS: AdminUpsellCourseOptionDto[] = [
+  {
+    id: "course-dm-masterclass",
+    slug: "complete-digital-marketing-masterclass",
+    title: "Complete Digital Marketing Masterclass",
+    titleBn: "কমপ্লিট ডিজিটাল মার্কেটিং মাস্টারক্লাস",
+    categoryId: "cat-1",
+    categoryLabel: "Digital Marketing",
+    categoryKey: "digital-marketing",
+    defaultPrice: 5000,
+    thumbnail: "/courses/course-digital-marketing.jpg",
+  },
+  {
+    id: "course-full-stack",
+    slug: "full-stack-web-development",
+    title: "Full Stack Web Development",
+    titleBn: "ফুল স্ট্যাক ওয়েব ডেভেলপমেন্ট",
+    categoryId: "cat-2",
+    categoryLabel: "Web Development",
+    categoryKey: "full-stack",
+    defaultPrice: 8000,
+    thumbnail: "/courses/course-web-dev.jpg",
+  },
+  {
+    id: "course-seo-ads",
+    slug: "seo-google-ads-beginner-to-pro",
+    title: "SEO & Google Ads: From Beginner to Pro",
+    titleBn: "এসইও ও গুগল অ্যাডস: বিগিনার টু প্রো",
+    categoryId: "cat-1",
+    categoryLabel: "Digital Marketing",
+    categoryKey: "digital-marketing",
+    defaultPrice: 4500,
+    thumbnail: "/courses/course-digital-marketing.jpg",
+  },
+  {
+    id: "course-ui-ux",
+    slug: "ui-ux-design-career-track",
+    title: "UI/UX Design Career Track",
+    titleBn: "ইউআই/ইউএক্স ডিজাইন ক্যারিয়ার ট্র্যাক",
+    categoryId: "cat-5",
+    categoryLabel: "Graphics Design",
+    categoryKey: "design",
+    defaultPrice: 6200,
+    thumbnail: "/courses/dm-creative-agency.svg",
+  },
+];
+
+export const ADMIN_UPSELL_OFFERS_MOCK_DATA: AdminUpsellOfferManagementDto = {
+  categoryOptions: [
+    {
+      id: "cat-1",
+      label: "Digital Marketing",
+      labelBn: "ডিজিটাল মার্কেটিং",
+      categoryKey: "digital-marketing",
+    },
+    {
+      id: "cat-2",
+      label: "Web Development",
+      labelBn: "ওয়েব ডেভেলপমেন্ট",
+      categoryKey: "full-stack",
+    },
+    {
+      id: "cat-5",
+      label: "Graphics Design",
+      labelBn: "গ্রাফিক্স ডিজাইন",
+      categoryKey: "design",
+    },
+  ],
+  courseOptions: ADMIN_UPSELL_COURSE_OPTIONS,
+  offers: [
+    {
+      id: "upsell-1",
+      triggerType: "category",
+      triggerCategoryId: "cat-1",
+      triggerCategoryLabel: "Digital Marketing",
+      triggerCategoryLabelBn: "ডিজিটাল মার্কেটিং",
+      triggerCategoryKey: "digital-marketing",
+      offerCourseId: "course-full-stack",
+      offerCourseSlug: "full-stack-web-development",
+      offerCourseTitle: "Full Stack Web Development",
+      offerCourseTitleBn: "ফুল স্ট্যাক ওয়েব ডেভেলপমেন্ট",
+      offerDescription:
+        "Master frontend and backend development and build modern, full-stack web applications.",
+      offerDescriptionBn:
+        "ফ্রন্টএন্ড এবং ব্যাকএন্ড ডেভেলপমেন্ট আয়ত্ত করুন এবং আধুনিক ফুল-স্ট্যাক ওয়েব অ্যাপ্লিকেশন তৈরি করুন।",
+      offerFeatures: "48 Live Sessions · 12 Real Projects · Certificate Included",
+      offerFeaturesBn: "৪৮টি লাইভ সেশন · ১২টি বাস্তব প্রজেক্ট · সার্টিফিকেট অন্তর্ভুক্ত",
+      originalPrice: 8000,
+      discountedPrice: 2000,
+      status: "active",
+      thumbnail: "/courses/course-web-dev.jpg",
+    },
+    {
+      id: "upsell-2",
+      triggerType: "category",
+      triggerCategoryId: "cat-2",
+      triggerCategoryLabel: "Web Development",
+      triggerCategoryLabelBn: "ওয়েব ডেভেলপমেন্ট",
+      triggerCategoryKey: "full-stack",
+      offerCourseId: "course-dm-masterclass",
+      offerCourseSlug: "complete-digital-marketing-masterclass",
+      offerCourseTitle: "Complete Digital Marketing Masterclass",
+      offerCourseTitleBn: "কমপ্লিট ডিজিটাল মার্কেটিং মাস্টারক্লাস",
+      offerDescription:
+        "Supercharge your career with modern growth marketing, SEO, analytics, and high-converting ad funnels.",
+      offerDescriptionBn:
+        "আধুনিক গ্রোথ মার্কেটিং, এসইও, অ্যানালিটিক্স এবং কার্যকর বিজ্ঞাপন ফানেল শিখে আপনার ক্যারিয়ারকে এগিয়ে নিন।",
+      offerFeatures:
+        "38 Hours On-Demand · 15 Real Case Studies · Verified Certification",
+      offerFeaturesBn:
+        "৩৮ ঘণ্টার কনটেন্ট · ১৫টি বাস্তব কেস স্টাডি · ভেরিফায়েড সার্টিফিকেট",
+      originalPrice: 5000,
+      discountedPrice: 1500,
+      status: "active",
+      thumbnail: "/courses/course-digital-marketing.jpg",
+    },
+    {
+      id: "upsell-3",
+      triggerType: "course",
+      triggerCourseId: "course-seo-ads",
+      triggerCourseTitle: "SEO & Google Ads: From Beginner to Pro",
+      triggerCourseTitleBn: "এসইও ও গুগল অ্যাডস: বিগিনার টু প্রো",
+      triggerCategoryLabel: "Digital Marketing",
+      triggerCategoryLabelBn: "ডিজিটাল মার্কেটিং",
+      triggerCategoryKey: "digital-marketing",
+      offerCourseId: "course-ui-ux",
+      offerCourseSlug: "ui-ux-design-career-track",
+      offerCourseTitle: "UI/UX Design Career Track",
+      offerCourseTitleBn: "ইউআই/ইউএক্স ডিজাইন ক্যারিয়ার ট্র্যাক",
+      offerDescription:
+        "Design user-centered interfaces and build a portfolio-ready UX career path.",
+      offerDescriptionBn:
+        "ইউজার-সেন্টার্ড ইন্টারফেস ডিজাইন করুন এবং পোর্টফোলিও-রেডি ইউএক্স ক্যারিয়ার গড়ুন।",
+      offerFeatures: "42 Live Sessions · 10 Portfolio Projects · Mentor Feedback",
+      offerFeaturesBn: "৪২টি লাইভ সেশন · ১০টি পোর্টফোলিও প্রজেক্ট · মেন্টর ফিডব্যাক",
+      originalPrice: 6200,
+      discountedPrice: 2200,
+      status: "disabled",
+      thumbnail: "/courses/dm-creative-agency.svg",
+    },
+  ],
+};
