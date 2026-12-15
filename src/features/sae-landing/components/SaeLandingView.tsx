@@ -126,6 +126,7 @@ export function SaeLandingView({ data }: SaeLandingViewProps) {
           onFinderDepartmentChange={setFinderDepartment}
           onPrimaryCta={openAdmission}
           onSecondaryCta={openDemo}
+          onSubmitRegistration={onSubmitRegistration}
         />
         <SaeCircularBoard
           data={data.board}

@@ -49,7 +49,7 @@ export function SaeRegistrationForm({
   const uid = useId();
 
   const [fullName, setFullName] = useState("");
-  const [phoneNumber, setPhoneNumber] = useState("");
+  const [phoneNumber, setPhoneNumber] = useState("01");
   const [department, setDepartment] = useState<SaeDepartment>(defaultDepartment);
   const [goal, setGoal] = useState<SaeRegistrationGoal>(defaultGoal);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -57,14 +57,34 @@ export function SaeRegistrationForm({
   const [hasError, setHasError] = useState(false);
   const t = useTranslations("saeAdmissionPage");
 
+  const normalizeBdMobileInput = (value: string) => {
+    let digits = value.replace(/\D/g, "");
+    if (digits.startsWith("01")) {
+      return digits.slice(0, 11);
+    }
+    if (digits.startsWith("0")) {
+      digits = digits.slice(1);
+    }
+    return `01${digits}`.slice(0, 11);
+  };
+
+  const [phoneError, setPhoneError] = useState<string | null>(null);
+
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const phone = phoneNumber.trim();
+    if (phone.length !== 11 || !/^01\d{9}$/.test(phone)) {
+      setPhoneError(t("phoneInvalid"));
+      return;
+    }
+
+    setPhoneError(null);
     setIsSubmitting(true);
     setHasError(false);
     try {
       const response = await onSubmit({
         fullName: fullName.trim(),
-        phoneNumber: phoneNumber.trim(),
+        phoneNumber: phone,
         department,
         track: data.trackValue,
         goal,
@@ -77,7 +97,7 @@ export function SaeRegistrationForm({
       setIsSubmitted(true);
       if (isInline) {
         setFullName("");
-        setPhoneNumber("");
+        setPhoneNumber("01");
         setGoal(defaultGoal);
       }
     } catch {
@@ -178,12 +198,24 @@ export function SaeRegistrationForm({
           <input
             id={`${uid}-phone`}
             type="tel"
+            inputMode="numeric"
+            autoComplete="tel"
             required
+            minLength={11}
+            maxLength={11}
             value={phoneNumber}
-            onChange={(event) => setPhoneNumber(event.target.value)}
+            onChange={(event) => {
+              setPhoneNumber(normalizeBdMobileInput(event.target.value));
+              setPhoneError(null);
+            }}
             placeholder={data.phonePlaceholder}
             className={cn(INPUT_CLASS, fieldPadding)}
           />
+          {phoneError ? (
+            <p role="alert" className="text-brand-action mt-1 text-xs font-semibold">
+              {phoneError}
+            </p>
+          ) : null}
         </div>
 
         {isInline ? (
@@ -230,7 +262,7 @@ export function SaeRegistrationForm({
 
         <Button
           type="submit"
-          disabled={isSubmitting}
+          disabled={isSubmitting || phoneNumber.length !== 11}
           className="w-full rounded-xl px-6 py-3.5 text-base font-bold"
         >
           {data.submit}

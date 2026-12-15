@@ -3574,10 +3574,20 @@ Before creating any component, agents must consult this catalog to match existin
 ### SaeAdmissionFinder
 
 - Path: `src/features/sae-landing/components/SaeAdmissionFinder.tsx`
-- Type: feature
-- Purpose: Hero side card — locked track + department select with recommended batch hint. CTA downloads the SAE syllabus PDF from `data.syllabusPdfHref`.
-- LAYOUT SIGNATURE: White rounded card → header (eyebrow + title left, Badge right) → read-only track box → department select + hint → full-width CTA (PDF download) → footnote.
+- Type: feature (client)
+- Purpose: Hero side card — locked track + department select. CTA opens name/phone lead modal; on confirm saves via the same `submitRegistration` path as the admission form (`source: "syllabus"`), then downloads the SAE syllabus PDF from `data.syllabusPdfHref`.
+- LAYOUT SIGNATURE: White rounded card → header (eyebrow + title left, Badge right) → read-only track box → department select + hint → full-width CTA → footnote; `SaeSyllabusLeadModal` overlays on CTA.
+- Props: `data`, `departments`, `department`, `onDepartmentChange`, `onSubmitRegistration`, optional `onSubmit`.
 - Used in: `SaeHeroSection`.
+
+### SaeSyllabusLeadModal
+
+- Path: `src/features/sae-landing/components/SaeSyllabusLeadModal.tsx`
+- Type: feature (client)
+- Purpose: Name + phone gate before finder syllabus PDF download; persists lead through parent `onConfirm` (registration submit) before download. Phone accepts digits only (`01XXXXXXXXX`).
+- LAYOUT SIGNATURE: Shared `Modal` (`max-w-md`) → name/phone inputs → primary “Submit & download” CTA; stays open on submit error.
+- Props: `open`, `data` (`SaeFinderLeadModalDto`), `onClose`, `onConfirm({ fullName, phoneNumber }) => Promise<SaeRegistrationResponseDto>`.
+- Used in: `SaeAdmissionFinder`.
 
 ### SaeCountdownCells
 

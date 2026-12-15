@@ -762,7 +762,8 @@
     "metaDescription": "Maktech Institute-এ Sub-Assistant Engineer (Electrical ও Electronics) ব্যাচে ভর্তি চলছে — ৮টি কোর মডিউল, ৪৮টি লাইভ ক্লাস ও চলমান সরকারি ইঞ্জিনিয়ারিং সার্কুলার বোর্ড।",
     "breadcrumb": "SAE ভর্তি",
     "close": "বন্ধ করুন",
-    "submitError": "রেজিস্ট্রেশন পাঠাতে সমস্যা হয়েছে। আবার চেষ্টা করুন।"
+    "submitError": "রেজিস্ট্রেশন পাঠাতে সমস্যা হয়েছে। আবার চেষ্টা করুন।",
+    "phoneInvalid": "মোবাইল নম্বর ঠিক ১১ ডিজিট হতে হবে (01XXXXXXXXX)।"
   },
   "affiliatePage": {
     "metaTitle": "অ্যাফিলিয়েট প্রোগ্রাম — ম্যাকটেক ইনস্টিটিউট",

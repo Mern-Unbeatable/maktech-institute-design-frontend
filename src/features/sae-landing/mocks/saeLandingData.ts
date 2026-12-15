@@ -145,6 +145,21 @@ export const mockSaeLandingDataBn: SaeLandingPageDataDto = {
     cta: "SAE ব্যাচের সিলেবাস ও ভর্তি ডিটেইলস নিন",
     syllabusPdfHref: "/sae/MAKTECH_SAE_Topic_Based_Short_Suggestion.pdf",
     syllabusPdfFileName: "MAKTECH_SAE_Topic_Based_Short_Suggestion.pdf",
+    leadModal: {
+      title: "সিলেবাস ডাউনলোড করুন",
+      description:
+        "PDF পাওয়ার আগে আপনার নাম ও মোবাইল নম্বর দিন — অ্যাডমিশন টিম প্রয়োজনে যোগাযোগ করতে পারবে।",
+      nameLabel: "পূর্ণ নাম",
+      namePlaceholder: "আপনার নাম লিখুন",
+      phoneLabel: "মোবাইল / WhatsApp নম্বর",
+      phonePlaceholder: "01XXXXXXXXX",
+      submitLabel: "তথ্য জমা দিয়ে ডাউনলোড করুন",
+      closeLabel: "বন্ধ করুন",
+      nameRequired: "নাম আবশ্যক।",
+      phoneRequired: "মোবাইল নম্বর আবশ্যক।",
+      phoneInvalid: "মোবাইল নম্বর ঠিক ১১ ডিজিট হতে হবে (01XXXXXXXXX)।",
+      submitError: "জমা দেওয়া যায়নি। আবার চেষ্টা করুন।",
+    },
     footnote: [
       { text: "অন্যান্য পদের সার্কুলার তথ্য দেখতে নিচের " },
       { text: "চলমান সার্কুলার বোর্ড", tone: "link", href: "#running-circulars" },
@@ -603,6 +618,21 @@ export const mockSaeLandingDataEn: SaeLandingPageDataDto = {
     cta: "Get SAE batch syllabus & admission details",
     syllabusPdfHref: "/sae/MAKTECH_SAE_Topic_Based_Short_Suggestion.pdf",
     syllabusPdfFileName: "MAKTECH_SAE_Topic_Based_Short_Suggestion.pdf",
+    leadModal: {
+      title: "Download the syllabus",
+      description:
+        "Share your name and mobile number first — our admission team can follow up if needed. Then your PDF download starts.",
+      nameLabel: "Full name",
+      namePlaceholder: "Enter your full name",
+      phoneLabel: "Mobile / WhatsApp number",
+      phonePlaceholder: "01XXXXXXXXX",
+      submitLabel: "Submit & download",
+      closeLabel: "Close",
+      nameRequired: "Name is required.",
+      phoneRequired: "Phone number is required.",
+      phoneInvalid: "Mobile number must be exactly 11 digits (01XXXXXXXXX).",
+      submitError: "Could not submit. Please try again.",
+    },
     footnote: [
       { text: "To see circular information for other posts, check the " },
       { text: "Running Circular Board", tone: "link", href: "#running-circulars" },

@@ -63,6 +63,24 @@ export interface SaeHeroDto {
   patternItems: string[];
 }
 
+/** Gate form shown before the finder syllabus PDF download. */
+export interface SaeFinderLeadModalDto {
+  title: string;
+  description: string;
+  nameLabel: string;
+  namePlaceholder: string;
+  phoneLabel: string;
+  phonePlaceholder: string;
+  submitLabel: string;
+  closeLabel: string;
+  nameRequired: string;
+  phoneRequired: string;
+  /** Shown when the phone value is not a valid BD mobile number. */
+  phoneInvalid: string;
+  /** Shown when EmailJS/API registration submit fails. */
+  submitError: string;
+}
+
 export interface SaeFinderDto {
   eyebrow: string;
   title: string;
@@ -77,6 +95,8 @@ export interface SaeFinderDto {
   syllabusPdfHref: string;
   /** Suggested filename for the downloaded PDF. */
   syllabusPdfFileName: string;
+  /** Name + phone gate before PDF download. */
+  leadModal: SaeFinderLeadModalDto;
   footnote: SaeRichTextDto;
 }
 
@@ -283,7 +303,7 @@ export interface SaeRegistrationSubmissionDto {
   department: SaeDepartment;
   track: string;
   goal: SaeRegistrationGoal;
-  source: "inline" | SaeRegistrationMode;
+  source: "inline" | SaeRegistrationMode | "syllabus";
 }
 
 export interface SaeRegistrationResponseDto {

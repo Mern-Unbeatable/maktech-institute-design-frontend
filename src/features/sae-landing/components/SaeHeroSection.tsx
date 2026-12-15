@@ -11,6 +11,8 @@ import type {
   SaeDepartmentOptionDto,
   SaeFinderDto,
   SaeHeroDto,
+  SaeRegistrationResponseDto,
+  SaeRegistrationSubmissionDto,
 } from "../types";
 import { SaeAdmissionFinder } from "./SaeAdmissionFinder";
 import { SaeCountdownCells } from "./SaeCountdownCells";
@@ -25,6 +27,10 @@ export interface SaeHeroSectionProps {
   onFinderDepartmentChange: (department: SaeDepartment) => void;
   onPrimaryCta: () => void;
   onSecondaryCta: () => void;
+  /** Same path as the admission / free-demo registration form. */
+  onSubmitRegistration: (
+    values: SaeRegistrationSubmissionDto,
+  ) => Promise<SaeRegistrationResponseDto>;
   /** Optional post-download hook for the finder CTA (PDF download is handled inside the finder). */
   onFinderSubmit?: () => void;
 }
@@ -43,6 +49,7 @@ export function SaeHeroSection({
   onFinderDepartmentChange,
   onPrimaryCta,
   onSecondaryCta,
+  onSubmitRegistration,
   onFinderSubmit,
 }: SaeHeroSectionProps) {
   return (
@@ -159,6 +166,7 @@ export function SaeHeroSection({
             departments={departments}
             department={finderDepartment}
             onDepartmentChange={onFinderDepartmentChange}
+            onSubmitRegistration={onSubmitRegistration}
             onSubmit={onFinderSubmit}
           />
         </div>
