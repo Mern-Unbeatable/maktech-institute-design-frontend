@@ -2044,7 +2044,7 @@ Before creating any component, agents must consult this catalog to match existin
   | :---------- | :------- | :-------------------------- | :-------------- |
   | `href`      | `string` | `siteConfig.links.whatsapp` | Chat URL        |
   | `className` | `string` | `undefined`                 | Style overrides |
-- Used in: `MarketingFloatingActions`
+- Used in: `MarketingFloatingActions`; `src/app/[locale]/(landing)/layout.tsx` (`/sae-admission`)
 
 ### ScrollToTopButton
 
