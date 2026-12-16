@@ -1,5 +1,7 @@
 from pathlib import Path
 
+import utils.transport
+import utils.session
 p = Path(r"e:\maktech-institute-design\docs\COMPONENT_CATALOG.md")
 text = p.read_text(encoding="utf-8")
 start = text.find("### ScrollToTopButton")
