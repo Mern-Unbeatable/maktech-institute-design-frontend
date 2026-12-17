@@ -1,17 +1,96 @@
 import { DEMO_ACCOUNTS } from "../mocks/authMockData";
-import type { AuthUserDto, LoginCredentialsDto, LoginResponseDto, UserRole } from "../types";
+import type {
+  AuthUserDto,
+  LoginCredentialsDto,
+  LoginResponseDto,
+  RegisterCredentialsDto,
+  UserRole,
+} from "../types";
 import type { IAuthRepository } from "./IAuthRepository";
 
 const AUTH_STORAGE_KEY = "maktech_auth_session";
+const REGISTERED_USERS_KEY = "maktech_registered_users";
+
+interface StoredRegisteredUser {
+  fullName: string;
+  email: string;
+  phone: string;
+  password: string;
+}
+
+function readRegisteredUsers(): StoredRegisteredUser[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = localStorage.getItem(REGISTERED_USERS_KEY);
+    if (!raw) return [];
+    return JSON.parse(raw) as StoredRegisteredUser[];
+  } catch {
+    return [];
+  }
+}
+
+function writeRegisteredUsers(users: StoredRegisteredUser[]): void {
+  if (typeof window === "undefined") return;
+  try {
+    localStorage.setItem(REGISTERED_USERS_KEY, JSON.stringify(users));
+  } catch {
+    // Storage unavailable
+  }
+}
+
+function persistSession(user: AuthUserDto): void {
+  if (typeof window === "undefined") return;
+  try {
+    localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(user));
+  } catch {
+    // Storage unavailable
+  }
+}
 
 export class AuthMockRepository implements IAuthRepository {
   public async login(credentials: LoginCredentialsDto): Promise<LoginResponseDto> {
-    // Artificial latency for authentic response feel
     await new Promise((resolve) => setTimeout(resolve, 600));
 
     const normalizedEmail = credentials.email.trim().toLowerCase();
 
-    // Check if email matches any demo account
+    const registered = readRegisteredUsers().find(
+      (entry) => entry.email.toLowerCase() === normalizedEmail,
+    );
+    if (registered) {
+      if (registered.password !== credentials.password) {
+        return {
+          success: false,
+          message: "Invalid email or password.",
+          user: {
+            id: "",
+            name: "",
+            email: normalizedEmail,
+            role: "student",
+          },
+          token: "",
+          redirectTo: "/login",
+        };
+      }
+
+      const user: AuthUserDto = {
+        id: `user-reg-${normalizedEmail}`,
+        name: registered.fullName,
+        email: registered.email,
+        phone: registered.phone,
+        role: "student",
+        headline: DEMO_ACCOUNTS.student.headline,
+      };
+      const response: LoginResponseDto = {
+        success: true,
+        message: "Authentication successful",
+        user,
+        token: `mock-jwt-token-student-${Date.now().toString(36)}`,
+        redirectTo: DEMO_ACCOUNTS.student.dashboardPath,
+      };
+      persistSession(user);
+      return response;
+    }
+
     const matchedRole = (Object.keys(DEMO_ACCOUNTS) as UserRole[]).find(
       (role) => DEMO_ACCOUNTS[role].email.toLowerCase() === normalizedEmail,
     );
@@ -30,11 +109,16 @@ export class AuthMockRepository implements IAuthRepository {
       };
       redirectTo = demo.dashboardPath;
     } else {
-      // General user fallback (defaults to student learner role)
       let detectedRole: UserRole = "student";
-      if (normalizedEmail.includes("instructor") || normalizedEmail.includes("faculty")) {
+      if (
+        normalizedEmail.includes("instructor") ||
+        normalizedEmail.includes("faculty")
+      ) {
         detectedRole = "instructor";
-      } else if (normalizedEmail.includes("affiliate") || normalizedEmail.includes("partner")) {
+      } else if (
+        normalizedEmail.includes("affiliate") ||
+        normalizedEmail.includes("partner")
+      ) {
         detectedRole = "affiliate";
       } else if (normalizedEmail.includes("admin")) {
         detectedRole = "admin";
@@ -56,25 +140,73 @@ export class AuthMockRepository implements IAuthRepository {
       redirectTo = DEMO_ACCOUNTS[detectedRole].dashboardPath;
     }
 
-    const token = `mock-jwt-token-${user.role}-${Date.now().toString(36)}`;
-
     const response: LoginResponseDto = {
       success: true,
       message: "Authentication successful",
       user,
-      token,
+      token: `mock-jwt-token-${user.role}-${Date.now().toString(36)}`,
       redirectTo,
     };
 
-    if (typeof window !== "undefined") {
-      try {
-        localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(user));
-      } catch {
-        // Storage unavailable or disabled
-      }
+    persistSession(user);
+    return response;
+  }
+
+  public async register(
+    credentials: RegisterCredentialsDto,
+  ): Promise<LoginResponseDto> {
+    await new Promise((resolve) => setTimeout(resolve, 700));
+
+    const email = credentials.email.trim().toLowerCase();
+    const existing = readRegisteredUsers();
+    if (existing.some((entry) => entry.email.toLowerCase() === email)) {
+      return {
+        success: false,
+        message: "An account with this email already exists.",
+        user: {
+          id: "",
+          name: "",
+          email,
+          role: "student",
+        },
+        token: "",
+        redirectTo: "/signup",
+      };
     }
 
-    return response;
+    const demoEmails = (Object.keys(DEMO_ACCOUNTS) as UserRole[]).map(
+      (role) => DEMO_ACCOUNTS[role].email.toLowerCase(),
+    );
+    if (demoEmails.includes(email)) {
+      return {
+        success: false,
+        message: "This email is reserved for demo access. Use another email.",
+        user: {
+          id: "",
+          name: "",
+          email,
+          role: "student",
+        },
+        token: "",
+        redirectTo: "/signup",
+      };
+    }
+
+    writeRegisteredUsers([
+      ...existing,
+      {
+        fullName: credentials.fullName.trim(),
+        email,
+        phone: credentials.phone.trim(),
+        password: credentials.password,
+      },
+    ]);
+
+    return this.login({
+      email,
+      password: credentials.password,
+      rememberMe: true,
+    });
   }
 
   public async loginAsDemo(role: UserRole): Promise<LoginResponseDto> {
@@ -110,4 +242,3 @@ export class AuthMockRepository implements IAuthRepository {
     }
   }
 }
-

@@ -900,6 +900,44 @@
     "helpPrompt": "নির্দিষ্ট কিছু খুঁজে পেতে সহায়তা প্রয়োজন?",
     "contactSupport": "সাপোর্টে যোগাযোগ করুন"
   },
+  "registerPage": {
+    "badge": "শিক্ষার্থী রেজিস্ট্রেশন",
+    "title": "আপনার শিক্ষার্থী অ্যাকাউন্ট তৈরি করুন",
+    "description": "এক মিনিটে শুরু — তারপর কোর্স দেখুন, কিনুন ও শিখুন।",
+    "form": {
+      "nameLabel": "পূর্ণ নাম",
+      "namePlaceholder": "যেমন: মো. রাফিউজ্জামান",
+      "emailLabel": "ইমেইল অ্যাড্রেস",
+      "emailPlaceholder": "name@example.com",
+      "phoneLabel": "মোবাইল / WhatsApp",
+      "phonePlaceholder": "01XXXXXXXXX",
+      "passwordLabel": "পাসওয়ার্ড",
+      "passwordPlaceholder": "কমপক্ষে ৬ অক্ষর",
+      "confirmPasswordLabel": "পাসওয়ার্ড নিশ্চিত করুন",
+      "confirmPasswordPlaceholder": "পাসওয়ার্ড আবার লিখুন",
+      "showPassword": "পাসওয়ার্ড দেখুন",
+      "hidePassword": "পাসওয়ার্ড লুকান",
+      "termsHint": "অ্যাকাউন্ট তৈরি করে আপনি ম্যাকটেকের ব্যবহারের শর্ত ও গোপনীয়তা নীতিতে সম্মত হচ্ছেন।",
+      "submitButton": "অ্যাকাউন্ট তৈরি করুন",
+      "submitting": "অ্যাকাউন্ট তৈরি হচ্ছে...",
+      "errors": {
+        "nameRequired": "অনুগ্রহ করে আপনার পূর্ণ নাম লিখুন।",
+        "emailRequired": "অনুগ্রহ করে আপনার ইমেইল অ্যাড্রেস লিখুন।",
+        "phoneRequired": "অনুগ্রহ করে আপনার মোবাইল নম্বর লিখুন।",
+        "phoneInvalid": "মোবাইল নম্বর ঠিক ১১ ডিজিট হতে হবে (01XXXXXXXXX)।",
+        "passwordRequired": "অনুগ্রহ করে একটি পাসওয়ার্ড লিখুন।",
+        "passwordTooShort": "পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।",
+        "passwordMismatch": "পাসওয়ার্ড দুটি মিলছে না।",
+        "generalFailure": "এই মুহূর্তে অ্যাকাউন্ট তৈরি করা যাচ্ছে না। আবার চেষ্টা করুন।"
+      }
+    },
+    "footer": {
+      "hasAccount": "ইতিমধ্যে অ্যাকাউন্ট আছে?",
+      "signInCta": "সাইন ইন করুন",
+      "needHelp": "সাহায্য লাগবে?",
+      "supportLink": "হেল্প ডেস্ক দেখুন"
+    }
+  },
   "loginPage": {
     "badge": "পোর্টাল প্রমাণীকরণ",
     "title": "ম্যাকটেক ইনস্টিটিউটে সাইন ইন করুন",

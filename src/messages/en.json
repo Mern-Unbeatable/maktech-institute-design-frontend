@@ -900,6 +900,44 @@
     "helpPrompt": "Need assistance finding something specific?",
     "contactSupport": "Contact Support"
   },
+  "registerPage": {
+    "badge": "STUDENT REGISTRATION",
+    "title": "Create your student account",
+    "description": "One minute to start — then browse courses, checkout, and learn.",
+    "form": {
+      "nameLabel": "FULL NAME",
+      "namePlaceholder": "e.g. Md. Rafuuzzaman",
+      "emailLabel": "EMAIL ADDRESS",
+      "emailPlaceholder": "name@example.com",
+      "phoneLabel": "MOBILE / WHATSAPP",
+      "phonePlaceholder": "01XXXXXXXXX",
+      "passwordLabel": "PASSWORD",
+      "passwordPlaceholder": "At least 6 characters",
+      "confirmPasswordLabel": "CONFIRM PASSWORD",
+      "confirmPasswordPlaceholder": "Re-enter password",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "termsHint": "By creating an account you agree to MakTech’s terms of use and privacy policy.",
+      "submitButton": "Create account",
+      "submitting": "Creating account...",
+      "errors": {
+        "nameRequired": "Please enter your full name.",
+        "emailRequired": "Please enter your email address.",
+        "phoneRequired": "Please enter your mobile number.",
+        "phoneInvalid": "Mobile number must be exactly 11 digits (01XXXXXXXXX).",
+        "passwordRequired": "Please enter a password.",
+        "passwordTooShort": "Password must be at least 6 characters.",
+        "passwordMismatch": "Passwords do not match.",
+        "generalFailure": "Unable to create your account right now. Please try again."
+      }
+    },
+    "footer": {
+      "hasAccount": "Already have an account?",
+      "signInCta": "Sign in",
+      "needHelp": "Need help?",
+      "supportLink": "Visit Help Desk"
+    }
+  },
   "loginPage": {
     "badge": "PORTAL AUTHENTICATION",
     "title": "Sign In to MakTech Institute",

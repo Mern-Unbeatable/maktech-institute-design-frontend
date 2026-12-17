@@ -2491,13 +2491,29 @@ Before creating any component, agents must consult this catalog to match existin
 - Path: `src/features/auth/components/LoginView.tsx`
 - Type: feature (auth)
 - Purpose: Master portal login page view encapsulated within Section and Container with brand palette, LoginForm, and DemoRoleSelector.
-- LAYOUT SIGNATURE: Centered page layout on warm surface `#FAF8F5`: Top pill badge (`PORTAL AUTHENTICATION`), bold Manrope H1 heading + Plus Jakarta Sans explanation, centered white card (`rounded-[20px] sm:rounded-[24px] border border-neutral-200/80 shadow-[0px_4px_30px_rgba(0,0,0,0.03)] p-5 sm:p-9 max-w-xl mx-auto`) hosting `LoginForm`, subtle divider, `DemoRoleSelector`, and bottom card footer with Sign Up Free CTA and Help Desk support link.
+- LAYOUT SIGNATURE: Centered page layout on warm surface `#FAF8F5`: Top pill badge (`PORTAL AUTHENTICATION`), bold Manrope H1 heading + Plus Jakarta Sans explanation, centered white card (`rounded-[20px] sm:rounded-[24px] border border-neutral-200/80 shadow-[0px_4px_30px_rgba(0,0,0,0.03)] p-5 sm:p-9 max-w-xl mx-auto`) hosting `LoginForm`, subtle divider, `DemoRoleSelector`, and bottom card footer with Sign Up Free CTA (`/signup`) and Help Desk support link.
 - Props / variants:
   | Prop        | Type     | Default     | Description                    |
   | :---------- | :------- | :---------- | :----------------------------- |
   | `className` | `string` | `undefined` | Custom outer styling overrides |
 - Slots / composition: Section, Container, AuthProvider, LoginForm, DemoRoleSelector, Link, UserPlus, MessageCircleQuestion icons.
 - Used in: `src/app/[locale]/(marketing)/login/page.tsx`
+
+### RegisterForm
+
+- Path: `src/features/auth/components/RegisterForm.tsx`
+- Type: feature (auth)
+- Purpose: Minimal student signup — name, email, BD mobile (`01XXXXXXXXX`), password, confirm password; auto-login on success.
+- LAYOUT SIGNATURE: Same field chrome as `LoginForm` (`#FAF8F5` inputs, `#FE6510` focus, orange full-width CTA); phone digits-only with locked `01` prefix and exact 11 length.
+- Used in: `RegisterView`.
+
+### RegisterView
+
+- Path: `src/features/auth/components/RegisterView.tsx`
+- Type: feature (auth)
+- Purpose: Student registration page matching login visual language (no demo roles).
+- LAYOUT SIGNATURE: `#FAF8F5` Section → badge → Manrope H1 → white `max-w-xl` card → `RegisterForm` → footer (sign in + help).
+- Used in: `src/app/[locale]/(marketing)/signup/page.tsx`
 
 ### DashboardSidebar
 

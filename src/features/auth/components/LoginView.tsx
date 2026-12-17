@@ -74,7 +74,7 @@ function LoginContent({ className }: LoginViewProps) {
               <UserPlus className="size-4 text-brand-action" />
               <span>{t("footer.noAccount")}</span>
               <Link
-                href="/contact"
+                href="/signup"
                 className="font-bold text-brand-action hover:text-brand-action-hover hover:underline underline-offset-2 transition-colors"
               >
                 {t("footer.signUpCta")}

@@ -12,14 +12,21 @@ import {
 
 import { AuthMockRepository } from "../repositories/AuthMockRepository";
 import { AuthService } from "../services/AuthService";
-import type { AuthUserDto, LoginCredentialsDto, LoginResponseDto, UserRole } from "../types";
+import type {
+  AuthUserDto,
+  LoginCredentialsDto,
+  LoginResponseDto,
+  RegisterCredentialsDto,
+  UserRole,
+} from "../types";
 
 interface AuthContextValue {
   user: AuthUserDto | null;
   isLoading: boolean;
-  activeAction: UserRole | "credentials" | null;
+  activeAction: UserRole | "credentials" | "register" | null;
   isAuthenticated: boolean;
   login: (credentials: LoginCredentialsDto) => Promise<LoginResponseDto>;
+  register: (credentials: RegisterCredentialsDto) => Promise<LoginResponseDto>;
   loginAsDemo: (role: UserRole) => Promise<LoginResponseDto>;
   logout: () => Promise<void>;
 }
@@ -32,7 +39,9 @@ const clientAuthService = new AuthService(new AuthMockRepository());
 function AuthProviderInner({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AuthUserDto | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [activeAction, setActiveAction] = useState<UserRole | "credentials" | null>(null);
+  const [activeAction, setActiveAction] = useState<
+    UserRole | "credentials" | "register" | null
+  >(null);
 
   useEffect(() => {
     let mounted = true;
@@ -75,6 +84,22 @@ function AuthProviderInner({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  const register = useCallback(
+    async (credentials: RegisterCredentialsDto): Promise<LoginResponseDto> => {
+      setActiveAction("register");
+      try {
+        const response = await clientAuthService.register(credentials);
+        if (response.success && response.user) {
+          setUser(response.user);
+        }
+        return response;
+      } finally {
+        setActiveAction(null);
+      }
+    },
+    [],
+  );
+
   const loginAsDemo = useCallback(async (role: UserRole): Promise<LoginResponseDto> => {
     setActiveAction(role);
     try {
@@ -105,10 +130,11 @@ function AuthProviderInner({ children }: { children: ReactNode }) {
       activeAction,
       isAuthenticated: Boolean(user),
       login,
+      register,
       loginAsDemo,
       logout,
     }),
-    [user, isLoading, activeAction, login, loginAsDemo, logout],
+    [user, isLoading, activeAction, login, register, loginAsDemo, logout],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
