@@ -57,6 +57,14 @@ Before creating any component, agents must consult this catalog to match existin
   ```
 - Used in: `src/components/layout/Footer.tsx`
 
+### MetaPixel
+
+- Path: `src/components/seo/MetaPixel.tsx`
+- Type: seo
+- Purpose: Meta (Facebook) Pixel base snippet — `fbq('init')` + `PageView`, with noscript 1×1 fallback.
+- LAYOUT SIGNATURE: Head-only; `next/script` `beforeInteractive` inline bootstrap + hidden noscript `<img>` tracking pixel. Pixel ID from `siteConfig.metaPixelId`.
+- Used in: `src/app/[locale]/layout.tsx` (`<head>`).
+
 ### Header
 
 - Path: `src/components/layout/Header.tsx`

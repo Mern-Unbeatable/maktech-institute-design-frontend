@@ -6,7 +6,11 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 
 import { WebVitals } from "@/components/common";
-import { OrganizationJsonLd, WebSiteJsonLd } from "@/components/seo";
+import {
+  MetaPixel,
+  OrganizationJsonLd,
+  WebSiteJsonLd,
+} from "@/components/seo";
 import { AuthProvider } from "@/features/auth/context/AuthContext";
 import { CartProvider } from "@/features/cart";
 import { routing } from "@/i18n/routing";
@@ -50,6 +54,7 @@ export default async function RootLayout({ children, params }: RootLayoutProps) 
   return (
     <html lang={locale} className={getLocaleFontVariables()} suppressHydrationWarning>
       <head>
+        <MetaPixel />
         <OrganizationJsonLd />
         <WebSiteJsonLd locale={locale} />
       </head>
