@@ -7,6 +7,7 @@ import { useState } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils/cn";
 
+import { requestPasswordReset } from "../passwordResetApi";
 import { savePasswordResetEmail } from "../passwordResetSession";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -22,7 +23,7 @@ export function PasswordResetForm({ className }: PasswordResetFormProps) {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setErrorMessage(null);
 
@@ -37,8 +38,14 @@ export function PasswordResetForm({ className }: PasswordResetFormProps) {
     }
 
     setIsSubmitting(true);
-    savePasswordResetEmail(trimmedEmail);
-    router.push("/otp");
+    try {
+      await requestPasswordReset(trimmedEmail);
+      savePasswordResetEmail(trimmedEmail);
+      router.push("/otp");
+    } catch {
+      setErrorMessage(t("errors.requestFailed"));
+      setIsSubmitting(false);
+    }
   };
 
   return (

@@ -1,5 +1,5 @@
 const EMAIL_KEY = "maktech_password_reset_email";
-const OTP_KEY = "maktech_password_reset_otp";
+const TOKEN_KEY = "maktech_password_reset_token";
 
 function canUseStorage(): boolean {
   return typeof window !== "undefined";
@@ -8,7 +8,7 @@ function canUseStorage(): boolean {
 export function savePasswordResetEmail(email: string): void {
   if (!canUseStorage()) return;
   sessionStorage.setItem(EMAIL_KEY, email);
-  sessionStorage.removeItem(OTP_KEY);
+  sessionStorage.removeItem(TOKEN_KEY);
 }
 
 export function readPasswordResetEmail(): string | null {
@@ -16,18 +16,18 @@ export function readPasswordResetEmail(): string | null {
   return sessionStorage.getItem(EMAIL_KEY);
 }
 
-export function savePasswordResetOtp(otp: string): void {
+export function savePasswordResetToken(token: string): void {
   if (!canUseStorage()) return;
-  sessionStorage.setItem(OTP_KEY, otp);
+  sessionStorage.setItem(TOKEN_KEY, token);
 }
 
-export function readPasswordResetOtp(): string | null {
+export function readPasswordResetToken(): string | null {
   if (!canUseStorage()) return null;
-  return sessionStorage.getItem(OTP_KEY);
+  return sessionStorage.getItem(TOKEN_KEY);
 }
 
 export function clearPasswordResetSession(): void {
   if (!canUseStorage()) return;
   sessionStorage.removeItem(EMAIL_KEY);
-  sessionStorage.removeItem(OTP_KEY);
+  sessionStorage.removeItem(TOKEN_KEY);
 }

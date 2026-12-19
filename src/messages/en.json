@@ -1023,7 +1023,8 @@
       "sending": "Sending OTP...",
       "errors": {
         "emailRequired": "Please enter your email address.",
-        "emailInvalid": "Please enter a valid email address."
+        "emailInvalid": "Please enter a valid email address.",
+        "requestFailed": "Unable to send the OTP right now. Please try again."
       }
     },
     "footer": {
@@ -1049,7 +1050,8 @@
       "submitButton": "Verify OTP",
       "verifying": "Verifying...",
       "errors": {
-        "otpRequired": "Please enter the 6-digit OTP."
+        "otpRequired": "Please enter the 6-digit OTP.",
+        "otpInvalid": "That OTP is invalid or expired."
       }
     },
     "footer": {
@@ -1080,7 +1082,8 @@
       "errors": {
         "passwordRequired": "Please enter a password.",
         "passwordTooShort": "Password must be at least 6 characters.",
-        "passwordMismatch": "Passwords do not match."
+        "passwordMismatch": "Passwords do not match.",
+        "updateFailed": "Unable to update the password. Request a new OTP and try again."
       }
     },
     "footer": {

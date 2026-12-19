@@ -7,10 +7,11 @@ import { useEffect, useState } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils/cn";
 
+import { changePassword } from "../passwordResetApi";
 import {
   clearPasswordResetSession,
   readPasswordResetEmail,
-  readPasswordResetOtp,
+  readPasswordResetToken,
 } from "../passwordResetSession";
 
 const INPUT_CLASS =
@@ -33,19 +34,19 @@ export function ChangePasswordForm({ className }: ChangePasswordFormProps) {
 
   useEffect(() => {
     const email = readPasswordResetEmail();
-    const otp = readPasswordResetOtp();
+    const resetToken = readPasswordResetToken();
     if (!email) {
       router.replace("/password-reset");
       return;
     }
-    if (!otp || otp.length !== 6) {
+    if (!resetToken) {
       router.replace("/otp");
       return;
     }
     setReady(true);
   }, [router]);
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setErrorMessage(null);
 
@@ -62,9 +63,21 @@ export function ChangePasswordForm({ className }: ChangePasswordFormProps) {
       return;
     }
 
+    const resetToken = readPasswordResetToken();
+    if (!resetToken) {
+      router.replace("/otp");
+      return;
+    }
+
     setIsSubmitting(true);
-    clearPasswordResetSession();
-    router.push("/login");
+    try {
+      await changePassword(resetToken, password);
+      clearPasswordResetSession();
+      router.push("/login");
+    } catch {
+      setErrorMessage(t("errors.updateFailed"));
+      setIsSubmitting(false);
+    }
   };
 
   if (!ready) {

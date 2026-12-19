@@ -47,6 +47,7 @@
 ```mermaid
 erDiagram
   users ||--o| user_credentials : has
+  users ||--o{ password_resets : requests
   users ||--o| user_profiles : has
   users ||--o| affiliate_accounts : may_be
   users ||--o{ moderators : may_be
@@ -172,6 +173,20 @@ Maps to `AuthUserDto` + role dashboards.
 | `user_id` | `uuid` PK → `users` | |
 | `password_hash` | `text` NOT NULL | argon2id / bcrypt |
 | `password_changed_at` | `timestamptz` | |
+
+### `password_resets`
+Hashed OTP for forgot-password. The plaintext code is never stored.
+
+| Column | Type | Notes |
+| :--- | :--- | :--- |
+| `id` | `uuid` PK | |
+| `user_id` | `uuid` → `users` | |
+| `otp_hash` | `text` NOT NULL | scrypt, same as passwords |
+| `expires_at` | `timestamptz` NOT NULL | |
+| `attempt_count` | `int` NOT NULL DEFAULT 0 | lock after 5 misses |
+| `verified_at` | `timestamptz` NULL | set after a matching OTP |
+| `consumed_at` | `timestamptz` NULL | used, replaced, or locked |
+| `created_at` | `timestamptz` NOT NULL DEFAULT now() | |
 
 ### `user_profiles`
 Role-specific extras (student registration date UI, instructor title, etc.).
@@ -752,6 +767,7 @@ COMMIT;
 | UI route / feature | Tables |
 | :--- | :--- |
 | Login / demo roles | `users`, `user_credentials` |
+| Forgot password | `users`, `user_credentials`, `password_resets` |
 | Courses catalog / PDP | `categories`, `courses`, modules, lessons, reviews |
 | Cart / Checkout / Upsell | `carts` + `cart_items` (select + guest merge) → login → `orders`, `upsell_offers`, `promo_codes` |
 | Admin Upsell Offers | `upsell_offers` |

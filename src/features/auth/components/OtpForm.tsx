@@ -7,9 +7,10 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils/cn";
 
+import { verifyPasswordResetOtp } from "../passwordResetApi";
 import {
   readPasswordResetEmail,
-  savePasswordResetOtp,
+  savePasswordResetToken,
 } from "../passwordResetSession";
 
 const OTP_LENGTH = 6;
@@ -76,7 +77,7 @@ export function OtpForm({ className }: OtpFormProps) {
     inputsRef.current[Math.min(pasted.length, OTP_LENGTH) - 1]?.focus();
   };
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setErrorMessage(null);
 
@@ -84,10 +85,20 @@ export function OtpForm({ className }: OtpFormProps) {
       setErrorMessage(t("errors.otpRequired"));
       return;
     }
+    if (!email) {
+      router.replace("/password-reset");
+      return;
+    }
 
     setIsSubmitting(true);
-    savePasswordResetOtp(otp);
-    router.push("/change-password");
+    try {
+      const resetToken = await verifyPasswordResetOtp(email, otp);
+      savePasswordResetToken(resetToken);
+      router.push("/change-password");
+    } catch {
+      setErrorMessage(t("errors.otpInvalid"));
+      setIsSubmitting(false);
+    }
   };
 
   return (
