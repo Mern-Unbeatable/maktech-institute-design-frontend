@@ -12,31 +12,19 @@ import type { LoginCredentialsDto } from "../types";
 
 export interface LoginFormProps {
   className?: string;
-  externalCredentials?: { email: string; password: string } | null;
   onSuccess?: (redirectTo: string) => void;
 }
 
-export function LoginForm({ className, externalCredentials, onSuccess }: LoginFormProps) {
+export function LoginForm({ className, onSuccess }: LoginFormProps) {
   const t = useTranslations("loginPage.form");
   const router = useRouter();
   const { login, activeAction } = useAuth();
 
-  const [email, setEmail] = useState(externalCredentials?.email ?? "");
-  const [password, setPassword] = useState(externalCredentials?.password ?? "");
-  const [prevExternal, setPrevExternal] = useState(externalCredentials);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [rememberMe, setRememberMe] = useState(true);
   const [showPassword, setShowPassword] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-
-  // Sync external credentials when clicked from Demo role card without useEffect
-  if (externalCredentials !== prevExternal) {
-    setPrevExternal(externalCredentials);
-    if (externalCredentials) {
-      setEmail(externalCredentials.email);
-      setPassword(externalCredentials.password);
-      setErrorMessage(null);
-    }
-  }
 
   const isSubmitting = activeAction === "credentials";
 
@@ -78,7 +66,7 @@ export function LoginForm({ className, externalCredentials, onSuccess }: LoginFo
   };
 
   return (
-    <form onSubmit={handleSubmit} className={cn("flex flex-col gap-4 sm:gap-5", className)}>
+    <form onSubmit={handleSubmit} className={cn("flex flex-col gap-4 sm:gap-5 xl:gap-3", className)}>
       {/* Error Banner */}
       {errorMessage && (
         <div
@@ -107,7 +95,7 @@ export function LoginForm({ className, externalCredentials, onSuccess }: LoginFo
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder={t("emailPlaceholder")}
-            className="h-11 sm:h-12 w-full rounded-[10px] bg-[#FAF8F5] border border-neutral-200/80 pl-10 pr-3.5 font-plus-jakarta-sans text-xs sm:text-sm font-medium text-[#1B1C1A] placeholder:text-[#9E9E9E] focus:bg-white focus:border-[#FE6510] focus:outline-none focus:ring-1 focus:ring-[#FE6510] transition-colors"
+            className="h-11 sm:h-12 xl:h-10 w-full rounded-[10px] bg-[#FAF8F5] border border-neutral-200/80 pl-10 pr-3.5 font-plus-jakarta-sans text-xs sm:text-sm font-medium text-[#1B1C1A] placeholder:text-[#9E9E9E] focus:bg-white focus:border-[#FE6510] focus:outline-none focus:ring-1 focus:ring-[#FE6510] transition-colors"
           />
         </div>
       </div>
@@ -138,7 +126,7 @@ export function LoginForm({ className, externalCredentials, onSuccess }: LoginFo
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder={t("passwordPlaceholder")}
-            className="h-11 sm:h-12 w-full rounded-[10px] bg-[#FAF8F5] border border-neutral-200/80 pl-10 pr-11 font-plus-jakarta-sans text-xs sm:text-sm font-medium text-[#1B1C1A] placeholder:text-[#9E9E9E] focus:bg-white focus:border-[#FE6510] focus:outline-none focus:ring-1 focus:ring-[#FE6510] transition-colors"
+            className="h-11 sm:h-12 xl:h-10 w-full rounded-[10px] bg-[#FAF8F5] border border-neutral-200/80 pl-10 pr-11 font-plus-jakarta-sans text-xs sm:text-sm font-medium text-[#1B1C1A] placeholder:text-[#9E9E9E] focus:bg-white focus:border-[#FE6510] focus:outline-none focus:ring-1 focus:ring-[#FE6510] transition-colors"
           />
           <button
             type="button"
@@ -170,7 +158,7 @@ export function LoginForm({ className, externalCredentials, onSuccess }: LoginFo
       <button
         type="submit"
         disabled={isSubmitting}
-        className="group relative mt-1 flex h-11 sm:h-12 w-full items-center justify-center gap-2 rounded-[10px] bg-brand-action px-6 font-manrope text-sm font-bold text-white shadow-hero-cta transition-all duration-200 hover:bg-brand-action-hover active:scale-[0.99] disabled:pointer-events-none disabled:opacity-60 cursor-pointer"
+        className="group relative mt-1 flex h-11 sm:h-12 xl:h-10 w-full items-center justify-center gap-2 rounded-[10px] bg-brand-action px-6 font-manrope text-sm font-bold text-white shadow-hero-cta transition-all duration-200 hover:bg-brand-action-hover active:scale-[0.99] disabled:pointer-events-none disabled:opacity-60 cursor-pointer"
       >
         {isSubmitting ? (
           <>

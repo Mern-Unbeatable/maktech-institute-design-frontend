@@ -904,6 +904,11 @@
     "badge": "STUDENT REGISTRATION",
     "title": "Create your student account",
     "description": "One minute to start — then browse courses, checkout, and learn.",
+    "panel": {
+      "title": "Start learning with live classes and projects",
+      "description": "Create your student account to join courses, track progress, and build work you can show.",
+      "imageAlt": "Students learning together in a MakTech classroom"
+    },
     "form": {
       "nameLabel": "FULL NAME",
       "namePlaceholder": "e.g. Md. Rafuuzzaman",
@@ -942,6 +947,11 @@
     "badge": "PORTAL AUTHENTICATION",
     "title": "Sign In to MakTech Institute",
     "description": "Access your student LMS, faculty portal, affiliate center, or management dashboard.",
+    "panel": {
+      "title": "Continue your classes, progress, and certificates",
+      "description": "Sign in to your LMS to watch lessons, join live sessions, and pick up where you left off.",
+      "imageAlt": "Mentor helping a student during a coding class"
+    },
     "divider": "Or 1-click test with demo access",
     "form": {
       "emailLabel": "EMAIL ADDRESS",

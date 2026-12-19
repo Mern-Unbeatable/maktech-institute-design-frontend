@@ -1,4 +1,4 @@
-export * from "./DemoRoleSelector";
+export * from "./AuthSplitLayout";
 export * from "./LoginForm";
 export * from "./LoginView";
 export * from "./RegisterForm";

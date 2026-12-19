@@ -13,7 +13,7 @@ import type { RegisterCredentialsDto } from "../types";
 const BD_MOBILE_PREFIX = "01";
 const BD_MOBILE_PATTERN = /^01\d{9}$/;
 const INPUT_CLASS =
-  "h-11 sm:h-12 w-full rounded-[10px] bg-[#FAF8F5] border border-neutral-200/80 pl-10 pr-3.5 font-plus-jakarta-sans text-xs sm:text-sm font-medium text-[#1B1C1A] placeholder:text-[#9E9E9E] focus:bg-white focus:border-[#FE6510] focus:outline-none focus:ring-1 focus:ring-[#FE6510] transition-colors";
+  "h-11 sm:h-12 xl:h-10 w-full rounded-[10px] bg-[#FAF8F5] border border-neutral-200/80 pl-10 pr-3.5 font-plus-jakarta-sans text-xs sm:text-sm font-medium text-[#1B1C1A] placeholder:text-[#9E9E9E] focus:bg-white focus:border-[#FE6510] focus:outline-none focus:ring-1 focus:ring-[#FE6510] transition-colors";
 
 function normalizeBdMobileInput(value: string): string {
   let digits = value.replace(/\D/g, "");
@@ -117,7 +117,7 @@ export function RegisterForm({ className, onSuccess }: RegisterFormProps) {
   return (
     <form
       onSubmit={handleSubmit}
-      className={cn("flex flex-col gap-4 sm:gap-5", className)}
+      className={cn("flex flex-col gap-4 sm:gap-5 xl:gap-2.5", className)}
     >
       {errorMessage ? (
         <div
@@ -276,7 +276,7 @@ export function RegisterForm({ className, onSuccess }: RegisterFormProps) {
       <button
         type="submit"
         disabled={isSubmitting || phone.length !== 11}
-        className="group relative mt-1 flex h-11 sm:h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-[10px] bg-brand-action px-6 font-manrope text-sm font-bold text-white shadow-hero-cta transition-all duration-200 hover:bg-brand-action-hover active:scale-[0.99] disabled:pointer-events-none disabled:opacity-60"
+        className="group relative mt-1 flex h-11 sm:h-12 xl:h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-[10px] bg-brand-action px-6 font-manrope text-sm font-bold text-white shadow-hero-cta transition-all duration-200 hover:bg-brand-action-hover active:scale-[0.99] disabled:pointer-events-none disabled:opacity-60"
       >
         {isSubmitting ? (
           <>
