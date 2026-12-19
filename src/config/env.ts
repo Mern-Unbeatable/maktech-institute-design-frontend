@@ -12,7 +12,10 @@ const envSchema = z.object({
     .enum(["true", "false"])
     .optional()
     .transform((val) => (val !== undefined ? val === "true" : undefined)),
-  NEXT_PUBLIC_API_BASE_URL: z.string().url().default("http://localhost:3000/api"),
+  NEXT_PUBLIC_API_BASE_URL: z
+    .string()
+    .url()
+    .default("http://localhost:5000/api/v1"),
   /** EmailJS credentials — SAE registrations are emailed straight from the browser (public key only, never the private key) */
   NEXT_PUBLIC_EMAILJS_SERVICE_ID: z.string().optional(),
   NEXT_PUBLIC_EMAILJS_TEMPLATE_ID: z.string().optional(),
