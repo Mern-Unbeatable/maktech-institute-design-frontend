@@ -1007,6 +1007,89 @@
       "supportLink": "Visit Help Desk"
     }
   },
+  "passwordResetPage": {
+    "badge": "PASSWORD RESET",
+    "title": "Reset your password",
+    "description": "Enter the email on your MakTech account to continue to the 6-digit OTP.",
+    "panel": {
+      "title": "Get back into your classes quickly",
+      "description": "Confirm your email, enter the OTP, and set a new password.",
+      "imageAlt": "Hand holding a phone open to an email inbox"
+    },
+    "form": {
+      "emailLabel": "EMAIL ADDRESS",
+      "emailPlaceholder": "name@maktech.edu.bd",
+      "submitButton": "Send OTP",
+      "sending": "Sending OTP...",
+      "errors": {
+        "emailRequired": "Please enter your email address.",
+        "emailInvalid": "Please enter a valid email address."
+      }
+    },
+    "footer": {
+      "remembered": "Remembered your password?",
+      "signInCta": "Sign in",
+      "needHelp": "Need help?",
+      "supportLink": "Visit Help Desk"
+    }
+  },
+  "otpPage": {
+    "badge": "VERIFY OTP",
+    "title": "Enter the 6-digit code",
+    "description": "Type the OTP from your email to continue.",
+    "panel": {
+      "title": "One code, then you can set a new password",
+      "description": "Use the 6-digit OTP sent to your email.",
+      "imageAlt": "Hands holding a device that shows a one-time verification code"
+    },
+    "form": {
+      "otpLabel": "OTP CODE",
+      "digitLabel": "Digit {index}",
+      "sentTo": "Code for {email}",
+      "submitButton": "Verify OTP",
+      "verifying": "Verifying...",
+      "errors": {
+        "otpRequired": "Please enter the 6-digit OTP."
+      }
+    },
+    "footer": {
+      "wrongEmail": "Used the wrong email?",
+      "changeEmail": "Change email",
+      "needHelp": "Need help?",
+      "supportLink": "Visit Help Desk"
+    }
+  },
+  "changePasswordPage": {
+    "badge": "NEW PASSWORD",
+    "title": "Set a new password",
+    "description": "Enter and confirm your new password.",
+    "panel": {
+      "title": "Choose a password you can remember",
+      "description": "Use a new password that is at least 6 characters.",
+      "imageAlt": "Login screen with a hidden password field"
+    },
+    "form": {
+      "passwordLabel": "NEW PASSWORD",
+      "passwordPlaceholder": "At least 6 characters",
+      "confirmPasswordLabel": "CONFIRM PASSWORD",
+      "confirmPasswordPlaceholder": "Re-enter password",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "submitButton": "Update password",
+      "updating": "Updating password...",
+      "errors": {
+        "passwordRequired": "Please enter a password.",
+        "passwordTooShort": "Password must be at least 6 characters.",
+        "passwordMismatch": "Passwords do not match."
+      }
+    },
+    "footer": {
+      "remembered": "Remembered your password?",
+      "signInCta": "Sign in",
+      "needHelp": "Need help?",
+      "supportLink": "Visit Help Desk"
+    }
+  },
   "studentDashboard": {
     "title": "My Courses — Student Portal",
     "description": "Access your enrolled courses, lectures, class recordings, and explore free courses.",

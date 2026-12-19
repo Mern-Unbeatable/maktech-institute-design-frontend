@@ -1007,6 +1007,89 @@
       "supportLink": "হেল্প ডেস্ক দেখুন"
     }
   },
+  "passwordResetPage": {
+    "badge": "পাসওয়ার্ড রিসেট",
+    "title": "আপনার পাসওয়ার্ড রিসেট করুন",
+    "description": "৬ সংখ্যার OTP ধাপে যেতে আপনার ম্যাকটেক অ্যাকাউন্টের ইমেইল দিন।",
+    "panel": {
+      "title": "দ্রুত আপনার ক্লাসে ফিরে যান",
+      "description": "ইমেইল নিশ্চিত করুন, OTP দিন, তারপর নতুন পাসওয়ার্ড সেট করুন।",
+      "imageAlt": "ইমেইল ইনবক্স খোলা ফোন ধরে আছেন একজন"
+    },
+    "form": {
+      "emailLabel": "ইমেইল অ্যাড্রেস",
+      "emailPlaceholder": "name@maktech.edu.bd",
+      "submitButton": "OTP পাঠান",
+      "sending": "OTP পাঠানো হচ্ছে...",
+      "errors": {
+        "emailRequired": "অনুগ্রহ করে আপনার ইমেইল অ্যাড্রেস লিখুন।",
+        "emailInvalid": "অনুগ্রহ করে একটি সঠিক ইমেইল অ্যাড্রেস লিখুন।"
+      }
+    },
+    "footer": {
+      "remembered": "পাসওয়ার্ড মনে আছে?",
+      "signInCta": "সাইন ইন করুন",
+      "needHelp": "সাহায্য লাগবে?",
+      "supportLink": "হেল্প ডেস্ক দেখুন"
+    }
+  },
+  "otpPage": {
+    "badge": "OTP যাচাই",
+    "title": "৬ সংখ্যার কোড লিখুন",
+    "description": "এগোতে আপনার ইমেইলের OTP লিখুন।",
+    "panel": {
+      "title": "একটি কোড, তারপর নতুন পাসওয়ার্ড",
+      "description": "আপনার ইমেইলে পাঠানো ৬ সংখ্যার OTP ব্যবহার করুন।",
+      "imageAlt": "এককালীন ভেরিফিকেশন কোড দেখাচ্ছে এমন ডিভাইস ধরে আছেন"
+    },
+    "form": {
+      "otpLabel": "OTP কোড",
+      "digitLabel": "অঙ্ক {index}",
+      "sentTo": "{email}-এর কোড",
+      "submitButton": "OTP যাচাই করুন",
+      "verifying": "যাচাই করা হচ্ছে...",
+      "errors": {
+        "otpRequired": "অনুগ্রহ করে ৬ সংখ্যার OTP লিখুন।"
+      }
+    },
+    "footer": {
+      "wrongEmail": "ভুল ইমেইল দিয়েছেন?",
+      "changeEmail": "ইমেইল বদলান",
+      "needHelp": "সাহায্য লাগবে?",
+      "supportLink": "হেল্প ডেস্ক দেখুন"
+    }
+  },
+  "changePasswordPage": {
+    "badge": "নতুন পাসওয়ার্ড",
+    "title": "নতুন পাসওয়ার্ড সেট করুন",
+    "description": "নতুন পাসওয়ার্ড লিখুন এবং নিশ্চিত করুন।",
+    "panel": {
+      "title": "মনে রাখার মতো একটি পাসওয়ার্ড বেছে নিন",
+      "description": "কমপক্ষে ৬ অক্ষরের একটি নতুন পাসওয়ার্ড ব্যবহার করুন।",
+      "imageAlt": "লুকানো পাসওয়ার্ড ঘরসহ লগইন স্ক্রিন"
+    },
+    "form": {
+      "passwordLabel": "নতুন পাসওয়ার্ড",
+      "passwordPlaceholder": "কমপক্ষে ৬ অক্ষর",
+      "confirmPasswordLabel": "পাসওয়ার্ড নিশ্চিত করুন",
+      "confirmPasswordPlaceholder": "পাসওয়ার্ড আবার লিখুন",
+      "showPassword": "পাসওয়ার্ড দেখুন",
+      "hidePassword": "পাসওয়ার্ড লুকান",
+      "submitButton": "পাসওয়ার্ড আপডেট করুন",
+      "updating": "পাসওয়ার্ড আপডেট হচ্ছে...",
+      "errors": {
+        "passwordRequired": "অনুগ্রহ করে একটি পাসওয়ার্ড লিখুন।",
+        "passwordTooShort": "পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।",
+        "passwordMismatch": "পাসওয়ার্ড দুটি মিলছে না।"
+      }
+    },
+    "footer": {
+      "remembered": "পাসওয়ার্ড মনে আছে?",
+      "signInCta": "সাইন ইন করুন",
+      "needHelp": "সাহায্য লাগবে?",
+      "supportLink": "হেল্প ডেস্ক দেখুন"
+    }
+  },
   "studentDashboard": {
     "title": "আমার কোর্সসমূহ — শিক্ষার্থী ড্যাশবোর্ড",
     "description": "আপনার এনরোল করা কোর্স, ক্লাস রেকর্ডিং দেখুন এবং ফ্রি কোর্স এক্সপ্লোর করুন।",

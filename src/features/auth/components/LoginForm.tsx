@@ -110,7 +110,7 @@ export function LoginForm({ className, onSuccess }: LoginFormProps) {
             {t("passwordLabel")} <span className="text-[#FE6510]">*</span>
           </label>
           <Link
-            href="/help"
+            href="/password-reset"
             className="font-plus-jakarta-sans text-xs font-semibold text-[#FE6510] hover:text-[#EA580C] hover:underline transition-colors"
           >
             {t("forgotPassword")}
