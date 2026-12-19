@@ -10,13 +10,7 @@ export interface StudentInfoDto {
 
 export type PaymentMethodType = "card" | "mobile_banking";
 
-export type MobileBankingProvider =
-  | "bkash"
-  | "cashbaba"
-  | "pathao"
-  | "gpay"
-  | "tap"
-  | "ook_wallet";
+export type MobileBankingProvider = "bkash" | "nagad" | "rocket";
 
 export interface UpsellOfferDto {
   id: string;

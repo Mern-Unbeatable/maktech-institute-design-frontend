@@ -13,6 +13,7 @@ export interface CartItemCardProps {
   item: CartItemDto;
   locale: string;
   onRemove: (id: string) => void;
+  onToggleSelect: (id: string, isSelected: boolean) => void;
   className?: string;
 }
 
@@ -52,9 +53,11 @@ export function CartItemCard({
   item,
   locale,
   onRemove,
+  onToggleSelect,
   className,
 }: CartItemCardProps) {
   const t = useTranslations("cart");
+  const isSelected = item.isSelected !== false;
 
   const title = item.title[locale] ?? item.title["en"] ?? "";
   const rawDuration = item.duration[locale] ?? item.duration["en"] ?? "";
@@ -83,10 +86,22 @@ export function CartItemCard({
   return (
     <div
       className={cn(
-        "rounded-[16px] bg-white p-5 sm:p-6 shadow-[0px_1px_2px_rgba(0,0,0,0.05)] border border-neutral-100 flex flex-col sm:flex-row items-start gap-5 sm:gap-6 transition-all",
+        "rounded-[16px] bg-white p-5 sm:p-6 shadow-[0px_1px_2px_rgba(0,0,0,0.05)] border flex items-start gap-3 sm:gap-4 transition-all",
+        isSelected ? "border-[#FE6510]/40" : "border-neutral-100 opacity-80",
         className,
       )}
     >
+      <label className="mt-1 flex size-6 shrink-0 cursor-pointer items-center justify-center">
+        <input
+          type="checkbox"
+          checked={isSelected}
+          onChange={(event) => onToggleSelect(item.id, event.target.checked)}
+          aria-label={t("selectItem", { title })}
+          className="size-5 cursor-pointer rounded border-neutral-300 accent-[#FE6510]"
+        />
+      </label>
+
+      <div className="flex min-w-0 flex-1 flex-col items-start gap-5 sm:flex-row sm:gap-6">
       {/* Course Thumbnail */}
       <Link
         href={`/courses/${item.slug}`}
@@ -186,6 +201,7 @@ export function CartItemCard({
             <span className="whitespace-nowrap">{t("remove")}</span>
           </button>
         </div>
+      </div>
       </div>
     </div>
   );

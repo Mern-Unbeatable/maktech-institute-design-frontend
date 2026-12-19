@@ -26,6 +26,8 @@ export function CartView({ locale, className }: CartViewProps) {
   const {
     items,
     removeItem,
+    setItemSelected,
+    setAllSelected,
     clearCart,
     summary,
     appliedCoupon,
@@ -47,6 +49,8 @@ export function CartView({ locale, className }: CartViewProps) {
               items={items}
               locale={locale}
               onRemove={removeItem}
+              onToggleSelect={setItemSelected}
+              onToggleSelectAll={setAllSelected}
               onClearCart={clearCart}
             />
 

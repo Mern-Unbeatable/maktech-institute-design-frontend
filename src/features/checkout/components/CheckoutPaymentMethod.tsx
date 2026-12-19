@@ -1,11 +1,32 @@
 "use client";
 
 import { CreditCard, ShieldCheck, Smartphone } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 import { cn } from "@/lib/utils/cn";
 
 import type { MobileBankingProvider, PaymentMethodType } from "../types";
+
+const PROVIDER_LOGOS: Record<
+  MobileBankingProvider,
+  { en: string; bn: string; label: string }
+> = {
+  bkash: {
+    en: "/payments/bkash.svg",
+    bn: "/payments/bkash-bn.svg",
+    label: "bKash",
+  },
+  nagad: {
+    en: "/payments/nagad.png",
+    bn: "/payments/nagad.png",
+    label: "Nagad",
+  },
+  rocket: {
+    en: "/payments/rocket.svg",
+    bn: "/payments/rocket.svg",
+    label: "Rocket",
+  },
+};
 
 export interface CheckoutPaymentMethodProps {
   selectedMethod: PaymentMethodType;
@@ -19,7 +40,7 @@ export interface CheckoutPaymentMethodProps {
  * Step 2: Payment Method Selection translated directly from design screenshot:
  * - Circle step badge "2" + "Choose Your Payment Method" title
  * - 2 tabs: "Card", "Mobile Banking" (Active orange)
- * - Mobile Banking provider cards grid (bKash, Cashbaba, Pathao Pay, GPay, Tap, Ook Wallet)
+ * - Mobile Banking provider cards grid (bKash, Nagad, Rocket)
  * - Accreditation disclaimer banner with ShieldCheck icon
  */
 export function CheckoutPaymentMethod({
@@ -30,6 +51,8 @@ export function CheckoutPaymentMethod({
   className,
 }: CheckoutPaymentMethodProps) {
   const t = useTranslations("checkout.payment");
+  const locale = useLocale();
+  const logoLocale = locale === "bn" ? "bn" : "en";
 
   return (
     <div
@@ -97,134 +120,34 @@ export function CheckoutPaymentMethod({
           </p>
 
           {/* Providers Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-3.5">
-            {/* bKash */}
-            <button
-              type="button"
-              onClick={() => onSelectProvider("bkash")}
-              className={cn(
-                "h-16 rounded-[12px] bg-white border flex items-center justify-center p-3 transition-all cursor-pointer",
-                selectedProvider === "bkash"
-                  ? "border-[#FE6510] border-2 shadow-xs ring-2 ring-[#FE6510]/15"
-                  : "border-neutral-200 hover:border-neutral-300",
-              )}
-            >
-              <div className="flex items-center gap-1.5">
-                <span className="font-plus-jakarta-sans font-bold text-base text-[#D12053] tracking-tight">
-                  bKash
-                </span>
-                <span className="inline-block size-3 bg-[#E2136E] rotate-45 transform" />
-              </div>
-            </button>
+          <div className="grid grid-cols-3 gap-3 sm:gap-3.5">
+            {(Object.keys(PROVIDER_LOGOS) as MobileBankingProvider[]).map(
+              (provider) => {
+                const logo = PROVIDER_LOGOS[provider];
 
-            {/* Cashbaba */}
-            <button
-              type="button"
-              onClick={() => onSelectProvider("cashbaba")}
-              className={cn(
-                "h-16 rounded-[12px] bg-white border flex items-center justify-center p-3 transition-all cursor-pointer",
-                selectedProvider === "cashbaba"
-                  ? "border-[#FE6510] border-2 shadow-xs ring-2 ring-[#FE6510]/15"
-                  : "border-neutral-200 hover:border-neutral-300",
-              )}
-            >
-              <div className="flex items-center gap-1.5">
-                <span className="size-5 rounded-full bg-[#00A3E0] flex items-center justify-center text-[10px] font-black text-white">
-                  cb
-                </span>
-                <span className="font-plus-jakarta-sans font-bold text-sm text-[#00A3E0]">
-                  cashbaba
-                </span>
-              </div>
-            </button>
-
-            {/* Pathao Pay */}
-            <button
-              type="button"
-              onClick={() => onSelectProvider("pathao")}
-              className={cn(
-                "h-16 rounded-[12px] bg-white border flex items-center justify-center p-3 transition-all cursor-pointer",
-                selectedProvider === "pathao"
-                  ? "border-[#FE6510] border-2 shadow-xs ring-2 ring-[#FE6510]/15"
-                  : "border-neutral-200 hover:border-neutral-300",
-              )}
-            >
-              <div className="flex items-center gap-1.5">
-                <div className="size-5 rounded-full border-2 border-[#1E6091] flex items-center justify-center">
-                  <div className="size-2 rounded-full bg-[#1E6091]" />
-                </div>
-                <div className="flex flex-col text-left leading-none">
-                  <span className="text-[11px] font-bold text-[#1E6091]">pathao</span>
-                  <span className="text-[13px] font-black text-[#1E6091]">pay</span>
-                </div>
-              </div>
-            </button>
-
-            {/* GPay */}
-            <button
-              type="button"
-              onClick={() => onSelectProvider("gpay")}
-              className={cn(
-                "h-16 rounded-[12px] bg-white border flex items-center justify-center p-3 transition-all cursor-pointer",
-                selectedProvider === "gpay"
-                  ? "border-[#FE6510] border-2 shadow-xs ring-2 ring-[#FE6510]/15"
-                  : "border-neutral-200 hover:border-neutral-300",
-              )}
-            >
-              <div className="flex items-center gap-1.5">
-                <div className="grid grid-cols-2 gap-0.5 size-4.5">
-                  <span className="bg-[#00A859] rounded-xs" />
-                  <span className="bg-[#0072BC] rounded-xs" />
-                  <span className="bg-[#F37023] rounded-xs" />
-                  <span className="bg-[#ED1C24] rounded-xs" />
-                </div>
-                <span className="font-plus-jakarta-sans font-bold text-sm text-[#1B1C1A]">
-                  gpay
-                </span>
-              </div>
-            </button>
-
-            {/* Tap */}
-            <button
-              type="button"
-              onClick={() => onSelectProvider("tap")}
-              className={cn(
-                "h-16 rounded-[12px] bg-white border flex items-center justify-center p-3 transition-all cursor-pointer",
-                selectedProvider === "tap"
-                  ? "border-[#FE6510] border-2 shadow-xs ring-2 ring-[#FE6510]/15"
-                  : "border-neutral-200 hover:border-neutral-300",
-              )}
-            >
-              <div className="flex items-center gap-1.5">
-                <span className="size-5 rounded-full bg-gradient-to-tr from-[#ED1C24] to-[#F15A24] flex items-center justify-center text-[10px] font-bold text-white">
-                  t
-                </span>
-                <span className="font-plus-jakarta-sans font-black text-sm text-[#ED1C24]">
-                  tap
-                </span>
-              </div>
-            </button>
-
-            {/* Ook Wallet */}
-            <button
-              type="button"
-              onClick={() => onSelectProvider("ook_wallet")}
-              className={cn(
-                "h-16 rounded-[12px] bg-white border flex items-center justify-center p-3 transition-all cursor-pointer",
-                selectedProvider === "ook_wallet"
-                  ? "border-[#FE6510] border-2 shadow-xs ring-2 ring-[#FE6510]/15"
-                  : "border-neutral-200 hover:border-neutral-300",
-              )}
-            >
-              <div className="flex flex-col items-center leading-none">
-                <span className="font-plus-jakarta-sans font-extrabold text-sm text-[#ED1C24]">
-                  ook
-                </span>
-                <span className="text-[9px] font-bold text-[#444748]">
-                  wallet
-                </span>
-              </div>
-            </button>
+                return (
+                  <button
+                    key={provider}
+                    type="button"
+                    onClick={() => onSelectProvider(provider)}
+                    aria-label={logo.label}
+                    aria-pressed={selectedProvider === provider}
+                    className={cn(
+                      "h-[72px] rounded-[12px] bg-white border flex items-center justify-center px-2 py-2 transition-all cursor-pointer",
+                      selectedProvider === provider
+                        ? "border-[#FE6510] border-2 shadow-xs ring-2 ring-[#FE6510]/15"
+                        : "border-neutral-200 hover:border-neutral-300",
+                    )}
+                  >
+                    <img
+                      src={logo[logoLocale]}
+                      alt=""
+                      className="max-h-12 w-full object-contain"
+                    />
+                  </button>
+                );
+              },
+            )}
           </div>
         </div>
       )}

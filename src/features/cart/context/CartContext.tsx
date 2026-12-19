@@ -71,6 +71,8 @@ interface CartContextValue {
   isMounted: boolean;
   addItem: (item: CartItemDto) => boolean;
   removeItem: (id: string) => void;
+  setItemSelected: (id: string, isSelected: boolean) => void;
+  setAllSelected: (isSelected: boolean) => void;
   clearCart: () => void;
   isInCart: (idOrSlug: string) => boolean;
   appliedCoupon: CouponDto | null;
@@ -122,7 +124,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       );
       if (exists) return false;
 
-      const updated = [newItem, ...current];
+      const updated = [{ ...newItem, isSelected: true }, ...current];
       window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(updated));
       emitCartChange();
       return true;
@@ -139,6 +141,31 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       const updated = current.filter((it) => it.id !== id);
       window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(updated));
       emitCartChange();
+    } catch {}
+  }, []);
+
+  const writeCart = (updated: CartItemDto[]) => {
+    window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(updated));
+    emitCartChange();
+  };
+
+  const setItemSelected = useCallback((id: string, isSelected: boolean) => {
+    try {
+      const raw = window.localStorage.getItem(CART_STORAGE_KEY);
+      const current: CartItemDto[] = raw ? JSON.parse(raw) : initialMockCartItems;
+      writeCart(
+        current.map((item) =>
+          item.id === id ? { ...item, isSelected } : item,
+        ),
+      );
+    } catch {}
+  }, []);
+
+  const setAllSelected = useCallback((isSelected: boolean) => {
+    try {
+      const raw = window.localStorage.getItem(CART_STORAGE_KEY);
+      const current: CartItemDto[] = raw ? JSON.parse(raw) : initialMockCartItems;
+      writeCart(current.map((item) => ({ ...item, isSelected })));
     } catch {}
   }, []);
 
@@ -194,6 +221,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       isMounted,
       addItem,
       removeItem,
+      setItemSelected,
+      setAllSelected,
       clearCart,
       isInCart,
       appliedCoupon,
@@ -206,6 +235,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       isMounted,
       addItem,
       removeItem,
+      setItemSelected,
+      setAllSelected,
       clearCart,
       isInCart,
       appliedCoupon,

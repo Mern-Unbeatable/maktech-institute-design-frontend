@@ -459,6 +459,10 @@
     "inYourCart": "রয়েছে।",
     "continueBrowsing": "আরও কোর্স ব্রাউজ করুন",
     "clearEntireCart": "সম্পূর্ণ কার্ট খালি করুন",
+    "selectAll": "সব নির্বাচন করুন",
+    "selectedCount": "চেকআউটের জন্য {total}টির মধ্যে {selected}টি নির্বাচিত",
+    "selectItem": "চেকআউটের জন্য {title} নির্বাচন করুন",
+    "noneSelected": "চেকআউটে যেতে অন্তত একটি কোর্স নির্বাচন করুন।",
     "recordedCourse": "রেকর্ডেড কোর্স",
     "liveCourse": "লাইভ কোর্স",
     "skillLevel": "দক্ষতার স্তর:",
@@ -497,6 +501,9 @@
   },
   "checkout": {
     "fillRequiredFields": "অনুগ্রহ করে সকল প্রয়োজনীয় তথ্য পূরণ করুন।",
+    "noCourseSelectedTitle": "চেকআউটের জন্য কোনো কোর্স নির্বাচন করা হয়নি",
+    "noCourseSelectedDesc": "কার্টে ফিরে গিয়ে অন্তত একটি কোর্স নির্বাচন করে চেকআউট চালিয়ে যান।",
+    "backToCart": "কার্টে ফিরে যান",
     "orderSuccessfulTitle": "ভর্তি সফলভাবে সম্পন্ন হয়েছে!",
     "orderSuccessfulDesc": "আপনার অর্ডার {orderId} নিশ্চিত করা হয়েছে। কিছুক্ষণের মধ্যেই ইমেইলে অ্যাক্সেস তথ্য পাঠানো হবে।",
     "header": {
@@ -535,6 +542,7 @@
       "title": "অর্ডার সারাংশ",
       "itemInCart": "কার্টে {count}টি আইটেম",
       "liveCohortCourse": "লাইভ কোহর্ট কোর্স",
+      "recordedCourse": "রেকর্ডেড কোর্স",
       "batch": "ব্যাচ ০৮",
       "weeksMeta": "১২ সপ্তাহ · ৩৬টি লাইভ সেশন · ওয়ান-অন-ওয়ান মেন্টরশিপ",
       "baseTuition": "মূল ফি",

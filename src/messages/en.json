@@ -459,6 +459,10 @@
     "inYourCart": "in your cart.",
     "continueBrowsing": "Continue Browsing Courses",
     "clearEntireCart": "Clear Entire Cart",
+    "selectAll": "Select all",
+    "selectedCount": "{selected} of {total} selected for checkout",
+    "selectItem": "Select {title} for checkout",
+    "noneSelected": "Select at least one course to continue to checkout.",
     "recordedCourse": "Recorded Course",
     "liveCourse": "Live Course",
     "skillLevel": "Skill Level:",
@@ -497,6 +501,9 @@
   },
   "checkout": {
     "fillRequiredFields": "Please fill in all required fields.",
+    "noCourseSelectedTitle": "No course selected for checkout",
+    "noCourseSelectedDesc": "Go back to your cart and select at least one course to continue.",
+    "backToCart": "Back to Cart",
     "orderSuccessfulTitle": "Enrollment Successful!",
     "orderSuccessfulDesc": "Your order {orderId} has been confirmed. You will receive an email with your credentials shortly.",
     "header": {
@@ -535,6 +542,7 @@
       "title": "Order Summary",
       "itemInCart": "{count, plural, =1 {1 ITEM IN CART} other {# ITEMS IN CART}}",
       "liveCohortCourse": "LIVE COHORT COURSE",
+      "recordedCourse": "RECORDED COURSE",
       "batch": "Batch 08",
       "weeksMeta": "12 Weeks · 36 Live Sessions · 1-on-1 Mentorship",
       "baseTuition": "Base Tuition",

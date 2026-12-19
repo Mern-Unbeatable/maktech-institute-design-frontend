@@ -21,6 +21,8 @@ export interface CartItemDto {
   discountBadge: string;
   currency: string;
   thumbnail: string;
+  /** Missing means selected, so older saved carts stay checkout-ready. */
+  isSelected?: boolean;
 }
 
 export interface CouponDto {

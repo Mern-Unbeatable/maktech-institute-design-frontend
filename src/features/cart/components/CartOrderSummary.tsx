@@ -43,6 +43,7 @@ export function CartOrderSummary({
   className,
 }: CartOrderSummaryProps) {
   const t = useTranslations("cart.summary");
+  const tCart = useTranslations("cart");
   const locale = useLocale();
   const router = useRouter();
   const [couponCode, setCouponCode] = useState("");
@@ -201,6 +202,11 @@ export function CartOrderSummary({
 
       {/* Proceed to Checkout Button */}
       <div className="flex flex-col gap-3 pt-1">
+        {summary.itemCount === 0 ? (
+          <p className="text-center text-xs font-medium text-[#BA1A1A]">
+            {tCart("noneSelected")}
+          </p>
+        ) : null}
         <button
           type="button"
           disabled={summary.itemCount === 0}
