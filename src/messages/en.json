@@ -518,7 +518,7 @@
       "namePlaceholder": "Arif Hossain",
       "nameHelp": "Matches the name printed on your course completion certificate.",
       "phoneLabel": "PHONE NUMBER",
-      "phonePlaceholder": "+880 1712-345678",
+      "phonePlaceholder": "01XXXXXXXXX",
       "phoneHelp": "For batch session alerts and WhatsApp class groups.",
       "emailLabel": "EMAIL ADDRESS",
       "emailPlaceholder": "arif.hossain@example.com",

@@ -14,7 +14,7 @@ export const siteConfig = {
     /** Public WhatsApp chat (digits only after country code for wa.me). */
     whatsapp: "https://wa.me/8801897669232",
   },
-  /** Meta (Facebook) Pixel ID — base PageView snippet in root layout `<head>`. */
+  /** Meta (Facebook) Pixel ID — base PageView snippet in the root layout. */
   metaPixelId: "2387373068334658",
 } as const;
 

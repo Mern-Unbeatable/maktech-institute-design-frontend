@@ -62,8 +62,8 @@ Before creating any component, agents must consult this catalog to match existin
 - Path: `src/components/seo/MetaPixel.tsx`
 - Type: seo
 - Purpose: Meta (Facebook) Pixel base snippet — `fbq('init')` + `PageView`, with noscript 1×1 fallback.
-- LAYOUT SIGNATURE: Head-only; `next/script` `beforeInteractive` inline bootstrap + hidden noscript `<img>` tracking pixel. Pixel ID from `siteConfig.metaPixelId`.
-- Used in: `src/app/[locale]/layout.tsx` (`<head>`).
+- LAYOUT SIGNATURE: Root-layout body; `next/script` `afterInteractive` inline bootstrap + hidden noscript `<img>` tracking pixel. Pixel ID from `siteConfig.metaPixelId`.
+- Used in: `src/app/[locale]/layout.tsx` (`<body>`).
 
 ### Header
 

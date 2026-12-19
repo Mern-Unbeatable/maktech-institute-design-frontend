@@ -3,7 +3,9 @@ import Script from "next/script";
 import { siteConfig } from "@/config/site";
 
 /**
- * Meta (Facebook) Pixel — base snippet in the document head via `beforeInteractive`.
+ * Meta (Facebook) Pixel — inline bootstrap via `afterInteractive`.
+ * `beforeInteractive` renders a `<script>` from a client component, which React 19
+ * rejects during client navigations. Analytics belongs on `afterInteractive`.
  * Fires PageView on first load; noscript fallback for browsers without JS.
  */
 export function MetaPixel() {
@@ -11,7 +13,7 @@ export function MetaPixel() {
 
   return (
     <>
-      <Script id="meta-pixel" strategy="beforeInteractive">
+      <Script id="meta-pixel" strategy="afterInteractive">
         {`
 !function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?

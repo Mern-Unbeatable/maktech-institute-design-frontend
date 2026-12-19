@@ -19,7 +19,10 @@ import type {
 import { CheckoutHeader } from "./CheckoutHeader";
 import { CheckoutOrderSummary } from "./CheckoutOrderSummary";
 import { CheckoutPaymentMethod } from "./CheckoutPaymentMethod";
-import { CheckoutStudentInfoForm } from "./CheckoutStudentInfoForm";
+import {
+  CheckoutStudentInfoForm,
+  normalizeCheckoutPhone,
+} from "./CheckoutStudentInfoForm";
 import { CheckoutUpsellModal } from "./CheckoutUpsellModal";
 
 export interface CheckoutViewProps {
@@ -48,7 +51,7 @@ export function CheckoutView({
   // Student Info Form State (pre-filled with clean realistic defaults)
   const [formData, setFormData] = useState<StudentInfoDto>({
     fullName: "Arif Hossain",
-    phoneNumber: "+880 1712-345678",
+    phoneNumber: "01",
     emailAddress: "arif.hossain@example.com",
   });
 
@@ -81,7 +84,10 @@ export function CheckoutView({
   }, [searchParams, checkoutItems]);
 
   const handleFormFieldChange = (field: keyof StudentInfoDto, value: string) => {
-    setFormData((prev) => ({ ...prev, [field]: value }));
+    setFormData((prev) => ({
+      ...prev,
+      [field]: field === "phoneNumber" ? normalizeCheckoutPhone(value) : value,
+    }));
   };
 
   const handleAddUpsell = (offer: UpsellOfferDto) => {
@@ -118,7 +124,7 @@ export function CheckoutView({
   };
 
   const handlePayNow = async () => {
-    if (!formData.fullName.trim() || !formData.emailAddress.trim() || !formData.phoneNumber.trim()) {
+    if (!formData.fullName.trim() || !formData.emailAddress.trim() || !/^01\d{9}$/.test(formData.phoneNumber)) {
       alert(t("fillRequiredFields"));
       return;
     }
