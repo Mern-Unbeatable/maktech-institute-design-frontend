@@ -14,6 +14,7 @@ export interface CourseStickyCardProps {
   course: CourseDetailsDto;
   /** When false, hides Get Admitted / Add to cart (admin manage view). */
   showEnrollmentActions?: boolean;
+  hideMarketingMeta?: boolean;
   className?: string;
 }
 
@@ -41,6 +42,7 @@ const RIGHT_COLUMN_CHECKLIST = [
 export function CourseStickyCard({
   course,
   showEnrollmentActions = true,
+  hideMarketingMeta = false,
   className,
 }: CourseStickyCardProps) {
   const t = useTranslations("courseDetails");
@@ -135,12 +137,14 @@ export function CourseStickyCard({
         ) : null}
       </div>
 
+      {hideMarketingMeta ? null : (
       <div className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700">
         <span className="font-bold text-emerald-600">✓</span>
         <span>
           {t("promoBadge", { discount: promoDiscount, code: promoCode })}
         </span>
       </div>
+      )}
 
       <div className="mt-5 border-t border-neutral-300/60 pt-4">
         <h4 className="font-manrope text-sm font-bold text-neutral-900 sm:text-base">
@@ -148,29 +152,18 @@ export function CourseStickyCard({
         </h4>
 
         <div className="mt-3.5 grid grid-cols-1 gap-x-4 gap-y-2.5 text-xs text-neutral-700 sm:grid-cols-2">
-          <div className="flex flex-col gap-2.5">
-            {LEFT_COLUMN_CHECKLIST.map((item, idx) => (
-              <div key={idx} className="flex items-start gap-1.5 leading-snug">
-                <Check
-                  className="mt-0.5 size-3.5 shrink-0 text-emerald-600"
-                  aria-hidden="true"
-                />
-                <span>{item}</span>
-              </div>
-            ))}
-          </div>
-
-          <div className="flex flex-col gap-2.5">
-            {RIGHT_COLUMN_CHECKLIST.map((item, idx) => (
-              <div key={idx} className="flex items-start gap-1.5 leading-snug">
-                <Check
-                  className="mt-0.5 size-3.5 shrink-0 text-emerald-600"
-                  aria-hidden="true"
-                />
-                <span>{item}</span>
-              </div>
-            ))}
-          </div>
+          {(course.stickyChecklist?.length
+            ? course.stickyChecklist
+            : [...LEFT_COLUMN_CHECKLIST, ...RIGHT_COLUMN_CHECKLIST]
+          ).map((item, idx) => (
+            <div key={idx} className="flex items-start gap-1.5 leading-snug">
+              <Check
+                className="mt-0.5 size-3.5 shrink-0 text-emerald-600"
+                aria-hidden="true"
+              />
+              <span>{item}</span>
+            </div>
+          ))}
         </div>
       </div>
 

@@ -2,22 +2,27 @@
 
 import { Eye, Search, X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useMemo, useState } from "react";
 
 import { Pagination } from "@/components/common/Pagination";
 import { Badge } from "@/components/ui/Badge";
 import { cn } from "@/lib/utils/cn";
 
-import { ADMIN_COURSE_ENROLLED_STUDENTS } from "../mocks/adminCourseStudentsMockData";
 import type { AdminEnrolledStudentDto } from "../types";
 
 export interface AdminCourseEnrolledStudentsTabProps {
   students?: AdminEnrolledStudentDto[];
+  totalCount?: number;
+  page?: number;
   pageSize?: number;
+  searchQuery?: string;
+  statusFilter?: StatusFilter;
+  onSearchChange?: (value: string) => void;
+  onStatusChange?: (value: StatusFilter) => void;
+  onPageChange?: (page: number) => void;
   className?: string;
 }
 
-type StatusFilter = "all" | "active" | "inactive";
+export type StatusFilter = "all" | "active" | "inactive";
 
 const DEFAULT_PAGE_SIZE = 7;
 
@@ -28,16 +33,20 @@ const DEFAULT_PAGE_SIZE = 7;
  * + footer results + common Pagination.
  */
 export function AdminCourseEnrolledStudentsTab({
-  students = ADMIN_COURSE_ENROLLED_STUDENTS,
+  students = [],
+  totalCount = 0,
+  page = 1,
   pageSize = DEFAULT_PAGE_SIZE,
+  searchQuery = "",
+  statusFilter = "all",
+  onSearchChange,
+  onStatusChange,
+  onPageChange,
   className,
 }: AdminCourseEnrolledStudentsTabProps) {
   const t = useTranslations("adminCourseDetails.studentsTab");
   const locale = useLocale();
   const isBangla = locale === "bn";
-  const [searchQuery, setSearchQuery] = useState("");
-  const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
-  const [currentPage, setCurrentPage] = useState(1);
 
   const formatNumber = (num: number | string): string => {
     if (!isBangla) return String(num);
@@ -45,29 +54,8 @@ export function AdminCourseEnrolledStudentsTab({
     return String(num).replace(/\d/g, (d) => bnDigits[parseInt(d, 10)] ?? d);
   };
 
-  const filteredStudents = useMemo(() => {
-    const query = searchQuery.trim().toLowerCase();
-    return students.filter((student) => {
-      const matchesStatus =
-        statusFilter === "all" ||
-        (statusFilter === "active" && student.statusTone === "active") ||
-        (statusFilter === "inactive" && student.statusTone === "danger");
-      if (!matchesStatus) return false;
-      if (!query) return true;
-      const name = (isBangla && student.nameBn ? student.nameBn : student.name).toLowerCase();
-      return name.includes(query) || student.email.toLowerCase().includes(query);
-    });
-  }, [students, searchQuery, statusFilter, isBangla]);
-
-  const totalCount = filteredStudents.length;
   const totalPages = Math.max(1, Math.ceil(totalCount / pageSize));
-  const safePage = Math.min(currentPage, totalPages);
-
-  const paginatedStudents = useMemo(() => {
-    const start = (safePage - 1) * pageSize;
-    return filteredStudents.slice(start, start + pageSize);
-  }, [filteredStudents, safePage, pageSize]);
-
+  const safePage = Math.min(page, totalPages);
   const startIdx = totalCount === 0 ? 0 : (safePage - 1) * pageSize + 1;
   const endIdx = Math.min(safePage * pageSize, totalCount);
 
@@ -86,10 +74,7 @@ export function AdminCourseEnrolledStudentsTab({
           <input
             type="search"
             value={searchQuery}
-            onChange={(e) => {
-              setSearchQuery(e.target.value);
-              setCurrentPage(1);
-            }}
+            onChange={(e) => onSearchChange?.(e.target.value)}
             placeholder={t("searchPlaceholder")}
             aria-label={t("searchLabel")}
             className="font-plus-jakarta-sans w-full bg-transparent text-xs text-[#121212] placeholder:text-[#6D6F78] focus:outline-none sm:text-[13px]"
@@ -97,10 +82,7 @@ export function AdminCourseEnrolledStudentsTab({
           {searchQuery.length > 0 ? (
             <button
               type="button"
-              onClick={() => {
-                setSearchQuery("");
-                setCurrentPage(1);
-              }}
+              onClick={() => onSearchChange?.("")}
               aria-label={t("clearSearch")}
               className="inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#FFF2EB] text-[#FD640F] transition-colors hover:bg-[#FD640F] hover:text-white"
             >
@@ -111,10 +93,7 @@ export function AdminCourseEnrolledStudentsTab({
 
         <select
           value={statusFilter}
-          onChange={(e) => {
-            setStatusFilter(e.target.value as StatusFilter);
-            setCurrentPage(1);
-          }}
+          onChange={(e) => onStatusChange?.(e.target.value as StatusFilter)}
           aria-label={t("statusFilterLabel")}
           className="font-plus-jakarta-sans h-10 w-full shrink-0 cursor-pointer rounded-[10px] border border-[#E9E9EC] bg-white px-3.5 text-xs text-[#121212] outline-none sm:h-[42px] sm:w-[180px] sm:text-[13px]"
         >
@@ -125,7 +104,7 @@ export function AdminCourseEnrolledStudentsTab({
       </div>
 
       <div className="w-full overflow-hidden rounded-[12px] bg-white shadow-2xs">
-        {paginatedStudents.length > 0 ? (
+        {students.length > 0 ? (
           <div className="w-full overflow-x-auto">
             <table className="w-full min-w-[720px] border-collapse text-left lg:min-w-full">
               <thead className="bg-[#FFF2EB]">
@@ -176,7 +155,7 @@ export function AdminCourseEnrolledStudentsTab({
               </thead>
 
               <tbody className="divide-y divide-[#E4E4E4]">
-                {paginatedStudents.map((student) => {
+                {students.map((student) => {
                   const name = isBangla && student.nameBn ? student.nameBn : student.name;
                   const enrolled =
                     isBangla && student.enrolledDateBn
@@ -268,7 +247,7 @@ export function AdminCourseEnrolledStudentsTab({
                 page={safePage}
                 totalPages={totalPages}
                 scrollToId="admin-course-students-table"
-                onPageChange={setCurrentPage}
+                onPageChange={(nextPage) => onPageChange?.(nextPage)}
                 className="w-full sm:w-auto"
               />
             ) : null}

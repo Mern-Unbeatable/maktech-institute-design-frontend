@@ -12,16 +12,33 @@ import {
   ShieldAlert,
   User,
 } from "lucide-react";
-import { useTranslations } from "next-intl";
-import { useMemo, useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { useEffect, useMemo, useState } from "react";
+
+import {
+  addStudentBookmark,
+  getStudentAssignment,
+  getStudentLessonNote,
+  getStudentQuiz,
+  recheckStudentAssignment,
+  removeStudentBookmark,
+  saveStudentLessonNote,
+  saveStudentLessonProgress,
+  submitStudentAssignment,
+  submitStudentQuiz,
+  uploadStudentCourseMedia,
+} from "../api/studentCoursesApi";
 
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils/cn";
+
+import { localizeAssignment, localizeQuiz } from "../localize";
 
 import type {
   StudentCourseLearningDetailsDto,
   StudentCourseModuleDto,
   StudentLearningItemDto,
+  StudentQuizDto,
 } from "../types";
 import { AssignmentWorkspaceView } from "./AssignmentWorkspaceView";
 import { ClassroomVideoPlayer } from "./ClassroomVideoPlayer";
@@ -30,18 +47,21 @@ import { StudentQuizView } from "./StudentQuizView";
 
 export interface StudentClassroomPlayerViewProps {
   data: StudentCourseLearningDetailsDto;
+  courseSlug?: string;
   initialItemId?: string;
   className?: string;
 }
 
 export function StudentClassroomPlayerView({
   data,
+  courseSlug,
   initialItemId,
   className,
 }: StudentClassroomPlayerViewProps) {
   const t = useTranslations("studentLearning");
   const tp = useTranslations("studentLearning.player");
   const tnotes = useTranslations("studentLearning.notesTab");
+  const locale = useLocale();
 
   // Flatten all items for sequential unlock logic and previous/next navigation
   const allItems = useMemo(() => {
@@ -86,9 +106,20 @@ export function StudentClassroomPlayerView({
   }, [allItems, completedItemIds]);
 
   // Find initial item or default to first item in module 1
-  const defaultItem =
-    data.modules[0]?.items?.find((i) => i.id === initialItemId) ||
-    data.modules[0]?.items?.[0] || {
+  const initialModule =
+    data.modules.find((mod) =>
+      mod.items?.some((item) => item.id === initialItemId),
+    ) ?? data.modules[0];
+  const initialLesson =
+    initialModule?.items?.find((item) => item.id === initialItemId) ||
+    initialModule?.items?.[0];
+  const defaultItem = initialLesson
+    ? {
+        ...initialLesson,
+        moduleTitle: initialModule?.title,
+        moduleNumber: initialModule?.number,
+      }
+    : {
       id: "item-1",
       title: "Introduction to Google Ads & Digital Advertising",
       type: "live_class" as const,
@@ -114,7 +145,10 @@ export function StudentClassroomPlayerView({
   // Notes state (Simple plain textarea as requested: "No need those rich text")
   const [studentNotes, setStudentNotes] = useState<string>("");
   const [notesSaved, setNotesSaved] = useState<boolean>(false);
-  const [bookmarkedItems, setBookmarkedItems] = useState<string[]>([]);
+  const [bookmarkedItems, setBookmarkedItems] = useState<string[]>(
+    data.bookmarkedLessonIds ?? [],
+  );
+  const [quiz, setQuiz] = useState<StudentQuizDto | null>(null);
   const [showAutoCompletedToast, setShowAutoCompletedToast] = useState<boolean>(false);
 
   const currentIndex = allItems.findIndex((x) => x.item.id === activeItem.id);
@@ -134,41 +168,186 @@ export function StudentClassroomPlayerView({
       moduleNumber: mod.number,
       videoUrl: item.videoUrl || "/institute-showcase.mp4",
       videoPoster: item.videoPoster || "/images/student/classroom-video-poster.jpg",
-      description:
-        item.description ||
-        "In this session, learn core foundations, step-by-step best practices, and hands-on techniques with live industry demonstration.",
+      description: item.description,
     });
     setNotesSaved(false);
   };
 
+  useEffect(() => {
+    const current = data.modules
+      .flatMap((mod) => (mod.items ?? []).map((item) => ({ item, mod })))
+      .find((row) => row.item.id === activeItem.id);
+    if (!current) return;
+    setActiveItem((prev) => ({
+      ...prev,
+      title: current.item.title,
+      description: current.item.description,
+      moduleTitle: current.mod.title,
+    }));
+  }, [activeItem.id, data]);
+
   // Automatic completion upon reaching 80% watch progress
-  const handleVideoProgress = (progressRatio: number) => {
-    if (progressRatio >= 0.8 && !completedItemIds.includes(activeItem.id)) {
-      setCompletedItemIds((prev) => [...prev, activeItem.id]);
-      setShowAutoCompletedToast(true);
-      setTimeout(() => setShowAutoCompletedToast(false), 4000);
+  const markCompleted = (lessonId: string) => {
+    if (completedItemIds.includes(lessonId)) return;
+    setCompletedItemIds((prev) => [...prev, lessonId]);
+    setShowAutoCompletedToast(true);
+    setTimeout(() => setShowAutoCompletedToast(false), 4000);
+    if (courseSlug) {
+      void saveStudentLessonProgress(courseSlug, lessonId, true);
     }
+  };
+
+  const handleVideoProgress = (progressRatio: number) => {
+    if (progressRatio >= 0.8) markCompleted(activeItem.id);
   };
 
   const handleSaveNotes = () => {
     if (!studentNotes.trim()) return;
+    if (courseSlug) {
+      void saveStudentLessonNote(courseSlug, activeItem.id, studentNotes).then(
+        () => {
+          setNotesSaved(true);
+          setTimeout(() => setNotesSaved(false), 3000);
+        },
+      );
+      return;
+    }
     setNotesSaved(true);
     setTimeout(() => setNotesSaved(false), 3000);
   };
 
   const toggleBookmark = (id: string) => {
+    const saved = bookmarkedItems.includes(id);
     setBookmarkedItems((prev) =>
-      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id],
+      saved ? prev.filter((x) => x !== id) : [...prev, id],
     );
+    if (!courseSlug) return;
+    const request = saved
+      ? removeStudentBookmark(courseSlug, id)
+      : addStudentBookmark(courseSlug, id);
+    void request
+      .then((result) => setBookmarkedItems(result.lessonIds))
+      .catch(() => {
+        setBookmarkedItems((prev) =>
+          saved ? [...prev, id] : prev.filter((x) => x !== id),
+        );
+      });
   };
+
+  useEffect(() => {
+    if (!courseSlug) return;
+    let mounted = true;
+    getStudentLessonNote(courseSlug, activeItem.id)
+      .then((note) => {
+        if (mounted) setStudentNotes(note.body);
+      })
+      .catch(() => {
+        if (mounted) setStudentNotes("");
+      });
+    return () => {
+      mounted = false;
+    };
+  }, [activeItem.id, courseSlug]);
+
+  useEffect(() => {
+    if (!courseSlug || activeItem.type !== "quiz") {
+      setQuiz(null);
+      return;
+    }
+    let mounted = true;
+    getStudentQuiz(courseSlug, activeItem.id)
+      .then((next) => {
+        if (mounted) setQuiz(localizeQuiz(next, locale));
+      })
+      .catch(() => {
+        if (mounted) setQuiz(null);
+      });
+    return () => {
+      mounted = false;
+    };
+  }, [activeItem.id, activeItem.type, courseSlug, locale]);
+
+  useEffect(() => {
+    if (!courseSlug || activeItem.type !== "assignment") return;
+    let mounted = true;
+    getStudentAssignment(courseSlug, activeItem.id)
+      .then((raw) => {
+        if (!mounted) return;
+        const assignment = localizeAssignment(raw, locale);
+        setActiveItem((prev) =>
+          prev.id === activeItem.id
+            ? {
+                ...prev,
+                title: assignment.title || prev.title,
+                instructionsOverview: assignment.overview,
+                instructionsRequirements: assignment.requirements,
+                assignmentDueDate: assignment.dueDate,
+                assignmentPoints: assignment.points,
+                evaluationStatus: assignment.status,
+                evaluationScore: assignment.score ?? undefined,
+                evaluationMaxScore: assignment.points,
+                evaluationFeedback: assignment.feedback,
+              }
+            : prev,
+        );
+      })
+      .catch(() => undefined);
+    return () => {
+      mounted = false;
+    };
+  }, [activeItem.id, activeItem.type, courseSlug, locale]);
 
   const isTextOrAssignment =
     activeItem.type === "assignment" || activeItem.type === "text_instruction";
 
+  const activeModule = data.modules.find((mod) =>
+    mod.items?.some((item) => item.id === activeItem.id),
+  );
+  const resourceClassId =
+    activeItem.type === "resources" ? activeItem.classId : activeItem.id;
+  const classResources =
+    activeModule?.items?.filter(
+      (item) => item.type === "resources" && item.classId === resourceClassId,
+    ) ?? [];
+
   // Dedicated full-width Quiz page when quiz is selected ("clicking start now will open this page")
   if (activeItem.type === "quiz") {
+    if (courseSlug && !quiz) {
+      return (
+        <div className="flex w-full flex-col gap-6" aria-busy="true" aria-label={t("loading")}>
+          <div className="h-4 w-20 animate-pulse rounded-[6px] bg-[#EEF0F3]" aria-hidden="true" />
+          <div className="flex flex-col gap-6 rounded-[12px] border border-neutral-200/80 bg-white p-6 sm:p-10" aria-hidden="true">
+            {["q-1", "q-2"].map((id) => (
+              <div key={id} className="flex flex-col gap-3">
+                <div className="h-5 w-3/4 animate-pulse rounded-[6px] bg-[#EEF0F3]" />
+                <div className="h-11 animate-pulse rounded-[8px] bg-[#EEF0F3]" />
+                <div className="h-11 animate-pulse rounded-[8px] bg-[#EEF0F3]" />
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+    }
     return (
       <StudentQuizView
+        quiz={quiz ?? undefined}
+        onSubmit={
+          courseSlug
+            ? async (answers) => {
+                const next = localizeQuiz(
+                  await submitStudentQuiz(
+                    courseSlug,
+                    activeItem.id,
+                    answers,
+                  ),
+                  locale,
+                );
+                setQuiz(next);
+                markCompleted(activeItem.id);
+                return next;
+              }
+            : undefined
+        }
         onBack={() => {
           if (prevLesson) {
             handleSelectLesson(prevLesson.item, prevLesson.module);
@@ -228,11 +407,37 @@ export function StudentClassroomPlayerView({
             <AssignmentWorkspaceView
               key={activeItem.id}
               item={activeItem}
-              onSubmitted={() => {
-                if (!completedItemIds.includes(activeItem.id)) {
-                  setCompletedItemIds((prev) => [...prev, activeItem.id]);
-                }
-              }}
+              onSubmitted={() => markCompleted(activeItem.id)}
+              onSubmitWork={
+                courseSlug
+                  ? async (payload) => {
+                      const fileUrl = payload.file
+                        ? await uploadStudentCourseMedia(payload.file)
+                        : undefined;
+                      const saved = await submitStudentAssignment(
+                        courseSlug,
+                        activeItem.id,
+                        {
+                          fileUrl,
+                          link: payload.link,
+                          notes: payload.notes,
+                        },
+                      );
+                      setActiveItem((prev) => ({
+                        ...prev,
+                        evaluationStatus: saved.status,
+                        evaluationFeedback: saved.feedback,
+                      }));
+                    }
+                  : undefined
+              }
+              onRecheck={
+                courseSlug
+                  ? async () => {
+                      await recheckStudentAssignment(courseSlug, activeItem.id);
+                    }
+                  : undefined
+              }
               onNavigateBack={() => {
                 if (prevLesson) handleSelectLesson(prevLesson.item, prevLesson.module);
               }}
@@ -248,10 +453,10 @@ export function StudentClassroomPlayerView({
                 onProgress={handleVideoProgress}
               />
 
-              {/* Module Title Heading — full width of the video column */}
+              {/* Class title is the heading; module name stays smaller beside the badges. */}
               <div className="flex w-full min-w-0 flex-col gap-2 border-b border-neutral-200/80 pb-4">
                 <h1 className="w-full font-manrope text-xl font-bold tracking-tight text-neutral-900 sm:text-2xl lg:text-3xl">
-                  {activeItem.moduleTitle || "Google Ads Foundation & AI Integration"}
+                  {activeItem.title}
                 </h1>
 
                 {/* Active Lesson Subtitle & Automatic Completion Status Badge (No Manual Button) */}
@@ -263,8 +468,8 @@ export function StudentClassroomPlayerView({
                     <span className="rounded-[4px] bg-[#292522] px-2.5 py-0.5 font-manrope text-xs font-medium text-white">
                       {activeItem.dateText}
                     </span>
-                    <span className="font-manrope text-sm font-semibold text-neutral-800 sm:text-base">
-                      {activeItem.title}
+                    <span className="font-manrope text-xs font-medium text-neutral-500 sm:text-sm">
+                      {activeItem.moduleTitle || data.courseTitle}
                     </span>
                   </div>
 
@@ -460,9 +665,6 @@ export function StudentClassroomPlayerView({
                     </span>
                   </button>
                 </div>
-                <p className="font-plus-jakarta-sans text-xs leading-relaxed text-neutral-500 sm:text-sm">
-                  {tnotes("bookmarksEmpty")}
-                </p>
               </div>
             )}
 
@@ -484,8 +686,7 @@ export function StudentClassroomPlayerView({
                     {tp("aboutClass")}
                   </h3>
                   <p className="font-plus-jakarta-sans mt-1.5 text-sm leading-relaxed text-neutral-600">
-                    {activeItem.description ||
-                      "In this comprehensive session, learn the core foundations of Google Ads, account configuration, campaign structures, and how to utilize AI-driven bidding algorithms for maximum conversion performance."}
+                    {activeItem.description || tp("overviewEmpty")}
                   </p>
                 </div>
 
@@ -495,10 +696,11 @@ export function StudentClassroomPlayerView({
                   </div>
                   <div className="flex flex-col">
                     <span className="font-manrope text-sm font-bold text-neutral-900">
-                      Atik Adnan
+                      {data.instructorName || "Atik Adnan"}
                     </span>
                     <span className="font-plus-jakarta-sans text-xs text-neutral-500">
-                      {tp("mentor")} • {tp("marketingLab")}
+                      {data.instructorProfession ||
+                        `${tp("mentor")} • ${tp("marketingLab")}`}
                     </span>
                   </div>
                 </div>
@@ -508,26 +710,46 @@ export function StudentClassroomPlayerView({
             {/* TAB 5: Resources (for video lessons) */}
             {activeTab === "resources" && !isTextOrAssignment && (
               <div className="flex flex-col gap-3 pt-1">
-                <div className="flex items-center justify-between rounded-[12px] border border-neutral-200/80 bg-[#FAF8F5] p-3.5">
-                  <div className="flex items-center gap-3">
-                    <div className="flex size-9 items-center justify-center rounded-[8px] bg-red-500/10 text-red-600">
-                      <FileText className="size-5" />
-                    </div>
-                    <div className="flex flex-col">
-                      <span className="font-manrope text-sm font-semibold text-neutral-900">
-                        {tp("slidesResource")}
-                      </span>
-                      <span className="text-xs text-neutral-500">{tp("slidesSize")}</span>
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    aria-label={t("actions.downloadResource")}
-                    className="flex size-9 cursor-pointer items-center justify-center rounded-[8px] border border-neutral-300 bg-white text-neutral-700 transition-colors hover:bg-neutral-100"
-                  >
-                    <Download className="size-4" />
-                  </button>
-                </div>
+                {classResources.length === 0 ? (
+                  <p className="font-plus-jakarta-sans text-sm text-neutral-500">
+                    {tp("resourcesEmpty")}
+                  </p>
+                ) : (
+                  classResources.map((resource) => {
+                    const href = resource.resourceDownloadUrl || resource.resourceViewUrl;
+                    const canOpen = Boolean(href && href !== "#");
+                    return (
+                      <div
+                        key={resource.id}
+                        className="flex items-center justify-between rounded-[12px] border border-neutral-200/80 bg-[#FAF8F5] p-3.5"
+                      >
+                        <div className="flex items-center gap-3">
+                          <div className="flex size-9 items-center justify-center rounded-[8px] bg-red-500/10 text-red-600">
+                            <FileText className="size-5" />
+                          </div>
+                          <span className="font-manrope text-sm font-semibold text-neutral-900">
+                            {resource.title}
+                          </span>
+                        </div>
+                        {canOpen ? (
+                          <a
+                            href={href}
+                            target="_blank"
+                            rel="noreferrer"
+                            aria-label={t("actions.downloadResource")}
+                            className="flex size-9 items-center justify-center rounded-[8px] border border-neutral-300 bg-white text-neutral-700 transition-colors hover:bg-neutral-100"
+                          >
+                            <Download className="size-4" />
+                          </a>
+                        ) : (
+                          <span className="flex size-9 items-center justify-center rounded-[8px] border border-neutral-200 bg-white text-neutral-300">
+                            <Download className="size-4" />
+                          </span>
+                        )}
+                      </div>
+                    );
+                  })
+                )}
               </div>
             )}
           </div>

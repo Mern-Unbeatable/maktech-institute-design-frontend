@@ -4,7 +4,6 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { DashboardComingSoonGate } from "@/components/dashboard/DashboardComingSoonGate";
 import { InstructorCoursesView } from "@/features/instructor/components/InstructorCoursesView";
-import { INSTRUCTOR_MY_COURSES_MOCK_DATA } from "@/features/instructor/mocks/instructorCoursesMockData";
 import { routing } from "@/i18n/routing";
 import { buildMetadata } from "@/lib/seo";
 import bnMessages from "@/messages/bn.json";
@@ -44,7 +43,7 @@ export default async function InstructorCoursesPage({ params }: InstructorCourse
           pageId="my-courses"
           title="My Courses"
         >
-          <InstructorCoursesView initialCourses={INSTRUCTOR_MY_COURSES_MOCK_DATA} />
+          <InstructorCoursesView />
         </DashboardComingSoonGate>
       </div>
     </NextIntlClientProvider>

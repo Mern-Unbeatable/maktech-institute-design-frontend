@@ -314,7 +314,9 @@ export function CourseGridSection({
               >
                 {visibleCategories.map((cat) => {
                   const isActive = cat.id === activeCategoryId;
-                  const catName = tMega(cat.nameKey as never) || cat.fallbackName;
+                  const catName = tMega.has(cat.nameKey as never)
+                    ? tMega(cat.nameKey as never)
+                    : cat.fallbackName;
                   const filteredCount = getCategoryCourseCount(cat.id);
                   const catCourseCount = tMega("courseCount", { count: filteredCount });
 

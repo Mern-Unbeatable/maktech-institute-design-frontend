@@ -52,6 +52,7 @@ export interface CourseDetailsDto extends CourseDto {
   closingNote?: string;
   cardBanner?: string;
   stickyChecklist?: string[];
+  batchName?: string;
   modules?: CourseModuleDto[];
   tools?: CourseToolDto[];
   instructor?: CourseInstructorDto;

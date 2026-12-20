@@ -24,6 +24,11 @@ import { useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils/cn";
 
+import {
+  instructorCourseApiErrorMessage,
+  saveInstructorAssignment,
+  toApiDueDate,
+} from "../api/instructorCoursesApi";
 import { MOCK_INSTRUCTOR_ASSIGNMENT_DATA } from "../mocks/instructorAssignmentMockData";
 import type {
   AssignmentReferenceFileDto,
@@ -35,12 +40,14 @@ import type {
 export interface InstructorCreateAssignmentViewProps {
   initialData?: InstructorCreateAssignmentDataDto;
   courseSlug?: string;
+  lessonId?: string;
   className?: string;
 }
 
 export function InstructorCreateAssignmentView({
   initialData = MOCK_INSTRUCTOR_ASSIGNMENT_DATA,
   courseSlug,
+  lessonId,
   className,
 }: InstructorCreateAssignmentViewProps) {
   const t = useTranslations("instructorAssignment");
@@ -85,6 +92,7 @@ export function InstructorCreateAssignmentView({
 
   // UI Feedback States
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [isSaving, setIsSaving] = useState(false);
   const [dragActive, setDragActive] = useState<boolean>(false);
 
   // Bengali number formatter
@@ -201,17 +209,40 @@ export function InstructorCreateAssignmentView({
     setReferenceFiles((prev) => prev.filter((f) => f.id !== fileId));
   };
 
-  const handlePublish = (e: React.FormEvent) => {
-    e.preventDefault();
+  const persistAssignment = async (successMessage: string) => {
+    if (!lessonId) {
+      showToast(t("loadError"));
+      return;
+    }
     if (!assignmentTitle.trim() || !overview.trim() || requirements.length === 0) {
       showToast(t("missingFieldsToast"));
       return;
     }
-    showToast(t("assignmentSavedToast"));
+    setIsSaving(true);
+    try {
+      await saveInstructorAssignment(effectiveSlug, lessonId, {
+        assignmentTitle: assignmentTitle.trim(),
+        overview: overview.trim(),
+        dueDate: toApiDueDate(dueDate),
+        totalMarks,
+        passingScore,
+        requirements: requirements.map((item) => item.text.trim()).filter(Boolean),
+      });
+      showToast(successMessage);
+    } catch (error: unknown) {
+      showToast(instructorCourseApiErrorMessage(error, t("saveError")));
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  const handlePublish = (e: React.FormEvent) => {
+    e.preventDefault();
+    void persistAssignment(t("assignmentSavedToast"));
   };
 
   const handleSaveDraft = () => {
-    showToast(t("draftSavedToast"));
+    void persistAssignment(t("draftSavedToast"));
   };
 
   return (
@@ -617,13 +648,15 @@ export function InstructorCreateAssignmentView({
             <button
               type="button"
               onClick={handleSaveDraft}
-              className="inline-flex cursor-pointer items-center justify-center rounded-[8px] border border-neutral-300 bg-white px-5 py-2.5 font-plus-jakarta-sans text-xs sm:text-sm font-semibold text-neutral-700 transition-colors hover:bg-neutral-50 active:scale-98"
+              disabled={isSaving}
+              className="inline-flex cursor-pointer items-center justify-center rounded-[8px] border border-neutral-300 bg-white px-5 py-2.5 font-plus-jakarta-sans text-xs sm:text-sm font-semibold text-neutral-700 transition-colors hover:bg-neutral-50 active:scale-98 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {t("saveDraftBtn")}
             </button>
             <button
               type="submit"
-              className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-[8px] bg-[#121212] px-6 py-2.5 font-plus-jakarta-sans text-xs sm:text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#FD640F] active:scale-98"
+              disabled={isSaving}
+              className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-[8px] bg-[#121212] px-6 py-2.5 font-plus-jakarta-sans text-xs sm:text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#FD640F] active:scale-98 disabled:cursor-not-allowed disabled:opacity-60"
             >
               <Send className="size-4" />
               <span>{t("publishAssignmentBtn")}</span>

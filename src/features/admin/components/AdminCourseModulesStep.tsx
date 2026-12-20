@@ -24,6 +24,8 @@ export interface ModuleItemDraft {
   id: string;
   type: ModuleItemType;
   name: string;
+  /** Class overview shown on the student Overview tab. */
+  overview: string;
   date: string;
   /** Live / offline class schedule only. */
   startTime: string;
@@ -33,11 +35,15 @@ export interface ModuleItemDraft {
   /** Free / recorded class: upload file vs paste URL. */
   videoSource: MediaSourceMode;
   videoFileName: string | null;
+  videoFile: File | null;
   videoUrl: string;
   /** Resource file: upload vs paste URL. */
   resourceSource: MediaSourceMode;
   resourceFileName: string | null;
+  resourceFile: File | null;
   resourceUrl: string;
+  /** Class this resource belongs to. Draft id or saved lesson id. */
+  classId: string;
   /** Free / recorded quiz builder payload. */
   quiz: QuizBuilderValue;
 }
@@ -63,16 +69,20 @@ export function createEmptyItem(
     id: id ?? nextId(type),
     type,
     name: "",
+    overview: "",
     date: "",
     startTime: "",
     endTime: "",
     timeLimitMinutes: "",
     videoSource: "upload",
     videoFileName: null,
+    videoFile: null,
     videoUrl: "",
     resourceSource: "upload",
     resourceFileName: null,
+    resourceFile: null,
     resourceUrl: "",
+    classId: "",
     quiz: createEmptyQuizBuilderValue(),
   };
 }
@@ -106,7 +116,8 @@ export interface AdminCourseModulesStepProps {
   onChange: (modules: CourseModuleDraft[]) => void;
   onBack: () => void;
   onNext: () => void;
-  onDraft: () => void;
+  onDraft?: () => void;
+  nextLabel?: string;
   /** From step 1 — drives schedule vs video + assignment availability. */
   courseType?: string;
   className?: string;
@@ -217,6 +228,7 @@ export function AdminCourseModulesStep({
   onBack,
   onNext,
   onDraft,
+  nextLabel,
   courseType = "",
   className,
 }: AdminCourseModulesStepProps) {
@@ -257,11 +269,17 @@ export function AdminCourseModulesStep({
 
   const addItem = (moduleId: string, type: ModuleItemType) => {
     onChange(
-      modules.map((mod) =>
-        mod.id === moduleId
-          ? { ...mod, items: [...mod.items, createEmptyItem(type)] }
-          : mod,
-      ),
+      modules.map((mod) => {
+        if (mod.id !== moduleId) return mod;
+        const item = createEmptyItem(type);
+        if (type === "resource") {
+          const previousClass = [...mod.items]
+            .reverse()
+            .find((entry) => entry.type === "class");
+          item.classId = previousClass?.id ?? "";
+        }
+        return { ...mod, items: [...mod.items, item] };
+      }),
     );
   };
 
@@ -508,6 +526,28 @@ export function AdminCourseModulesStep({
                         </div>
                       ) : null}
 
+                      {item.type === "class" ? (
+                        <label className="flex flex-col gap-2">
+                          <span className={labelClassName}>
+                            {t("modules.overview")}
+                          </span>
+                          <textarea
+                            rows={3}
+                            value={item.overview}
+                            onChange={(e) =>
+                              updateItem(mod.id, item.id, {
+                                overview: e.target.value,
+                              })
+                            }
+                            placeholder={t("modules.placeholders.overview")}
+                            className={cn(
+                              fieldClassName,
+                              "h-auto min-h-[84px] resize-y py-2",
+                            )}
+                          />
+                        </label>
+                      ) : null}
+
                       {showClassVideo ? (
                         <div className="flex flex-col gap-3">
                           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
@@ -561,6 +601,7 @@ export function AdminCourseModulesStep({
                               onFileSelect={(file) =>
                                 updateItem(mod.id, item.id, {
                                   videoFileName: file?.name ?? null,
+                                  videoFile: file,
                                 })
                               }
                             />
@@ -570,6 +611,32 @@ export function AdminCourseModulesStep({
 
                       {showResourceFile ? (
                         <div className="flex flex-col gap-3">
+                          <label className="flex flex-col gap-2">
+                            <span className={labelClassName}>
+                              {t("modules.resourceClass")}
+                            </span>
+                            <select
+                              value={item.classId}
+                              onChange={(e) =>
+                                updateItem(mod.id, item.id, {
+                                  classId: e.target.value,
+                                })
+                              }
+                              className={fieldClassName}
+                              aria-label={t("modules.resourceClass")}
+                            >
+                              <option value="">
+                                {t("modules.placeholders.resourceClass")}
+                              </option>
+                              {mod.items
+                                .filter((entry) => entry.type === "class")
+                                .map((entry) => (
+                                  <option key={entry.id} value={entry.id}>
+                                    {entry.name.trim() || t("modules.className")}
+                                  </option>
+                                ))}
+                            </select>
+                          </label>
                           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                             <span className={labelClassName}>
                               {t("modules.resourceFile")}
@@ -621,6 +688,7 @@ export function AdminCourseModulesStep({
                               onFileSelect={(file) =>
                                 updateItem(mod.id, item.id, {
                                   resourceFileName: file?.name ?? null,
+                                  resourceFile: file,
                                 })
                               }
                             />
@@ -686,19 +754,21 @@ export function AdminCourseModulesStep({
           {t("back")}
         </button>
         <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={onDraft}
-            className="font-plus-jakarta-sans inline-flex cursor-pointer items-center justify-center rounded-[8px] bg-[#FFE3D3] px-5 py-2.5 text-sm font-medium text-[#110D0D] shadow-[inset_0_4px_4px_rgba(0,0,0,0.25)] transition-opacity hover:opacity-95"
-          >
-            {t("draft")}
-          </button>
+          {onDraft ? (
+            <button
+              type="button"
+              onClick={onDraft}
+              className="font-plus-jakarta-sans inline-flex cursor-pointer items-center justify-center rounded-[8px] bg-[#FFE3D3] px-5 py-2.5 text-sm font-medium text-[#110D0D] shadow-[inset_0_4px_4px_rgba(0,0,0,0.25)] transition-opacity hover:opacity-95"
+            >
+              {t("draft")}
+            </button>
+          ) : null}
           <button
             type="button"
             onClick={onNext}
             className="font-plus-jakarta-sans inline-flex cursor-pointer items-center justify-center rounded-[8px] bg-[#FD640F] px-5 py-2.5 text-sm font-medium text-white shadow-[inset_0_4px_4px_rgba(0,0,0,0.25)] transition-opacity hover:opacity-95"
           >
-            {t("next")}
+            {nextLabel ?? t("next")}
           </button>
         </div>
       </div>

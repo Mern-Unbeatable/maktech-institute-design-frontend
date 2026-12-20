@@ -2,23 +2,24 @@
 
 import { BookOpen } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { ProductCard } from "@/components/common/ProductCard";
 import { cn } from "@/lib/utils/cn";
 
-import { INSTRUCTOR_MY_COURSES_MOCK_DATA } from "../mocks/instructorCoursesMockData";
+import {
+  instructorCourseApiErrorMessage,
+  listInstructorCourses,
+} from "../api/instructorCoursesApi";
 import type { InstructorAssignedCourseDto } from "../types";
 
 export type CourseFilterKey = "all" | "online" | "offline";
 
 export interface InstructorCoursesViewProps {
-  initialCourses?: InstructorAssignedCourseDto[];
   className?: string;
 }
 
 export function InstructorCoursesView({
-  initialCourses,
   className,
 }: InstructorCoursesViewProps) {
   const t = useTranslations("instructorCourses");
@@ -26,17 +27,29 @@ export function InstructorCoursesView({
   const isBangla = locale === "bn";
 
   const [activeFilter, setActiveFilter] = useState<CourseFilterKey>("all");
+  const [courses, setCourses] = useState<InstructorAssignedCourseDto[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
 
-  // Defensive fallback ensuring courses is always a valid array
-  const courses = useMemo(() => {
-    if (Array.isArray(initialCourses) && initialCourses.length > 0) {
-      return initialCourses;
-    }
-    if (Array.isArray(INSTRUCTOR_MY_COURSES_MOCK_DATA) && INSTRUCTOR_MY_COURSES_MOCK_DATA.length > 0) {
-      return INSTRUCTOR_MY_COURSES_MOCK_DATA;
-    }
-    return [];
-  }, [initialCourses]);
+  useEffect(() => {
+    let mounted = true;
+    listInstructorCourses()
+      .then((rows) => {
+        if (!mounted) return;
+        setCourses(rows);
+        setLoadError(null);
+      })
+      .catch((error: unknown) => {
+        if (!mounted) return;
+        setLoadError(instructorCourseApiErrorMessage(error, t("loadError")));
+      })
+      .finally(() => {
+        if (mounted) setIsLoading(false);
+      });
+    return () => {
+      mounted = false;
+    };
+  }, [t]);
 
   // Bengali numeral conversion
   const formatNumber = (num: number) => {
@@ -140,7 +153,30 @@ export function InstructorCoursesView({
       </div>
 
       {/* 3. Courses Grid: Reusing ProductCard with variant="enrolled" */}
-      {filteredCourses.length > 0 ? (
+      {isLoading ? (
+        <div
+          className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 sm:gap-6"
+          aria-busy="true"
+          aria-label={t("loadingText")}
+        >
+          {["card-1", "card-2", "card-3"].map((id) => (
+            <div
+              key={id}
+              aria-hidden="true"
+              className="overflow-hidden rounded-[16px] border border-[#E8E9ED] bg-white"
+            >
+              <div className="h-44 animate-pulse bg-[#EEF0F3]" />
+              <div className="flex flex-col gap-3 p-5">
+                <div className="h-4 w-24 animate-pulse rounded-[6px] bg-[#EEF0F3]" />
+                <div className="h-5 w-3/4 animate-pulse rounded-[6px] bg-[#EEF0F3]" />
+                <div className="h-4 w-full animate-pulse rounded-[6px] bg-[#EEF0F3]" />
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : loadError ? (
+        <p className="font-plus-jakarta-sans text-sm text-[#DC2626]">{loadError}</p>
+      ) : filteredCourses.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {filteredCourses.map((course) => (
             <ProductCard

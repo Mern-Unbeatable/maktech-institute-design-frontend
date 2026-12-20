@@ -1101,9 +1101,22 @@
       "supportLink": "Visit Help Desk"
     }
   },
+  "studentBookmarks": {
+    "heading": "Bookmarks",
+    "description": "All bookmarked classes from your enrolled courses.",
+    "loading": "Loading bookmarks...",
+    "loadError": "Could not load bookmarks.",
+    "emptyTitle": "No bookmarks yet",
+    "emptyDescription": "Bookmark a class from the classroom and it will show up here.",
+    "open": "Open class",
+    "locked": "Finish the previous class to open this bookmark.",
+    "remove": "Remove bookmark"
+  },
   "studentDashboard": {
     "title": "My Courses — Student Portal",
     "description": "Access your enrolled courses, lectures, class recordings, and explore free courses.",
+    "loading": "Loading courses...",
+    "loadError": "Could not load your courses.",
     "metrics": {
       "enrolled": "Enrolled courses",
       "inProgress": "In progress",
@@ -1137,6 +1150,9 @@
   },
   "studentLearning": {
     "back": "Back",
+    "loading": "Loading course...",
+    "loadError": "Could not load this course.",
+    "quizMissing": "This course has no quiz yet.",
     "summaryHeading": "{modules} Modules, {classes} Classes",
     "summaryMeta": "{projects} Projects, {resources} resources",
     "meta": {
@@ -1211,9 +1227,12 @@
       "saved": "Note saved successfully!",
       "noNotesYet": "No notes yet for this lesson. Start typing above to take notes.",
       "copyrightContent": "All learning resources, video recordings, text instructions, and project briefs in this curriculum are proprietary and protected by copyright law under MAKTECH Institute. Unauthorized reproduction, distribution, public broadcasting, or commercial use without written permission is strictly prohibited.",
-      "bookmarksEmpty": "You haven't bookmarked any moment or resource in this lesson yet.",
+      "bookmarksEmpty": "You haven't bookmarked any class in this course yet.",
       "bookmarkThis": "Bookmark this lesson",
-      "bookmarked": "Lesson bookmarked!"
+      "bookmarked": "Lesson bookmarked!",
+      "removeBookmark": "Remove bookmark",
+      "openBookmark": "Open class",
+      "bookmarkLocked": "Finish the previous class to open this bookmark."
     },
     "status": {
       "completed": "Completed",
@@ -1251,6 +1270,7 @@
         "notes": "Notes"
       },
       "aboutClass": "About this class",
+      "overviewEmpty": "No overview has been added for this class yet.",
       "mentor": "Lead Instructor",
       "notesPlaceholder": "Type your private notes here for this class...",
       "saveNotes": "Save Notes",
@@ -1261,6 +1281,7 @@
       "noDiscussions": "No active discussions yet for this lesson. Be the first to ask!",
       "modulesCountTag": "{count} Modules",
       "marketingLab": "MakTech Digital Marketing Lab",
+      "resourcesEmpty": "No resource is linked to this class yet.",
       "slidesResource": "Google Ads Foundation Slides (PDF)",
       "slidesSize": "2.4 MB • Updated Dec 2026",
       "templateResource": "Campaign Structure Template (XLSX)",
@@ -1881,12 +1902,16 @@
     "filterLiveOnline": "Live Online",
     "filterOffline": "Offline",
     "viewDetails": "View Details",
-    "noCoursesFound": "No courses found matching this filter."
+    "noCoursesFound": "No courses found matching this filter.",
+    "loadingText": "Loading courses",
+    "loadError": "Could not load courses."
   },
   "instructorCourseModules": {
     "metaTitle": "Course Curriculum & Modules — Instructor Portal",
     "metaDescription": "Manage course modules, upload lecture recordings, live session links, and student assignments.",
     "back": "Back",
+    "loadingText": "Loading course",
+    "loadError": "Could not load this course.",
     "summaryHeading": "{modules} Modules, {classes} Classes",
     "summaryMeta": "{projects} Projects, {resources} resources",
     "classesCount": "{count, plural, =1 {1 class} other {# classes}}",
@@ -1928,7 +1953,9 @@
       "orBrowse": "or browse files from your device",
       "videoFormats": "MP4, MOV",
       "resourceFormats": "PDF, DOCX, PPTX, XLSX, ZIP",
-      "maxSize": "Max 2GB"
+      "maxSize": "Max 2GB",
+      "fileRequired": "Choose a file to upload.",
+      "saveError": "Could not save this change."
     }
   },
   "instructorQuiz": {
@@ -1958,7 +1985,9 @@
     "removeQuestionBtn": "Remove",
     "saveQuizBtn": "Save & Publish Quiz",
     "quizSavedToast": "Quiz created successfully!",
-    "missingFieldsToast": "Please fill in all quiz details and questions."
+    "missingFieldsToast": "Please fill in all quiz details and questions.",
+    "loadError": "Could not load this quiz.",
+    "saveError": "Could not save this quiz."
   },
   "instructorAssignment": {
     "metaTitle": "Create & Upload Assignment Requirements — Instructor Portal",
@@ -2004,6 +2033,8 @@
     "assignmentSavedToast": "Assignment requirements successfully published!",
     "draftSavedToast": "Draft saved successfully!",
     "missingFieldsToast": "Please fill in all required assignment details.",
+    "loadError": "Could not load this assignment.",
+    "saveError": "Could not save this assignment.",
     "previewNotice": "This is a real-time preview of how the assignment instructions and deliverables appear to students on their dashboard."
   },
   "instructorStudents": {
@@ -2302,6 +2333,9 @@
     "studentsEmptyDescription": "Enrolled student management for this course will appear here.",
     "classesEmptyTitle": "Class schedule coming soon",
     "classesEmptyDescription": "Live class scheduling for this course will appear here.",
+    "loadingText": "Loading course",
+    "loadError": "Could not load this course.",
+    "editCurriculum": "Edit curriculum",
     "studentsTab": {
       "searchLabel": "Search students",
       "searchPlaceholder": "Search by student name or email...",
@@ -2332,10 +2366,25 @@
     "metaDescription": "Add a new course by providing essential details, curriculum, instructor, pricing, and settings.",
     "heading": "Create New Course",
     "editHeading": "Edit Course",
+    "curriculumMetaTitle": "Edit Curriculum — Admin Dashboard",
+    "curriculumHeading": "Edit Curriculum",
+    "curriculumSubtitle": "Add, update, or remove modules, classes, quizzes, assignments, and resources.",
+    "saveCurriculum": "Save curriculum",
+    "curriculumSaved": "Curriculum saved.",
     "subtitle": "Add a new course by providing essential details, setting up the curriculum, assigning an instructor, and configuring course pricing and settings.",
     "next": "Next",
     "back": "Back",
     "draft": "Draft",
+    "saveErrorTitle": "Could not save course",
+    "saveError": "Sign in as an admin and try again.",
+    "loadError": "Could not load this course.",
+    "requiredError": "Course type, category, and title are required.",
+    "stepRequiredTitle": "Required fields",
+    "stepRequired": "Fill in every field on this step before continuing.",
+    "bannerRequired": "Add a banner image or banner link.",
+    "saveSuccessTitle": "Saved",
+    "draftSuccess": "Course saved as a draft.",
+    "uploadSuccess": "Course created.",
     "mediaSource": {
       "label": "Media source",
       "upload": "Upload",
@@ -2381,11 +2430,13 @@
       "moduleIndex": "Module {index}",
       "moduleName": "Module Name",
       "className": "Class Name",
+      "overview": "About this class",
       "date": "Date",
       "startTime": "Start time",
       "endTime": "End time",
       "timeLimit": "Time limit (minutes)",
       "resourcesName": "Resources Name",
+      "resourceClass": "Class",
       "assignmentName": "Assignment Name",
       "quizName": "Quiz Name",
       "summary": "{classes} classes · {projects} projects · {resources} resources · {quizzes} quiz test",
@@ -2410,11 +2461,13 @@
       "placeholders": {
         "moduleName": "Write Module Name Here",
         "className": "Write class name",
+        "overview": "Write what this class covers",
         "classDate": "Class Date",
         "startTime": "start time",
         "endTime": "end time",
         "timeLimit": "e.g. 30",
         "resourceName": "Resource Name",
+        "resourceClass": "Select the class for this resource",
         "resourceDate": "Resource Date",
         "assignmentName": "Project Name",
         "assignmentDate": "Assignment Date",
@@ -2433,6 +2486,7 @@
       "totalModules": "Total Modules",
       "liveClasses": "Live Classes",
       "project": "Project",
+      "totalSeats": "Total Seats",
       "batchStartDate": "Batch Start Date",
       "classTime": "Class Time",
       "days": "Days",
@@ -2452,6 +2506,7 @@
       "totalModules": "Write Modules",
       "liveClasses": "Live Classes",
       "project": "Project write here",
+      "totalSeats": "Write total seats",
       "batchStartDate": "Enter start date",
       "classTime": "9:00 PM - 10:00 PM",
       "days": "which days",
@@ -2534,6 +2589,10 @@
     "deleteSuccessText": "{title} has been removed from the catalog.",
     "emptyTitle": "No courses found",
     "emptyDescription": "Try adjusting your search or filters.",
+    "loadingText": "Loading courses",
+    "loadError": "Could not load courses.",
+    "deleteErrorTitle": "Could not delete course",
+    "deleteError": "Sign in as an admin and try again.",
     "stats": {
       "totalCourses": "Total courses",
       "totalStudents": "Total Student",
@@ -2563,6 +2622,10 @@
     "statusInactive": "Inactive",
     "reset": "Reset",
     "view": "View",
+    "loadingText": "Loading students",
+    "loadError": "Could not load students.",
+    "detailsLoading": "Loading student",
+    "detailsLoadError": "Could not load this student.",
     "emptyTitle": "No students found",
     "emptyDescription": "Try adjusting your search or filters.",
     "showingResults": "Showing {start}–{end} of {total} students",
@@ -2853,6 +2916,12 @@
     "addCategory": "Add Category",
     "removeCategory": "Remove {name}",
     "emptyText": "No categories found",
+    "loadingText": "Loading categories…",
+    "loadError": "Could not load categories.",
+    "saveErrorTitle": "Could not add category",
+    "saveError": "Sign in as an admin and try again.",
+    "deleteErrorTitle": "Could not delete category",
+    "deleteError": "Sign in as an admin and try again.",
     "deleteConfirmTitle": "Delete category?",
     "deleteConfirmText": "{name} will be removed from the list.",
     "deleteConfirm": "Yes, delete",

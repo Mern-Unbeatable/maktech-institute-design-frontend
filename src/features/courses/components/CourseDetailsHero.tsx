@@ -28,6 +28,8 @@ export interface CourseDetailsHeroProps {
   batchLabel?: string;
   /** Hide the "X Modules" highlight chip (admin Details tab). */
   hideModulesHighlight?: boolean;
+  /** Hide rating and promo fallbacks when the course has no real values. */
+  hideMarketingMeta?: boolean;
   /** Content stacked under left hero column (e.g. About on admin). */
   leftFooter?: ReactNode;
   /** Content stacked under video column (e.g. What You'll Get card on admin). */
@@ -52,6 +54,7 @@ export function CourseDetailsHero({
   showEnrollmentActions = true,
   batchLabel,
   hideModulesHighlight = false,
+  hideMarketingMeta = false,
   leftFooter,
   rightFooter,
   columnsFrom = "lg",
@@ -145,6 +148,7 @@ export function CourseDetailsHero({
                 {batchLabel}
               </span>
             ) : null}
+            {hideMarketingMeta ? null : (
             <div className="ml-1 flex items-center gap-1.5">
               <div className="flex items-center text-amber-500">
                 {[...Array(5)].map((_, i) => (
@@ -159,6 +163,7 @@ export function CourseDetailsHero({
                 {t("rating", { rating, count: ratingCount })}
               </span>
             </div>
+            )}
           </div>
 
           <h1 className="mt-4 font-manrope text-2xl leading-[1.2] font-bold text-neutral-900 sm:text-3xl lg:text-[36px]">
@@ -181,12 +186,14 @@ export function CourseDetailsHero({
               ) : null}
             </div>
 
+            {hideMarketingMeta ? null : (
             <div className="font-plus-jakarta-sans inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700">
               <span className="font-bold text-emerald-600">✓</span>
               <span>
                 {t("promoBadge", { discount: promoDiscount, code: promoCode })}
               </span>
             </div>
+            )}
           </div>
 
           <div className="mt-6 flex flex-wrap items-center gap-4 border-y border-neutral-300/60 py-3.5 font-plus-jakarta-sans text-xs font-medium text-neutral-700 sm:gap-6 sm:text-sm">

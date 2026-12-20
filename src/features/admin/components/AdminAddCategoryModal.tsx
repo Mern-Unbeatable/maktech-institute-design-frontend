@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils/cn";
 export interface AdminAddCategoryModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onSave: (name: string) => void;
+  onSave: (name: string) => void | Promise<void>;
   /** Existing category names, used to block duplicates (case-insensitive). */
   existingNames?: string[];
   className?: string;
@@ -64,11 +64,15 @@ function AdminAddCategoryModalContent({
   const showDuplicateError = trimmedName.length > 0 && isDuplicate;
   const canSave = trimmedName.length > 0 && !isDuplicate;
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!canSave) return;
-    onSave(trimmedName);
-    onClose();
+    try {
+      await onSave(trimmedName);
+      onClose();
+    } catch {
+      // The parent shows the API error and keeps the modal open.
+    }
   };
 
   return (

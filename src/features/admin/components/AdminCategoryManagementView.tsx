@@ -1,23 +1,24 @@
 "use client";
 
 import { Trash2 } from "lucide-react";
-import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { useEffect, useState } from "react";
 import Swal from "sweetalert2";
 import "sweetalert2/dist/sweetalert2.min.css";
 
 import { cn } from "@/lib/utils/cn";
 
-import { ADMIN_CATEGORIES_MOCK_DATA } from "../mocks/adminCategoriesMockData";
-import type {
-  AdminCategoryManagementDto,
-  AdminCourseCategoryDto,
-} from "../types";
+import {
+  categoryApiErrorMessage,
+  createAdminCategory,
+  deleteAdminCategory,
+  listAdminCategories,
+} from "../api/adminCategoriesApi";
+import type { AdminCourseCategoryDto } from "../types";
 
 import { AdminAddCategoryModal } from "./AdminAddCategoryModal";
 
 export interface AdminCategoryManagementViewProps {
-  data?: AdminCategoryManagementDto;
   className?: string;
 }
 
@@ -27,18 +28,50 @@ export interface AdminCategoryManagementViewProps {
  * LAYOUT: Heading block → card (title row with Add Category CTA → chip list).
  */
 export function AdminCategoryManagementView({
-  data = ADMIN_CATEGORIES_MOCK_DATA,
   className,
 }: AdminCategoryManagementViewProps) {
   const t = useTranslations("adminCategories");
-  const [categories, setCategories] = useState<AdminCourseCategoryDto[]>(
-    data.categories,
-  );
-
+  const locale = useLocale();
+  const [categories, setCategories] = useState<AdminCourseCategoryDto[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [isAddOpen, setIsAddOpen] = useState(false);
 
-  const handleAdd = (name: string) => {
-    setCategories((prev) => [...prev, { id: `cat-${Date.now()}`, name }]);
+  useEffect(() => {
+    let mounted = true;
+
+    listAdminCategories(locale)
+      .then((items) => {
+        if (!mounted) return;
+        setCategories(items);
+        setLoadError(null);
+      })
+      .catch((error: unknown) => {
+        if (!mounted) return;
+        setLoadError(categoryApiErrorMessage(error, t("loadError")));
+      })
+      .finally(() => {
+        if (mounted) setIsLoading(false);
+      });
+
+    return () => {
+      mounted = false;
+    };
+  }, [locale, t]);
+
+  const handleAdd = async (name: string) => {
+    try {
+      const created = await createAdminCategory(name, locale);
+      setCategories((prev) => [...prev, created]);
+    } catch (error) {
+      await Swal.fire({
+        title: t("saveErrorTitle"),
+        text: categoryApiErrorMessage(error, t("saveError")),
+        icon: "error",
+        confirmButtonColor: "#FD640F",
+      });
+      throw error;
+    }
   };
 
   const handleDelete = async (id: string, name: string) => {
@@ -57,7 +90,18 @@ export function AdminCategoryManagementView({
 
     if (!result.isConfirmed) return;
 
-    setCategories((prev) => prev.filter((category) => category.id !== id));
+    try {
+      await deleteAdminCategory(id);
+      setCategories((prev) => prev.filter((category) => category.id !== id));
+    } catch (error) {
+      await Swal.fire({
+        title: t("deleteErrorTitle"),
+        text: categoryApiErrorMessage(error, t("deleteError")),
+        icon: "error",
+        confirmButtonColor: "#FD640F",
+      });
+      return;
+    }
 
     await Swal.fire({
       title: t("deleteSuccessTitle"),
@@ -94,7 +138,27 @@ export function AdminCategoryManagementView({
           </button>
         </div>
 
-        {categories.length === 0 ? (
+        {isLoading ? (
+          <ul
+            className="flex flex-wrap gap-2"
+            aria-busy="true"
+            aria-live="polite"
+            aria-label={t("loadingText")}
+          >
+            {["w-16", "w-24", "w-20", "w-28", "w-[4.5rem]"].map((width) => (
+              <li
+                key={width}
+                aria-hidden="true"
+                className={cn(
+                  "h-8 animate-pulse rounded-[6px] bg-[#EEF0F3]",
+                  width,
+                )}
+              />
+            ))}
+          </ul>
+        ) : loadError ? (
+          <p className="text-xs text-[#DC2626]">{loadError}</p>
+        ) : categories.length === 0 ? (
           <p className="text-xs text-neutral-500">{t("emptyText")}</p>
         ) : (
           <ul className="flex flex-wrap gap-2">

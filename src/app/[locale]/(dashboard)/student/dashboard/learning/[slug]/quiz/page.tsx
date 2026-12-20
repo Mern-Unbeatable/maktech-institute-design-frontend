@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 
-import { StudentQuizView } from "@/features/student";
+import { StudentQuizLoader } from "@/features/student/components/StudentQuizLoader";
 import { routing } from "@/i18n/routing";
 import { buildMetadata } from "@/lib/seo";
 
 interface StudentQuizPageProps {
   params: Promise<{ locale: string; slug: string }>;
+  searchParams?: Promise<{ item?: string }>;
 }
 
 export function generateStaticParams() {
@@ -41,13 +42,15 @@ export async function generateMetadata({
 
 export default async function StudentQuizPage({
   params,
+  searchParams,
 }: StudentQuizPageProps) {
-  const { locale } = await params;
+  const { locale, slug } = await params;
+  const query = searchParams ? await searchParams : undefined;
   setRequestLocale(locale);
 
   return (
     <div className="flex w-full flex-col">
-      <StudentQuizView />
+      <StudentQuizLoader slug={slug} itemId={query?.item} />
     </div>
   );
 }

@@ -3,6 +3,7 @@ import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils/cn";
 
 export interface CourseToolsSectionProps {
+  tools?: Array<{ name: string; logo?: string }>;
   className?: string;
 }
 
@@ -34,8 +35,10 @@ const TOOLS = [
   },
 ];
 
-export function CourseToolsSection({ className }: CourseToolsSectionProps) {
+export function CourseToolsSection({ tools, className }: CourseToolsSectionProps) {
   const t = useTranslations("courseDetails");
+  const items = tools ?? TOOLS;
+  if (items.length === 0) return null;
 
   return (
     <div className={cn("flex flex-col font-plus-jakarta-sans", className)}>
@@ -44,7 +47,7 @@ export function CourseToolsSection({ className }: CourseToolsSectionProps) {
       </h2>
 
       <div className="mt-6 flex max-w-full flex-wrap items-center gap-2 sm:gap-3 lg:gap-4">
-        {TOOLS.map((tool) => (
+        {items.map((tool) => (
           <div
             key={tool.name}
             className="flex h-11 w-fit max-w-full shrink-0 items-center justify-center gap-2 rounded-[10px] bg-[#F2F0ED] px-3 py-2 shadow-2xs transition-all duration-200 hover:scale-105 hover:bg-[#EAE7E2] sm:h-14 sm:gap-2.5 sm:rounded-[12px] sm:px-5 sm:py-3 lg:h-16"

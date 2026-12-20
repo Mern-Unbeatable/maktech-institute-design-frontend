@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
-import { InstructorCreateAssignmentView } from "@/features/instructor/components/InstructorCreateAssignmentView";
-import { MOCK_INSTRUCTOR_ASSIGNMENT_DATA } from "@/features/instructor/mocks/instructorAssignmentMockData";
+import { InstructorAssignmentLoader } from "@/features/instructor/components/InstructorAssignmentLoader";
 import { routing } from "@/i18n/routing";
 import { buildMetadata } from "@/lib/seo";
 import bnMessages from "@/messages/bn.json";
@@ -11,6 +10,7 @@ import enMessages from "@/messages/en.json";
 
 interface InstructorCreateAssignmentPageProps {
   params: Promise<{ locale: string; slug: string }>;
+  searchParams: Promise<{ lessonId?: string }>;
 }
 
 export function generateStaticParams() {
@@ -54,30 +54,18 @@ export async function generateMetadata({
 
 export default async function InstructorCreateAssignmentPage({
   params,
+  searchParams,
 }: InstructorCreateAssignmentPageProps) {
   const { locale, slug } = await params;
+  const { lessonId } = await searchParams;
   setRequestLocale(locale);
 
   const messages = locale === "bn" ? bnMessages : enMessages;
 
-  const formattedTitle = slug
-    .split("-")
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(" ");
-
-  const assignmentData = {
-    ...MOCK_INSTRUCTOR_ASSIGNMENT_DATA,
-    courseSlug: slug,
-    courseTitle: formattedTitle,
-  };
-
   return (
     <NextIntlClientProvider locale={locale} messages={messages}>
       <div className="w-full min-h-screen bg-[#F7F7F5] p-4 sm:p-6 lg:p-8">
-        <InstructorCreateAssignmentView
-          initialData={assignmentData}
-          courseSlug={slug}
-        />
+        <InstructorAssignmentLoader slug={slug} lessonId={lessonId} />
       </div>
     </NextIntlClientProvider>
   );

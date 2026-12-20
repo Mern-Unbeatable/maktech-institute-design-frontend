@@ -2,27 +2,44 @@
 
 import { Eye, Search, Users } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 
 import { Pagination } from "@/components/common/Pagination";
 import { Badge } from "@/components/ui/Badge";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils/cn";
 
-import { ADMIN_STUDENTS_MOCK_DATA } from "../mocks/adminStudentsMockData";
+import {
+  listAdminStudents,
+  studentApiErrorMessage,
+  type AdminStudentListStatus,
+} from "../api/adminStudentsApi";
 import type {
+  AdminCourseStatDto,
   AdminManagedStudentDto,
+  AdminStudentCourseOptionDto,
   AdminStudentDeliveryType,
-  AdminStudentManagementDto,
 } from "../types";
 
-export type AdminStudentStatusFilter = "all" | "active" | "danger";
+export type AdminStudentStatusFilter = AdminStudentListStatus;
 
 const ITEMS_PER_PAGE = 6;
 const TABLE_TOP_ID = "admin-students-table-top";
 
+const EMPTY_STATS: AdminCourseStatDto[] = [
+  { id: "total", labelKey: "totalStudents", value: "0" },
+  { id: "active", labelKey: "activeStudents", value: "0" },
+  { id: "inactive", labelKey: "inactiveStudents", value: "0" },
+  { id: "new", labelKey: "newThisMonth", value: "0" },
+];
+
+const ALL_COURSES: AdminStudentCourseOptionDto = {
+  id: "all",
+  label: "All courses",
+  labelBn: "সকল কোর্স",
+};
+
 export interface AdminStudentManagementViewProps {
-  data?: AdminStudentManagementDto;
   className?: string;
 }
 
@@ -46,18 +63,67 @@ function deliveryBadgeVariant(
  * LAYOUT: Header → stats → filter bar → peach-header table → Pagination footer; View → details page.
  */
 export function AdminStudentManagementView({
-  data = ADMIN_STUDENTS_MOCK_DATA,
   className,
 }: AdminStudentManagementViewProps) {
   const t = useTranslations("adminStudents");
   const locale = useLocale();
   const isBangla = locale === "bn";
 
+  const [students, setStudents] = useState<AdminManagedStudentDto[]>([]);
+  const [stats, setStats] = useState<AdminCourseStatDto[]>(EMPTY_STATS);
+  const [courseOptions, setCourseOptions] = useState<AdminStudentCourseOptionDto[]>([
+    ALL_COURSES,
+  ]);
+  const [total, setTotal] = useState(0);
   const [search, setSearch] = useState("");
+  const [appliedSearch, setAppliedSearch] = useState("");
   const [courseId, setCourseId] = useState("all");
   const [statusFilter, setStatusFilter] =
     useState<AdminStudentStatusFilter>("all");
   const [currentPage, setCurrentPage] = useState(1);
+  const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const query = search.trim();
+    const timer = window.setTimeout(
+      () => setAppliedSearch(query),
+      query ? 300 : 0,
+    );
+    return () => window.clearTimeout(timer);
+  }, [search]);
+
+  useEffect(() => {
+    let mounted = true;
+    setIsLoading(true);
+    listAdminStudents({
+      search: appliedSearch,
+      courseId,
+      status: statusFilter,
+      page: currentPage,
+      limit: ITEMS_PER_PAGE,
+    })
+      .then((data) => {
+        if (!mounted) return;
+        setStudents(data.students);
+        setStats(data.stats);
+        setCourseOptions(
+          data.courseOptions.length > 0 ? data.courseOptions : [ALL_COURSES],
+        );
+        setTotal(data.total);
+        setLoadError(null);
+      })
+      .catch((error: unknown) => {
+        if (!mounted) return;
+        setLoadError(studentApiErrorMessage(error, t("loadError")));
+      })
+      .finally(() => {
+        if (mounted) setIsLoading(false);
+      });
+    return () => {
+      mounted = false;
+    };
+  }, [appliedSearch, courseId, currentPage, statusFilter, t]);
 
   const formatNumber = (num: number | string): string => {
     if (!isBangla) return String(num);
@@ -65,44 +131,14 @@ export function AdminStudentManagementView({
     return String(num).replace(/\d/g, (d) => bnDigits[parseInt(d, 10)] ?? d);
   };
 
-  const filteredStudents = useMemo(() => {
-    const query = search.trim().toLowerCase();
-    return data.students.filter((student) => {
-      const matchesCourse = courseId === "all" || student.courseId === courseId;
-      const matchesStatus =
-        statusFilter === "all" || student.statusTone === statusFilter;
-      if (!matchesCourse || !matchesStatus) return false;
-      if (!query) return true;
-      const name = (
-        isBangla && student.nameBn ? student.nameBn : student.name
-      ).toLowerCase();
-      const course = (
-        isBangla && student.courseTitleBn
-          ? student.courseTitleBn
-          : student.courseTitle
-      ).toLowerCase();
-      return (
-        name.includes(query) ||
-        student.email.toLowerCase().includes(query) ||
-        course.includes(query)
-      );
-    });
-  }, [courseId, data.students, isBangla, search, statusFilter]);
-
-  const totalCount = filteredStudents.length;
-  const totalPages = Math.max(1, Math.ceil(totalCount / ITEMS_PER_PAGE));
+  const totalPages = Math.max(1, Math.ceil(total / ITEMS_PER_PAGE));
   const safePage = Math.min(currentPage, totalPages);
-
-  const paginatedStudents = useMemo(() => {
-    const start = (safePage - 1) * ITEMS_PER_PAGE;
-    return filteredStudents.slice(start, start + ITEMS_PER_PAGE);
-  }, [filteredStudents, safePage]);
-
-  const startIdx = totalCount === 0 ? 0 : (safePage - 1) * ITEMS_PER_PAGE + 1;
-  const endIdx = Math.min(safePage * ITEMS_PER_PAGE, totalCount);
+  const startIdx = total === 0 ? 0 : (safePage - 1) * ITEMS_PER_PAGE + 1;
+  const endIdx = Math.min(safePage * ITEMS_PER_PAGE, total);
 
   const resetFilters = () => {
     setSearch("");
+    setAppliedSearch("");
     setCourseId("all");
     setStatusFilter("all");
     setCurrentPage(1);
@@ -131,8 +167,11 @@ export function AdminStudentManagementView({
         </p>
       </div>
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
-        {data.stats.map((stat) => (
+      <div
+        className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4"
+        aria-busy={isLoading}
+      >
+        {(isLoading && stats === EMPTY_STATS ? EMPTY_STATS : stats).map((stat) => (
           <div
             key={stat.id}
             className="flex h-20 flex-col justify-between rounded-[13px] border border-[#E8E9ED] bg-white p-[15px]"
@@ -140,9 +179,13 @@ export function AdminStudentManagementView({
             <p className="font-plus-jakarta-sans text-xs font-semibold text-[#697386] sm:text-sm">
               {t(`stats.${stat.labelKey}`)}
             </p>
-            <p className="font-manrope text-lg font-extrabold text-[#121212] sm:text-[21px]">
-              {stat.value}
-            </p>
+            {isLoading ? (
+              <span className="h-6 w-12 animate-pulse rounded-[6px] bg-[#EEF0F3]" />
+            ) : (
+              <p className="font-manrope text-lg font-extrabold text-[#121212] sm:text-[21px]">
+                {formatNumber(stat.value)}
+              </p>
+            )}
           </div>
         ))}
       </div>
@@ -175,7 +218,7 @@ export function AdminStudentManagementView({
           aria-label={t("courseLabel")}
           className="font-plus-jakarta-sans h-11 w-full shrink-0 cursor-pointer rounded-[8px] border border-[#E8E9ED] bg-white px-3 text-sm text-[#5F6571] outline-none sm:w-[220px]"
         >
-          {data.courseOptions.map((option) => (
+          {courseOptions.map((option) => (
             <option key={option.id} value={option.id}>
               {isBangla && option.labelBn ? option.labelBn : option.label}
             </option>
@@ -205,8 +248,29 @@ export function AdminStudentManagementView({
         </button>
       </div>
 
+      {loadError ? (
+        <p className="rounded-[12px] bg-white px-4 py-6 text-center font-plus-jakarta-sans text-sm text-[#B3261E]">
+          {loadError}
+        </p>
+      ) : null}
+
       <div className="w-full overflow-hidden rounded-[12px] bg-white shadow-2xs">
-        {paginatedStudents.length > 0 ? (
+        {isLoading ? (
+          <div
+            className="flex flex-col gap-3 p-4"
+            aria-busy="true"
+            aria-live="polite"
+            aria-label={t("loadingText")}
+          >
+            {["row-1", "row-2", "row-3", "row-4", "row-5", "row-6"].map((id) => (
+              <div
+                key={id}
+                aria-hidden="true"
+                className="h-12 animate-pulse rounded-[8px] bg-[#EEF0F3]"
+              />
+            ))}
+          </div>
+        ) : students.length > 0 ? (
           <div className="w-full overflow-x-auto">
             <table className="w-full min-w-[720px] border-collapse text-left lg:min-w-full">
               <thead className="bg-[#FFF2EB]">
@@ -256,7 +320,7 @@ export function AdminStudentManagementView({
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E4E4E4]">
-                {paginatedStudents.map((student) => (
+                {students.map((student) => (
                   <tr
                     key={student.id}
                     className="transition-colors hover:bg-[#FAF8F5]/60"
@@ -321,7 +385,7 @@ export function AdminStudentManagementView({
                     </td>
                     <td className="py-3 pr-4 pl-3 align-middle sm:py-3.5 sm:pr-5">
                       <Link
-                        href={`/admin/dashboard/students/${student.id}`}
+                        href={`/admin/dashboard/students/${student.studentId}`}
                         className="font-plus-jakarta-sans inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-[4px] border border-white bg-[#FD640F] px-2.5 py-1 text-xs font-bold text-white transition-colors hover:bg-[#ea580c] active:scale-98"
                       >
                         <Eye className="size-3.5 shrink-0" aria-hidden="true" />
@@ -345,13 +409,13 @@ export function AdminStudentManagementView({
           </div>
         )}
 
-        {totalCount > 0 ? (
+        {!isLoading && total > 0 ? (
           <div className="flex flex-col items-center justify-center gap-3 rounded-b-[12px] border-t border-[#E9E9EC] bg-[#F2F0ED] px-4 py-4 text-center sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-5 sm:py-3.5 sm:text-left">
             <p className="font-plus-jakarta-sans shrink-0 text-xs font-medium text-[#6D6F78] sm:text-[13px] sm:font-normal sm:text-[#121212]">
               {t("showingResults", {
                 start: formatNumber(startIdx),
                 end: formatNumber(endIdx),
-                total: formatNumber(totalCount),
+                total: formatNumber(total),
               })}
             </p>
             {totalPages > 1 ? (

@@ -3,6 +3,7 @@ import {
   Award,
   BanknoteArrowUp,
   Bell,
+  Bookmark,
   BookMarked,
   BookOpen,
   Calendar,
@@ -71,6 +72,13 @@ export const DASHBOARD_NAV_CONFIG: Record<UserRole, DashboardRoleNavConfig> = {
         nameBn: "আমার কোর্সসমূহ",
         href: "/student/dashboard",
         icon: Layers,
+      },
+      {
+        id: "bookmarks",
+        name: "Bookmarks",
+        nameBn: "বুকমার্ক",
+        href: "/student/dashboard/bookmarks",
+        icon: Bookmark,
       },
       {
         id: "resources",

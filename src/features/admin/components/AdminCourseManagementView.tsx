@@ -2,7 +2,7 @@
 
 import { Plus, Search } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Swal from "sweetalert2";
 import "sweetalert2/dist/sweetalert2.min.css";
 
@@ -11,9 +11,14 @@ import { ProductCard } from "@/components/common/ProductCard";
 import { Link, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils/cn";
 
-import { ADMIN_COURSES_MOCK_DATA } from "../mocks/adminCoursesMockData";
+import {
+  courseApiErrorMessage,
+  deleteAdminCourse,
+  listAdminCourses,
+} from "../api/adminCoursesApi";
 import type {
   AdminCourseManagementDto,
+  AdminCourseStatDto,
   AdminCourseStatus,
   AdminManagedCourseDto,
 } from "../types";
@@ -25,7 +30,6 @@ const ITEMS_PER_PAGE = 6;
 const CATALOG_TOP_ID = "admin-courses-catalog-top";
 
 export interface AdminCourseManagementViewProps {
-  data?: AdminCourseManagementDto;
   className?: string;
 }
 
@@ -33,8 +37,16 @@ function statusTone(status: AdminCourseStatus) {
   return status;
 }
 
+const EMPTY_STATS: AdminCourseStatDto[] = [
+  { id: "total-courses", labelKey: "totalCourses", value: "0" },
+  { id: "total-students", labelKey: "totalStudents", value: "0" },
+  { id: "total-revenue", labelKey: "totalRevenue", value: "৳0" },
+  { id: "active", labelKey: "active", value: "0" },
+  { id: "completed", labelKey: "completed", value: "0" },
+  { id: "upcoming", labelKey: "upcoming", value: "0" },
+];
+
 export function AdminCourseManagementView({
-  data = ADMIN_COURSES_MOCK_DATA,
   className,
 }: AdminCourseManagementViewProps) {
   const t = useTranslations("adminCourses");
@@ -42,39 +54,60 @@ export function AdminCourseManagementView({
   const isBangla = locale === "bn";
   const router = useRouter();
 
-  const [courses, setCourses] = useState(data.courses);
+  const [courses, setCourses] = useState<AdminManagedCourseDto[]>([]);
+  const [stats, setStats] = useState<AdminCourseStatDto[]>(EMPTY_STATS);
   const [search, setSearch] = useState("");
+  const [appliedSearch, setAppliedSearch] = useState("");
   const [period, setPeriod] = useState<AdminCoursePeriodFilter>("30d");
   const [statusFilter, setStatusFilter] =
     useState<AdminCourseStatusFilter>("all");
   const [currentPage, setCurrentPage] = useState(1);
+  const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [reloadKey, setReloadKey] = useState(0);
 
-  const filteredCourses = useMemo(() => {
-    const query = search.trim().toLowerCase();
+  useEffect(() => {
+    const query = search.trim();
+    const timer = window.setTimeout(
+      () => setAppliedSearch(query),
+      query ? 300 : 0,
+    );
+    return () => window.clearTimeout(timer);
+  }, [search]);
 
-    return courses.filter((course) => {
-      const title = (
-        isBangla && course.titleBn ? course.titleBn : course.title
-      ).toLowerCase();
-      const matchesSearch = query.length === 0 || title.includes(query);
-      const matchesStatus =
-        statusFilter === "all" || course.status === statusFilter;
-      // Period filter is visual/UI-parity for now; mock dataset is static.
-      void period;
-      return matchesSearch && matchesStatus;
-    });
-  }, [courses, isBangla, period, search, statusFilter]);
+  useEffect(() => {
+    let mounted = true;
+    setIsLoading(true);
+    listAdminCourses(period, { search: appliedSearch, status: statusFilter })
+      .then((data: AdminCourseManagementDto) => {
+        if (!mounted) return;
+        setCourses(data.courses);
+        setStats(data.stats);
+        setLoadError(null);
+      })
+      .catch((error: unknown) => {
+        if (!mounted) return;
+        setLoadError(courseApiErrorMessage(error, t("loadError")));
+      })
+      .finally(() => {
+        if (mounted) setIsLoading(false);
+      });
+    return () => {
+      mounted = false;
+    };
+  }, [appliedSearch, period, reloadKey, statusFilter, t]);
 
-  const totalPages = Math.max(1, Math.ceil(filteredCourses.length / ITEMS_PER_PAGE));
+  const totalPages = Math.max(1, Math.ceil(courses.length / ITEMS_PER_PAGE));
   const safeCurrentPage = Math.min(currentPage, totalPages);
 
   const paginatedCourses = useMemo(() => {
     const startIndex = (safeCurrentPage - 1) * ITEMS_PER_PAGE;
-    return filteredCourses.slice(startIndex, startIndex + ITEMS_PER_PAGE);
-  }, [filteredCourses, safeCurrentPage]);
+    return courses.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+  }, [courses, safeCurrentPage]);
 
   const resetFilters = () => {
     setSearch("");
+    setAppliedSearch("");
     setPeriod("30d");
     setStatusFilter("all");
     setCurrentPage(1);
@@ -106,8 +139,20 @@ export function AdminCourseManagementView({
 
     if (!result.isConfirmed) return;
 
-    setCourses((prev) => prev.filter((course) => course.id !== id));
+    try {
+      await deleteAdminCourse(id);
+    } catch (error) {
+      await Swal.fire({
+        title: t("deleteErrorTitle"),
+        text: courseApiErrorMessage(error, t("deleteError")),
+        icon: "error",
+        confirmButtonColor: "#FD640F",
+      });
+      return;
+    }
+
     setCurrentPage(1);
+    setReloadKey((value) => value + 1);
 
     await Swal.fire({
       title: t("deleteSuccessTitle"),
@@ -148,8 +193,11 @@ export function AdminCourseManagementView({
       </div>
 
       {/* Stats strip */}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6 sm:gap-4">
-        {data.stats.map((stat) => (
+      <div
+        className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6 sm:gap-4"
+        aria-busy={isLoading}
+      >
+        {(isLoading ? EMPTY_STATS : stats).map((stat) => (
           <div
             key={stat.id}
             className="flex h-20 flex-col justify-between rounded-[13px] border border-[#E8E9ED] bg-white p-[15px]"
@@ -157,9 +205,13 @@ export function AdminCourseManagementView({
             <p className="font-plus-jakarta-sans text-xs font-semibold text-[#697386] sm:text-sm">
               {t(`stats.${stat.labelKey}`)}
             </p>
-            <p className="font-manrope text-lg font-extrabold text-[#121212] sm:text-[21px]">
-              {stat.value}
-            </p>
+            {isLoading ? (
+              <span className="h-6 w-12 animate-pulse rounded-[6px] bg-[#EEF0F3]" />
+            ) : (
+              <p className="font-manrope text-lg font-extrabold text-[#121212] sm:text-[21px]">
+                {stat.value}
+              </p>
+            )}
           </div>
         ))}
       </div>
@@ -221,7 +273,32 @@ export function AdminCourseManagementView({
       </div>
 
       {/* Course grid + common pagination (6 per page / 2 rows of 3) */}
-      {filteredCourses.length > 0 ? (
+      {isLoading ? (
+        <div
+          className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3 sm:gap-6"
+          aria-busy="true"
+          aria-live="polite"
+          aria-label={t("loadingText")}
+        >
+          {["card-1", "card-2", "card-3", "card-4", "card-5", "card-6"].map((id) => (
+            <div
+              key={id}
+              aria-hidden="true"
+              className="overflow-hidden rounded-[16px] border border-[#E8E9ED] bg-white"
+            >
+              <div className="h-44 animate-pulse bg-[#EEF0F3]" />
+              <div className="flex flex-col gap-3 p-5">
+                <div className="h-4 w-24 animate-pulse rounded-[6px] bg-[#EEF0F3]" />
+                <div className="h-5 w-3/4 animate-pulse rounded-[6px] bg-[#EEF0F3]" />
+                <div className="h-4 w-full animate-pulse rounded-[6px] bg-[#EEF0F3]" />
+                <div className="h-4 w-2/3 animate-pulse rounded-[6px] bg-[#EEF0F3]" />
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : loadError ? (
+        <p className="font-plus-jakarta-sans text-sm text-[#DC2626]">{loadError}</p>
+      ) : courses.length > 0 ? (
         <>
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3 sm:gap-6">
             {paginatedCourses.map((course) => {
@@ -247,13 +324,15 @@ export function AdminCourseManagementView({
                   availableSeats={course.availableSeats}
                   totalSeats={course.totalSeats}
                   progressPercent={
-                    course.availableSeats <= 0
-                      ? 100
-                      : Math.round(
-                          ((course.totalSeats - course.availableSeats) /
-                            course.totalSeats) *
-                            100,
-                        )
+                    course.totalSeats <= 0
+                      ? 0
+                      : course.availableSeats <= 0
+                        ? 100
+                        : Math.round(
+                            ((course.totalSeats - course.availableSeats) /
+                              course.totalSeats) *
+                              100,
+                          )
                   }
                   seatLabel={seatLabelFor(course)}
                   price={course.price}
@@ -265,7 +344,9 @@ export function AdminCourseManagementView({
                   statusTone={statusTone(course.status)}
                   onEdit={() => {
                     const editSlug =
-                      course.href.split("/").filter(Boolean).pop() ?? course.id;
+                      course.slug ??
+                      course.href.split("/").filter(Boolean).pop() ??
+                      course.id;
                     router.push(`/admin/dashboard/courses/${editSlug}/edit`);
                   }}
                   onDelete={() => {
@@ -278,7 +359,7 @@ export function AdminCourseManagementView({
             })}
           </div>
 
-          {filteredCourses.length > ITEMS_PER_PAGE ? (
+          {courses.length > ITEMS_PER_PAGE ? (
             <Pagination
               page={safeCurrentPage}
               totalPages={totalPages}

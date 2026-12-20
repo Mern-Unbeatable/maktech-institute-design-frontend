@@ -2,7 +2,7 @@
 
 import { CloudUpload, Pencil, Plus, Trash2, X } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useRef, useState } from "react";
+import { forwardRef, useImperativeHandle, useRef, useState } from "react";
 
 import { FileDropzone } from "@/components/ui/FileDropzone";
 import { StarRating } from "@/components/ui/StarRating";
@@ -14,8 +14,28 @@ export interface ToolLogoDraft {
   id: string;
   source: MediaSourceMode;
   fileName: string | null;
+  file: File | null;
   previewUrl: string | null;
   url: string;
+}
+
+export interface CourseExtrasDraft {
+  tools: ToolLogoDraft[];
+  instructorName: string;
+  profession: string;
+  instructorImageSource: MediaSourceMode;
+  instructorImageName: string | null;
+  instructorImageFile: File | null;
+  instructorImageUrl: string;
+  certificateSource: MediaSourceMode;
+  certificateName: string | null;
+  certificateFile: File | null;
+  certificateUrl: string;
+  reviews: CourseReviewDraft[];
+}
+
+export interface AdminCourseExtrasStepHandle {
+  getValue: () => CourseExtrasDraft;
 }
 
 function MediaSourceSwitch({
@@ -72,10 +92,19 @@ export interface CourseReviewDraft {
   text: string;
 }
 
+export interface AdminCourseExtrasInitialValue {
+  tools: Array<{ name: string; logoUrl: string }>;
+  instructor: { name: string; profession: string; imageUrl: string };
+  certificateUrl: string;
+  reviews: Array<{ reviewerName: string; rating: number; text: string }>;
+}
+
 export interface AdminCourseExtrasStepProps {
   onBack: () => void;
   onDraft: () => void;
   onUpload: () => void;
+  isSaving?: boolean;
+  initialValue?: AdminCourseExtrasInitialValue;
   className?: string;
 }
 
@@ -96,39 +125,99 @@ function createEmptyTool(): ToolLogoDraft {
     id: nextDraftId("tool"),
     source: "upload",
     fileName: null,
+    file: null,
     previewUrl: null,
     url: "",
   };
+}
+
+function toolsFromInitial(
+  initialValue: AdminCourseExtrasInitialValue | undefined,
+): ToolLogoDraft[] {
+  if (!initialValue?.tools.length) return [createEmptyTool()];
+  return initialValue.tools.map((tool, index) => ({
+    id: nextDraftId(`tool-${index + 1}`),
+    source: "link",
+    fileName: tool.name,
+    file: null,
+    previewUrl: tool.logoUrl,
+    url: tool.logoUrl,
+  }));
 }
 
 /**
  * Create Course step 3 — tools, instructor, certificate, review.
  * LAYOUT: Tools logo tiles + Upload Other; instructor fields + image; certificate dropzone; review card; Draft/Upload.
  */
-export function AdminCourseExtrasStep({
+export const AdminCourseExtrasStep = forwardRef<
+  AdminCourseExtrasStepHandle,
+  AdminCourseExtrasStepProps
+>(function AdminCourseExtrasStep({
   onBack,
   onDraft,
   onUpload,
+  isSaving = false,
+  initialValue,
   className,
-}: AdminCourseExtrasStepProps) {
+}, ref) {
   const t = useTranslations("adminCourseForm");
   const toolInputRef = useRef<HTMLInputElement>(null);
 
-  const [tools, setTools] = useState<ToolLogoDraft[]>([createEmptyTool()]);
+  const [tools, setTools] = useState<ToolLogoDraft[]>(() =>
+    toolsFromInitial(initialValue),
+  );
   const [pendingToolId, setPendingToolId] = useState<string | null>(null);
-  const [instructorName, setInstructorName] = useState("");
-  const [profession, setProfession] = useState("");
+  const [instructorName, setInstructorName] = useState(
+    initialValue?.instructor.name ?? "",
+  );
+  const [profession, setProfession] = useState(
+    initialValue?.instructor.profession ?? "",
+  );
   const [instructorImageSource, setInstructorImageSource] =
-    useState<MediaSourceMode>("upload");
+    useState<MediaSourceMode>(
+      initialValue?.instructor.imageUrl ? "link" : "upload",
+    );
   const [instructorImageName, setInstructorImageName] = useState<string | null>(
     null,
   );
-  const [instructorImageUrl, setInstructorImageUrl] = useState("");
+  const [instructorImageFile, setInstructorImageFile] = useState<File | null>(
+    null,
+  );
+  const [instructorImageUrl, setInstructorImageUrl] = useState(
+    initialValue?.instructor.imageUrl ?? "",
+  );
   const [certificateSource, setCertificateSource] =
-    useState<MediaSourceMode>("upload");
+    useState<MediaSourceMode>(initialValue?.certificateUrl ? "link" : "upload");
   const [certificateName, setCertificateName] = useState<string | null>(null);
-  const [certificateUrl, setCertificateUrl] = useState("");
-  const [reviews, setReviews] = useState<CourseReviewDraft[]>([]);
+  const [certificateFile, setCertificateFile] = useState<File | null>(null);
+  const [certificateUrl, setCertificateUrl] = useState(
+    initialValue?.certificateUrl ?? "",
+  );
+
+  useImperativeHandle(ref, () => ({
+    getValue: () => ({
+      tools,
+      instructorName,
+      profession,
+      instructorImageSource,
+      instructorImageName,
+      instructorImageFile,
+      instructorImageUrl,
+      certificateSource,
+      certificateName,
+      certificateFile,
+      certificateUrl,
+      reviews,
+    }),
+  }));
+  const [reviews, setReviews] = useState<CourseReviewDraft[]>(() =>
+    (initialValue?.reviews ?? []).map((review, index) => ({
+      id: nextDraftId(`review-${index + 1}`),
+      reviewerName: review.reviewerName,
+      rating: review.rating,
+      text: review.text,
+    })),
+  );
   const [editingReviewId, setEditingReviewId] = useState<string | null>(null);
   const [reviewerName, setReviewerName] = useState("");
   const [rating, setRating] = useState(4);
@@ -191,7 +280,7 @@ export function AdminCourseExtrasStep({
       prev.map((tool) => {
         if (tool.id !== targetId) return tool;
         if (tool.previewUrl) URL.revokeObjectURL(tool.previewUrl);
-        return { ...tool, fileName: file.name, previewUrl: url };
+        return { ...tool, fileName: file.name, file, previewUrl: url };
       }),
     );
     if (toolInputRef.current) toolInputRef.current.value = "";
@@ -378,9 +467,10 @@ export function AdminCourseExtrasStep({
               changeLabel={t("dropzone.change")}
               removeLabel={t("dropzone.remove")}
               fileName={instructorImageName}
-              onFileSelect={(file) =>
-                setInstructorImageName(file?.name ?? null)
-              }
+              onFileSelect={(file) => {
+                setInstructorImageName(file?.name ?? null);
+                setInstructorImageFile(file);
+              }}
             />
           )}
         </div>
@@ -424,7 +514,10 @@ export function AdminCourseExtrasStep({
               changeLabel={t("dropzone.change")}
               removeLabel={t("dropzone.remove")}
               fileName={certificateName}
-              onFileSelect={(file) => setCertificateName(file?.name ?? null)}
+              onFileSelect={(file) => {
+                setCertificateName(file?.name ?? null);
+                setCertificateFile(file);
+              }}
             />
           )}
         </div>
@@ -572,14 +665,16 @@ export function AdminCourseExtrasStep({
           <button
             type="button"
             onClick={onDraft}
-            className="font-plus-jakarta-sans inline-flex cursor-pointer items-center justify-center rounded-[8px] bg-[#FFE3D3] px-5 py-2.5 text-sm font-medium text-[#110D0D] shadow-[inset_0_4px_4px_rgba(0,0,0,0.25)] transition-opacity hover:opacity-95"
+            disabled={isSaving}
+            className="font-plus-jakarta-sans inline-flex cursor-pointer items-center justify-center rounded-[8px] bg-[#FFE3D3] px-5 py-2.5 text-sm font-medium text-[#110D0D] shadow-[inset_0_4px_4px_rgba(0,0,0,0.25)] transition-opacity hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {t("extras.draft")}
           </button>
           <button
             type="button"
             onClick={onUpload}
-            className="font-plus-jakarta-sans inline-flex cursor-pointer items-center justify-center rounded-[8px] bg-[#FD640F] px-5 py-2.5 text-sm font-medium text-white shadow-[inset_0_4px_4px_rgba(0,0,0,0.25)] transition-opacity hover:opacity-95"
+            disabled={isSaving}
+            className="font-plus-jakarta-sans inline-flex cursor-pointer items-center justify-center rounded-[8px] bg-[#FD640F] px-5 py-2.5 text-sm font-medium text-white shadow-[inset_0_4px_4px_rgba(0,0,0,0.25)] transition-opacity hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {t("extras.upload")}
           </button>
@@ -587,4 +682,4 @@ export function AdminCourseExtrasStep({
       </div>
     </div>
   );
-}
+});
