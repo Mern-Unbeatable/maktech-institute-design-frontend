@@ -1,7 +1,7 @@
 "use client";
 
 import type { PptxViewer, SlideHandle } from "@aiden0z/pptx-renderer";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Download } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 
@@ -146,6 +146,23 @@ export function ClassroomLectureSheetViewer({ src, title }: { src: string; title
     void viewer.renderSlide(index);
   };
 
+  const downloadSheet = async () => {
+    const filename = `${title.replace(/[\\/:*?"<>|]+/g, " ").trim() || "lecture-sheet"}.pptx`;
+    try {
+      const response = await fetch(src);
+      if (!response.ok) throw new Error("lecture sheet missing");
+      const blob = await response.blob();
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = filename;
+      link.click();
+      URL.revokeObjectURL(url);
+    } catch {
+      window.open(src, "_blank", "noopener,noreferrer");
+    }
+  };
+
   return (
     <div className="overflow-hidden rounded-[16px] border border-neutral-200/80 bg-white">
       <div className="flex bg-[#F4F5F7] sm:min-h-[280px]">
@@ -215,6 +232,14 @@ export function ClassroomLectureSheetViewer({ src, title }: { src: string; title
             <ChevronRight className="size-4" />
           </button>
         </div>
+        <button
+          type="button"
+          onClick={() => void downloadSheet()}
+          className="ml-auto inline-flex items-center gap-1.5 rounded-[8px] bg-[#121212] px-3 py-1.5 font-manrope text-xs font-semibold text-white sm:hidden"
+        >
+          <Download className="size-3.5" />
+          {t("downloadLecture")}
+        </button>
       </div>
     </div>
   );
