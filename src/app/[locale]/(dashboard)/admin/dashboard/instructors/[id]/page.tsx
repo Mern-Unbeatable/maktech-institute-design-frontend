@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 
+import { ComingSoonPage } from "@/components/dashboard/ComingSoonPage";
+import { isDashboardPageEnabled } from "@/config/dashboardFeatureFlags";
 import { AdminInstructorDetailsView } from "@/features/admin/components/AdminInstructorDetailsView";
 import { getAdminInstructorDetails } from "@/features/admin/mocks/adminInstructorDetailsMockData";
 import { ADMIN_INSTRUCTORS_MOCK_DATA } from "@/features/admin/mocks/adminInstructorsMockData";
@@ -50,6 +52,14 @@ export default async function AdminInstructorDetailsPage({
 }: AdminInstructorDetailsPageProps) {
   const { locale, id } = await params;
   setRequestLocale(locale);
+
+  if (!isDashboardPageEnabled("admin", "instructors")) {
+    return (
+      <div className="w-full bg-[#F7F7F5] p-4 sm:p-6 lg:p-8">
+        <ComingSoonPage title="Instructor Management" />
+      </div>
+    );
+  }
 
   const t = await getTranslations({
     locale,

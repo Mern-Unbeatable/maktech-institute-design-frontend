@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 
+import { ComingSoonPage } from "@/components/dashboard/ComingSoonPage";
+import { isDashboardPageEnabled } from "@/config/dashboardFeatureFlags";
 import { StudentCommunityPostDetailView } from "@/features/student/components/StudentCommunityPostDetailView";
 import { STUDENT_COMMUNITY_POSTS } from "@/features/student/mocks/studentCommunityMockData";
 import { routing } from "@/i18n/routing";
@@ -50,6 +52,14 @@ export default async function InstructorCommunityPostDetailPage({
 }: InstructorCommunityPostPageProps) {
   const { locale, id } = await params;
   setRequestLocale(locale);
+
+  if (!isDashboardPageEnabled("instructor", "community")) {
+    return (
+      <div className="w-full bg-[#F7F7F5] p-4 sm:p-6 lg:p-8">
+        <ComingSoonPage title="Community" />
+      </div>
+    );
+  }
 
   const messages = locale === "bn" ? bnMessages : enMessages;
   const data = await Container.getInstance()
