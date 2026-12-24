@@ -149,6 +149,15 @@ export async function listCatalogCourses(courseType?: CatalogCourseDto["courseTy
   return unwrap(response).courses;
 }
 
+export async function enrollFreeCourse(idOrSlug: string) {
+  const response = await apiClient.post<ApiEnvelope<{ slug: string; enrolled: boolean }>>(
+    `/student/courses/${encodeURIComponent(idOrSlug)}/enroll`,
+    {},
+    { headers: authHeaders() },
+  );
+  return unwrap(response);
+}
+
 export async function getStudentCourse(slug: string) {
   const response = await apiClient.get<ApiEnvelope<StudentCourseLearningDetailsDto>>(
     `/student/courses/${slug}`,

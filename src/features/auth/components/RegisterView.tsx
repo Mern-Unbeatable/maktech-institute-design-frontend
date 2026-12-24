@@ -1,9 +1,12 @@
 "use client";
 
 import { LogIn, MessageCircleQuestion } from "lucide-react";
+import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 
 import { Link } from "@/i18n/navigation";
+
+import { safeNextPath } from "../safeNextPath";
 
 import { AuthProvider } from "../context/AuthContext";
 import { AuthSplitLayout } from "./AuthSplitLayout";
@@ -15,6 +18,9 @@ export interface RegisterViewProps {
 
 function RegisterContent({ className }: RegisterViewProps) {
   const t = useTranslations("registerPage");
+  const searchParams = useSearchParams();
+  const nextPath = safeNextPath(searchParams.get("next"));
+  const loginHref = nextPath ? `/login?next=${encodeURIComponent(nextPath)}` : "/login";
 
   return (
     <AuthSplitLayout
@@ -47,7 +53,7 @@ function RegisterContent({ className }: RegisterViewProps) {
             <LogIn className="text-brand-action size-4" />
             <span>{t("footer.hasAccount")}</span>
             <Link
-              href="/login"
+              href={loginHref}
               className="text-brand-action hover:text-brand-action-hover font-bold underline-offset-2 transition-colors hover:underline"
             >
               {t("footer.signInCta")}

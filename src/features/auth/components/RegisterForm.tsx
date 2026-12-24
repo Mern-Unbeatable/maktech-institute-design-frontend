@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowRight, Eye, EyeOff, Loader2, Lock, Mail, Phone, User } from "lucide-react";
+import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
@@ -8,6 +9,7 @@ import { useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils/cn";
 
 import { useAuth } from "../context/AuthContext";
+import { safeNextPath } from "../safeNextPath";
 import type { RegisterCredentialsDto } from "../types";
 
 const BD_MOBILE_PREFIX = "01";
@@ -38,7 +40,9 @@ export interface RegisterFormProps {
 export function RegisterForm({ className, onSuccess }: RegisterFormProps) {
   const t = useTranslations("registerPage.form");
   const router = useRouter();
+  const searchParams = useSearchParams();
   const { register, activeAction } = useAuth();
+  const nextPath = safeNextPath(searchParams.get("next"));
 
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
@@ -101,10 +105,11 @@ export function RegisterForm({ className, onSuccess }: RegisterFormProps) {
       };
       const response = await register(credentials);
       if (response.success) {
+        const redirectTo = nextPath ?? response.redirectTo;
         if (onSuccess) {
-          onSuccess(response.redirectTo);
+          onSuccess(redirectTo);
         } else {
-          router.push(response.redirectTo);
+          router.push(redirectTo);
         }
       } else {
         setErrorMessage(response.message ?? t("errors.generalFailure"));

@@ -1,9 +1,12 @@
 "use client";
 
 import { MessageCircleQuestion, UserPlus } from "lucide-react";
+import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 
 import { Link } from "@/i18n/navigation";
+
+import { safeNextPath } from "../safeNextPath";
 
 import { AuthProvider } from "../context/AuthContext";
 import { AuthSplitLayout } from "./AuthSplitLayout";
@@ -15,6 +18,9 @@ export interface LoginViewProps {
 
 function LoginContent({ className }: LoginViewProps) {
   const t = useTranslations("loginPage");
+  const searchParams = useSearchParams();
+  const nextPath = safeNextPath(searchParams.get("next"));
+  const signupHref = nextPath ? `/signup?next=${encodeURIComponent(nextPath)}` : "/signup";
 
   return (
     <AuthSplitLayout
@@ -47,7 +53,7 @@ function LoginContent({ className }: LoginViewProps) {
             <UserPlus className="size-4 text-brand-action" />
             <span>{t("footer.noAccount")}</span>
             <Link
-              href="/signup"
+              href={signupHref}
               className="font-bold text-brand-action underline-offset-2 transition-colors hover:text-brand-action-hover hover:underline"
             >
               {t("footer.signUpCta")}

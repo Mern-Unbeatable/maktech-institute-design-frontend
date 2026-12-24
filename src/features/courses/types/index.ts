@@ -49,6 +49,9 @@ export interface CourseDetailsDto extends CourseDto {
   learningOutcomes?: string[];
   afterCompletionText?: string;
   experienceRequirements?: string;
+  eligibility?: string;
+  location?: string;
+  learningMode?: string;
   closingNote?: string;
   cardBanner?: string;
   stickyChecklist?: string[];

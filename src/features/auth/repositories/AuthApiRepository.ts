@@ -151,9 +151,13 @@ export class AuthApiRepository implements IAuthRepository {
       const user = unwrap(response);
       persistSession(user, token);
       return user;
-    } catch {
-      clearSession();
-      return null;
+    } catch (error) {
+      if (error instanceof ApiClientError && error.status === 401) {
+        clearSession();
+        return null;
+      }
+      // Rate limit or outage: the token may still be valid, keep the saved user
+      return this.fallback.getCurrentUser();
     }
   }
 

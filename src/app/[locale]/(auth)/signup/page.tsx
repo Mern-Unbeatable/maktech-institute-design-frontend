@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
+import { Suspense } from "react";
 
 import { RegisterView } from "@/features/auth";
 import { routing } from "@/i18n/routing";
@@ -36,5 +37,9 @@ export default async function SignupPage({ params }: SignupPageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
 
-  return <RegisterView />;
+  return (
+    <Suspense>
+      <RegisterView />
+    </Suspense>
+  );
 }

@@ -49,9 +49,20 @@ export function AboutMissionCollageSection({
           {/* Left Section (7 cols): Headline spanning on top + 2 photo columns below */}
           <div className="lg:col-span-7 flex flex-col">
             {/* Headline spanning across both sub-columns */}
-            <h2 className="font-manrope text-xl sm:text-2xl lg:text-[27px] font-bold text-[#1B1C1A] leading-[1.32] tracking-tight mb-5 sm:mb-6 lg:mb-7">
-              {data.missionText}
-            </h2>
+            <div className="mb-5 flex flex-col gap-3 sm:mb-6 lg:mb-7">
+              {data.missionText.split(/\n+/).filter(Boolean).map((paragraph, index) => (
+                <p
+                  key={index}
+                  className={
+                    index === 0
+                      ? "font-manrope text-xl sm:text-2xl lg:text-[27px] font-bold text-[#1B1C1A] leading-[1.32] tracking-tight"
+                      : "font-plus-jakarta-sans text-sm sm:text-base leading-relaxed text-neutral-700"
+                  }
+                >
+                  {paragraph}
+                </p>
+              ))}
+            </div>
 
             {/* Sub-grid of photos starting immediately beneath the headline */}
             <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-5 lg:gap-6 items-start">

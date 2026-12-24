@@ -102,7 +102,7 @@ export function Navbar({ className, megaMenuData }: NavbarProps) {
         onMouseLeave={handleMouseLeave}
       >
         <Link
-          href="/courses"
+          href="/courses?type=free"
           onClick={() => setIsOpen(false)}
           className="font-manrope hover:text-brand-primary focus-visible:ring-brand-action flex cursor-pointer items-center py-1 text-base font-medium text-neutral-900 transition-colors focus-visible:ring-2 focus-visible:outline-none"
         >

@@ -62,7 +62,8 @@ function matchesDeliveryMode(course: CourseDto, mode: CourseDeliveryMode): boole
   }
 
   const badgeType = (course.badgeType ?? "Online").toLowerCase();
-  return mode === "online" ? badgeType === "online" : badgeType === "offline";
+  const offline = badgeType === "offline" || badgeType === "অফলাইন";
+  return mode === "offline" ? offline : !offline;
 }
 
 /**
@@ -153,7 +154,7 @@ export function CourseGridSection({
   courses,
   showCategories = true,
   showDeliveryTabs = false,
-  initialDeliveryMode = "online",
+  initialDeliveryMode = "free",
   paddingTop = "none",
   paddingBottom = "lg",
   defaultCourseVariant,

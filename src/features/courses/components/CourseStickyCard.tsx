@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/Button";
 import { useCart } from "@/features/cart";
+import { useFreeCourseRegistration } from "@/features/courses/hooks/useFreeCourseRegistration";
 import type { CourseDetailsDto } from "@/features/courses/types";
 import { useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils/cn";
@@ -48,12 +49,16 @@ export function CourseStickyCard({
   const t = useTranslations("courseDetails");
   const { addItem, isInCart } = useCart();
   const router = useRouter();
+  const { register, isRegistering, registerError } = useFreeCourseRegistration(course);
 
   const inCart = isInCart(course.id);
 
   const promoCode = course.promoCode ?? "Ismail";
   const promoDiscount = course.promoDiscountText ?? "40%";
-  const cardImage = course.cardBanner ?? "/courses/dm-creative-agency.svg";
+  const cardImage =
+    course.cardBanner ||
+    course.thumbnail ||
+    (hideMarketingMeta ? "/logo.png" : "/courses/dm-creative-agency.svg");
   const isSvg = cardImage.endsWith(".svg");
 
   const handleAddToCart = () => {
@@ -103,6 +108,10 @@ export function CourseStickyCard({
   };
 
   const handleGetAdmitted = () => {
+    if (course.variant === "free") {
+      void register();
+      return;
+    }
     handleAddToCart();
     router.push("/cart");
   };
@@ -128,7 +137,7 @@ export function CourseStickyCard({
 
       <div className="mt-4 flex flex-wrap items-baseline gap-2.5">
         <span className="font-manrope text-2xl font-extrabold text-neutral-900 sm:text-3xl">
-          ৳{course.price ? Number(course.price).toLocaleString("en-US") : "4,680"}
+          ৳{Number(course.price ?? 0).toLocaleString("en-US")}
         </span>
         {course.originalPrice ? (
           <span className="font-sans text-sm font-medium text-neutral-400 line-through sm:text-base">
@@ -152,10 +161,7 @@ export function CourseStickyCard({
         </h4>
 
         <div className="mt-3.5 grid grid-cols-1 gap-x-4 gap-y-2.5 text-xs text-neutral-700 sm:grid-cols-2">
-          {(course.stickyChecklist?.length
-            ? course.stickyChecklist
-            : [...LEFT_COLUMN_CHECKLIST, ...RIGHT_COLUMN_CHECKLIST]
-          ).map((item, idx) => (
+          {(course.stickyChecklist ?? [...LEFT_COLUMN_CHECKLIST, ...RIGHT_COLUMN_CHECKLIST]).map((item, idx) => (
             <div key={idx} className="flex items-start gap-1.5 leading-snug">
               <Check
                 className="mt-0.5 size-3.5 shrink-0 text-emerald-600"
@@ -172,11 +178,22 @@ export function CourseStickyCard({
           <Button
             variant="primary"
             onClick={handleGetAdmitted}
+            disabled={isRegistering}
             className="group w-full cursor-pointer justify-center rounded-[8px] py-3 text-xs font-semibold shadow-xs sm:flex-1 sm:text-sm"
           >
-            <span>{t("getAdmitted")}</span>
+            <span>{course.variant === "free" ? t("registerForFree") : t("getAdmitted")}</span>
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
           </Button>
+          {course.variant === "free" ? (
+          <button
+            type="button"
+            onClick={() => router.push("/contact")}
+            className="group inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-[8px] bg-neutral-900 py-3 text-xs font-semibold text-white transition-all hover:bg-neutral-800 sm:flex-1 sm:text-sm"
+          >
+            <span>{t("contactUs")}</span>
+            <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+          </button>
+          ) : (
           <button
             type="button"
             onClick={handleAddToCart}
@@ -199,7 +216,11 @@ export function CourseStickyCard({
               </>
             )}
           </button>
+          )}
         </div>
+      ) : null}
+      {registerError ? (
+        <p className="mt-3 text-sm text-red-600">{registerError}</p>
       ) : null}
     </div>
   );

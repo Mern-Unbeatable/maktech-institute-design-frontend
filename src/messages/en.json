@@ -204,18 +204,26 @@
     "rating": "{rating} ({count})",
     "promoBadge": "Use this promo code to get {discount} discount: {code}",
     "liveClasses": "{count} Live Classes",
+    "practicalClasses": "{count} Practical Classes",
+    "preparedLessons": "{count} Prepared Lessons",
     "modules": "{count} Modules",
     "certificateIncluded": "Certificate Included",
     "projects": "{count} Projects",
     "batchStart": "Batch start",
     "classTime": "Class Time",
     "availableSeat": "Available Seat",
+    "eligibility": "Eligibility",
+    "location": "Location",
     "getAdmitted": "Get Admitted To The Batch",
     "addToCart": "Add to cart",
+    "registerForFree": "Register for Free",
+    "contactUs": "Contact Us",
+    "studentLoginRequired": "Please sign in with a student account to register.",
+    "enrollFailed": "Could not complete registration. Please try again.",
     "aboutHeading": "About This Course",
     "whatYoullLearn": "What You'll Learn:",
     "whatYoullGetAfter": "What Will You Get After Completing the Course?",
-    "canYouJoin": "Can You Join Without Any Previous Digital Marketing Experience?",
+    "canYouJoin": "Can You Join Without Any Previous Experience?",
     "stickyCardHeading": "What You'll Get in This Course:",
     "curriculumHeading": "{modules} Modules, {classes} Classes",
     "curriculumSubtitle": "{projects} Projects, {resources} resources",
@@ -295,7 +303,7 @@
     "description": "Description"
   },
   "footer": {
-    "tagline": "Learn practical digital skills with instructor-led courses, hands-on projects and mentor feedback at MakTech Institute.",
+    "tagline": "MAKTECH Institute is a professional IT training institute dedicated to helping learners develop practical technology skills through professional training, expert guidance, and career-focused learning.",
     "coursesHeading": "Courses",
     "companyHeading": "Company",
     "supportHeading": "Support",
@@ -309,7 +317,14 @@
       "videoEditing": "Video Editing",
       "cyberSecurity": "Cyber Security",
       "networking": "Networking & IT Support",
-      "industrialAutomation": "Industrial Automation"
+      "stemForKids": "STEM for Kids",
+      "ielts": "IELTS",
+      "industrialAutomation": "Industrial Automation",
+      "iotRobotics": "IoT & Robotics",
+      "govtJobCoaching": "Govt. Job Coaching",
+      "ict": "ICT",
+      "uiUxDesign": "UI/UX Design",
+      "businessFreelancing": "Business & Freelancing"
     },
     "company": {
       "aboutUs": "About Us",
@@ -710,19 +725,19 @@
   },
   "termsPage": {
     "metaTitle": "Terms & Conditions — MAKTECH Institute",
-    "metaDescription": "Please read these terms carefully to understand the guidelines and conditions that apply when using MakTech Institute and its learning services.",
+    "metaDescription": "These Terms & Conditions explain the rules that apply when using the MAKTECH Institute website, enrolling in courses, making payments, and accessing educational services.",
     "breadcrumb": "Terms & Conditions",
     "badge": "INSTITUTIONAL POLICY",
     "title": "Terms & Conditions",
-    "subtitle": "Please read these terms carefully to understand the guidelines and conditions that apply when using MakTech Institute and its learning services.",
+    "subtitle": "These Terms & Conditions explain the rules, policies, and responsibilities that apply when using our website, enrolling in courses, making payments, and accessing our educational services.",
     "lastUpdatedLabel": "Last Updated",
     "appliesLabel": "Applies",
     "governingCodeLabel": "Governing Code",
     "bindingNoticeBadge": "NOTICE OF BINDING AGREEMENT",
-    "bindingNoticeText": "By accessing any courseware, interactive virtual labs, live masterclasses, or communication servers operated by MakTech Institute, you formally acknowledge that you have reviewed, understood, and consented to comply with all provisions delineated in Sections 01 through 13 below.",
+    "bindingNoticeText": "By accessing our website, creating an account, enrolling in an online or offline course, or using any educational service provided by MAKTECH Institute, you agree to comply with these Terms & Conditions and Sections 01 through 13 below.",
     "backToTop": "Back to Top",
     "documentVersionLabel": "Document Version",
-    "legalDisclaimer": "All legal copy is placeholder content and must be reviewed against MakTech Institute's actual policies before publication."
+    "legalDisclaimer": "The latest revision date is displayed on this page. Please review these Terms & Conditions periodically."
   },
   "privacyPage": {
     "metaTitle": "Privacy Policy — MAKTECH Institute",
@@ -736,7 +751,7 @@
     "documentVersionLabel": "Document Version",
     "refLabel": "Ref",
     "legalNoteLabel": "Legal Note",
-    "legalNoteText": "All policy text is draft placeholder content. It must be reviewed and adapted to MakTech Institute's actual data collection, storage, sharing, and deletion practices, as well as applicable privacy laws, before publication."
+    "legalNoteText": "We are committed to respecting student privacy and using personal information responsibly for educational and academic purposes."
   },
   "subProcessorsPage": {
     "metaTitle": "Sub-processors & Third-Party Service Providers — MAKTECH Institute",
@@ -888,7 +903,7 @@
   },
   "aboutPage": {
     "metaTitle": "About Us — MakTech Institute",
-    "metaDescription": "Empowering minds through learning and turning skills into opportunities. Meet the team, pedagogical model, and vision behind MakTech Institute.",
+    "metaDescription": "Empowering learners through practical IT education and industry-ready skills at MAKTECH Institute.",
     "breadcrumb": "About Us"
   },
   "notFoundPage": {
@@ -1282,6 +1297,16 @@
       "modulesCountTag": "{count} Modules",
       "marketingLab": "MakTech Digital Marketing Lab",
       "resourcesEmpty": "No resource is linked to this class yet.",
+      "lectureSheet": "Lecture sheet",
+      "downloadLecture": "Download lecture sheet",
+      "openLecture": "Open lecture sheet",
+      "lectureLoading": "Loading lecture sheet...",
+      "lectureLoadError": "Could not open this lecture sheet.",
+      "previousSlide": "Previous slide",
+      "nextSlide": "Next slide",
+      "slideNumber": "Slide {number}",
+      "slidePosition": "{current} / {total}",
+      "noClassMedia": "This class has no video or lecture sheet yet.",
       "slidesResource": "Google Ads Foundation Slides (PDF)",
       "slidesSize": "2.4 MB • Updated Dec 2026",
       "templateResource": "Campaign Structure Template (XLSX)",

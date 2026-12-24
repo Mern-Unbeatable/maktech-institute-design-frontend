@@ -1,5 +1,6 @@
 export * from "./components/CourseCertificateSection";
 export * from "./components/CourseDetailsHero";
+export * from "./components/FreeCourseRegisterResume";
 export * from "./components/CourseInstructorCard";
 export * from "./components/CourseModulesAccordion";
 export * from "./components/CourseReviewsSection";

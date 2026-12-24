@@ -41,6 +41,7 @@ import type {
   StudentQuizDto,
 } from "../types";
 import { AssignmentWorkspaceView } from "./AssignmentWorkspaceView";
+import { ClassroomLectureSheetViewer } from "./ClassroomLectureSheetViewer";
 import { ClassroomVideoPlayer } from "./ClassroomVideoPlayer";
 import { StudentModulesAccordion } from "./StudentModulesAccordion";
 import { StudentQuizView } from "./StudentQuizView";
@@ -120,21 +121,19 @@ export function StudentClassroomPlayerView({
         moduleNumber: initialModule?.number,
       }
     : {
-      id: "item-1",
-      title: "Introduction to Google Ads & Digital Advertising",
-      type: "live_class" as const,
+      id: "",
+      title: "",
+      type: "recording" as const,
       badgeLabelKey: "liveClass" as const,
-      dateText: "12 December, 2026",
-      completed: true,
+      dateText: "",
+      completed: false,
       actionType: "recording" as const,
-      actionLabelKey: "classRecording" as const,
-      videoUrl: "/institute-showcase.mp4",
-      videoPoster: "/images/student/classroom-video-poster.jpg",
-      duration: "12:45",
-      moduleTitle: "Google Ads Foundation & AI Integration",
-      moduleNumber: "01",
-      description:
-        "In this comprehensive session, learn the core foundations of Google Ads, account configuration, campaign structures, and how to utilize AI-driven bidding algorithms for maximum conversion performance.",
+      videoUrl: "",
+      videoPoster: "",
+      duration: "",
+      moduleTitle: "",
+      moduleNumber: "",
+      description: "",
     };
 
   const [activeItem, setActiveItem] = useState<StudentLearningItemDto>(defaultItem);
@@ -166,8 +165,8 @@ export function StudentClassroomPlayerView({
       ...item,
       moduleTitle: mod.title,
       moduleNumber: mod.number,
-      videoUrl: item.videoUrl || "/institute-showcase.mp4",
-      videoPoster: item.videoPoster || "/images/student/classroom-video-poster.jpg",
+      videoUrl: item.videoUrl || "",
+      videoPoster: item.videoPoster || "",
       description: item.description,
     });
     setNotesSaved(false);
@@ -200,6 +199,18 @@ export function StudentClassroomPlayerView({
   const handleVideoProgress = (progressRatio: number) => {
     if (progressRatio >= 0.8) markCompleted(activeItem.id);
   };
+
+  // Lecture-sheet classes have no video to watch, so opening the sheet unlocks the next class.
+  useEffect(() => {
+    if (activeItem.videoUrl) return;
+    if (!activeItem.resourceViewUrl && !activeItem.resourceDownloadUrl) return;
+    markCompleted(activeItem.id);
+  }, [
+    activeItem.id,
+    activeItem.videoUrl,
+    activeItem.resourceViewUrl,
+    activeItem.resourceDownloadUrl,
+  ]);
 
   const handleSaveNotes = () => {
     if (!studentNotes.trim()) return;
@@ -305,10 +316,19 @@ export function StudentClassroomPlayerView({
   );
   const resourceClassId =
     activeItem.type === "resources" ? activeItem.classId : activeItem.id;
-  const classResources =
+  const linkedResources =
     activeModule?.items?.filter(
       (item) => item.type === "resources" && item.classId === resourceClassId,
     ) ?? [];
+  const classResources = [
+    ...(activeItem.resourceViewUrl || activeItem.resourceDownloadUrl
+      ? [activeItem]
+      : []),
+    ...linkedResources,
+  ];
+  const lectureDownloadUrl =
+    activeItem.resourceDownloadUrl || classResources[0]?.resourceDownloadUrl || "";
+  const lectureIsDeck = /\.pptx($|\?)/i.test(lectureDownloadUrl);
 
   // Dedicated full-width Quiz page when quiz is selected ("clicking start now will open this page")
   if (activeItem.type === "quiz") {
@@ -443,15 +463,43 @@ export function StudentClassroomPlayerView({
               }}
             />
           ) : (
-            /* Standard Video Player & Lesson Synopsis */
+            /* Video, lecture sheet, or empty class media */
             <>
-              {/* Classroom Video Player with 80% auto-completion listener */}
-              <ClassroomVideoPlayer
-                src={activeItem.videoUrl || "/institute-showcase.mp4"}
-                poster={activeItem.videoPoster || "/images/student/classroom-video-poster.jpg"}
-                title={activeItem.title}
-                onProgress={handleVideoProgress}
-              />
+              {activeItem.videoUrl ? (
+                <ClassroomVideoPlayer
+                  src={activeItem.videoUrl}
+                  poster={activeItem.videoPoster}
+                  title={activeItem.title}
+                  onProgress={handleVideoProgress}
+                />
+              ) : lectureIsDeck ? (
+                <ClassroomLectureSheetViewer
+                  key={lectureDownloadUrl}
+                  src={lectureDownloadUrl}
+                  title={activeItem.title}
+                />
+              ) : lectureDownloadUrl ? (
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-[16px] border border-neutral-200/80 bg-white px-4 py-3">
+                  <span className="font-manrope text-sm font-semibold text-neutral-900">
+                    {tp("lectureSheet")}
+                  </span>
+                  <a
+                    href={lectureDownloadUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-[8px] bg-[#121212] px-3 py-1.5 font-manrope text-xs font-semibold text-white hover:bg-[#FD640F]"
+                  >
+                    <Download className="size-3.5" />
+                    {tp("downloadLecture")}
+                  </a>
+                </div>
+              ) : (
+                <div className="flex aspect-[5/4] w-full items-center justify-center rounded-[16px] border border-neutral-200/80 bg-[#FAF8F5] px-6 text-center sm:aspect-[16/10] lg:aspect-video">
+                  <p className="font-plus-jakarta-sans text-sm text-neutral-500">
+                    {tp("noClassMedia")}
+                  </p>
+                </div>
+              )}
 
               {/* Class title is the heading; module name stays smaller beside the badges. */}
               <div className="flex w-full min-w-0 flex-col gap-2 border-b border-neutral-200/80 pb-4">

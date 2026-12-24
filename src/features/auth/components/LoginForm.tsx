@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowRight, Eye, EyeOff, Loader2, Lock, Mail } from "lucide-react";
+import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
@@ -8,6 +9,7 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils/cn";
 
 import { useAuth } from "../context/AuthContext";
+import { safeNextPath } from "../safeNextPath";
 import type { LoginCredentialsDto } from "../types";
 
 export interface LoginFormProps {
@@ -18,7 +20,9 @@ export interface LoginFormProps {
 export function LoginForm({ className, onSuccess }: LoginFormProps) {
   const t = useTranslations("loginPage.form");
   const router = useRouter();
+  const searchParams = useSearchParams();
   const { login, activeAction } = useAuth();
+  const nextPath = safeNextPath(searchParams.get("next"));
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -52,10 +56,11 @@ export function LoginForm({ className, onSuccess }: LoginFormProps) {
 
       const response = await login(credentials);
       if (response.success) {
+        const redirectTo = nextPath ?? response.redirectTo;
         if (onSuccess) {
-          onSuccess(response.redirectTo);
+          onSuccess(redirectTo);
         } else {
-          router.push(response.redirectTo);
+          router.push(redirectTo);
         }
       } else {
         setErrorMessage(response.message ?? t("errors.invalidCredentials"));

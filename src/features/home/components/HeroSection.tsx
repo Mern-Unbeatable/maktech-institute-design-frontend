@@ -79,7 +79,7 @@ export function HeroSection({ className }: HeroSectionProps) {
 
             {/* CTA Action Buttons: Strictly Side-by-Side (flex-nowrap) */}
             <div className="flex flex-nowrap items-center gap-2 pt-1 sm:gap-2.5 sm:pt-2 md:gap-2 md:pt-1 lg:gap-3 xl:gap-4">
-              <Link href="/courses" className="inline-flex shrink-0">
+              <Link href="/courses?type=free" className="inline-flex shrink-0">
                 <Button
                   variant="dark"
                   size="hero"

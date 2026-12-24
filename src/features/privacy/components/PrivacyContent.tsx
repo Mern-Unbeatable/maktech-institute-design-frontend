@@ -76,14 +76,17 @@ export function PrivacyContent({
               </p>
             )}
 
-            {/* Paragraphs */}
-            {section.paragraphs && section.paragraphs.length > 0 && (
+            {/* Paragraphs stay above lists unless the section is list-first */}
+            {section.paragraphs &&
+            section.paragraphs.length > 0 &&
+            !(section.bulletPoints && section.bulletPoints.length > 0) &&
+            !(section.contactItems && section.contactItems.length > 0) ? (
               <div className="mt-3.5 space-y-3 font-plus-jakarta-sans text-[15px] sm:text-base leading-[26px] sm:leading-[28px] text-neutral-600 font-normal">
                 {section.paragraphs.map((para, idx) => (
                   <p key={idx}>{renderFormattedEmails(para)}</p>
                 ))}
               </div>
-            )}
+            ) : null}
 
             {/* Bullet Points */}
             {section.bulletPoints && section.bulletPoints.length > 0 && (
@@ -106,6 +109,17 @@ export function PrivacyContent({
                 ))}
               </ul>
             )}
+
+            {section.paragraphs &&
+            section.paragraphs.length > 0 &&
+            section.bulletPoints &&
+            section.bulletPoints.length > 0 ? (
+              <div className="mt-3.5 space-y-3 font-plus-jakarta-sans text-[15px] sm:text-base leading-[26px] sm:leading-[28px] text-neutral-600 font-normal">
+                {section.paragraphs.map((para, idx) => (
+                  <p key={idx}>{renderFormattedEmails(para)}</p>
+                ))}
+              </div>
+            ) : null}
 
             {/* Callout Box (Section 08 - Data Protection Officer) */}
             {section.callout && (
@@ -134,6 +148,17 @@ export function PrivacyContent({
                 ))}
               </div>
             )}
+
+            {section.paragraphs &&
+            section.paragraphs.length > 0 &&
+            section.contactItems &&
+            section.contactItems.length > 0 ? (
+              <div className="mt-3.5 space-y-3 font-plus-jakarta-sans text-[15px] sm:text-base leading-[26px] sm:leading-[28px] text-neutral-600 font-normal">
+                {section.paragraphs.map((para, idx) => (
+                  <p key={idx}>{renderFormattedEmails(para)}</p>
+                ))}
+              </div>
+            ) : null}
           </article>
         ))}
       </div>

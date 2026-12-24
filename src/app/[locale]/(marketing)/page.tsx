@@ -13,7 +13,9 @@ import {
   StudentPortalSection,
   TestimonialsSection,
 } from "@/features/home";
+import { container } from "@/lib/container";
 import { buildMetadata } from "@/lib/seo";
+import type { CoursesMegaMenuData } from "@/features/courses/types";
 
 interface HomePageProps {
   params: Promise<{ locale: string }>;
@@ -36,12 +38,25 @@ export default async function HomePage({ params }: HomePageProps) {
   setRequestLocale(locale);
   const tRecorded = await getTranslations({ locale, namespace: "recordedCourses" });
   const tFree = await getTranslations({ locale, namespace: "freeCourses" });
+  let megaMenu: CoursesMegaMenuData = { categories: [], coursesByCategory: {} };
+  try {
+    megaMenu = await container.getCourseService().getMegaMenuData(locale);
+  } catch {
+    megaMenu = { categories: [], coursesByCategory: {} };
+  }
 
   return (
     <main className="flex-1">
       <HeroSection />
       <StatsSection />
-      <CourseGridSection paddingTop="none" showDeliveryTabs />
+      <CourseGridSection
+        paddingTop="none"
+        showDeliveryTabs
+        initialDeliveryMode="free"
+        categories={megaMenu.categories}
+        coursesByCategory={megaMenu.coursesByCategory}
+        initialCategoryId={megaMenu.categories[0]?.id}
+      />
       <LiveCoursesFeaturesSection />
       {/* <CourseGridSection
         id="recorded-courses"

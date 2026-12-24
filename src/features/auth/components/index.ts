@@ -7,6 +7,7 @@ export * from "./OtpForm";
 export * from "./OtpView";
 export * from "./PasswordResetForm";
 export * from "./PasswordResetView";
+export * from "./RequireAuth";
 export * from "./RegisterForm";
 export * from "./RegisterView";
 
