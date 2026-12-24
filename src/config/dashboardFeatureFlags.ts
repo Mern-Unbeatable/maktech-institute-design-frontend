@@ -30,14 +30,16 @@ export const INSTRUCTOR_PAGE_FLAGS = {
 
 export const STUDENT_PAGE_FLAGS = {
   "my-courses": true,
-  resources: true,
-  progress: true,
-  certificates: true,
-  community: true,
-  ebooks: true,
-  chat: true,
-  notifications: true,
-  profile: true,
+  bookmarks: true,
+  resources: false,
+  progress: false,
+  certificates: false,
+  community: false,
+  chat: false,
+  "mak-ai": false,
+  ebooks: false,
+  notifications: false,
+  profile: false,
 } as const;
 
 export const AFFILIATE_PAGE_FLAGS = {
