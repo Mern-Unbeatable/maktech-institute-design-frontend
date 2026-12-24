@@ -13,6 +13,8 @@ export interface CartItemListProps {
   items: CartItemDto[];
   locale: string;
   onRemove: (id: string) => void;
+  onToggleSelect: (id: string, isSelected: boolean) => void;
+  onToggleSelectAll: (isSelected: boolean) => void;
   onClearCart: () => void;
   className?: string;
 }
@@ -27,10 +29,14 @@ export function CartItemList({
   items,
   locale,
   onRemove,
+  onToggleSelect,
+  onToggleSelectAll,
   onClearCart,
   className,
 }: CartItemListProps) {
   const t = useTranslations("cart");
+  const selectedCount = items.filter((item) => item.isSelected !== false).length;
+  const allSelected = items.length > 0 && selectedCount === items.length;
 
   return (
     <div className={cn("flex flex-col gap-5 sm:gap-6", className)}>
@@ -59,12 +65,37 @@ export function CartItemList({
       {/* Cart Items List */}
       {items.length > 0 ? (
         <div className="flex flex-col gap-4">
+          <label className="flex cursor-pointer items-center justify-between gap-3 rounded-[12px] border border-neutral-200/80 bg-white px-4 py-3">
+            <span className="inline-flex items-center gap-2.5 font-plus-jakarta-sans text-sm font-semibold text-[#1B1C1A]">
+              <input
+                type="checkbox"
+                checked={allSelected}
+                ref={(element) => {
+                  if (element) {
+                    element.indeterminate =
+                      selectedCount > 0 && selectedCount < items.length;
+                  }
+                }}
+                onChange={(event) => onToggleSelectAll(event.target.checked)}
+                className="size-5 cursor-pointer rounded border-neutral-300 accent-[#FE6510]"
+              />
+              <span>{t("selectAll")}</span>
+            </span>
+            <span className="font-plus-jakarta-sans text-xs font-semibold text-[#444748]">
+              {t("selectedCount", {
+                selected: selectedCount,
+                total: items.length,
+              })}
+            </span>
+          </label>
+
           {items.map((item) => (
             <CartItemCard
               key={item.id}
               item={item}
               locale={locale}
               onRemove={onRemove}
+              onToggleSelect={onToggleSelect}
             />
           ))}
         </div>

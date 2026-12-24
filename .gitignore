@@ -24,8 +24,7 @@
 .DS_Store
 *.pem
 .tmp/
-initiate
-init
+.env
 
 # debug
 npm-debug.log*

@@ -2,10 +2,11 @@
 
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { Container, Section } from "@/components/common";
 import { useCart } from "@/features/cart";
+import { Link } from "@/i18n/navigation";
 import { container } from "@/lib/container";
 import { cn } from "@/lib/utils/cn";
 
@@ -18,7 +19,10 @@ import type {
 import { CheckoutHeader } from "./CheckoutHeader";
 import { CheckoutOrderSummary } from "./CheckoutOrderSummary";
 import { CheckoutPaymentMethod } from "./CheckoutPaymentMethod";
-import { CheckoutStudentInfoForm } from "./CheckoutStudentInfoForm";
+import {
+  CheckoutStudentInfoForm,
+  normalizeCheckoutPhone,
+} from "./CheckoutStudentInfoForm";
 import { CheckoutUpsellModal } from "./CheckoutUpsellModal";
 
 export interface CheckoutViewProps {
@@ -39,11 +43,15 @@ export function CheckoutView({
   const t = useTranslations("checkout");
   const searchParams = useSearchParams();
   const { items, addItem, appliedCoupon, applyCoupon, removeCoupon } = useCart();
+  const checkoutItems = useMemo(
+    () => items.filter((item) => item.isSelected !== false),
+    [items],
+  );
 
   // Student Info Form State (pre-filled with clean realistic defaults)
   const [formData, setFormData] = useState<StudentInfoDto>({
     fullName: "Arif Hossain",
-    phoneNumber: "+880 1712-345678",
+    phoneNumber: "01",
     emailAddress: "arif.hossain@example.com",
   });
 
@@ -62,9 +70,9 @@ export function CheckoutView({
     const fromCart = searchParams.get("from") === "cart";
     const hasSeenUpsell = sessionStorage.getItem("maktech_checkout_upsell_shown");
 
-    if ((fromCart || !hasSeenUpsell) && items.length > 0) {
-      // Find category of first cart item and fetch targeted upsell
-      const firstCategory = items[0]?.category;
+    if ((fromCart || !hasSeenUpsell) && checkoutItems.length > 0) {
+      // Find category of first selected cart item and fetch targeted upsell
+      const firstCategory = checkoutItems[0]?.category;
       const checkoutService = container.getCheckoutService();
 
       checkoutService.getUpsellOffer(firstCategory).then((offer) => {
@@ -73,10 +81,13 @@ export function CheckoutView({
         sessionStorage.setItem("maktech_checkout_upsell_shown", "true");
       });
     }
-  }, [searchParams, items]);
+  }, [searchParams, checkoutItems]);
 
   const handleFormFieldChange = (field: keyof StudentInfoDto, value: string) => {
-    setFormData((prev) => ({ ...prev, [field]: value }));
+    setFormData((prev) => ({
+      ...prev,
+      [field]: field === "phoneNumber" ? normalizeCheckoutPhone(value) : value,
+    }));
   };
 
   const handleAddUpsell = (offer: UpsellOfferDto) => {
@@ -113,8 +124,12 @@ export function CheckoutView({
   };
 
   const handlePayNow = async () => {
-    if (!formData.fullName.trim() || !formData.emailAddress.trim() || !formData.phoneNumber.trim()) {
+    if (!formData.fullName.trim() || !formData.emailAddress.trim() || !/^01\d{9}$/.test(formData.phoneNumber)) {
       alert(t("fillRequiredFields"));
+      return;
+    }
+
+    if (checkoutItems.length === 0) {
       return;
     }
 
@@ -125,9 +140,9 @@ export function CheckoutView({
         studentInfo: formData,
         paymentMethod: selectedMethod,
         paymentProvider: selectedProvider,
-        items,
+        items: checkoutItems,
         coupon: appliedCoupon,
-        totalPayable: items.reduce((acc, it) => acc + it.price, 0),
+        totalPayable: checkoutItems.reduce((acc, it) => acc + it.price, 0),
       });
 
       if (result.success) {
@@ -177,8 +192,22 @@ export function CheckoutView({
         {/* Header */}
         <CheckoutHeader className={isComplete ? "pb-3" : undefined} />
 
-        {/* Order Completion Banner if paid */}
-        {isComplete ? (
+        {!isComplete && checkoutItems.length === 0 ? (
+          <div className="flex flex-col items-center justify-center rounded-[16px] border border-neutral-200/80 bg-white p-8 text-center sm:p-12">
+            <h2 className="font-manrope text-xl font-bold text-[#1B1C1A] sm:text-2xl">
+              {t("noCourseSelectedTitle")}
+            </h2>
+            <p className="mt-2 max-w-md font-plus-jakarta-sans text-sm text-[#444748]">
+              {t("noCourseSelectedDesc")}
+            </p>
+            <Link
+              href="/cart"
+              className="mt-6 inline-flex items-center justify-center rounded-[12px] bg-[#FD640F] px-6 py-3 font-plus-jakarta-sans text-sm font-bold text-white shadow-md hover:bg-[#e05609]"
+            >
+              {t("backToCart")}
+            </Link>
+          </div>
+        ) : isComplete ? (
           <div
             id="checkout-success"
             className="mb-0 flex max-w-full flex-col items-center justify-center gap-3 rounded-[16px] border border-emerald-300 bg-emerald-50 p-5 text-center sm:p-8"
@@ -216,7 +245,7 @@ export function CheckoutView({
             {/* Right Column (Span 5/4): Order Summary */}
             <div className="min-w-0 lg:sticky lg:top-36 lg:col-span-5 xl:col-span-4">
               <CheckoutOrderSummary
-                items={items}
+                items={checkoutItems}
                 appliedCoupon={appliedCoupon}
                 onApplyCoupon={applyCoupon}
                 onRemoveCoupon={removeCoupon}
@@ -232,7 +261,7 @@ export function CheckoutView({
           isOpen={isUpsellOpen}
           onClose={() => setIsUpsellOpen(false)}
           upsellOffer={upsellOffer}
-          cartCategoryName={items[0]?.category || "Digital Marketing"}
+          cartCategoryName={checkoutItems[0]?.category || "Digital Marketing"}
           onAddUpsell={handleAddUpsell}
         />
       </Container>

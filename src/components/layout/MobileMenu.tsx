@@ -122,7 +122,7 @@ export function MobileMenu({ className }: MobileMenuProps) {
               {/* Navigation Items */}
               <nav className="flex flex-col gap-2" aria-label="Mobile Navigation Links">
                 <Link
-                  href="/courses"
+                  href="/courses?type=free"
                   onClick={closeDrawer}
                   className="hover:bg-brand-surface/80 text-brand-primary font-manrope flex items-center justify-between rounded-md p-3 text-base font-medium transition-colors"
                 >

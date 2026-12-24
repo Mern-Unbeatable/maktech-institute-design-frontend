@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Suspense } from "react";
 
 import { Container, Section } from "@/components/common";
 import { BreadcrumbJsonLd } from "@/components/seo";
@@ -8,6 +9,7 @@ import { env } from "@/config/env";
 import {
   CourseCertificateSection,
   CourseDetailsHero,
+  FreeCourseRegisterResume,
   CourseInstructorCard,
   CourseModulesAccordion,
   CourseReviewsSection,
@@ -26,12 +28,19 @@ const KNOWN_CATEGORIES = new Set([
   "mobile-app-development",
   "digital-marketing",
   "ai-data-science",
-  "ai-automation",
   "graphic-design",
   "video-editing",
   "cyber-security",
   "networking-it-support",
+  "stem-for-kids",
+  "ielts",
   "industrial-automation",
+  "iot-robotics",
+  "govt-job-coaching",
+  "ict",
+  "ui-ux-design",
+  "business-freelancing",
+  "quran-education",
 ]);
 
 function getCategoryOrTypeRedirect(slug: string[], locale: string): string | null {
@@ -124,27 +133,17 @@ export default async function CourseDetailsPage({ params }: CourseDetailsPagePro
     },
   ];
 
-  const outcomes = course.learningOutcomes ?? [
-    "Digital Marketing Fundamentals",
-    "Facebook & Instagram Ads",
-    "Google Ads & YouTube Ads",
-    "Search Engine Optimization (SEO)",
-    "Social Media Marketing",
-    "Content Marketing Strategy",
-    "Web Analytics & Server-Side Tracking",
-    "Marketing Funnel & Lead Generation",
-    "E-Commerce Marketing",
-    "Campaign Optimization & Performance Tracking",
-    "Freelancing Marketplace & Client Communication",
-    "Real-World Digital Marketing Projects",
-  ];
+  const outcomes = course.learningOutcomes ?? [];
 
   return (
     <Section as="main" className="bg-[#FAF8F5] py-6 sm:py-10 lg:py-12 min-h-screen">
       <BreadcrumbJsonLd items={breadcrumbs} />
       <Container>
         {/* 1. Course Details Hero Section */}
-        <CourseDetailsHero course={course} />
+        <Suspense>
+          <FreeCourseRegisterResume course={course} />
+        </Suspense>
+        <CourseDetailsHero course={course} hideMarketingMeta />
 
         {/* 2. Main Body: Left Content + Right Sticky Enrollment Card */}
         <div className="mt-8 sm:mt-10 lg:mt-12 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
@@ -157,27 +156,9 @@ export default async function CourseDetailsPage({ params }: CourseDetailsPagePro
               </h2>
 
               <div className="mt-4 flex flex-col gap-4 text-sm sm:text-base leading-relaxed text-neutral-700">
-                {course.aboutParagraphs?.map((p, idx) => (
+                {(course.aboutParagraphs ?? []).map((p, idx) => (
                   <p key={idx}>{p}</p>
-                )) ?? (
-                  <>
-                    <p>
-                      In today&apos;s digital world, Digital Marketing skills are essential for
-                      building an online career, starting a freelancing journey, or growing your own
-                      business. Our Full Stack Digital Marketing Course is designed to take you
-                      from the fundamentals to advanced marketing strategies, including Facebook
-                      Ads, Google Ads, SEO, Social Media Marketing, Content Marketing, Web
-                      Analytics, and Server-Side Tracking.
-                    </p>
-                    <p>
-                      This course goes beyond theory. You&apos;ll gain hands-on experience through
-                      practical assignments, industry-relevant tools, and real-world projects. Learn
-                      how to reach the right audience through Facebook and Google Ads, increase
-                      organic website traffic with SEO, analyze campaign performance using data, and
-                      develop effective marketing strategies for clients and businesses.
-                    </p>
-                  </>
-                )}
+                ))}
               </div>
 
               {/* What You'll Learn: Numbered List */}
@@ -198,57 +179,64 @@ export default async function CourseDetailsPage({ params }: CourseDetailsPagePro
               </div>
 
               {/* What Will You Get After Completing the Course? */}
+              {course.afterCompletionText ? (
               <div className="mt-8">
                 <h3 className="font-manrope text-base sm:text-lg font-bold text-neutral-900 not-prose">
                   {t("whatYoullGetAfter")}
                 </h3>
                 <p className="mt-2 text-sm sm:text-base leading-relaxed text-neutral-700">
-                  {course.afterCompletionText ??
-                    "You'll get access to the complete study plan, step-by-step learning guidelines, practical assignments, opportunities to work on real-world projects, and freelancing guidelines at the end of each module. You'll also receive guidance and support to improve your skills, find clients, and get started on freelancing marketplaces."}
+                  {course.afterCompletionText}
                 </p>
               </div>
+              ) : null}
 
-              {/* Can You Join Without Any Previous Digital Marketing Experience? */}
+              {course.experienceRequirements ? (
               <div className="mt-6">
                 <h3 className="font-manrope text-base sm:text-lg font-bold text-neutral-900 not-prose">
                   {t("canYouJoin")}
                 </h3>
                 <p className="mt-2 text-sm sm:text-base leading-relaxed text-neutral-700">
-                  {course.experienceRequirements ??
-                    "Absolutely! We'll start from the very basics, so you don't need any prior experience. With consistent practice, regular participation, and a willingness to learn, you can gradually develop your skills and work toward becoming a professional digital marketer."}
+                  {course.experienceRequirements}
                 </p>
               </div>
+              ) : null}
 
-              {/* Closing Motivational Note */}
+              {course.closingNote ? (
               <p className="mt-6 font-semibold text-sm sm:text-base text-neutral-900">
-                {course.closingNote ??
-                  "Don't just learn Digital Marketing—turn your skills into real opportunities and start building your future today!"}
+                {course.closingNote}
               </p>
+              ) : null}
             </article>
 
             {/* Curriculum Modules Accordion */}
             <div className="mt-10 sm:mt-12 pt-8 border-t border-neutral-300/60">
               <CourseModulesAccordion
-                modules={course.modules}
-                totalModules={course.modulesCount ?? 6}
-                totalClasses={32}
-                totalProjects={course.projectsCount ?? 11}
-                totalResources={23}
+                modules={course.modules ?? []}
+                totalModules={course.modulesCount ?? course.modules?.length ?? 0}
+                totalClasses={course.liveClassesCount ?? 0}
+                totalProjects={course.projectsCount ?? 0}
+                totalResources={
+                  course.modules?.reduce((sum, mod) => sum + mod.resourcesCount, 0) ?? 0
+                }
               />
             </div>
 
             {/* What Tools You Will Learn */}
+            {course.tools?.length ? (
             <div className="mt-10 sm:mt-12 pt-8 border-t border-neutral-300/60">
-              <CourseToolsSection />
+              <CourseToolsSection tools={course.tools} />
             </div>
+            ) : null}
 
             {/* Instructor Showcase */}
+            {course.instructor?.name ? (
             <div className="mt-10 sm:mt-12 pt-8 border-t border-neutral-300/60">
               <CourseInstructorCard
                 instructor={course.instructor}
                 instructors={course.instructors}
               />
             </div>
+            ) : null}
 
             {/* Certificate Section */}
             <div className="mt-10 sm:mt-12 pt-8 border-t border-neutral-300/60">
@@ -256,14 +244,16 @@ export default async function CourseDetailsPage({ params }: CourseDetailsPagePro
             </div>
 
             {/* What Our Learner Say (Reviews) */}
+            {course.reviews?.length ? (
             <div className="mt-10 sm:mt-12 pt-8 border-t border-neutral-300/60">
               <CourseReviewsSection reviews={course.reviews} />
             </div>
+            ) : null}
           </div>
 
           {/* Right Column: Sticky Enrollment Card */}
           <div className="w-full min-w-0 lg:sticky lg:top-36 lg:self-start z-20">
-            <CourseStickyCard course={course} />
+            <CourseStickyCard course={course} hideMarketingMeta />
           </div>
         </div>
       </Container>

@@ -130,14 +130,10 @@ export function CoursesMegaMenu({ data, className, onItemClick }: CoursesMegaMen
 
   // Helper to translate category name dynamically or fallback gracefully
   const getCategoryName = (cat: CourseCategoryDto) => {
-    try {
-      if (cat.nameKey) {
-        return t(cat.nameKey);
-      }
-      return cat.fallbackName;
-    } catch {
-      return cat.fallbackName;
+    if (cat.nameKey && t.has(cat.nameKey as never)) {
+      return t(cat.nameKey as never);
     }
+    return cat.fallbackName;
   };
 
   return (
@@ -265,10 +261,10 @@ export function CoursesMegaMenu({ data, className, onItemClick }: CoursesMegaMen
                 <div className="flex min-w-0 flex-1 flex-col gap-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="text-brand-action rounded-full bg-[#fed7aa]/60 px-2 py-0.5 text-xs font-semibold">
-                      {t("liveCourse")}
+                      {course.badgeLive ?? t("liveCourse")}
                     </span>
                     <span className="rounded-full bg-neutral-200/80 px-2 py-0.5 text-xs font-medium text-neutral-700">
-                      {t("online")}
+                      {course.badgeType ?? t("online")}
                     </span>
                   </div>
                   <h4 className="font-manrope group-hover:text-brand-action line-clamp-1 text-sm font-bold text-neutral-900 transition-colors lg:text-[15px]">

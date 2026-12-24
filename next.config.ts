@@ -33,6 +33,8 @@ const nextConfig: NextConfig = {
     },
   },
   experimental: {
+    // Next 16.4 dev cache makes every page reload forever: https://github.com/vercel/next.js/issues/100251
+    turbopackFileSystemCacheForDev: false,
     optimizePackageImports: ["next-intl", "clsx", "tailwind-merge", "class-variance-authority"],
   },
   async headers() {

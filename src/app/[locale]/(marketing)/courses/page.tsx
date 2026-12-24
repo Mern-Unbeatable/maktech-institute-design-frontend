@@ -49,22 +49,25 @@ export default async function CoursesPage({ params, searchParams }: CoursesPageP
 
   // Resolve type (handle ?free=true legacy compatibility)
   const resolvedType =
-    resolvedSearchParams.type ?? (resolvedSearchParams.free === "true" ? "free" : "all");
+    resolvedSearchParams.type ?? (resolvedSearchParams.free === "true" ? "free" : "free");
   const resolvedCategory = resolvedSearchParams.category ?? "all";
   const resolvedPage = resolvedSearchParams.page ? parseInt(resolvedSearchParams.page, 10) : 1;
 
   const t = await getTranslations("coursesPage");
   const courseService = container.getCourseService();
 
-  const result = await courseService.getCatalogCourses(
-    {
-      type: resolvedType,
-      category: resolvedCategory,
-      page: resolvedPage,
-      limit: 12,
-    },
-    locale,
-  );
+  const [result, categories] = await Promise.all([
+    courseService.getCatalogCourses(
+      {
+        type: resolvedType,
+        category: resolvedCategory,
+        page: resolvedPage,
+        limit: 12,
+      },
+      locale,
+    ),
+    courseService.getCategories(locale),
+  ]);
 
   const breadcrumbs = [
     {
@@ -90,6 +93,10 @@ export default async function CoursesPage({ params, searchParams }: CoursesPageP
           currentCategory={resolvedCategory}
           title={t("title")}
           availableCountText={t("availableCount", { count: result.total })}
+          categories={categories.map((category) => ({
+            id: category.id,
+            label: category.fallbackName,
+          }))}
         >
           {/* Courses Grid */}
           {result.courses.length > 0 ? (

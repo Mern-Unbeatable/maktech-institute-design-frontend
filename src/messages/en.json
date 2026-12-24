@@ -204,18 +204,26 @@
     "rating": "{rating} ({count})",
     "promoBadge": "Use this promo code to get {discount} discount: {code}",
     "liveClasses": "{count} Live Classes",
+    "practicalClasses": "{count} Practical Classes",
+    "preparedLessons": "{count} Prepared Lessons",
     "modules": "{count} Modules",
     "certificateIncluded": "Certificate Included",
     "projects": "{count} Projects",
     "batchStart": "Batch start",
     "classTime": "Class Time",
     "availableSeat": "Available Seat",
+    "eligibility": "Eligibility",
+    "location": "Location",
     "getAdmitted": "Get Admitted To The Batch",
     "addToCart": "Add to cart",
+    "registerForFree": "Register for Free",
+    "contactUs": "Contact Us",
+    "studentLoginRequired": "Please sign in with a student account to register.",
+    "enrollFailed": "Could not complete registration. Please try again.",
     "aboutHeading": "About This Course",
     "whatYoullLearn": "What You'll Learn:",
     "whatYoullGetAfter": "What Will You Get After Completing the Course?",
-    "canYouJoin": "Can You Join Without Any Previous Digital Marketing Experience?",
+    "canYouJoin": "Can You Join Without Any Previous Experience?",
     "stickyCardHeading": "What You'll Get in This Course:",
     "curriculumHeading": "{modules} Modules, {classes} Classes",
     "curriculumSubtitle": "{projects} Projects, {resources} resources",
@@ -295,7 +303,7 @@
     "description": "Description"
   },
   "footer": {
-    "tagline": "Learn practical digital skills with instructor-led courses, hands-on projects and mentor feedback at MakTech Institute.",
+    "tagline": "MAKTECH Institute is a professional IT training institute dedicated to helping learners develop practical technology skills through professional training, expert guidance, and career-focused learning.",
     "coursesHeading": "Courses",
     "companyHeading": "Company",
     "supportHeading": "Support",
@@ -309,7 +317,14 @@
       "videoEditing": "Video Editing",
       "cyberSecurity": "Cyber Security",
       "networking": "Networking & IT Support",
-      "industrialAutomation": "Industrial Automation"
+      "stemForKids": "STEM for Kids",
+      "ielts": "IELTS",
+      "industrialAutomation": "Industrial Automation",
+      "iotRobotics": "IoT & Robotics",
+      "govtJobCoaching": "Govt. Job Coaching",
+      "ict": "ICT",
+      "uiUxDesign": "UI/UX Design",
+      "businessFreelancing": "Business & Freelancing"
     },
     "company": {
       "aboutUs": "About Us",
@@ -459,6 +474,10 @@
     "inYourCart": "in your cart.",
     "continueBrowsing": "Continue Browsing Courses",
     "clearEntireCart": "Clear Entire Cart",
+    "selectAll": "Select all",
+    "selectedCount": "{selected} of {total} selected for checkout",
+    "selectItem": "Select {title} for checkout",
+    "noneSelected": "Select at least one course to continue to checkout.",
     "recordedCourse": "Recorded Course",
     "liveCourse": "Live Course",
     "skillLevel": "Skill Level:",
@@ -497,6 +516,9 @@
   },
   "checkout": {
     "fillRequiredFields": "Please fill in all required fields.",
+    "noCourseSelectedTitle": "No course selected for checkout",
+    "noCourseSelectedDesc": "Go back to your cart and select at least one course to continue.",
+    "backToCart": "Back to Cart",
     "orderSuccessfulTitle": "Enrollment Successful!",
     "orderSuccessfulDesc": "Your order {orderId} has been confirmed. You will receive an email with your credentials shortly.",
     "header": {
@@ -511,7 +533,7 @@
       "namePlaceholder": "Arif Hossain",
       "nameHelp": "Matches the name printed on your course completion certificate.",
       "phoneLabel": "PHONE NUMBER",
-      "phonePlaceholder": "+880 1712-345678",
+      "phonePlaceholder": "01XXXXXXXXX",
       "phoneHelp": "For batch session alerts and WhatsApp class groups.",
       "emailLabel": "EMAIL ADDRESS",
       "emailPlaceholder": "arif.hossain@example.com",
@@ -535,6 +557,7 @@
       "title": "Order Summary",
       "itemInCart": "{count, plural, =1 {1 ITEM IN CART} other {# ITEMS IN CART}}",
       "liveCohortCourse": "LIVE COHORT COURSE",
+      "recordedCourse": "RECORDED COURSE",
       "batch": "Batch 08",
       "weeksMeta": "12 Weeks · 36 Live Sessions · 1-on-1 Mentorship",
       "baseTuition": "Base Tuition",
@@ -702,19 +725,19 @@
   },
   "termsPage": {
     "metaTitle": "Terms & Conditions — MAKTECH Institute",
-    "metaDescription": "Please read these terms carefully to understand the guidelines and conditions that apply when using MakTech Institute and its learning services.",
+    "metaDescription": "These Terms & Conditions explain the rules that apply when using the MAKTECH Institute website, enrolling in courses, making payments, and accessing educational services.",
     "breadcrumb": "Terms & Conditions",
     "badge": "INSTITUTIONAL POLICY",
     "title": "Terms & Conditions",
-    "subtitle": "Please read these terms carefully to understand the guidelines and conditions that apply when using MakTech Institute and its learning services.",
+    "subtitle": "These Terms & Conditions explain the rules, policies, and responsibilities that apply when using our website, enrolling in courses, making payments, and accessing our educational services.",
     "lastUpdatedLabel": "Last Updated",
     "appliesLabel": "Applies",
     "governingCodeLabel": "Governing Code",
     "bindingNoticeBadge": "NOTICE OF BINDING AGREEMENT",
-    "bindingNoticeText": "By accessing any courseware, interactive virtual labs, live masterclasses, or communication servers operated by MakTech Institute, you formally acknowledge that you have reviewed, understood, and consented to comply with all provisions delineated in Sections 01 through 13 below.",
+    "bindingNoticeText": "By accessing our website, creating an account, enrolling in an online or offline course, or using any educational service provided by MAKTECH Institute, you agree to comply with these Terms & Conditions and Sections 01 through 13 below.",
     "backToTop": "Back to Top",
     "documentVersionLabel": "Document Version",
-    "legalDisclaimer": "All legal copy is placeholder content and must be reviewed against MakTech Institute's actual policies before publication."
+    "legalDisclaimer": "The latest revision date is displayed on this page. Please review these Terms & Conditions periodically."
   },
   "privacyPage": {
     "metaTitle": "Privacy Policy — MAKTECH Institute",
@@ -728,7 +751,7 @@
     "documentVersionLabel": "Document Version",
     "refLabel": "Ref",
     "legalNoteLabel": "Legal Note",
-    "legalNoteText": "All policy text is draft placeholder content. It must be reviewed and adapted to MakTech Institute's actual data collection, storage, sharing, and deletion practices, as well as applicable privacy laws, before publication."
+    "legalNoteText": "We are committed to respecting student privacy and using personal information responsibly for educational and academic purposes."
   },
   "subProcessorsPage": {
     "metaTitle": "Sub-processors & Third-Party Service Providers — MAKTECH Institute",
@@ -880,7 +903,7 @@
   },
   "aboutPage": {
     "metaTitle": "About Us — MakTech Institute",
-    "metaDescription": "Empowering minds through learning and turning skills into opportunities. Meet the team, pedagogical model, and vision behind MakTech Institute.",
+    "metaDescription": "Empowering learners through practical IT education and industry-ready skills at MAKTECH Institute.",
     "breadcrumb": "About Us"
   },
   "notFoundPage": {
@@ -904,6 +927,11 @@
     "badge": "STUDENT REGISTRATION",
     "title": "Create your student account",
     "description": "One minute to start — then browse courses, checkout, and learn.",
+    "panel": {
+      "title": "Start learning with live classes and projects",
+      "description": "Create your student account to join courses, track progress, and build work you can show.",
+      "imageAlt": "Students learning together in a MakTech classroom"
+    },
     "form": {
       "nameLabel": "FULL NAME",
       "namePlaceholder": "e.g. Md. Rafuuzzaman",
@@ -942,6 +970,11 @@
     "badge": "PORTAL AUTHENTICATION",
     "title": "Sign In to MakTech Institute",
     "description": "Access your student LMS, faculty portal, affiliate center, or management dashboard.",
+    "panel": {
+      "title": "Continue your classes, progress, and certificates",
+      "description": "Sign in to your LMS to watch lessons, join live sessions, and pick up where you left off.",
+      "imageAlt": "Mentor helping a student during a coding class"
+    },
     "divider": "Or 1-click test with demo access",
     "form": {
       "emailLabel": "EMAIL ADDRESS",
@@ -997,9 +1030,108 @@
       "supportLink": "Visit Help Desk"
     }
   },
+  "passwordResetPage": {
+    "badge": "PASSWORD RESET",
+    "title": "Reset your password",
+    "description": "Enter the email on your MakTech account to continue to the 6-digit OTP.",
+    "panel": {
+      "title": "Get back into your classes quickly",
+      "description": "Confirm your email, enter the OTP, and set a new password.",
+      "imageAlt": "Hand holding a phone open to an email inbox"
+    },
+    "form": {
+      "emailLabel": "EMAIL ADDRESS",
+      "emailPlaceholder": "name@maktech.edu.bd",
+      "submitButton": "Send OTP",
+      "sending": "Sending OTP...",
+      "errors": {
+        "emailRequired": "Please enter your email address.",
+        "emailInvalid": "Please enter a valid email address.",
+        "requestFailed": "Unable to send the OTP right now. Please try again."
+      }
+    },
+    "footer": {
+      "remembered": "Remembered your password?",
+      "signInCta": "Sign in",
+      "needHelp": "Need help?",
+      "supportLink": "Visit Help Desk"
+    }
+  },
+  "otpPage": {
+    "badge": "VERIFY OTP",
+    "title": "Enter the 6-digit code",
+    "description": "Type the OTP from your email to continue.",
+    "panel": {
+      "title": "One code, then you can set a new password",
+      "description": "Use the 6-digit OTP sent to your email.",
+      "imageAlt": "Hands holding a device that shows a one-time verification code"
+    },
+    "form": {
+      "otpLabel": "OTP CODE",
+      "digitLabel": "Digit {index}",
+      "sentTo": "Code for {email}",
+      "submitButton": "Verify OTP",
+      "verifying": "Verifying...",
+      "errors": {
+        "otpRequired": "Please enter the 6-digit OTP.",
+        "otpInvalid": "That OTP is invalid or expired."
+      }
+    },
+    "footer": {
+      "wrongEmail": "Used the wrong email?",
+      "changeEmail": "Change email",
+      "needHelp": "Need help?",
+      "supportLink": "Visit Help Desk"
+    }
+  },
+  "changePasswordPage": {
+    "badge": "NEW PASSWORD",
+    "title": "Set a new password",
+    "description": "Enter and confirm your new password.",
+    "panel": {
+      "title": "Choose a password you can remember",
+      "description": "Use a new password that is at least 6 characters.",
+      "imageAlt": "Login screen with a hidden password field"
+    },
+    "form": {
+      "passwordLabel": "NEW PASSWORD",
+      "passwordPlaceholder": "At least 6 characters",
+      "confirmPasswordLabel": "CONFIRM PASSWORD",
+      "confirmPasswordPlaceholder": "Re-enter password",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "submitButton": "Update password",
+      "updating": "Updating password...",
+      "errors": {
+        "passwordRequired": "Please enter a password.",
+        "passwordTooShort": "Password must be at least 6 characters.",
+        "passwordMismatch": "Passwords do not match.",
+        "updateFailed": "Unable to update the password. Request a new OTP and try again."
+      }
+    },
+    "footer": {
+      "remembered": "Remembered your password?",
+      "signInCta": "Sign in",
+      "needHelp": "Need help?",
+      "supportLink": "Visit Help Desk"
+    }
+  },
+  "studentBookmarks": {
+    "heading": "Bookmarks",
+    "description": "All bookmarked classes from your enrolled courses.",
+    "loading": "Loading bookmarks...",
+    "loadError": "Could not load bookmarks.",
+    "emptyTitle": "No bookmarks yet",
+    "emptyDescription": "Bookmark a class from the classroom and it will show up here.",
+    "open": "Open class",
+    "locked": "Finish the previous class to open this bookmark.",
+    "remove": "Remove bookmark"
+  },
   "studentDashboard": {
     "title": "My Courses — Student Portal",
     "description": "Access your enrolled courses, lectures, class recordings, and explore free courses.",
+    "loading": "Loading courses...",
+    "loadError": "Could not load your courses.",
     "metrics": {
       "enrolled": "Enrolled courses",
       "inProgress": "In progress",
@@ -1033,6 +1165,9 @@
   },
   "studentLearning": {
     "back": "Back",
+    "loading": "Loading course...",
+    "loadError": "Could not load this course.",
+    "quizMissing": "This course has no quiz yet.",
     "summaryHeading": "{modules} Modules, {classes} Classes",
     "summaryMeta": "{projects} Projects, {resources} resources",
     "meta": {
@@ -1107,9 +1242,12 @@
       "saved": "Note saved successfully!",
       "noNotesYet": "No notes yet for this lesson. Start typing above to take notes.",
       "copyrightContent": "All learning resources, video recordings, text instructions, and project briefs in this curriculum are proprietary and protected by copyright law under MAKTECH Institute. Unauthorized reproduction, distribution, public broadcasting, or commercial use without written permission is strictly prohibited.",
-      "bookmarksEmpty": "You haven't bookmarked any moment or resource in this lesson yet.",
+      "bookmarksEmpty": "You haven't bookmarked any class in this course yet.",
       "bookmarkThis": "Bookmark this lesson",
-      "bookmarked": "Lesson bookmarked!"
+      "bookmarked": "Lesson bookmarked!",
+      "removeBookmark": "Remove bookmark",
+      "openBookmark": "Open class",
+      "bookmarkLocked": "Finish the previous class to open this bookmark."
     },
     "status": {
       "completed": "Completed",
@@ -1147,6 +1285,7 @@
         "notes": "Notes"
       },
       "aboutClass": "About this class",
+      "overviewEmpty": "No overview has been added for this class yet.",
       "mentor": "Lead Instructor",
       "notesPlaceholder": "Type your private notes here for this class...",
       "saveNotes": "Save Notes",
@@ -1157,6 +1296,17 @@
       "noDiscussions": "No active discussions yet for this lesson. Be the first to ask!",
       "modulesCountTag": "{count} Modules",
       "marketingLab": "MakTech Digital Marketing Lab",
+      "resourcesEmpty": "No resource is linked to this class yet.",
+      "lectureSheet": "Lecture sheet",
+      "downloadLecture": "Download lecture sheet",
+      "openLecture": "Open lecture sheet",
+      "lectureLoading": "Loading lecture sheet...",
+      "lectureLoadError": "Could not open this lecture sheet.",
+      "previousSlide": "Previous slide",
+      "nextSlide": "Next slide",
+      "slideNumber": "Slide {number}",
+      "slidePosition": "{current} / {total}",
+      "noClassMedia": "This class has no video or lecture sheet yet.",
       "slidesResource": "Google Ads Foundation Slides (PDF)",
       "slidesSize": "2.4 MB • Updated Dec 2026",
       "templateResource": "Campaign Structure Template (XLSX)",
@@ -1777,12 +1927,16 @@
     "filterLiveOnline": "Live Online",
     "filterOffline": "Offline",
     "viewDetails": "View Details",
-    "noCoursesFound": "No courses found matching this filter."
+    "noCoursesFound": "No courses found matching this filter.",
+    "loadingText": "Loading courses",
+    "loadError": "Could not load courses."
   },
   "instructorCourseModules": {
     "metaTitle": "Course Curriculum & Modules — Instructor Portal",
     "metaDescription": "Manage course modules, upload lecture recordings, live session links, and student assignments.",
     "back": "Back",
+    "loadingText": "Loading course",
+    "loadError": "Could not load this course.",
     "summaryHeading": "{modules} Modules, {classes} Classes",
     "summaryMeta": "{projects} Projects, {resources} resources",
     "classesCount": "{count, plural, =1 {1 class} other {# classes}}",
@@ -1824,7 +1978,9 @@
       "orBrowse": "or browse files from your device",
       "videoFormats": "MP4, MOV",
       "resourceFormats": "PDF, DOCX, PPTX, XLSX, ZIP",
-      "maxSize": "Max 2GB"
+      "maxSize": "Max 2GB",
+      "fileRequired": "Choose a file to upload.",
+      "saveError": "Could not save this change."
     }
   },
   "instructorQuiz": {
@@ -1854,7 +2010,9 @@
     "removeQuestionBtn": "Remove",
     "saveQuizBtn": "Save & Publish Quiz",
     "quizSavedToast": "Quiz created successfully!",
-    "missingFieldsToast": "Please fill in all quiz details and questions."
+    "missingFieldsToast": "Please fill in all quiz details and questions.",
+    "loadError": "Could not load this quiz.",
+    "saveError": "Could not save this quiz."
   },
   "instructorAssignment": {
     "metaTitle": "Create & Upload Assignment Requirements — Instructor Portal",
@@ -1900,6 +2058,8 @@
     "assignmentSavedToast": "Assignment requirements successfully published!",
     "draftSavedToast": "Draft saved successfully!",
     "missingFieldsToast": "Please fill in all required assignment details.",
+    "loadError": "Could not load this assignment.",
+    "saveError": "Could not save this assignment.",
     "previewNotice": "This is a real-time preview of how the assignment instructions and deliverables appear to students on their dashboard."
   },
   "instructorStudents": {
@@ -2198,6 +2358,9 @@
     "studentsEmptyDescription": "Enrolled student management for this course will appear here.",
     "classesEmptyTitle": "Class schedule coming soon",
     "classesEmptyDescription": "Live class scheduling for this course will appear here.",
+    "loadingText": "Loading course",
+    "loadError": "Could not load this course.",
+    "editCurriculum": "Edit curriculum",
     "studentsTab": {
       "searchLabel": "Search students",
       "searchPlaceholder": "Search by student name or email...",
@@ -2228,10 +2391,25 @@
     "metaDescription": "Add a new course by providing essential details, curriculum, instructor, pricing, and settings.",
     "heading": "Create New Course",
     "editHeading": "Edit Course",
+    "curriculumMetaTitle": "Edit Curriculum — Admin Dashboard",
+    "curriculumHeading": "Edit Curriculum",
+    "curriculumSubtitle": "Add, update, or remove modules, classes, quizzes, assignments, and resources.",
+    "saveCurriculum": "Save curriculum",
+    "curriculumSaved": "Curriculum saved.",
     "subtitle": "Add a new course by providing essential details, setting up the curriculum, assigning an instructor, and configuring course pricing and settings.",
     "next": "Next",
     "back": "Back",
     "draft": "Draft",
+    "saveErrorTitle": "Could not save course",
+    "saveError": "Sign in as an admin and try again.",
+    "loadError": "Could not load this course.",
+    "requiredError": "Course type, category, and title are required.",
+    "stepRequiredTitle": "Required fields",
+    "stepRequired": "Fill in every field on this step before continuing.",
+    "bannerRequired": "Add a banner image or banner link.",
+    "saveSuccessTitle": "Saved",
+    "draftSuccess": "Course saved as a draft.",
+    "uploadSuccess": "Course created.",
     "mediaSource": {
       "label": "Media source",
       "upload": "Upload",
@@ -2277,11 +2455,13 @@
       "moduleIndex": "Module {index}",
       "moduleName": "Module Name",
       "className": "Class Name",
+      "overview": "About this class",
       "date": "Date",
       "startTime": "Start time",
       "endTime": "End time",
       "timeLimit": "Time limit (minutes)",
       "resourcesName": "Resources Name",
+      "resourceClass": "Class",
       "assignmentName": "Assignment Name",
       "quizName": "Quiz Name",
       "summary": "{classes} classes · {projects} projects · {resources} resources · {quizzes} quiz test",
@@ -2306,11 +2486,13 @@
       "placeholders": {
         "moduleName": "Write Module Name Here",
         "className": "Write class name",
+        "overview": "Write what this class covers",
         "classDate": "Class Date",
         "startTime": "start time",
         "endTime": "end time",
         "timeLimit": "e.g. 30",
         "resourceName": "Resource Name",
+        "resourceClass": "Select the class for this resource",
         "resourceDate": "Resource Date",
         "assignmentName": "Project Name",
         "assignmentDate": "Assignment Date",
@@ -2329,6 +2511,7 @@
       "totalModules": "Total Modules",
       "liveClasses": "Live Classes",
       "project": "Project",
+      "totalSeats": "Total Seats",
       "batchStartDate": "Batch Start Date",
       "classTime": "Class Time",
       "days": "Days",
@@ -2348,6 +2531,7 @@
       "totalModules": "Write Modules",
       "liveClasses": "Live Classes",
       "project": "Project write here",
+      "totalSeats": "Write total seats",
       "batchStartDate": "Enter start date",
       "classTime": "9:00 PM - 10:00 PM",
       "days": "which days",
@@ -2430,6 +2614,10 @@
     "deleteSuccessText": "{title} has been removed from the catalog.",
     "emptyTitle": "No courses found",
     "emptyDescription": "Try adjusting your search or filters.",
+    "loadingText": "Loading courses",
+    "loadError": "Could not load courses.",
+    "deleteErrorTitle": "Could not delete course",
+    "deleteError": "Sign in as an admin and try again.",
     "stats": {
       "totalCourses": "Total courses",
       "totalStudents": "Total Student",
@@ -2459,6 +2647,10 @@
     "statusInactive": "Inactive",
     "reset": "Reset",
     "view": "View",
+    "loadingText": "Loading students",
+    "loadError": "Could not load students.",
+    "detailsLoading": "Loading student",
+    "detailsLoadError": "Could not load this student.",
     "emptyTitle": "No students found",
     "emptyDescription": "Try adjusting your search or filters.",
     "showingResults": "Showing {start}–{end} of {total} students",
@@ -2749,6 +2941,12 @@
     "addCategory": "Add Category",
     "removeCategory": "Remove {name}",
     "emptyText": "No categories found",
+    "loadingText": "Loading categories…",
+    "loadError": "Could not load categories.",
+    "saveErrorTitle": "Could not add category",
+    "saveError": "Sign in as an admin and try again.",
+    "deleteErrorTitle": "Could not delete category",
+    "deleteError": "Sign in as an admin and try again.",
     "deleteConfirmTitle": "Delete category?",
     "deleteConfirmText": "{name} will be removed from the list.",
     "deleteConfirm": "Yes, delete",

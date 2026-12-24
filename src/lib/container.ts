@@ -95,7 +95,7 @@ export class Container {
 
   public getCourseService(): CourseService {
     return this.resolve("CourseService", () => {
-      const isMock = this.shouldMockFeature(env.USE_MOCK_DATA);
+      const isMock = this.shouldMockFeature(env.NEXT_PUBLIC_USE_MOCK_COURSE);
       const repository = isMock
         ? new CourseMockRepository()
         : new CourseApiRepository(this.apiClient);

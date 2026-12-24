@@ -43,6 +43,7 @@ export const MOCK_STUDENT_COURSE_LEARNING: StudentCourseLearningDetailsDto = {
           actionType: "resources_actions",
           resourceViewUrl: "#",
           resourceDownloadUrl: "#",
+          classId: "item-1",
           moduleTitle: "Google Ads Foundation & AI Integration",
           moduleNumber: "01",
         },
@@ -72,6 +73,7 @@ export const MOCK_STUDENT_COURSE_LEARNING: StudentCourseLearningDetailsDto = {
           actionType: "resources_actions",
           resourceViewUrl: "#",
           resourceDownloadUrl: "#",
+          classId: "item-3",
         },
         {
           id: "item-5",
@@ -158,6 +160,7 @@ export const MOCK_STUDENT_COURSE_LEARNING: StudentCourseLearningDetailsDto = {
           actionType: "resources_actions",
           resourceViewUrl: "#",
           resourceDownloadUrl: "#",
+          classId: "item-6",
         },
         {
           id: "item-8",
@@ -199,6 +202,7 @@ export const MOCK_STUDENT_COURSE_LEARNING: StudentCourseLearningDetailsDto = {
           actionType: "resources_actions",
           resourceViewUrl: "#",
           resourceDownloadUrl: "#",
+          classId: "m2-item-1",
         },
       ],
     },

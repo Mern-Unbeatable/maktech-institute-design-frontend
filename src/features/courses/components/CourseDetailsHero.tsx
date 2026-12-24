@@ -16,6 +16,7 @@ import { type ReactNode, useState } from "react";
 
 import { Button } from "@/components/ui/Button";
 import { useCart } from "@/features/cart";
+import { useFreeCourseRegistration } from "@/features/courses/hooks/useFreeCourseRegistration";
 import type { CourseDetailsDto } from "@/features/courses/types";
 import { useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils/cn";
@@ -28,6 +29,8 @@ export interface CourseDetailsHeroProps {
   batchLabel?: string;
   /** Hide the "X Modules" highlight chip (admin Details tab). */
   hideModulesHighlight?: boolean;
+  /** Hide rating and promo fallbacks when the course has no real values. */
+  hideMarketingMeta?: boolean;
   /** Content stacked under left hero column (e.g. About on admin). */
   leftFooter?: ReactNode;
   /** Content stacked under video column (e.g. What You'll Get card on admin). */
@@ -52,6 +55,7 @@ export function CourseDetailsHero({
   showEnrollmentActions = true,
   batchLabel,
   hideModulesHighlight = false,
+  hideMarketingMeta = false,
   leftFooter,
   rightFooter,
   columnsFrom = "lg",
@@ -61,6 +65,7 @@ export function CourseDetailsHero({
   const [isPlaying, setIsPlaying] = useState(false);
   const { addItem, isInCart } = useCart();
   const router = useRouter();
+  const { register, isRegistering, registerError } = useFreeCourseRegistration(course);
 
   const inCart = isInCart(course.id);
 
@@ -116,6 +121,10 @@ export function CourseDetailsHero({
   };
 
   const handleGetAdmitted = () => {
+    if (course.variant === "free") {
+      void register();
+      return;
+    }
     handleAddToCart();
     router.push("/cart");
   };
@@ -145,6 +154,7 @@ export function CourseDetailsHero({
                 {batchLabel}
               </span>
             ) : null}
+            {hideMarketingMeta ? null : (
             <div className="ml-1 flex items-center gap-1.5">
               <div className="flex items-center text-amber-500">
                 {[...Array(5)].map((_, i) => (
@@ -159,6 +169,7 @@ export function CourseDetailsHero({
                 {t("rating", { rating, count: ratingCount })}
               </span>
             </div>
+            )}
           </div>
 
           <h1 className="mt-4 font-manrope text-2xl leading-[1.2] font-bold text-neutral-900 sm:text-3xl lg:text-[36px]">
@@ -172,7 +183,7 @@ export function CourseDetailsHero({
           <div className="mt-5 flex flex-wrap items-center gap-3 sm:gap-4">
             <div className="flex items-baseline gap-2.5">
               <span className="font-manrope text-2xl font-extrabold text-neutral-900 sm:text-3xl">
-                ৳{course.price ? Number(course.price).toLocaleString("en-US") : "4,680"}
+                ৳{Number(course.price ?? 0).toLocaleString("en-US")}
               </span>
               {course.originalPrice ? (
                 <span className="font-sans text-base font-medium text-neutral-400 line-through sm:text-lg">
@@ -181,18 +192,26 @@ export function CourseDetailsHero({
               ) : null}
             </div>
 
+            {hideMarketingMeta ? null : (
             <div className="font-plus-jakarta-sans inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700">
               <span className="font-bold text-emerald-600">✓</span>
               <span>
                 {t("promoBadge", { discount: promoDiscount, code: promoCode })}
               </span>
             </div>
+            )}
           </div>
 
           <div className="mt-6 flex flex-wrap items-center gap-4 border-y border-neutral-300/60 py-3.5 font-plus-jakarta-sans text-xs font-medium text-neutral-700 sm:gap-6 sm:text-sm">
             <div className="flex items-center gap-2">
               <Video className="size-4 text-neutral-500" aria-hidden="true" />
-              <span>{t("liveClasses", { count: course.liveClassesCount ?? "88" })}</span>
+              <span>
+                {course.variant === "free"
+                  ? course.href?.includes("quran")
+                    ? t("preparedLessons", { count: course.liveClassesCount ?? "0" })
+                    : t("practicalClasses", { count: course.liveClassesCount ?? "0" })
+                  : t("liveClasses", { count: course.liveClassesCount ?? "88" })}
+              </span>
             </div>
             {!hideModulesHighlight ? (
               <div className="flex items-center gap-2">
@@ -204,10 +223,12 @@ export function CourseDetailsHero({
               <Award className="size-4 text-neutral-500" aria-hidden="true" />
               <span>{t("certificateIncluded")}</span>
             </div>
+            {Number(course.projectsCount ?? 0) > 0 || !hideMarketingMeta ? (
             <div className="flex items-center gap-2">
               <FolderGit2 className="size-4 text-neutral-500" aria-hidden="true" />
               <span>{t("projects", { count: course.projectsCount ?? "8" })}</span>
             </div>
+            ) : null}
           </div>
 
           <div className="mt-5 grid grid-cols-3 gap-3 rounded-[12px] bg-[#ECE5DC] p-3.5 font-plus-jakarta-sans text-xs sm:p-4 sm:text-sm">
@@ -216,7 +237,7 @@ export function CourseDetailsHero({
                 {t("batchStart")}
               </span>
               <span className="mt-0.5 block font-bold text-neutral-900">
-                {course.startDate ?? "October 31, 2026"}
+                {course.startDate || (hideMarketingMeta ? "—" : "October 31, 2026")}
               </span>
             </div>
             <div className="border-x border-neutral-300/80 px-2 sm:px-4">
@@ -224,29 +245,51 @@ export function CourseDetailsHero({
                 {t("classTime")}
               </span>
               <span className="mt-0.5 block leading-tight font-bold text-neutral-900">
-                {course.scheduleTime ?? "9:00 PM - 10:00 PM (Sat, Mon, Thu)"}
+                {course.scheduleTime || (hideMarketingMeta ? "—" : "9:00 PM - 10:00 PM (Sat, Mon, Thu)")}
               </span>
             </div>
             <div className="pl-2 sm:pl-3">
               <span className="block text-[11px] text-neutral-500 sm:text-xs">
-                {t("availableSeat")}
+                {course.eligibility ? t("eligibility") : t("availableSeat")}
               </span>
               <span className="mt-0.5 block font-bold text-brand-action">
-                {course.seatsAvailable ?? 4}
+                {course.eligibility
+                  ? course.eligibility
+                  : hideMarketingMeta && !course.totalSeats
+                    ? "—"
+                    : (course.seatsAvailable ?? (hideMarketingMeta ? "—" : 4))}
               </span>
             </div>
           </div>
+
+          {course.location ? (
+            <p className="mt-3 font-plus-jakarta-sans text-xs leading-relaxed text-neutral-600 sm:text-sm">
+              <span className="font-semibold text-neutral-800">{t("location")}: </span>
+              {course.location}
+            </p>
+          ) : null}
 
           {showEnrollmentActions ? (
             <div className="mt-6 flex flex-col items-stretch gap-3.5 sm:flex-row sm:items-center">
               <Button
                 variant="primary"
                 onClick={handleGetAdmitted}
+                disabled={isRegistering}
                 className="group w-full cursor-pointer justify-center rounded-[8px] px-6 py-3 text-sm font-semibold shadow-xs sm:w-auto sm:text-base"
               >
-                <span>{t("getAdmitted")}</span>
+                <span>{course.variant === "free" ? t("registerForFree") : t("getAdmitted")}</span>
                 <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
               </Button>
+              {course.variant === "free" ? (
+              <button
+                type="button"
+                onClick={() => router.push("/contact")}
+                className="group inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-[8px] bg-neutral-900 px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-neutral-800 sm:w-auto sm:text-base"
+              >
+                <span>{t("contactUs")}</span>
+                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+              </button>
+              ) : (
               <button
                 type="button"
                 onClick={handleAddToCart}
@@ -269,7 +312,11 @@ export function CourseDetailsHero({
                   </>
                 )}
               </button>
+              )}
             </div>
+          ) : null}
+          {registerError ? (
+            <p className="mt-3 font-plus-jakarta-sans text-sm text-red-600">{registerError}</p>
           ) : null}
 
           {leftFooter ? <div className="mt-8 sm:mt-10">{leftFooter}</div> : null}

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { AdminCategoryManagementView } from "@/features/admin/components/AdminCategoryManagementView";
-import { ADMIN_CATEGORIES_MOCK_DATA } from "@/features/admin/mocks/adminCategoriesMockData";
 import { routing } from "@/i18n/routing";
 import { buildMetadata } from "@/lib/seo";
 
@@ -36,7 +35,7 @@ export default async function AdminCategoriesPage({
 
   return (
     <div className="w-full bg-[#F7F7F5] p-4 sm:p-6 lg:p-8">
-      <AdminCategoryManagementView data={ADMIN_CATEGORIES_MOCK_DATA} />
+      <AdminCategoryManagementView />
     </div>
   );
 }

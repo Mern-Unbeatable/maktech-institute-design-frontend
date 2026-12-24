@@ -72,6 +72,7 @@ export interface AdminCourseStatDto {
 
 export interface AdminManagedCourseDto {
   id: string;
+  slug?: string;
   title: string;
   titleBn?: string;
   description: string;
@@ -119,10 +120,11 @@ export interface AdminStudentCourseOptionDto {
 
 export interface AdminManagedStudentDto {
   id: string;
+  studentId: string;
   name: string;
   nameBn?: string;
   email: string;
-  phone?: string;
+  phone?: string | null;
   courseId: string;
   courseTitle: string;
   courseTitleBn?: string;
@@ -132,8 +134,8 @@ export interface AdminManagedStudentDto {
   progressPercent: number;
   attendancePercent: number;
   statusTone: AdminEnrolledStudentStatusTone;
-  completedLessons: number;
-  totalLessons: number;
+  completedLessons?: number;
+  totalLessons?: number;
 }
 
 export interface AdminStudentManagementDto {

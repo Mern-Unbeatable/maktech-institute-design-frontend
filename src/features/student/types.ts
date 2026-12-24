@@ -22,6 +22,7 @@ export type LearningActionType =
 export interface StudentLearningItemDto {
   id: string;
   title: string;
+  titleBn?: string;
   type: LearningItemType;
   badgeLabelKey: "liveClass" | "resources" | "textInstructions" | "assignment" | "quiz";
   dateText: string;
@@ -30,17 +31,23 @@ export interface StudentLearningItemDto {
   actionLabelKey?: "classRecording" | "joinClass" | "submit" | "startNow";
   resourceViewUrl?: string;
   resourceDownloadUrl?: string;
+  meetingUrl?: string;
+  /** Class lesson this resource belongs to. */
+  classId?: string;
   videoUrl?: string;
   videoPoster?: string;
   duration?: string;
   moduleTitle?: string;
   moduleNumber?: string;
   description?: string;
+  descriptionBn?: string;
   // Assignment & Text Instructions fields
   instructionsGreeting?: string;
   instructionsOverview?: string;
+  instructionsOverviewBn?: string;
   instructionsExpectations?: string;
   instructionsRequirements?: string[];
+  instructionsRequirementsBn?: string[];
   instructionsSubmissionSteps?: string[];
   assignmentBrief?: string;
   assignmentDeliverables?: string[];
@@ -57,6 +64,7 @@ export interface StudentCourseModuleDto {
   id: string;
   number: string;
   title: string;
+  titleBn?: string;
   classesCount: number;
   projectsCount: number;
   resourcesCount: number;
@@ -67,6 +75,11 @@ export interface StudentCourseModuleDto {
 export interface StudentCourseLearningDetailsDto {
   slug: string;
   courseTitle: string;
+  courseTitleBn?: string;
+  instructorName?: string;
+  instructorProfession?: string;
+  instructorProfessionBn?: string;
+  bookmarkedLessonIds?: string[];
   modulesCount: number;
   classesCount: number;
   projectsCount: number;
@@ -78,6 +91,7 @@ export interface QuizOptionDto {
   id: string;
   number: number;
   text: string;
+  textBn?: string;
   isCorrect?: boolean;
 }
 
@@ -85,6 +99,7 @@ export interface QuizQuestionDto {
   id: string;
   number: number;
   question: string;
+  questionBn?: string;
   options: QuizOptionDto[];
   userSelectedOptionId?: string;
   explanation?: string;
@@ -93,9 +108,12 @@ export interface QuizQuestionDto {
 export interface StudentQuizDto {
   id: string;
   title: string;
+  titleBn?: string;
   courseTitle?: string;
+  courseTitleBn?: string;
   moduleTitle?: string;
   totalQuestions: number;
+  submitted?: boolean;
   questions: QuizQuestionDto[];
 }
 

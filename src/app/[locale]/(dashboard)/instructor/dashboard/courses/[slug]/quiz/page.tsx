@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
-import { InstructorCreateQuizView } from "@/features/instructor/components/InstructorCreateQuizView";
-import { MOCK_INSTRUCTOR_QUIZ_DATA } from "@/features/instructor/mocks/instructorQuizMockData";
+import { InstructorQuizLoader } from "@/features/instructor/components/InstructorQuizLoader";
 import { routing } from "@/i18n/routing";
 import { buildMetadata } from "@/lib/seo";
 import bnMessages from "@/messages/bn.json";
@@ -11,6 +10,7 @@ import enMessages from "@/messages/en.json";
 
 interface InstructorCreateQuizPageProps {
   params: Promise<{ locale: string; slug: string }>;
+  searchParams: Promise<{ lessonId?: string }>;
 }
 
 export function generateStaticParams() {
@@ -54,30 +54,18 @@ export async function generateMetadata({
 
 export default async function InstructorCreateQuizPage({
   params,
+  searchParams,
 }: InstructorCreateQuizPageProps) {
   const { locale, slug } = await params;
+  const { lessonId } = await searchParams;
   setRequestLocale(locale);
 
   const messages = locale === "bn" ? bnMessages : enMessages;
 
-  const formattedTitle = slug
-    .split("-")
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(" ");
-
-  const quizData = {
-    ...MOCK_INSTRUCTOR_QUIZ_DATA,
-    courseSlug: slug,
-    courseTitle: formattedTitle,
-  };
-
   return (
     <NextIntlClientProvider locale={locale} messages={messages}>
       <div className="w-full min-h-screen bg-[#F7F7F5] p-4 sm:p-6 lg:p-8">
-        <InstructorCreateQuizView
-          initialData={quizData}
-          courseSlug={slug}
-        />
+        <InstructorQuizLoader slug={slug} lessonId={lessonId} />
       </div>
     </NextIntlClientProvider>
   );

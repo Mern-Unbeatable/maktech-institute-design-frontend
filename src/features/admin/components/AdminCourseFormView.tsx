@@ -1,7 +1,9 @@
 "use client";
 
-import { useTranslations } from "next-intl";
-import { useMemo, useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { useEffect, useMemo, useRef, useState } from "react";
+import Swal from "sweetalert2";
+import "sweetalert2/dist/sweetalert2.min.css";
 
 import {
   DayMultiSelect,
@@ -11,11 +13,26 @@ import { DatePicker } from "@/components/ui/DatePicker";
 import { FileDropzone } from "@/components/ui/FileDropzone";
 import { RichTextEditor } from "@/components/ui/RichTextEditor";
 import { TimeRangePicker } from "@/components/ui/TimeRangePicker";
-import { MOCK_COURSE_CATEGORIES } from "@/features/courses/mocks/coursesData";
 import { useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils/cn";
 
-import { AdminCourseExtrasStep } from "./AdminCourseExtrasStep";
+import { listAdminCategories } from "../api/adminCategoriesApi";
+import {
+  courseApiErrorMessage,
+  createAdminCourse,
+  updateAdminCourse,
+  updateAdminCourseCurriculum,
+  uploadAdminCourseMedia,
+  type AdminCourseSaveStatus,
+  type CreateAdminCoursePayload,
+} from "../api/adminCoursesApi";
+import type { AdminCourseCategoryDto } from "../types";
+
+import {
+  AdminCourseExtrasStep,
+  type AdminCourseExtrasStepHandle,
+  type CourseExtrasDraft,
+} from "./AdminCourseExtrasStep";
 import {
   AdminCourseModulesStep,
   createEmptyModuleDraft,
@@ -24,6 +41,11 @@ import {
   type CourseModuleDraft,
   type MediaSourceMode,
 } from "./AdminCourseModulesStep";
+import {
+  areCourseExtrasComplete,
+  areCourseModulesComplete,
+  isCourseDetailsComplete,
+} from "./adminCourseFormValidation";
 
 function MediaSourceSwitch({
   label,
@@ -72,7 +94,10 @@ function MediaSourceSwitch({
   );
 }
 
-export type AdminCourseFormMode = "create" | "edit";
+export type AdminCourseFormMode = "create" | "edit" | "curriculum";
+
+const UUID_RE =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 export interface AdminCourseFormInitialValues {
   courseType?: string;
@@ -83,6 +108,7 @@ export interface AdminCourseFormInitialValues {
   totalModules?: string;
   liveClasses?: string;
   project?: string;
+  totalSeats?: string;
   /** ISO date `YYYY-MM-DD`. */
   batchStartDate?: string;
   /** 24h range `HH:mm-HH:mm`. */
@@ -92,6 +118,17 @@ export interface AdminCourseFormInitialValues {
   shortDescription?: string;
   aboutCourse?: string;
   whatYouGet?: string;
+  slug?: string;
+  status?: AdminCourseSaveStatus;
+  introVideoUrl?: string;
+  bannerUrl?: string;
+  modules?: CourseModuleDraft[];
+  extras?: {
+    tools: Array<{ name: string; logoUrl: string }>;
+    instructor: { name: string; profession: string; imageUrl: string };
+    certificateUrl: string;
+    reviews: Array<{ reviewerName: string; rating: number; text: string }>;
+  };
 }
 
 const WEEKDAY_IDS: WeekdayId[] = ["sat", "sun", "mon", "tue", "wed", "thu", "fri"];
@@ -120,9 +157,11 @@ export function AdminCourseFormView({
   className,
 }: AdminCourseFormViewProps) {
   const t = useTranslations("adminCourseForm");
+  const locale = useLocale();
   const router = useRouter();
+  const extrasRef = useRef<AdminCourseExtrasStepHandle>(null);
 
-  const [step, setStep] = useState<1 | 2 | 3>(1);
+  const [step, setStep] = useState<1 | 2 | 3>(mode === "curriculum" ? 2 : 1);
   const [courseType, setCourseType] = useState(initialValues?.courseType ?? "");
   const [categoryId, setCategoryId] = useState(initialValues?.categoryId ?? "");
   const [batchName, setBatchName] = useState(initialValues?.batchName ?? "");
@@ -133,6 +172,7 @@ export function AdminCourseFormView({
   const [totalModules, setTotalModules] = useState(initialValues?.totalModules ?? "");
   const [liveClasses, setLiveClasses] = useState(initialValues?.liveClasses ?? "");
   const [project, setProject] = useState(initialValues?.project ?? "");
+  const [totalSeats, setTotalSeats] = useState(initialValues?.totalSeats ?? "");
   const [batchStartDate, setBatchStartDate] = useState(
     initialValues?.batchStartDate ?? "",
   );
@@ -144,15 +184,39 @@ export function AdminCourseFormView({
   );
   const [aboutCourse, setAboutCourse] = useState(initialValues?.aboutCourse ?? "");
   const [whatYouGet, setWhatYouGet] = useState(initialValues?.whatYouGet ?? "");
-  const [videoSource, setVideoSource] = useState<MediaSourceMode>("upload");
+  const [videoSource, setVideoSource] = useState<MediaSourceMode>(
+    initialValues?.introVideoUrl ? "link" : "upload",
+  );
   const [videoName, setVideoName] = useState<string | null>(null);
-  const [videoUrl, setVideoUrl] = useState("");
-  const [bannerSource, setBannerSource] = useState<MediaSourceMode>("upload");
+  const [videoFile, setVideoFile] = useState<File | null>(null);
+  const [videoUrl, setVideoUrl] = useState(initialValues?.introVideoUrl ?? "");
+  const [bannerSource, setBannerSource] = useState<MediaSourceMode>(
+    initialValues?.bannerUrl ? "link" : "upload",
+  );
   const [bannerName, setBannerName] = useState<string | null>(null);
-  const [bannerUrl, setBannerUrl] = useState("");
-  const [modules, setModules] = useState<CourseModuleDraft[]>([
-    createEmptyModuleDraft("module-1"),
-  ]);
+  const [bannerFile, setBannerFile] = useState<File | null>(null);
+  const [bannerUrl, setBannerUrl] = useState(initialValues?.bannerUrl ?? "");
+  const [modules, setModules] = useState<CourseModuleDraft[]>(
+    initialValues?.modules?.length
+      ? initialValues.modules
+      : [createEmptyModuleDraft("module-1")],
+  );
+  const [categories, setCategories] = useState<AdminCourseCategoryDto[]>([]);
+  const [isSaving, setIsSaving] = useState(false);
+
+  useEffect(() => {
+    let mounted = true;
+    listAdminCategories(locale)
+      .then((items) => {
+        if (mounted) setCategories(items);
+      })
+      .catch(() => {
+        if (mounted) setCategories([]);
+      });
+    return () => {
+      mounted = false;
+    };
+  }, [locale]);
 
   const dayOptions = useMemo(
     () =>
@@ -171,8 +235,46 @@ export function AdminCourseFormView({
     }
   };
 
+  const showStepRequired = () =>
+    Swal.fire({
+      title: t("stepRequiredTitle"),
+      text: t("stepRequired"),
+      icon: "error",
+      confirmButtonColor: "#FD640F",
+    });
+
+  const detailsComplete = () =>
+    isCourseDetailsComplete({
+      courseType,
+      categoryId,
+      batchName,
+      price,
+      originalPrice,
+      totalModules,
+      liveClasses,
+      project,
+      totalSeats,
+      batchStartDate,
+      classTime,
+      days,
+      title,
+      shortDescription,
+      aboutCourse,
+      whatYouGet,
+      videoSource,
+      videoFile,
+      videoUrl,
+      bannerSource,
+      bannerFile,
+      bannerUrl,
+    });
+
   const handleDetailsNext = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!detailsComplete()) {
+      void showStepRequired();
+      return;
+    }
     if (isSelfPacedCourseType(courseType)) {
       setModules((prev) => stripAssignments(prev));
     }
@@ -180,11 +282,243 @@ export function AdminCourseFormView({
   };
 
   const handleModulesNext = () => {
+    if (!areCourseModulesComplete(modules, courseType)) {
+      void showStepRequired();
+      return;
+    }
+    if (mode === "curriculum") {
+      void saveCourse("active");
+      return;
+    }
     setStep(3);
   };
 
+  const handleUpload = () => {
+    if (
+      !detailsComplete() ||
+      !areCourseModulesComplete(modules, courseType) ||
+      !areCourseExtrasComplete(extrasRef.current?.getValue())
+    ) {
+      void showStepRequired();
+      return;
+    }
+    void saveCourse("active");
+  };
+
   const finishWizard = () => {
+    if (mode === "curriculum" && initialValues?.slug) {
+      router.push(
+        `/admin/dashboard/courses/${initialValues.slug}?tab=classes`,
+      );
+      return;
+    }
     router.push("/admin/dashboard/courses");
+  };
+
+  const resolveMediaUrl = async (
+    source: MediaSourceMode,
+    file: File | null,
+    url: string,
+  ) => {
+    if (source === "link") return url.trim();
+    if (file) return uploadAdminCourseMedia(file);
+    return url.trim();
+  };
+
+  const saveCourse = async (status: "draft" | "active") => {
+    if (!courseType || !categoryId || !title.trim()) {
+      await Swal.fire({
+        title: t("saveErrorTitle"),
+        text: t("requiredError"),
+        icon: "error",
+        confirmButtonColor: "#FD640F",
+      });
+      return;
+    }
+
+    setIsSaving(true);
+    try {
+      const payloadModules: CreateAdminCoursePayload["modules"] = [];
+      for (const mod of modules) {
+        const items: CreateAdminCoursePayload["modules"][number]["items"] = [];
+        for (const item of mod.items) {
+          const videoItemUrl = await resolveMediaUrl(
+            item.videoSource,
+            item.videoFile,
+            item.videoUrl,
+          );
+          const resourceItemUrl = await resolveMediaUrl(
+            item.resourceSource,
+            item.resourceFile,
+            item.resourceUrl,
+          );
+          items.push({
+            ...(UUID_RE.test(item.id) ? { id: item.id } : {}),
+            clientId: item.id,
+            type: item.type,
+            name: item.name,
+            description: item.type === "class" ? item.overview.trim() : undefined,
+            classId: item.type === "resource" ? item.classId : undefined,
+            date: item.date,
+            startTime: item.startTime,
+            endTime: item.endTime,
+            timeLimitMinutes: item.timeLimitMinutes,
+            videoSource: item.videoSource,
+            videoUrl: videoItemUrl,
+            resourceSource: item.resourceSource,
+            resourceUrl: resourceItemUrl,
+            quiz: {
+              quizTitle: item.quiz.quizTitle,
+              totalMark: item.quiz.totalMark,
+              passingScore: item.quiz.passingScore,
+              timeLimit: item.quiz.timeLimit,
+              questions: item.quiz.questions.map((question) => ({
+                questionText: question.questionText,
+                mark: question.mark,
+                correctLetter:
+                  question.options.find(
+                    (option) => option.id === question.correctOptionId,
+                  )?.letter ?? "A",
+                options: question.options.map((option) => ({
+                  letter: option.letter,
+                  text: option.text,
+                })),
+              })),
+            },
+          });
+        }
+        payloadModules.push({
+          ...(UUID_RE.test(mod.id) ? { id: mod.id } : {}),
+          name: mod.name,
+          items,
+        });
+      }
+
+      if (mode === "curriculum") {
+        if (!initialValues?.slug) throw new Error("CURRICULUM_SAVE");
+        await updateAdminCourseCurriculum(initialValues.slug, payloadModules);
+        await Swal.fire({
+          title: t("saveSuccessTitle"),
+          text: t("curriculumSaved"),
+          icon: "success",
+          confirmButtonColor: "#FD640F",
+          timer: 1600,
+          showConfirmButton: false,
+        });
+        finishWizard();
+        return;
+      }
+
+      const extras: CourseExtrasDraft | undefined = extrasRef.current?.getValue();
+      const resolvedBanner = await resolveMediaUrl(
+        bannerSource,
+        bannerFile,
+        bannerUrl,
+      );
+      if (!resolvedBanner) {
+        throw new Error("BANNER_REQUIRED");
+      }
+      const resolvedVideo = await resolveMediaUrl(
+        videoSource,
+        videoFile,
+        videoUrl,
+      );
+
+      const tools: CreateAdminCoursePayload["tools"] = [];
+      for (const [index, tool] of (extras?.tools ?? []).entries()) {
+        const logoUrl = await resolveMediaUrl(tool.source, tool.file, tool.url);
+        if (!logoUrl) continue;
+        tools.push({ name: `Tool ${index + 1}`, logoUrl });
+      }
+
+      const instructorImageUrl = extras
+        ? await resolveMediaUrl(
+            extras.instructorImageSource,
+            extras.instructorImageFile,
+            extras.instructorImageUrl,
+          )
+        : "";
+      const certificateUrl = extras
+        ? await resolveMediaUrl(
+            extras.certificateSource,
+            extras.certificateFile,
+            extras.certificateUrl,
+          )
+        : "";
+
+      const currentStatus = initialValues?.status ?? "draft";
+      const nextStatus: AdminCourseSaveStatus =
+        mode === "edit"
+          ? status === "active" && currentStatus === "draft"
+            ? "active"
+            : currentStatus
+          : status;
+      const payload: CreateAdminCoursePayload = {
+        status: nextStatus,
+        courseType,
+        categoryId,
+        batchName,
+        price,
+        originalPrice,
+        liveClasses,
+        project,
+        totalSeats,
+        batchStartDate,
+        classTime,
+        days,
+        title: title.trim(),
+        shortDescription,
+        aboutCourse,
+        whatYouGet,
+        introVideoUrl: resolvedVideo || undefined,
+        bannerUrl: resolvedBanner,
+        modules: payloadModules,
+        tools,
+        instructor: extras
+          ? {
+              name: extras.instructorName,
+              profession: extras.profession,
+              imageUrl: instructorImageUrl || undefined,
+            }
+          : undefined,
+        certificateUrl: certificateUrl || undefined,
+        reviews: extras?.reviews.map((review) => ({
+          reviewerName: review.reviewerName,
+          rating: review.rating,
+          text: review.text,
+        })),
+      };
+      if (mode === "edit" && initialValues?.slug) {
+        await updateAdminCourse(initialValues.slug, payload);
+      } else {
+        await createAdminCourse(payload);
+      }
+
+      await Swal.fire({
+        title: t("saveSuccessTitle"),
+        text: status === "draft" ? t("draftSuccess") : t("uploadSuccess"),
+        icon: "success",
+        confirmButtonColor: "#FD640F",
+        timer: 1600,
+        showConfirmButton: false,
+      });
+      finishWizard();
+    } catch (error) {
+      const message =
+        error instanceof Error && error.message === "BANNER_REQUIRED"
+          ? t("bannerRequired")
+          : error instanceof Error && error.message === "CURRICULUM_SAVE"
+            ? t("saveError")
+            : courseApiErrorMessage(error, t("saveError"));
+      await Swal.fire({
+        title: t("saveErrorTitle"),
+        text: message,
+        icon: "error",
+        confirmButtonColor: "#FD640F",
+      });
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   return (
@@ -196,27 +530,44 @@ export function AdminCourseFormView({
     >
       <div className="flex flex-col gap-1">
         <h1 className="font-manrope text-xl font-bold tracking-tight text-neutral-900 sm:text-2xl">
-          {mode === "edit" ? t("editHeading") : t("heading")}
+          {mode === "curriculum"
+            ? t("curriculumHeading")
+            : mode === "edit"
+              ? t("editHeading")
+              : t("heading")}
         </h1>
         <p className="font-plus-jakarta-sans mt-0.5 text-xs text-neutral-500 sm:text-sm">
-          {t("subtitle")}
+          {mode === "curriculum" ? t("curriculumSubtitle") : t("subtitle")}
         </p>
       </div>
 
-      {step === 3 ? (
-        <AdminCourseExtrasStep
-          onBack={() => setStep(2)}
-          onDraft={finishWizard}
-          onUpload={finishWizard}
-        />
-      ) : step === 2 ? (
+      {mode === "curriculum" ? null : (
+        <div className={step === 3 ? undefined : "hidden"}>
+          <AdminCourseExtrasStep
+            ref={extrasRef}
+            onBack={() => setStep(2)}
+            onDraft={() => void saveCourse("draft")}
+            onUpload={handleUpload}
+            isSaving={isSaving}
+            initialValue={initialValues?.extras}
+          />
+        </div>
+      )}
+      {step === 3 ? null : step === 2 ? (
         <AdminCourseModulesStep
           modules={modules}
           onChange={setModules}
           courseType={courseType}
-          onBack={() => setStep(1)}
+          onBack={() =>
+            mode === "curriculum" ? finishWizard() : setStep(1)
+          }
           onNext={handleModulesNext}
-          onDraft={finishWizard}
+          onDraft={
+            mode === "curriculum"
+              ? undefined
+              : () => void saveCourse("draft")
+          }
+          nextLabel={mode === "curriculum" ? t("saveCurriculum") : undefined}
         />
       ) : (
     <form
@@ -252,9 +603,9 @@ export function AdminCourseFormView({
             aria-label={t("fields.courseCategory")}
           >
             <option value="">{t("placeholders.courseCategory")}</option>
-            {MOCK_COURSE_CATEGORIES.map((cat) => (
+            {categories.map((cat) => ({ id: cat.id, label: cat.name })).map((cat) => (
               <option key={cat.id} value={cat.id}>
-                {cat.fallbackName}
+                {cat.label}
               </option>
             ))}
           </select>
@@ -325,6 +676,17 @@ export function AdminCourseFormView({
             value={project}
             onChange={(e) => setProject(e.target.value)}
             placeholder={t("placeholders.project")}
+            className={fieldClassName}
+          />
+        </label>
+        <label className="flex flex-col gap-2">
+          <span className={labelClassName}>{t("fields.totalSeats")}</span>
+          <input
+            type="text"
+            inputMode="numeric"
+            value={totalSeats}
+            onChange={(e) => setTotalSeats(e.target.value)}
+            placeholder={t("placeholders.totalSeats")}
             className={fieldClassName}
           />
         </label>
@@ -410,7 +772,10 @@ export function AdminCourseFormView({
             changeLabel={t("dropzone.change")}
             removeLabel={t("dropzone.remove")}
             fileName={videoName}
-            onFileSelect={(file) => setVideoName(file?.name ?? null)}
+            onFileSelect={(file) => {
+              setVideoName(file?.name ?? null);
+              setVideoFile(file);
+            }}
           />
         )}
       </div>
@@ -466,7 +831,10 @@ export function AdminCourseFormView({
             changeLabel={t("dropzone.change")}
             removeLabel={t("dropzone.remove")}
             fileName={bannerName}
-            onFileSelect={(file) => setBannerName(file?.name ?? null)}
+            onFileSelect={(file) => {
+              setBannerName(file?.name ?? null);
+              setBannerFile(file);
+            }}
           />
         )}
       </div>
@@ -474,8 +842,9 @@ export function AdminCourseFormView({
       <div className="flex flex-wrap items-center justify-end gap-3 pt-2">
         <button
           type="button"
-          onClick={finishWizard}
-          className="font-plus-jakarta-sans inline-flex cursor-pointer items-center justify-center rounded-[8px] bg-[#FFE3D3] px-5 py-2.5 text-sm font-medium text-[#110D0D] shadow-[inset_0_4px_4px_rgba(0,0,0,0.25)] transition-opacity hover:opacity-95"
+          onClick={() => void saveCourse("draft")}
+          disabled={isSaving}
+          className="font-plus-jakarta-sans inline-flex cursor-pointer items-center justify-center rounded-[8px] bg-[#FFE3D3] px-5 py-2.5 text-sm font-medium text-[#110D0D] shadow-[inset_0_4px_4px_rgba(0,0,0,0.25)] transition-opacity hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {t("draft")}
         </button>

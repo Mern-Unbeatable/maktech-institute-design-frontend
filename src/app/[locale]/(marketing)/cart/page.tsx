@@ -3,6 +3,7 @@ import { setRequestLocale } from "next-intl/server";
 
 import { BreadcrumbJsonLd } from "@/components/seo";
 import { env } from "@/config/env";
+import { RequireAuth } from "@/features/auth";
 import { CartView } from "@/features/cart";
 import { buildMetadata } from "@/lib/seo";
 
@@ -50,7 +51,9 @@ export default async function CartPage({ params }: CartPageProps) {
   return (
     <main className="min-h-screen bg-[#FAF8F5]">
       <BreadcrumbJsonLd items={breadcrumbs} />
-      <CartView locale={locale} />
+      <RequireAuth nextPath="/cart">
+        <CartView locale={locale} />
+      </RequireAuth>
     </main>
   );
 }

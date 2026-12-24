@@ -7,6 +7,8 @@ import { LanguageSwitcher } from "@/components/common/LanguageSwitcher";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils/cn";
 
+import type { CoursesMegaMenuData } from "@/features/courses/types";
+
 import { HeaderAuthActions } from "./HeaderAuthActions";
 import { HeaderCartButton } from "./HeaderCartButton";
 import { MobileMenu } from "./MobileMenu";
@@ -16,6 +18,7 @@ import { SearchBar } from "./SearchBar";
 export interface HeaderProps {
   className?: string;
   logoSrc?: string;
+  megaMenuData?: CoursesMegaMenuData;
 }
 
 /**
@@ -28,7 +31,7 @@ export interface HeaderProps {
  *   (guest: "Log In" + "Sign Up Free"; signed-in: one CTA with profile icon + "Dashboard" text)
  * - Mobile: Responsive hamburger drawer via MobileMenu
  */
-export function Header({ className, logoSrc }: HeaderProps) {
+export function Header({ className, logoSrc, megaMenuData }: HeaderProps) {
   const t = useTranslations("header");
 
   return (
@@ -56,7 +59,7 @@ export function Header({ className, logoSrc }: HeaderProps) {
             )}
           </Link>
 
-          <Navbar className="hidden lg:flex" />
+          <Navbar className="hidden lg:flex" megaMenuData={megaMenuData} />
         </div>
 
         {/* Center: Search Bar (Mobile, Tablet, Desktop) */}

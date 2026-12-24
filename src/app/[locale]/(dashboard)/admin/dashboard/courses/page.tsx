@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { AdminCourseManagementView } from "@/features/admin";
-import { ADMIN_COURSES_MOCK_DATA } from "@/features/admin/mocks/adminCoursesMockData";
 import { routing } from "@/i18n/routing";
 import { buildMetadata } from "@/lib/seo";
 
@@ -34,7 +33,7 @@ export default async function AdminCoursesPage({ params }: AdminCoursesPageProps
 
   return (
     <div className="w-full bg-[#F7F7F5] p-4 sm:p-6 lg:p-8">
-      <AdminCourseManagementView data={ADMIN_COURSES_MOCK_DATA} />
+      <AdminCourseManagementView />
     </div>
   );
 }

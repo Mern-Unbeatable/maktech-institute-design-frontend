@@ -65,7 +65,7 @@ export function AboutStorySection({ data, className }: AboutStorySectionProps) {
             </h2>
 
             {/* Narrative Description */}
-            <p className="font-plus-jakarta-sans text-sm sm:text-base text-neutral-600 leading-relaxed mt-4">
+            <p className="font-plus-jakarta-sans text-sm sm:text-base text-neutral-600 leading-relaxed mt-4 whitespace-pre-line">
               {data.description}
             </p>
 

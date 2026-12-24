@@ -51,8 +51,6 @@ export function CheckoutOrderSummary({
   const [couponError, setCouponError] = useState<string | null>(null);
   const [isApplying, setIsApplying] = useState(false);
 
-  const primaryItem = items[0];
-
   // Calculate pricing
   const originalSubtotal = items.reduce(
     (acc, it) => acc + (it.originalPrice || it.price),
@@ -113,48 +111,64 @@ export function CheckoutOrderSummary({
         </span>
       </div>
 
-      {/* Primary Cart Item Preview */}
-      {primaryItem ? (
-        <div className="rounded-[12px] bg-[#FAF8F5] p-3.5 border border-neutral-200/70 flex items-start gap-3">
-          {primaryItem.thumbnail ? (
-            <div className="relative size-12 shrink-0 rounded-[8px] overflow-hidden bg-[#EAE8E5]">
-              <Image
-                src={primaryItem.thumbnail}
-                alt={primaryItem.title[locale] ?? primaryItem.title["en"] ?? ""}
-                fill
-                className="object-cover"
-                sizes="48px"
-              />
-            </div>
-          ) : (
-            <div className="size-12 shrink-0 rounded-[8px] bg-gradient-to-br from-neutral-900 to-neutral-800 text-white flex items-center justify-center text-[9px] font-black uppercase text-center leading-tight p-1">
-              {primaryItem.categoryBadge || "COURSE"}
-            </div>
-          )}
+      {/* Selected cart items */}
+      {items.length > 0 ? (
+        <div className="flex max-h-[280px] flex-col gap-2.5 overflow-y-auto pr-0.5">
+          {items.map((item) => {
+            const title = item.title[locale] ?? item.title["en"] ?? "";
+            const duration =
+              item.duration[locale] ?? item.duration["en"] ?? t("weeksMeta");
+            const isLive = item.courseType === "live";
 
-          <div className="flex-1 min-w-0 flex flex-col gap-0.5">
-            <div className="flex items-center gap-1.5 text-[11px] font-bold">
-              <span className="text-[#FE6510] flex items-center gap-1">
-                <span className="size-1.5 rounded-full bg-[#FE6510]" />
-                {t("liveCohortCourse")}
-              </span>
-              <span className="text-[#747878]">·</span>
-              <span className="text-[#747878] font-normal">{t("batch")}</span>
-            </div>
+            return (
+              <div
+                key={item.id}
+                className="rounded-[12px] bg-[#FAF8F5] p-3.5 border border-neutral-200/70 flex items-start gap-3"
+              >
+                {item.thumbnail ? (
+                  <div className="relative size-12 shrink-0 rounded-[8px] overflow-hidden bg-[#EAE8E5]">
+                    <Image
+                      src={item.thumbnail}
+                      alt={title}
+                      fill
+                      className="object-cover"
+                      sizes="48px"
+                    />
+                  </div>
+                ) : (
+                  <div className="size-12 shrink-0 rounded-[8px] bg-gradient-to-br from-neutral-900 to-neutral-800 text-white flex items-center justify-center text-[9px] font-black uppercase text-center leading-tight p-1">
+                    {item.categoryBadge || "COURSE"}
+                  </div>
+                )}
 
-            <h3 className="font-manrope text-xs sm:text-[13px] font-bold text-[#1B1C1A] leading-snug truncate">
-              {primaryItem.title[locale] ?? primaryItem.title["en"] ?? ""}
-            </h3>
+                <div className="flex-1 min-w-0 flex flex-col gap-0.5">
+                  <div className="flex items-center gap-1.5 text-[11px] font-bold">
+                    <span className="text-[#FE6510] flex items-center gap-1">
+                      <span className="size-1.5 rounded-full bg-[#FE6510]" />
+                      {isLive ? t("liveCohortCourse") : t("recordedCourse")}
+                    </span>
+                    {isLive ? (
+                      <>
+                        <span className="text-[#747878]">·</span>
+                        <span className="text-[#747878] font-normal">{t("batch")}</span>
+                      </>
+                    ) : null}
+                  </div>
 
-            <p className="text-[11px] text-[#747878] truncate">
-              {primaryItem.duration[locale] ?? primaryItem.duration["en"] ?? t("weeksMeta")}
-            </p>
+                  <h3 className="font-manrope text-xs sm:text-[13px] font-bold text-[#1B1C1A] leading-snug">
+                    {title}
+                  </h3>
 
-            <p className="text-xs font-semibold text-[#1B1C1A] pt-0.5">
-              <span>{t("baseTuition")}: </span>
-              <span className="font-bold">৳{formatPrice(primaryItem.price)}</span>
-            </p>
-          </div>
+                  <p className="text-[11px] text-[#747878] truncate">{duration}</p>
+
+                  <p className="text-xs font-semibold text-[#1B1C1A] pt-0.5">
+                    <span>{t("baseTuition")}: </span>
+                    <span className="font-bold">৳{formatPrice(item.price)}</span>
+                  </p>
+                </div>
+              </div>
+            );
+          })}
         </div>
       ) : null}
 

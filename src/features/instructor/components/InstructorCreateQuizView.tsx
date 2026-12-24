@@ -11,12 +11,17 @@ import {
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils/cn";
 
+import {
+  instructorCourseApiErrorMessage,
+  saveInstructorQuiz,
+} from "../api/instructorCoursesApi";
 import { MOCK_INSTRUCTOR_QUIZ_DATA } from "../mocks/instructorQuizMockData";
 import type { InstructorCreateQuizDataDto } from "../types";
 
 export interface InstructorCreateQuizViewProps {
   initialData?: InstructorCreateQuizDataDto;
   courseSlug?: string;
+  lessonId?: string;
   className?: string;
 }
 
@@ -36,6 +41,7 @@ function toBuilderValue(data: InstructorCreateQuizDataDto): QuizBuilderValue {
 export function InstructorCreateQuizView({
   initialData,
   courseSlug,
+  lessonId,
   className,
 }: InstructorCreateQuizViewProps) {
   const t = useTranslations("instructorQuiz");
@@ -48,6 +54,7 @@ export function InstructorCreateQuizView({
   const [quiz, setQuiz] = useState<QuizBuilderValue>(() =>
     toBuilderValue(initialData ?? MOCK_INSTRUCTOR_QUIZ_DATA),
   );
+  const [isSaving, setIsSaving] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   const showToast = (msg: string) => {
@@ -57,9 +64,35 @@ export function InstructorCreateQuizView({
     }, 3000);
   };
 
-  const handleSaveQuiz = (e: React.FormEvent) => {
+  const handleSaveQuiz = async (e: React.FormEvent) => {
     e.preventDefault();
-    showToast(t("quizSavedToast"));
+    if (!lessonId) {
+      showToast(t("loadError"));
+      return;
+    }
+    setIsSaving(true);
+    try {
+      await saveInstructorQuiz(effectiveSlug, lessonId, {
+        quizTitle: quiz.quizTitle,
+        totalMark: quiz.totalMark,
+        passingScore: quiz.passingScore,
+        timeLimit: quiz.timeLimit,
+        questions: quiz.questions.map((question) => ({
+          questionText: question.questionText,
+          mark: question.mark,
+          correctLetter: question.correctOptionId,
+          options: question.options.map((option) => ({
+            letter: option.letter,
+            text: option.text,
+          })),
+        })),
+      });
+      showToast(t("quizSavedToast"));
+    } catch (error: unknown) {
+      showToast(instructorCourseApiErrorMessage(error, t("saveError")));
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   return (
@@ -101,7 +134,8 @@ export function InstructorCreateQuizView({
         <div className="flex items-center justify-end pt-2">
           <button
             type="submit"
-            className="shadow-xs inline-flex cursor-pointer items-center justify-center rounded-[10px] bg-[#FD640F] px-6 py-3 font-manrope text-sm font-semibold text-white transition-colors hover:bg-[#E05305] active:scale-98 sm:text-base"
+            disabled={isSaving}
+            className="shadow-xs inline-flex cursor-pointer items-center justify-center rounded-[10px] bg-[#FD640F] px-6 py-3 font-manrope text-sm font-semibold text-white transition-colors hover:bg-[#E05305] active:scale-98 disabled:cursor-not-allowed disabled:opacity-60 sm:text-base"
           >
             {t("saveQuizBtn")}
           </button>

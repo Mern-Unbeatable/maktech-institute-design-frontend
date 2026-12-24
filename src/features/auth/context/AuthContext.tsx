@@ -10,6 +10,10 @@ import {
   useState,
 } from "react";
 
+import { env } from "@/config/env";
+import { ApiClient } from "@/lib/http/ApiClient";
+
+import { AuthApiRepository } from "../repositories/AuthApiRepository";
 import { AuthMockRepository } from "../repositories/AuthMockRepository";
 import { AuthService } from "../services/AuthService";
 import type {
@@ -33,8 +37,10 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
-// Local fallback auth service for client context
-const clientAuthService = new AuthService(new AuthMockRepository());
+const mockAuthService = new AuthService(new AuthMockRepository());
+const clientAuthService = new AuthService(
+  new AuthApiRepository(new ApiClient(env.NEXT_PUBLIC_API_BASE_URL)),
+);
 
 function AuthProviderInner({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AuthUserDto | null>(null);
@@ -103,7 +109,7 @@ function AuthProviderInner({ children }: { children: ReactNode }) {
   const loginAsDemo = useCallback(async (role: UserRole): Promise<LoginResponseDto> => {
     setActiveAction(role);
     try {
-      const response = await clientAuthService.loginAsDemo(role);
+      const response = await mockAuthService.loginAsDemo(role);
       if (response.success && response.user) {
         setUser(response.user);
       }

@@ -32,7 +32,19 @@ const STAT_ICONS: Record<string, LucideIcon> = {
   mentors: MessageCircle,
   placement: Briefcase,
   programs: Code2,
+  aboutStudents: MonitorPlay,
+  aboutMentors: MessageCircle,
+  aboutPlacement: Briefcase,
+  aboutPrograms: Code2,
 };
+
+function statText(
+  t: ReturnType<typeof useTranslations>,
+  key: string,
+  fallback: string,
+) {
+  return t.has(key as never) ? String(t(key as never) || fallback) : fallback;
+}
 
 function ChamferBackground({ fill }: { fill: string }) {
   return (
@@ -60,16 +72,17 @@ export function StatCard({ item, stagger = false, className }: StatCardProps) {
   const t = useTranslations("stats.items");
   const Icon = STAT_ICONS[item.itemKey] ?? MonitorPlay;
 
-  const val = t(`${item.itemKey}.value` as never) || item.fallbackValue;
-  const lbl = t(`${item.itemKey}.label` as never) || item.fallbackLabel;
-  const desc =
-    t(`${item.itemKey}.description` as never) || item.fallbackDescription;
-  const hoverTitle =
-    t(`${item.itemKey}.hoverTitle` as never) ||
-    item.fallbackHoverTitle ||
-    lbl;
+  const val = statText(t, `${item.itemKey}.value`, item.fallbackValue);
+  const lbl = statText(t, `${item.itemKey}.label`, item.fallbackLabel);
+  const desc = statText(t, `${item.itemKey}.description`, item.fallbackDescription);
+  const hoverTitle = statText(
+    t,
+    `${item.itemKey}.hoverTitle`,
+    item.fallbackHoverTitle || lbl,
+  );
 
-  const rawHoverPoints = t.raw(`${item.itemKey}.hoverPoints`);
+  const hoverKey = `${item.itemKey}.hoverPoints`;
+  const rawHoverPoints = t.has(hoverKey as never) ? t.raw(hoverKey) : undefined;
   const hoverPoints = (
     Array.isArray(rawHoverPoints)
       ? (rawHoverPoints as string[])

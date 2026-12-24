@@ -37,6 +37,7 @@ export const ADMIN_STUDENTS_MOCK_DATA: AdminStudentManagementDto = {
   students: [
     {
       id: "stu-1",
+      studentId: "stu-1",
       name: "Robert Fox",
       nameBn: "রবার্ট ফক্স",
       email: "robert.fox@example.com",
@@ -55,6 +56,7 @@ export const ADMIN_STUDENTS_MOCK_DATA: AdminStudentManagementDto = {
     },
     {
       id: "stu-2",
+      studentId: "stu-2",
       name: "Theresa Webb",
       nameBn: "থেরেসা ওয়েব",
       email: "theresa.webb@example.com",
@@ -73,6 +75,7 @@ export const ADMIN_STUDENTS_MOCK_DATA: AdminStudentManagementDto = {
     },
     {
       id: "stu-3",
+      studentId: "stu-3",
       name: "Leslie Alexander",
       nameBn: "লেসলি আলেকজান্ডার",
       email: "leslie.alexander@example.com",
@@ -91,6 +94,7 @@ export const ADMIN_STUDENTS_MOCK_DATA: AdminStudentManagementDto = {
     },
     {
       id: "stu-4",
+      studentId: "stu-4",
       name: "Marvin McKinney",
       nameBn: "মারভিন ম্যাককিনি",
       email: "marvin.mckinney@example.com",
@@ -109,6 +113,7 @@ export const ADMIN_STUDENTS_MOCK_DATA: AdminStudentManagementDto = {
     },
     {
       id: "stu-5",
+      studentId: "stu-5",
       name: "Darlene Robertson",
       nameBn: "ডার্লিন রবার্টসন",
       email: "darlene.robertson@example.com",
@@ -127,6 +132,7 @@ export const ADMIN_STUDENTS_MOCK_DATA: AdminStudentManagementDto = {
     },
     {
       id: "stu-6",
+      studentId: "stu-6",
       name: "Floyd Miles",
       nameBn: "ফ্লয়েড মাইলস",
       email: "floyd.miles@example.com",
@@ -145,6 +151,7 @@ export const ADMIN_STUDENTS_MOCK_DATA: AdminStudentManagementDto = {
     },
     {
       id: "stu-7",
+      studentId: "stu-7",
       name: "Bessie Cooper",
       nameBn: "বেসি কুপার",
       email: "bessie.cooper@example.com",
@@ -163,6 +170,7 @@ export const ADMIN_STUDENTS_MOCK_DATA: AdminStudentManagementDto = {
     },
     {
       id: "stu-8",
+      studentId: "stu-8",
       name: "Jerome Bell",
       nameBn: "জেরোম বেল",
       email: "jerome.bell@example.com",
@@ -181,6 +189,7 @@ export const ADMIN_STUDENTS_MOCK_DATA: AdminStudentManagementDto = {
     },
     {
       id: "stu-9",
+      studentId: "stu-9",
       name: "Annette Black",
       nameBn: "অ্যানেট ব্ল্যাক",
       email: "annette.black@example.com",
@@ -199,6 +208,7 @@ export const ADMIN_STUDENTS_MOCK_DATA: AdminStudentManagementDto = {
     },
     {
       id: "stu-10",
+      studentId: "stu-10",
       name: "Cody Fisher",
       nameBn: "কোডি ফিশার",
       email: "cody.fisher@example.com",
@@ -217,6 +227,7 @@ export const ADMIN_STUDENTS_MOCK_DATA: AdminStudentManagementDto = {
     },
     {
       id: "stu-11",
+      studentId: "stu-11",
       name: "Kristin Watson",
       nameBn: "ক্রিস্টিন ওয়াটসন",
       email: "kristin.watson@example.com",
@@ -235,6 +246,7 @@ export const ADMIN_STUDENTS_MOCK_DATA: AdminStudentManagementDto = {
     },
     {
       id: "stu-12",
+      studentId: "stu-12",
       name: "Guy Hawkins",
       nameBn: "গাই হকিন্স",
       email: "guy.hawkins@example.com",

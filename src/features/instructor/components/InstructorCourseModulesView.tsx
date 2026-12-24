@@ -16,12 +16,19 @@ import {
   X,
 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils/cn";
 
-import { MOCK_INSTRUCTOR_COURSE_MODULES } from "../mocks/instructorCourseModulesMockData";
+import {
+  getInstructorCourse,
+  instructorCourseApiErrorMessage,
+  saveInstructorLessonRecording,
+  saveInstructorLessonResources,
+  saveInstructorLiveLink,
+  uploadInstructorCourseMedia,
+} from "../api/instructorCoursesApi";
 import type {
   InstructorCourseModuleDto,
   InstructorCourseModulesPageDataDto,
@@ -52,9 +59,21 @@ export function InstructorCourseModulesView({
   const isAdmin = variant === "admin";
   const shouldShowBackLink = showBackLink ?? !isAdmin;
 
-  // Defensive data fallback
-  const data = useMemo(() => {
-    return initialData ?? MOCK_INSTRUCTOR_COURSE_MODULES;
+  const [data, setData] = useState<InstructorCourseModulesPageDataDto>(
+    () =>
+      initialData ?? {
+        courseSlug: "",
+        courseTitle: "",
+        modulesCount: 0,
+        classesCount: 0,
+        projectsCount: 0,
+        resourcesCount: 0,
+        modules: [],
+      },
+  );
+
+  useEffect(() => {
+    if (initialData) setData(initialData);
   }, [initialData]);
 
   // Accordion state: defaults to first module open
@@ -65,16 +84,19 @@ export function InstructorCourseModulesView({
   // Active Modal Type: "recording" (Modal 1) | "live_link" (Modal 2) | "resources" (Modal 3) | null
   type ActiveModalType = "recording" | "live_link" | "resources" | null;
   const [activeModalType, setActiveModalType] = useState<ActiveModalType>(null);
-  const [_activeModalItem, setActiveModalItem] =
+  const [activeModalItem, setActiveModalItem] =
     useState<InstructorModuleItemDto | null>(null);
 
   // Form states for modals
   const [videoTitle, setVideoTitle] = useState<string>("");
-  const [recordingFileName, setRecordingFileName] = useState<string>("");
+  const [recordingFile, setRecordingFile] = useState<File | null>(null);
   const [liveClassLink, setLiveClassLink] = useState<string>("");
   const [resourcesTitle, setResourcesTitle] = useState<string>("");
-  const [resourceFileName, setResourceFileName] = useState<string>("");
+  const [resourceFile, setResourceFile] = useState<File | null>(null);
+  const [isSaving, setIsSaving] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const recordingFileName = recordingFile?.name ?? "";
+  const resourceFileName = resourceFile?.name ?? "";
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
@@ -109,16 +131,14 @@ export function InstructorCourseModulesView({
   const handleOpenUploadRecord = (item: InstructorModuleItemDto) => {
     setActiveModalItem(item);
     setVideoTitle(isBangla && item.titleBn ? item.titleBn : item.title);
-    setRecordingFileName("");
+    setRecordingFile(null);
     setActiveModalType("recording");
   };
 
   // Open Modal 2: Share Live Class Link
   const handleOpenShareLink = (item: InstructorModuleItemDto) => {
     setActiveModalItem(item);
-    setLiveClassLink(
-      item.meetingUrl ?? "https://meet.example.com/ui/ux-class1234",
-    );
+    setLiveClassLink(item.meetingUrl ?? "");
     setActiveModalType("live_link");
   };
 
@@ -126,26 +146,83 @@ export function InstructorCourseModulesView({
   const handleOpenUploadResource = (item: InstructorModuleItemDto) => {
     setActiveModalItem(item);
     setResourcesTitle(isBangla && item.titleBn ? item.titleBn : item.title);
-    setResourceFileName("");
+    setResourceFile(null);
     setActiveModalType("resources");
   };
 
-  const handleSubmitRecording = (e: React.FormEvent) => {
-    e.preventDefault();
-    showToast(t("modal.recordingUploadedToast"));
-    closeModal();
+  const courseSlug = data.courseSlug ?? "";
+
+  const refreshCourse = async () => {
+    setData(await getInstructorCourse(courseSlug));
   };
 
-  const handleSaveLiveLink = (e: React.FormEvent) => {
+  const handleSubmitRecording = async (e: React.FormEvent) => {
     e.preventDefault();
-    showToast(t("modal.linkSavedToast"));
-    closeModal();
+    if (!activeModalItem || !recordingFile || !courseSlug) {
+      showToast(t("modal.fileRequired"));
+      return;
+    }
+    setIsSaving(true);
+    try {
+      const videoUrl = await uploadInstructorCourseMedia(recordingFile);
+      await saveInstructorLessonRecording(courseSlug, activeModalItem.id, {
+        videoUrl,
+        title: videoTitle,
+      });
+      await refreshCourse();
+      showToast(t("modal.recordingUploadedToast"));
+      closeModal();
+    } catch (error: unknown) {
+      showToast(instructorCourseApiErrorMessage(error, t("modal.saveError")));
+    } finally {
+      setIsSaving(false);
+    }
   };
 
-  const handleSubmitResources = (e: React.FormEvent) => {
+  const handleSaveLiveLink = async (e: React.FormEvent) => {
     e.preventDefault();
-    showToast(t("modal.resourcesSharedToast"));
-    closeModal();
+    if (!activeModalItem || !courseSlug || !liveClassLink.trim()) {
+      showToast(t("modal.saveError"));
+      return;
+    }
+    setIsSaving(true);
+    try {
+      await saveInstructorLiveLink(
+        courseSlug,
+        activeModalItem.id,
+        liveClassLink.trim(),
+      );
+      await refreshCourse();
+      showToast(t("modal.linkSavedToast"));
+      closeModal();
+    } catch (error: unknown) {
+      showToast(instructorCourseApiErrorMessage(error, t("modal.saveError")));
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  const handleSubmitResources = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!activeModalItem || !resourceFile || !courseSlug) {
+      showToast(t("modal.fileRequired"));
+      return;
+    }
+    setIsSaving(true);
+    try {
+      const resourceUrl = await uploadInstructorCourseMedia(resourceFile);
+      await saveInstructorLessonResources(courseSlug, activeModalItem.id, {
+        resourceUrl,
+        title: resourcesTitle,
+      });
+      await refreshCourse();
+      showToast(t("modal.resourcesSharedToast"));
+      closeModal();
+    } catch (error: unknown) {
+      showToast(instructorCourseApiErrorMessage(error, t("modal.saveError")));
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   // Bengali numeral conversion
@@ -272,12 +349,12 @@ export function InstructorCourseModulesView({
                       <span>{t("projectsCount", { count: module.projectsCount })}</span>
                       <span>·</span>
                       <span>{t("resourcesCount", { count: module.resourcesCount })}</span>
-                      {module.quizCount && (
+                      {module.quizCount ? (
                         <>
                           <span>·</span>
                           <span>{t("quizCount", { count: module.quizCount })}</span>
                         </>
-                      )}
+                      ) : null}
                     </div>
                   </div>
                 </div>
@@ -371,7 +448,7 @@ export function InstructorCourseModulesView({
                           </button>
                         ) : item.type === "quiz" ? (
                           <Link
-                            href={`/instructor/dashboard/courses/${data.courseSlug ?? "complete-digital-marketing-masterclass-b25"}/quiz`}
+                            href={`/instructor/dashboard/courses/${data.courseSlug}/quiz?lessonId=${item.id}`}
                             className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-[8px] bg-[#121212] px-3.5 sm:px-4 py-2 font-plus-jakarta-sans text-xs sm:text-sm font-medium text-white shadow-xs transition-colors hover:bg-neutral-800 active:scale-98"
                           >
                             <span>{t("upload")}</span>
@@ -379,7 +456,7 @@ export function InstructorCourseModulesView({
                           </Link>
                         ) : item.type === "assignment" ? (
                           <Link
-                            href={`/instructor/dashboard/courses/${data.courseSlug ?? "complete-digital-marketing-masterclass-b25"}/assignment`}
+                            href={`/instructor/dashboard/courses/${data.courseSlug}/assignment?lessonId=${item.id}`}
                             className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-[8px] bg-[#121212] px-3.5 sm:px-4 py-2 font-plus-jakarta-sans text-xs sm:text-sm font-medium text-white shadow-xs transition-colors hover:bg-neutral-800 active:scale-98"
                           >
                             <span>{t("upload")}</span>
@@ -496,7 +573,7 @@ export function InstructorCourseModulesView({
                   onDrop={(e) => {
                     e.preventDefault();
                     const file = e.dataTransfer.files?.[0];
-                    if (file) setRecordingFileName(file.name);
+                    if (file) setRecordingFile(file);
                   }}
                   className="flex flex-col items-center justify-center rounded-[16px] border-2 border-dashed border-[#D0D5DD] bg-[#F9FAFB]/50 p-6 sm:p-7 text-center transition-colors hover:border-[#98A2B3]"
                 >
@@ -533,7 +610,7 @@ export function InstructorCourseModulesView({
                       className="hidden"
                       onChange={(e) => {
                         const file = e.target.files?.[0];
-                        if (file) setRecordingFileName(file.name);
+                        if (file) setRecordingFile(file);
                       }}
                     />
                   </label>
@@ -544,7 +621,8 @@ export function InstructorCourseModulesView({
               <div className="pt-1">
                 <button
                   type="submit"
-                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-[8px] bg-[#18181B] px-5 py-2.5 font-plus-jakarta-sans text-xs sm:text-sm font-medium text-white shadow-xs transition-colors hover:bg-black active:scale-98"
+                  disabled={isSaving}
+                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-[8px] bg-[#18181B] px-5 py-2.5 font-plus-jakarta-sans text-xs sm:text-sm font-medium text-white shadow-xs transition-colors hover:bg-black active:scale-98 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   <span>{t("modal.uploadRecordBtn")}</span>
                   <Upload className="size-4" />
@@ -607,7 +685,8 @@ export function InstructorCourseModulesView({
               <div className="pt-1">
                 <button
                   type="submit"
-                  className="inline-flex cursor-pointer items-center justify-center rounded-[8px] bg-[#18181B] px-6 py-2.5 font-plus-jakarta-sans text-xs sm:text-sm font-medium text-white shadow-xs transition-colors hover:bg-black active:scale-98"
+                  disabled={isSaving}
+                  className="inline-flex cursor-pointer items-center justify-center rounded-[8px] bg-[#18181B] px-6 py-2.5 font-plus-jakarta-sans text-xs sm:text-sm font-medium text-white shadow-xs transition-colors hover:bg-black active:scale-98 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   <span>{t("modal.saveBtn")}</span>
                 </button>
@@ -674,7 +753,7 @@ export function InstructorCourseModulesView({
                   onDrop={(e) => {
                     e.preventDefault();
                     const file = e.dataTransfer.files?.[0];
-                    if (file) setResourceFileName(file.name);
+                    if (file) setResourceFile(file);
                   }}
                   className="flex flex-col items-center justify-center rounded-[16px] border-2 border-dashed border-[#D0D5DD] bg-[#F9FAFB]/50 p-6 sm:p-7 text-center transition-colors hover:border-[#98A2B3]"
                 >
@@ -711,7 +790,7 @@ export function InstructorCourseModulesView({
                       className="hidden"
                       onChange={(e) => {
                         const file = e.target.files?.[0];
-                        if (file) setResourceFileName(file.name);
+                        if (file) setResourceFile(file);
                       }}
                     />
                   </label>
@@ -722,7 +801,8 @@ export function InstructorCourseModulesView({
               <div className="pt-1">
                 <button
                   type="submit"
-                  className="inline-flex cursor-pointer items-center justify-center rounded-[8px] bg-[#18181B] px-6 py-2.5 font-plus-jakarta-sans text-xs sm:text-sm font-medium text-white shadow-xs transition-colors hover:bg-black active:scale-98"
+                  disabled={isSaving}
+                  className="inline-flex cursor-pointer items-center justify-center rounded-[8px] bg-[#18181B] px-6 py-2.5 font-plus-jakarta-sans text-xs sm:text-sm font-medium text-white shadow-xs transition-colors hover:bg-black active:scale-98 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   <span>{t("modal.shareBtn")}</span>
                 </button>

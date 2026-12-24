@@ -62,8 +62,8 @@ Before creating any component, agents must consult this catalog to match existin
 - Path: `src/components/seo/MetaPixel.tsx`
 - Type: seo
 - Purpose: Meta (Facebook) Pixel base snippet — `fbq('init')` + `PageView`, with noscript 1×1 fallback.
-- LAYOUT SIGNATURE: Head-only; `next/script` `beforeInteractive` inline bootstrap + hidden noscript `<img>` tracking pixel. Pixel ID from `siteConfig.metaPixelId`.
-- Used in: `src/app/[locale]/layout.tsx` (`<head>`).
+- LAYOUT SIGNATURE: Root-layout body; `next/script` `afterInteractive` inline bootstrap + hidden noscript `<img>` tracking pixel. Pixel ID from `siteConfig.metaPixelId`.
+- Used in: `src/app/[locale]/layout.tsx` (`<body>`).
 
 ### Header
 
@@ -2467,7 +2467,6 @@ Before creating any component, agents must consult this catalog to match existin
   | Prop                  | Type                                              | Default     | Description                                           |
   | :-------------------- | :------------------------------------------------ | :---------- | :---------------------------------------------------- |
   | `className`           | `string`                                          | `undefined` | Custom outer styling overrides                        |
-  | `externalCredentials` | `{ email: string; password: string } \| null`     | `undefined` | Optional credentials pre-filled from demo role clicks |
   | `onSuccess`           | `(redirectTo: string) => void`                    | `undefined` | Optional custom post-login redirect handler           |
 - Slots / composition: Mail, Lock, Eye, EyeOff, Loader2, ArrowRight Lucide icons, Next-Intl translations.
 - Used in: `src/features/auth/components/LoginView.tsx`
@@ -2484,20 +2483,27 @@ Before creating any component, agents must consult this catalog to match existin
   | `className`           | `string`                                             | `undefined` | Custom outer styling overrides                         |
   | `onSelectCredentials` | `(credentials: { email: string; password: string })` | `undefined` | Callback to populate input fields in the adjacent form |
 - Slots / composition: Lucide role icons (GraduationCap, UserCheck, TrendingUp, ShieldCheck, Sparkles, Loader2), Next.js router.
-- Used in: `src/features/auth/components/LoginView.tsx`
+- Used in: none (removed from login page)
+
+### AuthSplitLayout
+
+- Path: `src/features/auth/components/AuthSplitLayout.tsx`
+- Type: feature (auth)
+- Purpose: Shared login/signup chrome. Form only on mobile/tablet (`< xl`); LMS image left + form right from `xl` up.
+- Used in: `LoginView`, `RegisterView`.
 
 ### LoginView
 
 - Path: `src/features/auth/components/LoginView.tsx`
 - Type: feature (auth)
-- Purpose: Master portal login page view encapsulated within Section and Container with brand palette, LoginForm, and DemoRoleSelector.
-- LAYOUT SIGNATURE: Centered page layout on warm surface `#FAF8F5`: Top pill badge (`PORTAL AUTHENTICATION`), bold Manrope H1 heading + Plus Jakarta Sans explanation, centered white card (`rounded-[20px] sm:rounded-[24px] border border-neutral-200/80 shadow-[0px_4px_30px_rgba(0,0,0,0.03)] p-5 sm:p-9 max-w-xl mx-auto`) hosting `LoginForm`, subtle divider, `DemoRoleSelector`, and bottom card footer with Sign Up Free CTA (`/signup`) and Help Desk support link.
+- Purpose: Master portal login page view with AuthSplitLayout and LoginForm.
+- LAYOUT SIGNATURE: Mobile/tablet: form-only on `#FAF8F5` with logo. Desktop (`xl+`): left LMS photo (`story-mentorship.jpg`) with overlay copy, right form column that fits the viewport with no scroll. Badge, Manrope H1, white card with `LoginForm`, Sign Up / Help links.
 - Props / variants:
   | Prop        | Type     | Default     | Description                    |
   | :---------- | :------- | :---------- | :----------------------------- |
   | `className` | `string` | `undefined` | Custom outer styling overrides |
-- Slots / composition: Section, Container, AuthProvider, LoginForm, DemoRoleSelector, Link, UserPlus, MessageCircleQuestion icons.
-- Used in: `src/app/[locale]/(marketing)/login/page.tsx`
+- Slots / composition: AuthSplitLayout, AuthProvider, LoginForm, Link, UserPlus, MessageCircleQuestion icons.
+- Used in: `src/app/[locale]/(auth)/login/page.tsx`
 
 ### RegisterForm
 
@@ -2512,8 +2518,8 @@ Before creating any component, agents must consult this catalog to match existin
 - Path: `src/features/auth/components/RegisterView.tsx`
 - Type: feature (auth)
 - Purpose: Student registration page matching login visual language (no demo roles).
-- LAYOUT SIGNATURE: `#FAF8F5` Section → badge → Manrope H1 → white `max-w-xl` card → `RegisterForm` → footer (sign in + help).
-- Used in: `src/app/[locale]/(marketing)/signup/page.tsx`
+- LAYOUT SIGNATURE: Mobile/tablet: form-only and page may scroll. Desktop (`xl+`): left classroom photo (`about-hero.jpg`) + right signup form fitted to the viewport with no scroll. Badge → Manrope H1 → white card → `RegisterForm` → sign in + help.
+- Used in: `src/app/[locale]/(auth)/signup/page.tsx`
 
 ### DashboardSidebar
 

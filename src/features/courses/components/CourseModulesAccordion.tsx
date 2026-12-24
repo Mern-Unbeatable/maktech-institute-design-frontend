@@ -134,7 +134,9 @@ export function CourseModulesAccordion({
               `Real-world client project execution & checklist audit`,
             ];
           const displayTopics =
-            mod.topics && mod.topics.length > 0 ? mod.topics : fallbackTopics;
+            mod.topics && mod.topics.length > 0
+              ? mod.topics
+              : mod.lessons?.map((lesson) => lesson.title) ?? fallbackTopics;
 
           return (
             <div

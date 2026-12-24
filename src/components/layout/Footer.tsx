@@ -51,16 +51,23 @@ function FacebookIcon({ className }: { className?: string }) {
 const COURSES_COL_1 = [
   { href: "/courses?category=web-development", labelKey: "courses.webDev" },
   { href: "/courses?category=mobile-app-development", labelKey: "courses.mobileApp" },
-  { href: "/courses?category=digital-marketing", labelKey: "courses.digitalMarketing" },
   { href: "/courses?category=ai-data-science", labelKey: "courses.aiDataScience" },
+  { href: "/courses?category=digital-marketing", labelKey: "courses.digitalMarketing" },
   { href: "/courses?category=graphic-design", labelKey: "courses.graphicDesign" },
-] as const;
-
-const COURSES_COL_2 = [
   { href: "/courses?category=video-editing", labelKey: "courses.videoEditing" },
   { href: "/courses?category=cyber-security", labelKey: "courses.cyberSecurity" },
   { href: "/courses?category=networking-it-support", labelKey: "courses.networking" },
+] as const;
+
+const COURSES_COL_2 = [
+  { href: "/courses?category=stem-for-kids", labelKey: "courses.stemForKids" },
+  { href: "/courses?category=ielts", labelKey: "courses.ielts" },
   { href: "/courses?category=industrial-automation", labelKey: "courses.industrialAutomation" },
+  { href: "/courses?category=iot-robotics", labelKey: "courses.iotRobotics" },
+  { href: "/courses?category=govt-job-coaching", labelKey: "courses.govtJobCoaching" },
+  { href: "/courses?category=ict", labelKey: "courses.ict" },
+  { href: "/courses?category=ui-ux-design", labelKey: "courses.uiUxDesign" },
+  { href: "/courses?category=business-freelancing", labelKey: "courses.businessFreelancing" },
 ] as const;
 
 const ALL_COURSES = [...COURSES_COL_1, ...COURSES_COL_2] as const;

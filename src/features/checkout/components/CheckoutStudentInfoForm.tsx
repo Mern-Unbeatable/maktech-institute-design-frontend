@@ -6,6 +6,20 @@ import { cn } from "@/lib/utils/cn";
 
 import type { StudentInfoDto } from "../types";
 
+const BD_MOBILE_PREFIX = "01";
+
+/** Keeps the `01` prefix locked; strips non-digits; caps at 11. */
+export function normalizeCheckoutPhone(value: string): string {
+  let digits = value.replace(/\D/g, "");
+  if (digits.startsWith(BD_MOBILE_PREFIX)) {
+    return digits.slice(0, 11);
+  }
+  if (digits.startsWith("0")) {
+    digits = digits.slice(1);
+  }
+  return `${BD_MOBILE_PREFIX}${digits}`.slice(0, 11);
+}
+
 export interface CheckoutStudentInfoFormProps {
   formData: StudentInfoDto;
   onChange: (field: keyof StudentInfoDto, value: string) => void;
@@ -88,9 +102,13 @@ export function CheckoutStudentInfoForm({
             <input
               id="checkout-phone-number"
               type="tel"
+              inputMode="numeric"
+              autoComplete="tel"
               required
+              minLength={11}
+              maxLength={11}
               value={formData.phoneNumber}
-              onChange={(e) => onChange("phoneNumber", e.target.value)}
+              onChange={(e) => onChange("phoneNumber", normalizeCheckoutPhone(e.target.value))}
               placeholder={t("phonePlaceholder")}
               className="h-11 w-full rounded-[10px] bg-[#FAF8F5] border border-neutral-200/80 px-3.5 font-plus-jakarta-sans text-xs sm:text-sm font-medium text-[#1B1C1A] placeholder:text-[#9E9E9E] focus:bg-white focus:border-[#FE6510] focus:outline-none focus:ring-1 focus:ring-[#FE6510] transition-colors"
             />

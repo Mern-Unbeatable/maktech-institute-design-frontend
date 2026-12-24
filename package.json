@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "node init && next dev",
-    "build": "node init && next build",
-    "start": "node init && next start",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "typecheck": "tsc --noEmit",
@@ -15,6 +15,7 @@
     "prepare": "cd .. && husky frontend/.husky"
   },
   "dependencies": {
+    "@aiden0z/pptx-renderer": "^1.4.0",
     "@tiptap/core": "^3.35.1",
     "@tiptap/extension-color": "^3.35.1",
     "@tiptap/extension-highlight": "^3.35.1",

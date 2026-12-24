@@ -102,10 +102,7 @@ export function AboutHeroSection({ data, className }: AboutHeroSectionProps) {
 
             {/* Description */}
             <p className="text-[11px] sm:text-xs text-neutral-300 mt-3 leading-relaxed font-normal">
-              <span className="block font-medium text-white">
-                We combine insight
-              </span>
-              innovation to create experiences that convert and connect.
+              {data.metricDescription}
             </p>
 
             {/* Capsule Pill Button */}

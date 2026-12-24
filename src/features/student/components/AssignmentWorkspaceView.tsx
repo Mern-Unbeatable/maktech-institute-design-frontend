@@ -25,6 +25,12 @@ import type { StudentLearningItemDto } from "../types";
 export interface AssignmentWorkspaceViewProps {
   item: StudentLearningItemDto;
   onSubmitted?: () => void;
+  onSubmitWork?: (payload: {
+    file: File | null;
+    link: string;
+    notes: string;
+  }) => Promise<void>;
+  onRecheck?: () => Promise<void>;
   onNavigateBack?: () => void;
   className?: string;
 }
@@ -32,6 +38,8 @@ export interface AssignmentWorkspaceViewProps {
 export function AssignmentWorkspaceView({
   item,
   onSubmitted,
+  onSubmitWork,
+  onRecheck,
   onNavigateBack,
   className,
 }: AssignmentWorkspaceViewProps) {
@@ -43,7 +51,7 @@ export function AssignmentWorkspaceView({
   // Determine active view mode: "instructions" | "evaluation"
   const [viewMode, setViewMode] = useState<"instructions" | "evaluation">(() => {
     if (item.type === "text_instruction") return "instructions";
-    return "evaluation";
+    return item.evaluationStatus === "evaluated" ? "evaluation" : "instructions";
   });
 
   const [isBookmarked, setIsBookmarked] = useState<boolean>(false);
@@ -53,6 +61,7 @@ export function AssignmentWorkspaceView({
 
   // Submission Form States
   const [selectedFile, setSelectedFile] = useState<{ name: string; size: string } | null>(null);
+  const [selectedUpload, setSelectedUpload] = useState<File | null>(null);
   const [externalLink, setExternalLink] = useState<string>("");
   const [instructorNotes, setInstructorNotes] = useState<string>("");
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
@@ -74,10 +83,7 @@ export function AssignmentWorkspaceView({
     "Click the 'Submit Your Assignment' button, attach your deliverables, and confirm submission.",
   ];
 
-  const requirements =
-    item.instructionsRequirements && item.instructionsRequirements.length > 0
-      ? item.instructionsRequirements
-      : defaultRequirements;
+  const requirements = item.instructionsRequirements ?? defaultRequirements;
 
   const steps =
     item.instructionsSubmissionSteps && item.instructionsSubmissionSteps.length > 0
@@ -92,6 +98,7 @@ export function AssignmentWorkspaceView({
     if (e.target.files && e.target.files[0]) {
       const file = e.target.files[0];
       const sizeMb = (file.size / (1024 * 1024)).toFixed(1);
+      setSelectedUpload(file);
       setSelectedFile({
         name: file.name,
         size: `${sizeMb} MB`,
@@ -105,6 +112,7 @@ export function AssignmentWorkspaceView({
     if (e.dataTransfer.files && e.dataTransfer.files[0]) {
       const file = e.dataTransfer.files[0];
       const sizeMb = (file.size / (1024 * 1024)).toFixed(1);
+      setSelectedUpload(file);
       setSelectedFile({
         name: file.name,
         size: `${sizeMb} MB`,
@@ -116,7 +124,7 @@ export function AssignmentWorkspaceView({
     e.preventDefault();
     setIsSubmitting(true);
 
-    setTimeout(() => {
+    const finish = () => {
       setIsSubmitting(false);
       setIsSubmitted(true);
       setShowSubmissionModal(false);
@@ -124,10 +132,30 @@ export function AssignmentWorkspaceView({
       if (onSubmitted) {
         onSubmitted();
       }
-    }, 1000);
+    };
+
+    if (!onSubmitWork) {
+      setTimeout(finish, 1000);
+      return;
+    }
+
+    void onSubmitWork({
+      file: selectedUpload,
+      link: externalLink.trim(),
+      notes: instructorNotes.trim(),
+    })
+      .then(finish)
+      .catch(() => setIsSubmitting(false));
   };
 
   const handleRecheck = () => {
+    if (onRecheck) {
+      void onRecheck().then(() => {
+        setRecheckRequested(true);
+        setTimeout(() => setRecheckRequested(false), 4000);
+      });
+      return;
+    }
     setRecheckRequested(true);
     setTimeout(() => setRecheckRequested(false), 4000);
   };

@@ -19,15 +19,20 @@ import type { StudentQuizDto } from "../types";
 export interface StudentQuizViewProps {
   quiz?: StudentQuizDto;
   onBack?: () => void;
+  onSubmit?: (
+    answers: Array<{ questionId: string; optionId: string }>,
+  ) => Promise<StudentQuizDto>;
   className?: string;
 }
 
 export function StudentQuizView({
   quiz = MOCK_STUDENT_QUIZ,
   onBack,
+  onSubmit,
   className,
 }: StudentQuizViewProps) {
   const t = useTranslations("studentLearning.quiz");
+  const [activeQuiz, setActiveQuiz] = useState(quiz);
 
   // Track selected answers per question
   const [selectedAnswers, setSelectedAnswers] = useState<Record<string, string>>(() => {
@@ -40,7 +45,7 @@ export function StudentQuizView({
     return initial;
   });
 
-  const [isSubmitted, setIsSubmitted] = useState<boolean>(true); // default true to match screenshot review state
+  const [isSubmitted, setIsSubmitted] = useState<boolean>(quiz.submitted ?? true);
 
   const handleSelectOption = (questionId: string, optionId: string) => {
     setSelectedAnswers((prev) => ({
@@ -55,12 +60,22 @@ export function StudentQuizView({
   };
 
   const handleSubmit = () => {
-    setIsSubmitted(true);
+    if (!onSubmit) {
+      setIsSubmitted(true);
+      return;
+    }
+    const answers = Object.entries(selectedAnswers).map(
+      ([questionId, optionId]) => ({ questionId, optionId }),
+    );
+    void onSubmit(answers).then((next) => {
+      setActiveQuiz(next);
+      setIsSubmitted(true);
+    });
   };
 
   // Calculate score
   let correctCount = 0;
-  quiz.questions.forEach((q) => {
+  activeQuiz.questions.forEach((q) => {
     const userSelected = selectedAnswers[q.id];
     const correctOpt = q.options.find((o) => o.isCorrect);
     if (userSelected && correctOpt && userSelected === correctOpt.id) {
@@ -94,7 +109,7 @@ export function StudentQuizView({
 
       {/* 2. Main Quiz Card (Exact styling from Figma & User Screenshot) */}
       <div className="flex w-full flex-col gap-12 rounded-[12px] border border-neutral-200/80 bg-white p-6 shadow-xs sm:p-10 lg:p-14">
-        {quiz.questions.map((question) => {
+        {activeQuiz.questions.map((question) => {
           const userSelectedOptionId = selectedAnswers[question.id];
 
           return (
@@ -195,7 +210,7 @@ export function StudentQuizView({
           <div>
             {isSubmitted && (
               <span className="font-manrope text-sm font-semibold text-neutral-800">
-                {t("score", { score: correctCount, total: quiz.questions.length })}
+                {t("score", { score: correctCount, total: activeQuiz.questions.length })}
               </span>
             )}
           </div>

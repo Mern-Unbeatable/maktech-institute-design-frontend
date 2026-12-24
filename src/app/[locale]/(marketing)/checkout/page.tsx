@@ -4,6 +4,7 @@ import { Suspense } from "react";
 
 import { BreadcrumbJsonLd } from "@/components/seo";
 import { env } from "@/config/env";
+import { RequireAuth } from "@/features/auth";
 import { CheckoutView } from "@/features/checkout";
 import { container } from "@/lib/container";
 import { buildMetadata } from "@/lib/seo";
@@ -59,9 +60,11 @@ export default async function CheckoutPage({ params }: CheckoutPageProps) {
   return (
     <main className="flex-none overflow-x-clip bg-[#FAF8F5]">
       <BreadcrumbJsonLd items={breadcrumbs} />
-      <Suspense fallback={<div className="bg-[#FAF8F5] py-8" />}>
-        <CheckoutView initialUpsellOffer={initialUpsellOffer} />
-      </Suspense>
+      <RequireAuth nextPath="/checkout">
+        <Suspense fallback={<div className="bg-[#FAF8F5] py-8" />}>
+          <CheckoutView initialUpsellOffer={initialUpsellOffer} />
+        </Suspense>
+      </RequireAuth>
     </main>
   );
 }

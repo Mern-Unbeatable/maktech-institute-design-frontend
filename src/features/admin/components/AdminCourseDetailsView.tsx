@@ -13,15 +13,30 @@ import {
 } from "@/features/courses";
 import type { CourseDetailsDto } from "@/features/courses/types";
 import { InstructorCourseModulesView } from "@/features/instructor";
-import { usePathname, useRouter } from "@/i18n/navigation";
+import type { InstructorCourseModulesPageDataDto } from "@/features/instructor/types";
+import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils/cn";
 
-import { AdminCourseEnrolledStudentsTab } from "./AdminCourseEnrolledStudentsTab";
+import type { AdminEnrolledStudentDto } from "../types";
+import {
+  AdminCourseEnrolledStudentsTab,
+  type StatusFilter,
+} from "./AdminCourseEnrolledStudentsTab";
 
 export type AdminCourseDetailsTab = "details" | "students" | "classes";
 
 export interface AdminCourseDetailsViewProps {
-  course: CourseDetailsDto;
+  course: CourseDetailsDto | null;
+  classes: InstructorCourseModulesPageDataDto | null;
+  students: AdminEnrolledStudentDto[];
+  studentTotal: number;
+  studentPage: number;
+  studentSearch: string;
+  studentStatus: StatusFilter;
+  isLoading?: boolean;
+  onStudentSearchChange: (value: string) => void;
+  onStudentStatusChange: (value: StatusFilter) => void;
+  onStudentPageChange: (page: number) => void;
   className?: string;
 }
 
@@ -39,6 +54,16 @@ function parseCourseDetailsTab(value: string | null): AdminCourseDetailsTab {
  */
 export function AdminCourseDetailsView({
   course,
+  classes,
+  students,
+  studentTotal,
+  studentPage,
+  studentSearch,
+  studentStatus,
+  isLoading = false,
+  onStudentSearchChange,
+  onStudentStatusChange,
+  onStudentPageChange,
   className,
 }: AdminCourseDetailsViewProps) {
   const t = useTranslations("adminCourseDetails");
@@ -65,7 +90,7 @@ export function AdminCourseDetailsView({
     { id: "classes", label: t("tabs.classes") },
   ];
 
-  const outcomes = course.learningOutcomes ?? [];
+  const outcomes = course?.learningOutcomes ?? [];
 
   const aboutSection = (
     <article className="prose prose-neutral min-w-0 max-w-none">
@@ -74,7 +99,7 @@ export function AdminCourseDetailsView({
       </h2>
 
       <div className="mt-4 flex flex-col gap-4 text-sm leading-relaxed text-neutral-700 sm:text-base">
-        {course.aboutParagraphs?.map((p, idx) => (
+        {course?.aboutParagraphs?.map((p, idx) => (
           <p key={idx}>{p}</p>
         ))}
       </div>
@@ -95,31 +120,31 @@ export function AdminCourseDetailsView({
         </div>
       ) : null}
 
-      {course.afterCompletionText ? (
+      {course?.afterCompletionText ? (
         <div className="mt-8">
           <h3 className="font-manrope text-base font-bold text-neutral-900 not-prose sm:text-lg">
             {tCourse("whatYoullGetAfter")}
           </h3>
           <p className="mt-2 text-sm leading-relaxed text-neutral-700 sm:text-base">
-            {course.afterCompletionText}
+            {course?.afterCompletionText}
           </p>
         </div>
       ) : null}
 
-      {course.experienceRequirements ? (
+      {course?.experienceRequirements ? (
         <div className="mt-6">
           <h3 className="font-manrope text-base font-bold text-neutral-900 not-prose sm:text-lg">
             {tCourse("canYouJoin")}
           </h3>
           <p className="mt-2 text-sm leading-relaxed text-neutral-700 sm:text-base">
-            {course.experienceRequirements}
+            {course?.experienceRequirements}
           </p>
         </div>
       ) : null}
 
-      {course.closingNote ? (
+      {course?.closingNote ? (
         <p className="mt-6 text-sm font-semibold text-neutral-900 sm:text-base">
-          {course.closingNote}
+          {course?.closingNote}
         </p>
       ) : null}
     </article>
@@ -179,38 +204,71 @@ export function AdminCourseDetailsView({
       </div>
 
       {activeTab === "details" ? (
-        // One continuous 2-col stack on xl+ so About height does not leave a dead gap
-        // beside What You'll Get (Certificate continues left; Tools/Instructor/Reviews fill right).
-        <CourseDetailsHero
-          course={course}
-          showEnrollmentActions={false}
-          hideModulesHighlight
-          batchLabel={t("batchLabel")}
-          columnsFrom="xl"
-          className="py-0 sm:py-2 lg:py-4"
-          leftFooter={
-            <div className="flex flex-col gap-8 sm:gap-10">
-              {aboutSection}
-              <CourseCertificateSection certificateImage={course.certificateImage} />
-            </div>
-          }
-          rightFooter={
-            <div className="flex flex-col gap-8 sm:gap-10">
-              <CourseStickyCard course={course} showEnrollmentActions={false} />
-              <CourseToolsSection />
-              <CourseInstructorCard
-                instructor={course.instructor}
-                instructors={course.instructors}
-              />
-              <CourseReviewsSection reviews={course.reviews} />
-            </div>
-          }
-        />
+        course ? (
+          // One continuous 2-col stack on xl+ so About height does not leave a dead gap
+          // beside What You'll Get (Certificate continues left; Tools/Instructor/Reviews fill right).
+          <CourseDetailsHero
+            course={course}
+            showEnrollmentActions={false}
+            hideModulesHighlight
+            hideMarketingMeta
+            batchLabel={course.batchName}
+            columnsFrom="xl"
+            className="py-0 sm:py-2 lg:py-4"
+            leftFooter={
+              <div className="flex flex-col gap-8 sm:gap-10">
+                {aboutSection}
+                {course.certificateImage ? (
+                  <CourseCertificateSection certificateImage={course.certificateImage} />
+                ) : null}
+              </div>
+            }
+            rightFooter={
+              <div className="flex flex-col gap-8 sm:gap-10">
+                <CourseStickyCard
+                  course={course}
+                  showEnrollmentActions={false}
+                  hideMarketingMeta
+                />
+                <CourseToolsSection tools={course.tools ?? []} />
+                {course.instructor?.name ? (
+                  <CourseInstructorCard instructor={course.instructor} />
+                ) : null}
+                {course.reviews?.length ? (
+                  <CourseReviewsSection reviews={course.reviews} />
+                ) : null}
+              </div>
+            }
+          />
+        ) : null
       ) : activeTab === "students" ? (
-        <AdminCourseEnrolledStudentsTab />
-      ) : (
-        <InstructorCourseModulesView variant="admin" className="gap-5 sm:gap-6" />
-      )}
+        <AdminCourseEnrolledStudentsTab
+          students={students}
+          totalCount={studentTotal}
+          page={studentPage}
+          searchQuery={studentSearch}
+          statusFilter={studentStatus}
+          onSearchChange={onStudentSearchChange}
+          onStatusChange={onStudentStatusChange}
+          onPageChange={onStudentPageChange}
+        />
+      ) : classes ? (
+        <div className="flex flex-col gap-4">
+          <div className="flex justify-end">
+            <Link
+              href={`/admin/dashboard/courses/${classes.courseSlug}/curriculum`}
+              className="font-plus-jakarta-sans inline-flex cursor-pointer items-center justify-center rounded-[8px] bg-[#FD640F] px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-95"
+            >
+              {t("editCurriculum")}
+            </Link>
+          </div>
+          <InstructorCourseModulesView
+            variant="admin"
+            initialData={classes}
+            className="gap-5 sm:gap-6"
+          />
+        </div>
+      ) : isLoading ? null : null}
     </div>
   );
 }

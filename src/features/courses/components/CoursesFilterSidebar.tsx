@@ -13,6 +13,7 @@ export interface CoursesFilterSidebarProps {
   currentCategory?: string;
   title?: string;
   availableCountText?: string;
+  categories?: Array<{ id: string; label: string }>;
   children?: React.ReactNode;
   className?: string;
 }
@@ -49,13 +50,18 @@ const CATEGORY_OPTIONS = [
  * - Mobile/Tablet responsive header trigger & smooth slide-in drawer
  */
 export function CoursesFilterSidebar({
-  currentType = "all",
+  currentType = "free",
   currentCategory = "all",
   title,
   availableCountText,
+  categories,
   children,
   className,
 }: CoursesFilterSidebarProps) {
+  const categoryOptions = [
+    { id: "all", label: "" },
+    ...(categories ?? CATEGORY_OPTIONS.map((opt) => ({ id: opt.id, label: "" }))),
+  ];
   const t = useTranslations("coursesPage");
   const tTypes = useTranslations("coursesPage.types");
   const tCategories = useTranslations("coursesPage.categories");
@@ -66,12 +72,12 @@ export function CoursesFilterSidebar({
   const [isMobileOpen, setIsMobileOpen] = useState(false);
 
   // Normalise values
-  const activeType = currentType || "all";
+  const activeType = currentType || "free";
   const activeCategory = currentCategory || "all";
 
-  // Count active non-default filters
+  // Count filters that differ from the free-class default
   const activeFilterCount =
-    (activeType !== "all" ? 1 : 0) + (activeCategory !== "all" ? 1 : 0);
+    (activeType !== "free" ? 1 : 0) + (activeCategory !== "all" ? 1 : 0);
 
   // Lock body scroll and close on Escape key when drawer is open
   useEffect(() => {
@@ -96,16 +102,17 @@ export function CoursesFilterSidebar({
   const handleFilterChange = (filterName: "type" | "category", value: string) => {
     const params = new URLSearchParams(searchParams.toString());
 
-    if (value === "all") {
-      params.delete(filterName);
-      if (filterName === "type") {
-        params.delete("free");
+    if (filterName === "type") {
+      params.delete("free");
+      if (value === "free") {
+        params.delete("type");
+      } else {
+        params.set("type", value);
       }
+    } else if (value === "all") {
+      params.delete(filterName);
     } else {
       params.set(filterName, value);
-      if (filterName === "type" && value === "free") {
-        params.delete("free");
-      }
     }
 
     // Reset pagination on filter change
@@ -127,6 +134,18 @@ export function CoursesFilterSidebar({
 
   const renderFilterContent = () => (
     <div className="flex flex-col gap-4 font-plus-jakarta-sans">
+      {activeFilterCount > 0 && (
+        <div className="px-1">
+          <button
+            type="button"
+            onClick={handleResetFilters}
+            className="font-plus-jakarta-sans text-xs font-semibold text-brand-action hover:underline cursor-pointer"
+          >
+            {t("resetFilters")} ({activeFilterCount})
+          </button>
+        </div>
+      )}
+
       {/* Card 1: Course Type Box */}
       <div className="rounded-[16px] bg-[#F2F0ED] p-5 sm:p-6 transition-colors">
         <h3 className="font-plus-jakarta-sans text-[15px] font-bold text-neutral-900">
@@ -176,7 +195,7 @@ export function CoursesFilterSidebar({
           role="radiogroup"
           aria-label={t("filterCategoryHeading")}
         >
-          {CATEGORY_OPTIONS.map((opt) => {
+          {categoryOptions.map((opt) => {
             const isSelected = activeCategory === opt.id;
             return (
               <button
@@ -197,26 +216,13 @@ export function CoursesFilterSidebar({
                 )}
 
                 <span className="font-plus-jakarta-sans text-[14px] font-medium leading-none text-neutral-900 transition-colors group-hover:text-brand-action">
-                  {tCategories(opt.key)}
+                  {opt.id === "all" || !opt.label ? tCategories(opt.id === "all" ? "all" : opt.id) : opt.label}
                 </span>
               </button>
             );
           })}
         </div>
       </div>
-
-      {/* Reset Filters button if any filter is active */}
-      {activeFilterCount > 0 && (
-        <div className="pt-2 px-1">
-          <button
-            type="button"
-            onClick={handleResetFilters}
-            className="font-plus-jakarta-sans text-xs font-semibold text-brand-action hover:underline cursor-pointer"
-          >
-            {t("resetFilters")} ({activeFilterCount})
-          </button>
-        </div>
-      )}
     </div>
   );
 

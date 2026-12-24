@@ -13,7 +13,9 @@ export class CartService {
   }
 
   public calculateSummary(items: CartItemDto[], appliedCoupon?: CouponDto | null): CartSummaryDto {
-    const itemCount = items.length;
+    const selectedItems = items.filter((item) => item.isSelected !== false);
+    const itemCount = selectedItems.length;
+    items = selectedItems;
     const originalSubtotal = items.reduce((acc, item) => acc + item.originalPrice, 0);
     const regularTotal = items.reduce((acc, item) => acc + item.price, 0);
     const courseDiscounts = originalSubtotal - regularTotal;
