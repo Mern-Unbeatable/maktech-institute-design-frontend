@@ -103,6 +103,7 @@ export interface AdminEnrolledStudentDto {
   name: string;
   nameBn?: string;
   email: string;
+  phone?: string | null;
   enrolledDate: string;
   enrolledDateBn?: string;
   progressPercent: number;

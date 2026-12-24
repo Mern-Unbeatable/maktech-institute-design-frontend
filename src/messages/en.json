@@ -2382,7 +2382,12 @@
       },
       "view": "View",
       "showingResults": "Showing {start} to {end} of {total} results",
-      "empty": "No enrolled students found for this course."
+      "empty": "No enrolled students found for this course.",
+      "drawer": {
+        "close": "Close",
+        "phone": "Mobile / WhatsApp",
+        "phoneMissing": "Not provided"
+      }
     }
   },
   "adminCourseForm": {

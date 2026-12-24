@@ -2,6 +2,7 @@
 
 import { Eye, Search, X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
+import { useEffect, useRef, useState } from "react";
 
 import { Pagination } from "@/components/common/Pagination";
 import { Badge } from "@/components/ui/Badge";
@@ -47,6 +48,39 @@ export function AdminCourseEnrolledStudentsTab({
   const t = useTranslations("adminCourseDetails.studentsTab");
   const locale = useLocale();
   const isBangla = locale === "bn";
+  const [selectedStudent, setSelectedStudent] =
+    useState<AdminEnrolledStudentDto | null>(null);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const closeTimerRef = useRef<number | null>(null);
+
+  const closeDrawer = () => {
+    setDrawerOpen(false);
+    if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
+    closeTimerRef.current = window.setTimeout(() => setSelectedStudent(null), 300);
+  };
+
+  const openDrawer = (student: AdminEnrolledStudentDto) => {
+    if (closeTimerRef.current) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+    setSelectedStudent(student);
+  };
+
+  useEffect(() => {
+    if (!selectedStudent) return;
+    const frame = window.requestAnimationFrame(() => setDrawerOpen(true));
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") closeDrawer();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      document.body.style.overflow = "";
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [selectedStudent]);
 
   const formatNumber = (num: number | string): string => {
     if (!isBangla) return String(num);
@@ -212,6 +246,7 @@ export function AdminCourseEnrolledStudentsTab({
                       <td className="py-3 pr-4 pl-3 align-middle sm:py-3.5 sm:pr-5">
                         <button
                           type="button"
+                          onClick={() => openDrawer(student)}
                           className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-[4px] border border-white bg-[#FD640F] px-2.5 py-1 font-plus-jakarta-sans text-xs font-bold text-white transition-colors hover:bg-[#ea580c] active:scale-98"
                         >
                           <Eye className="size-3.5 shrink-0" aria-hidden="true" />
@@ -254,6 +289,107 @@ export function AdminCourseEnrolledStudentsTab({
           </div>
         ) : null}
       </div>
+
+      {selectedStudent ? (
+        <div className="fixed inset-0 z-50 flex justify-end">
+          <button
+            type="button"
+            aria-label={t("drawer.close")}
+            onClick={closeDrawer}
+            className={cn(
+              "absolute inset-0 bg-black/50 transition-opacity duration-300",
+              drawerOpen ? "opacity-100" : "opacity-0",
+            )}
+          />
+          <aside
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="admin-course-student-drawer-title"
+            className={cn(
+              "relative z-10 flex h-full w-full max-w-[400px] flex-col bg-white shadow-2xl transition-transform duration-300 ease-out",
+              drawerOpen ? "translate-x-0" : "translate-x-full",
+            )}
+          >
+            <div className="flex items-start justify-between gap-4 border-b border-[#E9E9EC] px-5 py-4">
+              <div className="min-w-0">
+                <h2
+                  id="admin-course-student-drawer-title"
+                  className="font-manrope truncate text-lg font-bold text-[#121212]"
+                >
+                  {isBangla && selectedStudent.nameBn
+                    ? selectedStudent.nameBn
+                    : selectedStudent.name}
+                </h2>
+                <div className="mt-2">
+                  <Badge
+                    variant={
+                      selectedStudent.statusTone === "danger" ? "danger" : "success"
+                    }
+                    className="text-[11px]"
+                  >
+                    {selectedStudent.statusTone === "danger"
+                      ? t("status.inactive")
+                      : t("status.active")}
+                  </Badge>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={closeDrawer}
+                aria-label={t("drawer.close")}
+                className="inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#F2F0ED] text-[#6D6F78] transition-colors hover:bg-[#E9E9EC] hover:text-[#121212]"
+              >
+                <X className="size-4" aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="flex flex-1 flex-col gap-3 overflow-y-auto px-5 py-4 font-plus-jakarta-sans">
+              <div className="rounded-[10px] border border-[#E9E9EC] p-3">
+                <span className="block text-[11px] text-[#6D6F78]">{t("columns.email")}</span>
+                <span className="mt-0.5 block break-all text-sm font-medium text-[#121212]">
+                  {selectedStudent.email}
+                </span>
+              </div>
+              <div className="rounded-[10px] border border-[#E9E9EC] p-3">
+                <span className="block text-[11px] text-[#6D6F78]">{t("drawer.phone")}</span>
+                <span className="mt-0.5 block text-sm font-medium tabular-nums text-[#121212]">
+                  {selectedStudent.phone?.trim()
+                    ? formatNumber(selectedStudent.phone.trim())
+                    : t("drawer.phoneMissing")}
+                </span>
+              </div>
+              <div className="rounded-[10px] border border-[#E9E9EC] p-3">
+                <span className="block text-[11px] text-[#6D6F78]">{t("columns.enrolled")}</span>
+                <span className="mt-0.5 block text-sm font-medium text-[#121212]">
+                  {isBangla && selectedStudent.enrolledDateBn
+                    ? selectedStudent.enrolledDateBn
+                    : selectedStudent.enrolledDate}
+                </span>
+              </div>
+              <div className="rounded-[10px] border border-[#E9E9EC] p-3">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-[11px] text-[#6D6F78]">{t("columns.progress")}</span>
+                  <span className="text-sm font-semibold tabular-nums text-[#FD640F]">
+                    {formatNumber(selectedStudent.progressPercent)}%
+                  </span>
+                </div>
+                <div className="mt-2 h-1.5 overflow-hidden rounded-[10px] bg-[#EEEEEE]">
+                  <div
+                    className="h-full rounded-[10px] bg-[#FD640F]"
+                    style={{ width: `${selectedStudent.progressPercent}%` }}
+                  />
+                </div>
+              </div>
+              <div className="rounded-[10px] border border-[#E9E9EC] p-3">
+                <span className="block text-[11px] text-[#6D6F78]">{t("columns.attendance")}</span>
+                <span className="mt-0.5 block text-sm font-medium tabular-nums text-[#121212]">
+                  {formatNumber(selectedStudent.attendancePercent)}%
+                </span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      ) : null}
     </div>
   );
 }

@@ -201,6 +201,7 @@ export interface AdminCourseStudentsResponse {
     id: string;
     name: string;
     email: string;
+    phone: string | null;
     enrolledDate: string;
     enrolledDateBn: string;
     progressPercent: number;

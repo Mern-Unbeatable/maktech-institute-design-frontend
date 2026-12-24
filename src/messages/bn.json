@@ -2382,7 +2382,12 @@
       },
       "view": "View",
       "showingResults": "{total} এর মধ্যে {start} থেকে {end} দেখানো হচ্ছে",
-      "empty": "এই কোর্সে কোনো এনরোল্ড শিক্ষার্থী পাওয়া যায়নি।"
+      "empty": "এই কোর্সে কোনো এনরোল্ড শিক্ষার্থী পাওয়া যায়নি।",
+      "drawer": {
+        "close": "বন্ধ",
+        "phone": "মোবাইল / WhatsApp",
+        "phoneMissing": "দেওয়া হয়নি"
+      }
     }
   },
   "adminCourseForm": {
