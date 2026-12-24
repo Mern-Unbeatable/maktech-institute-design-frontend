@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
+import { ComingSoonPage } from "@/components/dashboard/ComingSoonPage";
+import { isDashboardPageEnabled } from "@/config/dashboardFeatureFlags";
 import { ADMIN_EBOOK_STORE_MOCK_DATA, getAdminEbookById } from "@/features/admin/mocks/adminEbookStoreMockData";
 import { BookDetailsHero, BookInfoSection } from "@/features/products";
 import { routing } from "@/i18n/routing";
@@ -51,6 +53,14 @@ export async function generateMetadata({
 export default async function AdminEbookDetailsPage({ params }: AdminEbookDetailsPageProps) {
   const { locale, id } = await params;
   setRequestLocale(locale);
+
+  if (!isDashboardPageEnabled("admin", "store")) {
+    return (
+      <div className="w-full bg-[#F7F7F5] p-4 sm:p-6 lg:p-8">
+        <ComingSoonPage title="Store" />
+      </div>
+    );
+  }
 
   const ebook = getAdminEbookById(id);
 

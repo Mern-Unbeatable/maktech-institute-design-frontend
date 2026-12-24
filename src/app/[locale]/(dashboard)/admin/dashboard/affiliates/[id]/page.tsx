@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 
+import { ComingSoonPage } from "@/components/dashboard/ComingSoonPage";
+import { isDashboardPageEnabled } from "@/config/dashboardFeatureFlags";
 import { AdminAffiliateDetailsView } from "@/features/admin/components/AdminAffiliateDetailsView";
 import { getAdminAffiliateDetails } from "@/features/admin/mocks/adminAffiliateDetailsMockData";
 import { ADMIN_AFFILIATES_MOCK_DATA } from "@/features/admin/mocks/adminAffiliatesMockData";
@@ -45,6 +47,14 @@ export default async function AdminAffiliateDetailsPage({
 }: AdminAffiliateDetailsPageProps) {
   const { locale, id } = await params;
   setRequestLocale(locale);
+
+  if (!isDashboardPageEnabled("admin", "affiliates")) {
+    return (
+      <div className="w-full bg-[#F7F7F5] p-4 sm:p-6 lg:p-8">
+        <ComingSoonPage title="Affiliate Management" />
+      </div>
+    );
+  }
 
   const t = await getTranslations({
     locale,
