@@ -14,18 +14,18 @@ import type { UserRole } from "@/features/auth/types";
  * (e.g. exams → INSTRUCTOR_PAGE_FLAGS.exams).
  */
 export const INSTRUCTOR_PAGE_FLAGS = {
-  overview: true,
-  "my-courses": true,
-  "my-students": true,
-  "my-classes": true,
-  exams: true,
-  resources: true,
-  community: true,
-  chat: true,
-  "affiliate-promo": true,
-  earnings: true,
-  notifications: true,
-  profile: true,
+  overview: false,
+  "my-courses": false,
+  "my-students": false,
+  "my-classes": false,
+  exams: false,
+  resources: false,
+  community: false,
+  chat: false,
+  "affiliate-promo": false,
+  earnings: false,
+  notifications: false,
+  profile: false,
 } as const;
 
 export const STUDENT_PAGE_FLAGS = {
@@ -43,11 +43,11 @@ export const STUDENT_PAGE_FLAGS = {
 } as const;
 
 export const AFFILIATE_PAGE_FLAGS = {
-  overview: true,
-  "payments-earnings": true,
-  "purchases-commissions": true,
-  notifications: true,
-  profile: true,
+  overview: false,
+  "payments-earnings": false,
+  "purchases-commissions": false,
+  notifications: false,
+  profile: false,
 } as const;
 
 export const ADMIN_PAGE_FLAGS = {
