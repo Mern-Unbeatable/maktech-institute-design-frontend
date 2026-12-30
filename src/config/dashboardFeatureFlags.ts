@@ -53,6 +53,7 @@ export const AFFILIATE_PAGE_FLAGS = {
 export const ADMIN_PAGE_FLAGS = {
   overview: false,
   courses: true,
+  "eee-mcq-sales": true,
   students: false,
   instructors: false,
   affiliates: false,

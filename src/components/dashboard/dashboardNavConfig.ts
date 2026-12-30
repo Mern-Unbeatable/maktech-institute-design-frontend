@@ -303,6 +303,13 @@ export const DASHBOARD_NAV_CONFIG: Record<UserRole, DashboardRoleNavConfig> = {
         icon: BookOpen,
       },
       {
+        id: "eee-mcq-sales",
+        name: "EEE MCQ Sales",
+        nameBn: "EEE MCQ বিক্রি",
+        href: "/admin/dashboard/eee-mcq-sales",
+        icon: ShoppingBag,
+      },
+      {
         id: "students",
         name: "Student Management",
         nameBn: "স্টুডেন্ট ম্যানেজমেন্ট",

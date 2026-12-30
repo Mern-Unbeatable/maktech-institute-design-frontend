@@ -3182,6 +3182,56 @@
       "save": "Add"
     }
   },
+  "adminEbookSales": {
+    "heading": "EEE MCQ Sales",
+    "subtitle": "Track EEE MCQ Question Bank sales and email the PDFs to buyers",
+    "stats": {
+      "totalSales": "Total Sales",
+      "revenue": "Total Revenue",
+      "todaySales": "Today's Sales",
+      "notEmailed": "Email Not Sent"
+    },
+    "search": "Search by name, email, phone, order or transaction ID",
+    "columns": {
+      "buyer": "Buyer",
+      "email": "Email",
+      "phone": "Phone",
+      "amount": "Payment",
+      "date": "Date",
+      "status": "Email Status",
+      "action": "Action"
+    },
+    "statusSent": "Sent",
+    "statusFailed": "Not sent",
+    "resend": "Resend",
+    "loading": "Loading sales",
+    "loadError": "Could not load sales. Please sign in as admin and try again.",
+    "emptyTitle": "No sales yet",
+    "emptyText": "Sales will appear here after a purchase.",
+    "noMatchTitle": "No matching sales",
+    "noMatchText": "Try a different name, email or phone number.",
+    "showingResults": "Showing {start} to {end} of {total} results",
+    "sentTitle": "Email sent",
+    "sentText": "The PDFs were sent to {email}.",
+    "form": {
+      "resendTitle": "Resend PDFs Manually",
+      "resendDescription": "Correct the email address here if the buyer entered it wrong.",
+      "email": "Email",
+      "cancel": "Cancel",
+      "close": "Close",
+      "send": "Send Email",
+      "sending": "Sending...",
+      "error": "Could not send the email. Please try again."
+    },
+    "statusManual": "Manually sent",
+    "delete": "Delete",
+    "deleteConfirmTitle": "Delete sale?",
+    "deleteConfirmText": "Are you sure you want to delete {name}'s sale ({order})? This action cannot be undone.",
+    "deleteConfirm": "Yes, delete",
+    "deletedTitle": "Sale deleted",
+    "deleteErrorTitle": "Could not delete sale",
+    "deleteError": "Please try again."
+  },
   "adminBookOrders": {
     "metaTitle": "Book Orders",
     "metaDescription": "Regular customer book orders with instant purchase and standard payment.",

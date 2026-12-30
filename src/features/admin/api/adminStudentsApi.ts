@@ -66,7 +66,7 @@ function readToken(): string | null {
   }
 }
 
-function authHeaders(): Record<string, string> {
+export function authHeaders(): Record<string, string> {
   const token = readToken();
   if (!token) {
     throw new Error("AUTH_REQUIRED");

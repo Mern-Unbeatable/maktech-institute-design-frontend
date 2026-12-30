@@ -2952,6 +2952,22 @@ Before creating any component, agents must consult this catalog to match existin
   ```
 - Used in: `src/app/[locale]/(dashboard)/admin/dashboard/store/new/page.tsx`
 
+### AdminEbookSalesView
+
+- Path: `src/features/admin/components/AdminEbookSalesView.tsx`
+- Type: feature (client)
+- Purpose: EEE MCQ Question Bank sales with KPIs, search, email status, resend and delete.
+- LAYOUT SIGNATURE: Header → 4 `StatTile`s → full-width search → `DataTable` with pagination.
+- Used in: `/admin/dashboard/eee-mcq-sales`.
+
+### AdminEbookSaleFormModal
+
+- Path: `src/features/admin/components/AdminEbookSaleFormModal.tsx`
+- Type: feature (client)
+- Purpose: Resend an ebook sale's PDFs, optionally to a corrected email.
+- LAYOUT SIGNATURE: Shared `Modal` → email field → Cancel / Send.
+- Used in: `AdminEbookSalesView`.
+
 ### AdminBookOrdersView
 
 - Path: `src/features/admin/components/AdminBookOrdersView.tsx`

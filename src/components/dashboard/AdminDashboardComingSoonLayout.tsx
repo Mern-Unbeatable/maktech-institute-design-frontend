@@ -38,7 +38,7 @@ export function AdminDashboardComingSoonLayout({
   const pathname = usePathname();
   const locale = useLocale();
 
-  if (isAdminCourseManagementPath(pathname)) {
+  if (isAdminCourseManagementPath(pathname) || pathname === "/admin/dashboard/eee-mcq-sales") {
     return <>{children}</>;
   }
 
