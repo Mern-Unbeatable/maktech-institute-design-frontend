@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 import { WhatsAppFloatingButton } from "@/components/common/WhatsAppFloatingButton";
+import { EeeOfferModal } from "@/features/eee-mcq-landing/components/EeeOfferModal";
 
 interface LandingLayoutProps {
   children: ReactNode;
@@ -18,6 +19,7 @@ export default function LandingLayout({ children }: LandingLayoutProps) {
       <div className="fixed bottom-6 right-6 z-40">
         <WhatsAppFloatingButton />
       </div>
+      <EeeOfferModal />
     </>
   );
 }

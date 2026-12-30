@@ -3731,3 +3731,59 @@ Before creating any component, agents must consult this catalog to match existin
 - Purpose: Landing footer with copyright and circular reference line.
 - LAYOUT SIGNATURE: Darkest bar → Container row: ["M" tile + copyright] · [reference line]; stacks centered on mobile.
 - Used in: `SaeLandingView`.
+
+### EeeLandingView
+
+- Path: `src/features/eee-mcq-landing/components/EeeLandingView.tsx`
+- Type: feature
+- Purpose: EEE MCQ Question Bank landing page (EN/BN copy from `eeeMcqPage` messages, site `brand-*` tokens and shared `Container` gutters).
+- LAYOUT SIGNATURE: Sticky offer bar → header (brand logo, language switcher) → hero (7 cols copy, 5 cols 3D book) → 2-col problem cards → dark callout → stats + syllabus + quiz → before/after cards → checkout (5 cols summary, 7 cols form) → FAQ (site `Footer` rendered by the page).
+- Used in: `src/app/[locale]/(landing)/eee-mcq-question-bank/page.tsx` (route `/eee-mcq-question-bank`).
+
+### EeeCountdown
+
+- Path: `src/features/eee-mcq-landing/components/EeeCountdown.tsx`
+- Type: feature (client)
+- Purpose: Countdown for the visitor's 24-hour offer (`useEeeOffer`).
+- LAYOUT SIGNATURE: Single `hh:mm:ss` chip.
+- Used in: `EeeLandingView`.
+
+### EeeOfferModal
+
+- Path: `src/features/eee-mcq-landing/components/EeeOfferModal.tsx`
+- Type: feature (client)
+- Purpose: Site-wide EEE MCQ offer popup shown once per session; ৳199 for 24 hours from the first visit, then ৳650.
+- LAYOUT SIGNATURE: Shared `Modal` (badge, title, description) → tinted price + dark countdown panel → full-width CTA.
+- Used in: `(marketing)/layout.tsx`, `(landing)/layout.tsx`.
+
+### EeeSyllabus
+
+- Path: `src/features/eee-mcq-landing/components/EeeSyllabus.tsx`
+- Type: feature (client)
+- Purpose: 14-chapter table of contents with EN + বাংলা / English / বাংলা toggle.
+- LAYOUT SIGNATURE: Card → dark header (title left, toggle right) → 1/2-col numbered rows with count badge → tinted footer CTA.
+- Used in: `EeeLandingView`.
+
+### EeeSampleQuiz
+
+- Path: `src/features/eee-mcq-landing/components/EeeSampleQuiz.tsx`
+- Type: feature (client)
+- Purpose: Four sample MCQs in English or Bangla with instant feedback and score.
+- LAYOUT SIGNATURE: Bordered card → header (title left, tabs right) → 1/2-col question cards → score + CTA footer.
+- Used in: `EeeLandingView`.
+
+### EeeCheckoutForm
+
+- Path: `src/features/eee-mcq-landing/components/EeeCheckoutForm.tsx`
+- Type: feature (client)
+- Purpose: Validated order form; hands the order to WhatsApp until a real payment gateway exists.
+- LAYOUT SIGNATURE: Step 1 (3 icon inputs, edition radio cards) → step 2 (bKash/Nagad logo tiles, full-width CTA) → result card.
+- Used in: `EeeLandingView`.
+
+### EeeFaqAccordion
+
+- Path: `src/features/eee-mcq-landing/components/EeeFaqAccordion.tsx`
+- Type: feature (client)
+- Purpose: Independently toggled FAQ rows, first open by default.
+- LAYOUT SIGNATURE: Stacked bordered rows (question + chevron, answer below).
+- Used in: `EeeLandingView`.

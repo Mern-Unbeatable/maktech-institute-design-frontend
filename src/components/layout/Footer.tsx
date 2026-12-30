@@ -78,6 +78,7 @@ const COMPANY_LINKS = [
   { href: "/contact", labelKey: "company.contacts" },
   { href: "/affiliate", labelKey: "company.affiliate" },
   { href: "/sae-admission", labelKey: "company.saeAdmission" },
+  { href: "/eee-mcq-question-bank", labelKey: "company.eeeMcq" },
 ] as const;
 
 const SUPPORT_LINKS = [

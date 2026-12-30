@@ -319,6 +319,20 @@
   --shadow-lg: var(--shadow-lg);
   --shadow-xl: var(--shadow-xl);
 
+  /* EEE MCQ Question Bank landing effects */
+  --shadow-eee-book: 20px 25px 50px -12px rgba(101, 31, 0, 0.35);
+  --animate-pulse-coral: pulse-coral 2.2s infinite;
+
+  @keyframes pulse-coral {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgba(253, 100, 15, 0.45);
+    }
+    50% {
+      box-shadow: 0 0 0 10px rgba(253, 100, 15, 0);
+    }
+  }
+
   /* Marquee Animation (Smooth continuous right-to-left slider) */
   --animate-marquee: marquee 25s linear infinite;
   --animate-marquee-vertical: marquee-vertical 35s linear infinite;
@@ -420,6 +434,47 @@
   @media (width >= 96rem) {
     max-width: 96rem;
   }
+}
+
+/* EEE MCQ landing: type stack and 3D book mockup */
+.eee-landing {
+  font-family: var(--font-plus-jakarta-sans), var(--font-bangla), sans-serif;
+}
+.eee-landing :is(h1, h2, h3, h4) {
+  font-family: var(--font-manrope), var(--font-bangla), sans-serif;
+}
+html:has(.eee-landing) {
+  scroll-behavior: smooth;
+}
+.eee-book-3d {
+  position: relative;
+  transform: perspective(1100px) rotateY(-12deg) rotateX(3deg);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
+.eee-book-3d:hover {
+  transform: perspective(1100px) rotateY(-4deg) rotateX(1deg) translateY(-4px);
+}
+.eee-book-spine {
+  position: absolute;
+  left: -18px;
+  top: 4px;
+  bottom: 4px;
+  width: 20px;
+  background: linear-gradient(90deg, #121212 0%, #3a3a3a 65%, #1c1c1c 100%);
+  transform: rotateY(-75deg);
+  transform-origin: right center;
+  border-radius: 4px 0 0 4px;
+}
+.eee-book-pages {
+  position: absolute;
+  right: -10px;
+  top: 6px;
+  bottom: 6px;
+  width: 12px;
+  background: repeating-linear-gradient(90deg, #f8fafc 0px, #e2e8f0 1px, #ffffff 2px);
+  border-radius: 0 4px 4px 0;
+  box-shadow: inset -2px 0 4px rgba(0, 0, 0, 0.08);
 }
 
 @utility no-scrollbar {

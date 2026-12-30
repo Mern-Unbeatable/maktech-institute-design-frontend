@@ -28,6 +28,8 @@ import { SaeUrgencyPopup } from "./SaeUrgencyPopup";
 
 const POPUP_SEEN_STORAGE_KEY = "maktech_18dec_popup_seen";
 const POPUP_DELAY_MS = 6000;
+// Two stacked modals break each other's scroll lock, so wait for the site-wide offer modal.
+const isModalOpen = () => document.querySelector('[aria-modal="true"]') !== null;
 
 export interface SaeLandingViewProps {
   data: SaeLandingPageDataDto;
@@ -71,18 +73,21 @@ export function SaeLandingView({ data }: SaeLandingViewProps) {
 
   useEffect(() => {
     const handleMouseLeave = (event: MouseEvent) => {
-      if (event.clientY <= 0 && !sessionStorage.getItem(POPUP_SEEN_STORAGE_KEY)) {
+      if (event.clientY <= 0 && !isModalOpen() && !sessionStorage.getItem(POPUP_SEEN_STORAGE_KEY)) {
         tryOpenPopup();
         sessionStorage.setItem(POPUP_SEEN_STORAGE_KEY, "1");
       }
     };
 
-    const timerId = window.setTimeout(() => {
-      if (!sessionStorage.getItem(POPUP_SEEN_STORAGE_KEY)) {
+    const showPopup = () => {
+      if (isModalOpen()) {
+        timerId = window.setTimeout(showPopup, POPUP_DELAY_MS);
+      } else if (!sessionStorage.getItem(POPUP_SEEN_STORAGE_KEY)) {
         tryOpenPopup();
         sessionStorage.setItem(POPUP_SEEN_STORAGE_KEY, "1");
       }
-    }, POPUP_DELAY_MS);
+    };
+    let timerId = window.setTimeout(showPopup, POPUP_DELAY_MS);
 
     document.addEventListener("mouseleave", handleMouseLeave);
     return () => {

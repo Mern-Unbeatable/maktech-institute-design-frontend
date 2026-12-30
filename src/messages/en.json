@@ -331,7 +331,8 @@
       "becomeInstructor": "Become an instructor",
       "contacts": "Contact Us",
       "affiliate": "Affiliate Program",
-      "saeAdmission": "SAE Admission"
+      "saeAdmission": "SAE Admission",
+      "eeeMcq": "EEE MCQ Question Bank"
     },
     "support": {
       "verifyCertificate": "Verify a Certificate",
@@ -778,6 +779,219 @@
       "cardSubtitle": "Direct liaison for data subject requests & vendor oversight",
       "directDesksLabel": "DIRECT PRIVACY DESKS",
       "physicalOfficeLabel": "PHYSICAL COMPLIANCE OFFICE"
+    }
+  },
+  "eeeMcqPage": {
+    "metaTitle": "MAKTECH EEE MCQ Question Bank (English & Bangla Edition)",
+    "metaDescription": "1,350+ MCQs, 150 Bangladesh power system viva Q&As and 200 abbreviations for Diploma (SAE) and B.Sc. (AE) EEE job preparation, in English and Bangla PDF editions.",
+    "breadcrumb": "EEE MCQ Question Bank",
+    "homeLabel": "MAKTECH Institute Home",
+    "tagline": "EEE Govt. Job Coaching • Dhaka",
+    "offerModal": {
+      "title": "MAKTECH EEE MCQ Question Bank — special discount is live!",
+      "text": "This offer is valid for 24 hours from your first visit. After that, the regular price applies.",
+      "regularTitle": "MAKTECH EEE MCQ Question Bank",
+      "regularText": "Complete preparation based on the BPDB, PGCB, DESCO, DPDC, PSC & BUET pattern, with 1,350+ MCQs and 150 viva Q&As in English and Bangla.",
+      "close": "Close"
+    },
+    "expired": {
+      "barText": "1,350+ MCQs + 150 Viva Q&As — <hl>৳650</hl>",
+      "order": "Order Now (৳650)",
+      "heroCta": "Get it now for ৳650",
+      "price": "৳650",
+      "syllabusCta": "Download the full book (৳650) →",
+      "edition": "Select an edition (every option costs ৳650)",
+      "pay": "Pay ৳650 via {gateway}",
+      "faq": {
+        "question": "2. Do I get both the English and Bangla PDFs for ৳650?",
+        "answer": "Yes! You get both PDFs — the English Edition (198 pages) and the Bangla Edition (198 pages) — for ৳650."
+      }
+    },
+    "bar": {
+      "badge": "Special Launch Offer",
+      "text": "1,350+ MCQs + 150 Viva Q&As — <hl>for only ৳199</hl> (limited time)",
+      "endsIn": "Offer ends in:",
+      "cta": "Get it now"
+    },
+    "nav": {
+      "why": "Why this book?",
+      "syllabus": "Syllabus",
+      "quiz": "Free MCQ Test",
+      "results": "Results",
+      "faq": "FAQ",
+      "order": "Order Now (৳199)"
+    },
+    "hero": {
+      "audience": "Diploma (SAE) & B.Sc. (AE) — Power sector & government job preparation",
+      "title": "Are messy notes and outdated guides costing you <hl>negative marks</hl> in the exam hall?",
+      "intro": "Built on the <b>BPDB, PGCB, DESCO, DPDC, NESCO, PSC & BUET</b> pattern, the <b>MAKTECH EEE MCQ Question Bank</b> brings you <b>1,350+ handpicked MCQs</b>, <b>150 Bangladesh power system viva Q&As</b> and <b>200 important abbreviations</b> under one cover!",
+      "editions": "Get 2 complete editions together:",
+      "pages": "198 pages each",
+      "enNote": "BUET & standard English pattern",
+      "bnNote": "Concepts & viva prep in easy Bangla",
+      "cta": "Get it now for ৳199",
+      "regular": "Regular price: ৳650",
+      "price": "৳199",
+      "discount": "(70% off!)",
+      "trust": [
+        "Auto PDF by email right after payment",
+        "Mobile & PC friendly",
+        "Printable high resolution"
+      ],
+      "sample": "Try real questions from inside the book"
+    },
+    "problems": {
+      "title": "Why do Diploma and B.Sc. (EEE) job seekers keep getting stuck in <hl>prelims and viva</hl>?",
+      "intro": "Talking to hundreds of students every day, we identified 4 main problems holding your preparation back:",
+      "items": [
+        {
+          "title": "1. Scattered notes and piles of messy PDFs",
+          "text": "Hundreds of disorganized PDFs downloaded from Facebook groups or Telegram sit unused on your phone. Without a structured syllabus showing what to study and how much, revising before the exam becomes impossible."
+        },
+        {
+          "title": "2. Foreign websites skip the Bangladesh power sector",
+          "text": "IndiaBIX or Sanfoundry can clear your basics, but you will not find questions on BPDB, PGCB, DESCO and DPDC grid voltages, substations, load dispatch or the Bangladesh power system there."
+        },
+        {
+          "title": "3. English question patterns versus learning concepts in Bangla",
+          "text": "BUET and PSC questions are usually in English, while many diploma exams use Bangla. Studying in only one language makes even familiar terms feel unfamiliar in the exam hall."
+        },
+        {
+          "title": "4. Passing the written/MCQ round but freezing at the viva board",
+          "text": "Not knowing practical viva answers on protection relays, CT-PT ratios, transformer testing and power generation companies costs candidates their final selection."
+        }
+      ]
+    },
+    "cost": {
+      "title": "Imagine the pain of dropping off the merit list by just <hl>0.5 to 2.00 marks</hl> because of one wrong decision or disorganized preparation!",
+      "text": "Each government power sector recruitment circular can take 1 to 2 years to arrive. When a question from a common topic is twisted slightly and confusion makes you mark the wrong answer, negative marking wipes out months of hard work in an instant.",
+      "items": [
+        {
+          "title": "Common mistake #1",
+          "text": "Reading thousands of unnecessary questions and skipping revision of the 11 core topics."
+        },
+        {
+          "title": "Common mistake #2",
+          "text": "Not combining English technical terms with Bangla explanations."
+        },
+        {
+          "title": "Common mistake #3",
+          "text": "Losing easy marks by neglecting the viva and abbreviation sections."
+        }
+      ]
+    },
+    "solution": {
+      "title": "The solution:",
+      "intro": "A complete 198-page guide prepared under the supervision of experienced engineers and mentors at MAKTECH Institute, with the entire syllabus organized into 14 focused sections.",
+      "stats": [
+        "High-yield MCQs (11 topics)",
+        "Power sector viva Q&As",
+        "Important abbreviations",
+        "English + Bangla PDF editions"
+      ]
+    },
+    "syllabus": {
+      "title": "Full Table of Contents (Interactive)",
+      "subtitle": "Every chapter ends with an accurate answer key and clickable page navigation",
+      "summary": "1,350+ MCQs + 150 Viva Q&As + 200 Abbreviations = a complete job preparation package!",
+      "cta": "Download the full book (only ৳199) →"
+    },
+    "quiz": {
+      "title": "Practice 4 real questions from the book right now!",
+      "subtitle": "Click any option to instantly check the correct answer and explanation",
+      "explanation": "Explanation:",
+      "score": "Your score:",
+      "more": "(The book has 1,350+ more questions like these, with answers)",
+      "cta": "Order to get the remaining 1,350+ questions"
+    },
+    "results": {
+      "title": "What will change in your preparation after getting this question bank?",
+      "beforeTitle": "Before reading the book",
+      "before": [
+        "Always unsure which questions will come from which topic.",
+        "Wasting valuable time digging through 10 different books and websites.",
+        "No idea about real questions from Bangladeshi power companies (BPDB, PGCB, DESCO).",
+        "No short suggestions for quick revision the night before the exam."
+      ],
+      "afterTitle": "After reading the MAKTECH question bank",
+      "after": [
+        "Master 1,350+ high-yield MCQs across 11 core electrical topics in just 15 days.",
+        "With both English and Bangla editions, answer confidently whatever the language of the question.",
+        "Be fully prepared for the viva board with 150 Bangladesh power system viva Q&As.",
+        "Revise everything in 2 hours the night before the exam with the clickable contents and chapter-wise answer keys!"
+      ]
+    },
+    "checkout": {
+      "title": "Order now — get the <hl>PDF automatically by email</hl> right after payment",
+      "intro": "Enter your correct email and mobile number in the form below. As soon as your bKash or Nagad payment is complete, the download link will arrive in your inbox.",
+      "items": [
+        "1,350+ chapter-wise MCQs",
+        "150 BD Power Viva Q&As",
+        "200 Important Abbreviations"
+      ],
+      "bonus": "Both English + Bangla editions",
+      "regular": "Regular price:",
+      "discount": "Special launch discount (70%):",
+      "total": "Total payable:",
+      "helpTitle": "Helpline for any need:",
+      "helpText": "For any help with payment or email delivery, call or WhatsApp:"
+    },
+    "form": {
+      "step1": "Enter your details (for automatic email delivery)",
+      "name": {
+        "label": "Your full name",
+        "placeholder": "e.g. Engr. Tanvir Ahmed",
+        "error": "Please enter your name."
+      },
+      "email": {
+        "label": "Your email address",
+        "hint": "(The PDF will be sent automatically to this email)",
+        "placeholder": "example@gmail.com",
+        "error": "Enter a valid email address (e.g. name@gmail.com)."
+      },
+      "phone": {
+        "label": "Your mobile number",
+        "hint": "(For confirmation SMS and support)",
+        "placeholder": "01XXXXXXXXX",
+        "error": "Enter a valid 11-digit Bangladeshi mobile number (starting with 01)."
+      },
+      "edition": "Select an edition (every option costs only ৳199)",
+      "editionNotes": [
+        "EN + Bangla (2 PDFs)",
+        "198-page PDF",
+        "198-page PDF"
+      ],
+      "step2": "Select a payment method",
+      "pay": "Pay ৳199 via {gateway}",
+      "secure": "100% secure automated payment gateway • No extra charges",
+      "resultTitle": "Send your order on WhatsApp to complete payment",
+      "resultText": "A message with your details is ready. Our team will share {gateway} payment instructions and email the PDF once payment is confirmed.",
+      "openWhatsapp": "Open WhatsApp"
+    },
+    "faq": {
+      "title": "Answers to common questions before you order",
+      "items": [
+        {
+          "question": "1. How soon after payment will I get the PDF book?",
+          "answer": "Right after payment is completed (within 10 seconds), our automated system sends a download link to the email address you provided. You will also see a direct download button on screen."
+        },
+        {
+          "question": "2. Do I get both the English and Bangla PDFs for ৳199?",
+          "answer": "Yes! With the special launch offer, you get both PDFs — the English Edition (198 pages) and the Bangla Edition (198 pages) — for only ৳199."
+        },
+        {
+          "question": "3. Can I print the PDF files to read?",
+          "answer": "Absolutely! The files are designed in high-resolution A4 size, so you can easily print and bind them at any computer shop, and use the clickable table of contents on your mobile or laptop."
+        },
+        {
+          "question": "4. Is the correct answer (Answer Key) provided for every question?",
+          "answer": "Yes, a separate, accurate answer key follows the MCQs of every chapter (such as Basic Electricity, AC Machine, Power System and Electronics), so you can test yourself first and check your answers later."
+        },
+        {
+          "question": "5. What if I enter the wrong email or do not receive the email?",
+          "answer": "First check your Spam or Promotions folder. If you still cannot find it or entered the wrong email, share your payment number with our helpline (01897-669232) and we will send it manually within 5 minutes."
+        }
+      ]
     }
   },
   "saeAdmissionPage": {

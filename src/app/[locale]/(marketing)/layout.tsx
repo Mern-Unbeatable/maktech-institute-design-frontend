@@ -3,8 +3,9 @@ import { getLocale } from "next-intl/server";
 import { MarketingFloatingActions } from "@/components/common/MarketingFloatingActions";
 import { ScrollToTopOnRouteChange } from "@/components/common/ScrollToTopOnRouteChange";
 import { Footer, Header } from "@/components/layout";
-import { container } from "@/lib/container";
 import type { CoursesMegaMenuData } from "@/features/courses/types";
+import { EeeOfferModal } from "@/features/eee-mcq-landing/components/EeeOfferModal";
+import { container } from "@/lib/container";
 
 interface MarketingLayoutProps {
   children: React.ReactNode;
@@ -30,6 +31,7 @@ export default async function MarketingLayout({ children }: MarketingLayoutProps
       {children}
       <Footer />
       <MarketingFloatingActions />
+      <EeeOfferModal />
     </>
   );
 }
